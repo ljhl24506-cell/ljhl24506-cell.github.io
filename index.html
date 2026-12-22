@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>A股云端哨兵 · 实时看板</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="云端哨兵看板">
+<meta name="theme-color" content="#0f172a">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --up: #dc2626;
+    --down: #16a34a;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --ok: #059669;
+    --ok-bg: #ecfdf5;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --blue-bg: rgba(37,99,235,.18);
+      --warn-bg: rgba(217,119,6,.18);
+      --ok-bg: rgba(5,150,105,.18);
+      --danger-bg: rgba(220,38,38,.18);
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
+  .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .status-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 0 4px rgba(5,150,105,.18); }
+  .dot.idle { background: var(--blue); box-shadow: 0 0 0 4px rgba(37,99,235,.18); }
+  .dot.bad { background: var(--danger); box-shadow: 0 0 0 4px rgba(220,38,38,.22); }
+  .title { font-weight: 700; font-size: 16px; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .btn { background: var(--blue); color: #fff; border: 0; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 780px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid2 { grid-template-columns: 1fr; } }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); }
+  .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi-foot { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .bar { height: 6px; border-radius: 99px; background: var(--border); margin-top: 7px; overflow: hidden; position: relative; }
+  .bar > span { display: block; height: 100%; border-radius: 99px; }
+  h2 { margin: 0 0 10px; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  h2 span { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--card); color: var(--muted); font-weight: 600; font-size: 11.5px; z-index: 1; }
+  th:first-child, td:first-child, th.left, td.left { text-align: left; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+  .b-blue { background: var(--blue-bg); color: var(--blue); }
+  .b-ok { background: var(--ok-bg); color: var(--ok); }
+  .b-warn { background: var(--warn-bg); color: var(--warn); }
+  .b-bad { background: var(--danger-bg); color: var(--danger); }
+  .b-purple { background: rgba(124,58,237,.14); color: #7c3aed; }
+  .pts { color: #7c3aed; letter-spacing: 1px; font-size: 11px; }
+  .lock { max-width: 380px; margin: 16vh auto 0; text-align: center; }
+  .lock input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 14px; margin: 12px 0 10px; }
+  .err { color: var(--danger); font-size: 12px; margin-top: 6px; }
+  svg.chart { width: 100%; height: 150px; display: block; }
+  svg.chart-lg { width: 100%; height: 210px; display: block; touch-action: pan-y; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+  .tab { background: var(--bg); color: var(--muted); border: 1px solid var(--border); border-radius: 7px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .lg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .chart-tip { position: relative; }
+  .tip-box { font-size: 11.5px; color: var(--muted); min-height: 18px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .mcal { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  @media (max-width: 780px) { .mcal { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .mcell { border: 1px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; background: var(--bg); font-variant-numeric: tabular-nums; }
+  .mcell .ml { font-size: 11px; color: var(--muted); }
+  .mcell .mv { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+  .hidden { display: none !important; }
+  .foot-note { text-align: center; color: var(--muted); font-size: 11px; padding: 8px 0 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="lockView" class="card lock hidden">
+    <div style="font-size:28px;margin-bottom:6px">🔒</div>
+    <div class="title">A股云端哨兵 · 只读看板</div>
+    <div class="sub" style="margin-top:6px">请输入只读访问码（或使用本地生成的「云端哨兵实时看板.html」一键直达）。</div>
+    <input id="keyInput" type="password" placeholder="输入 24 位只读访问码" autocomplete="off">
+    <button class="btn" style="width:100%" onclick="unlock()">打开看板</button>
+    <div id="lockErr" class="err hidden"></div>
+  </div>
+
+  <div id="appView" class="hidden">
+    <div class="card banner">
+      <div>
+        <div class="status-line">
+          <span id="healthDot" class="dot ok"></span>
+          <span id="healthTitle" class="title">A股云端哨兵</span>
+          <span id="phaseBadge" class="badge b-ok">加载中</span>
+        </div>
+        <div id="healthSub" class="sub" style="margin-top:4px">--</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span id="refreshMeta" class="sub">每60秒静默刷新</span>
+        <button id="refreshBtn" class="btn" onclick="manualRefresh()">🔄 立即刷新</button>
+      </div>
+    </div>
+
+    <div id="liveErrBox" class="card hidden" style="border-color:var(--warn);background:var(--warn-bg);font-size:12px"></div>
+
+    <div class="grid4" id="kpiGrid"></div>
+
+    <div class="card" id="sleepCard">
+      <h2>🌙 前额叶护航 · 每日睡眠与决策状态 <span id="sleepMeta">待同步</span></h2>
+      <div id="sleepBody"></div>
+    </div>
+
+    <div class="card">
+      <h2>总账户累计收益走势：我的实盘 vs 沪深300 <span id="ltMeta">--</span></h2>
+      <div class="tabs" id="ltTabs">
+        <button class="tab active" data-range="ytd" onclick="setLtRange('ytd')">今年以来</button>
+        <button class="tab" data-range="6m" onclick="setLtRange('6m')">近半年</button>
+        <button class="tab" data-range="3m" onclick="setLtRange('3m')">近3月</button>
+        <button class="tab" data-range="1m" onclick="setLtRange('1m')">近1月</button>
+        <button class="tab" data-range="reboot" onclick="setLtRange('reboot')">重启以来(12/18起)</button>
+        <button class="tab" data-range="all" onclick="setLtRange('all')">全部累计</button>
+      </div>
+      <div class="legend" id="ltLegend"></div>
+      <div class="chart-tip">
+        <div id="ltChart"></div>
+        <div id="ltTip" class="tip-box">提示：移动鼠标或手指滑过曲线可查看任意日期的总账户、沪深300及累计超额差价</div>
+      </div>
+      <div id="mcalBox" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12px">
+          <b>2026年 收益日历（万元）</b>
+          <span id="mcalTotal" style="font-weight:700;font-variant-numeric:tabular-nums">--</span>
+        </div>
+        <div class="mcal" id="mcalGrid"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>维保比 5 分钟走势 <span>% ｜虚线 185% 警戒</span></h2>
+        <div id="mrChart"></div>
+      </div>
+      <div class="card">
+        <h2>盘中 5 分钟对比：组合 vs 沪深300 <span id="intraMeta">% ｜红=组合 蓝=300</span></h2>
+        <div id="pnlChart"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>每 5 分钟云端巡检记录 <span id="histMeta">--</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">时间</th>
+              <th>维保比</th>
+              <th>组合涨跌</th>
+              <th>沪深300</th>
+              <th>超额差价</th>
+              <th>当日盈亏</th>
+              <th>股票市值</th>
+              <th>强周期</th>
+              <th class="left">最大异动</th>
+              <th class="left">哨兵动作</th>
+            </tr>
+          </thead>
+          <tbody id="histBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>实盘持仓实时报价 <span id="holdMeta">--</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">标的</th>
+              <th>现价</th>
+              <th>日涨跌</th>
+              <th>较300差价</th>
+              <th>市值</th>
+              <th>实时 / S目标</th>
+              <th>加权收益</th>
+              <th>紫点</th>
+              <th class="left">小单 / 主力</th>
+              <th class="left">行业·属性</th>
+            </tr>
+          </thead>
+          <tbody id="holdBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>观察池与蓄水池 <span id="watchMeta"></span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">标的</th>
+              <th>现价</th>
+              <th>日涨跌</th>
+              <th>S目标</th>
+              <th>加权收益</th>
+              <th>紫点</th>
+              <th class="left">小单 / 主力</th>
+              <th class="left">行业·属性</th>
+            </tr>
+          </thead>
+          <tbody id="watchBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="foot-note">零通知只读看板 · 全交易时段每 5 分钟云端巡检并由 AI 实时监控买卖点（仅通过 AI 审核的有效操作点、维保红线或 11:00 快报才发邮件）</div>
+  </div>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxoua0wa4C-GSJf3FY2SflQLzeM1nYXRmOz2nu0oYyHA0ugYOdcI--y-66FN6hU6-wM/exec";
+const INITIAL_DATA = null;
+let activeKey = "";
+let lastData = null;
+let currentLtRange = "ytd";
+let ltSeriesCache = [];
+
+function esc(s) {
+  return String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function fmtMoney(n) {
+  if (n === null || n === undefined || isNaN(n)) return "--";
+  return Math.round(Number(n)).toLocaleString("zh-CN");
+}
+function fmtSignedMoney(n) {
+  if (n === null || n === undefined || isNaN(n)) return "--";
+  const v = Math.round(Number(n));
+  return (v > 0 ? "+" : "") + v.toLocaleString("zh-CN");
+}
+function fmtSignedPct(n) {
+  if (n === null || n === undefined || isNaN(n)) return "--";
+  const v = Number(n);
+  return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+}
+function ageText(epochMs, nowMs) {
+  if (!epochMs) return "暂无心跳";
+  const sec = Math.max(0, Math.round(((nowMs || Date.now()) - epochMs) / 1000));
+  if (sec < 60) return sec + " 秒前";
+  const min = Math.floor(sec / 60);
+  if (min < 60) return min + " 分钟前";
+  const hr = Math.floor(min / 60);
+  return hr + " 小时 " + (min % 60) + " 分前";
+}
+
+function renderSvgChart(elId, data, key, opts) {
+  const el = document.getElementById(elId);
+  if (!data || data.length === 0) {
+    el.innerHTML = '<div class="sub" style="padding:48px 0;text-align:center">暂无巡检历史，交易日每 5 分钟自动写入</div>';
+    return;
+  }
+  const W = 460, H = 150, P = { l: 48, r: 12, t: 14, b: 22 };
+  const vals = data.map(d => Number(d[key]));
+  if (opts.refVal !== undefined) vals.push(opts.refVal);
+  let minV = Math.min.apply(null, vals);
+  let maxV = Math.max.apply(null, vals);
+  if (minV === maxV) { minV -= opts.minPad; maxV += opts.minPad; }
+  const pad = (maxV - minV) * 0.12;
+  minV -= pad; maxV += pad;
+  const xPos = i => data.length === 1 ? (W - P.l - P.r) / 2 + P.l : P.l + (i / (data.length - 1)) * (W - P.l - P.r);
+  const yPos = v => P.t + (1 - (v - minV) / (maxV - minV)) * (H - P.t - P.b);
+
+  let refLine = "";
+  if (opts.refVal !== undefined && opts.refVal >= minV && opts.refVal <= maxV) {
+    const ry = yPos(opts.refVal).toFixed(1);
+    refLine = '<line x1="' + P.l + '" y1="' + ry + '" x2="' + (W - P.r) + '" y2="' + ry + '" stroke="' + opts.refColor + '" stroke-dasharray="4 3" stroke-width="1"/>';
+  }
+  const pts = data.map((d, i) => xPos(i).toFixed(1) + "," + yPos(Number(d[key])).toFixed(1)).join(" ");
+  const last = data[data.length - 1];
+  const lx = xPos(data.length - 1).toFixed(1);
+  const ly = yPos(Number(last[key])).toFixed(1);
+  const firstT = esc((data[0].t || "").slice(6));
+  const lastT = esc((last.t || "").slice(6));
+  el.innerHTML =
+    '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '">' +
+      refLine +
+      '<text x="' + (P.l - 6) + '" y="' + (P.t + 4) + '" font-size="10" fill="var(--muted)" text-anchor="end">' + opts.fmt(maxV) + '</text>' +
+      '<text x="' + (P.l - 6) + '" y="' + (H - P.b) + '" font-size="10" fill="var(--muted)" text-anchor="end">' + opts.fmt(minV) + '</text>' +
+      (data.length > 1 ? '<polyline fill="none" stroke="' + opts.color + '" stroke-width="2" points="' + pts + '"/>' : '') +
+      '<circle cx="' + lx + '" cy="' + ly + '" r="3.5" fill="' + opts.color + '"/>' +
+      '<text x="' + P.l + '" y="' + (H - 5) + '" font-size="10" fill="var(--muted)">' + firstT + '</text>' +
+      '<text x="' + (W - P.r) + '" y="' + (H - 5) + '" font-size="10" fill="var(--muted)" text-anchor="end">' + lastT + ' (' + opts.fmt(last[key]) + ')</text>' +
+    '</svg>';
+}
+
+function renderDualChart(elId, labels, sA, sB, sC, opts) {
+  const el = document.getElementById(elId);
+  if (!labels || labels.length === 0) {
+    el.innerHTML = '<div class="sub" style="padding:48px 0;text-align:center">' + esc(opts.emptyText || "暂无数据") + '</div>';
+    return null;
+  }
+  const W = opts.width || 460, H = opts.height || 150;
+  const P = { l: 50, r: 14, t: 14, b: 22 };
+  const allVals = [0].concat(sA, sB, sC || []);
+  let minV = Math.min.apply(null, allVals);
+  let maxV = Math.max.apply(null, allVals);
+  if (minV === maxV) { minV -= opts.minPad || 0.5; maxV += opts.minPad || 0.5; }
+  const pad = (maxV - minV) * 0.14;
+  minV -= pad; maxV += pad;
+  const xPos = i => labels.length === 1 ? (W - P.l - P.r) / 2 + P.l : P.l + (i / (labels.length - 1)) * (W - P.l - P.r);
+  const yPos = v => P.t + (1 - (v - minV) / (maxV - minV)) * (H - P.t - P.b);
+  const y0 = yPos(0).toFixed(1);
+  const makeLine = (arr, color, dash, sw) => {
+    if (!arr || arr.length === 0) return "";
+    if (arr.length === 1) return '<circle cx="' + xPos(0).toFixed(1) + '" cy="' + yPos(arr[0]).toFixed(1) + '" r="3.5" fill="' + color + '"/>';
+    const pts = arr.map((v, i) => xPos(i).toFixed(1) + "," + yPos(v).toFixed(1)).join(" ");
+    const lx = xPos(arr.length - 1).toFixed(1), ly = yPos(arr[arr.length - 1]).toFixed(1);
+    return '<polyline fill="none" stroke="' + color + '" stroke-width="' + (sw || 2) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' points="' + pts + '"/>' +
+      '<circle cx="' + lx + '" cy="' + ly + '" r="3" fill="' + color + '"/>';
+  };
+  const midY = (minV + maxV) / 2;
+  const svgCls = opts.svgClass || "chart";
+  const interactiveAttr = opts.interactiveId ? ' id="' + opts.interactiveId + '" style="cursor:crosshair"' : '';
+  el.innerHTML =
+    '<svg class="' + svgCls + '"' + interactiveAttr + ' viewBox="0 0 ' + W + ' ' + H + '">' +
+      '<line x1="' + P.l + '" y1="' + y0 + '" x2="' + (W - P.r) + '" y2="' + y0 + '" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>' +
+      '<text x="' + (P.l - 6) + '" y="' + (P.t + 4) + '" font-size="10" fill="var(--muted)" text-anchor="end">' + opts.fmt(maxV) + '</text>' +
+      '<text x="' + (P.l - 6) + '" y="' + (yPos(midY) + 3).toFixed(1) + '" font-size="10" fill="var(--muted)" text-anchor="end">' + opts.fmt(midY) + '</text>' +
+      '<text x="' + (P.l - 6) + '" y="' + (H - P.b) + '" font-size="10" fill="var(--muted)" text-anchor="end">' + opts.fmt(minV) + '</text>' +
+      (sC && sC.length ? makeLine(sC, opts.colorC || "#7c3aed", "5 3", 1.6) : "") +
+      makeLine(sB, opts.colorB || "#2563eb", "", 1.8) +
+      makeLine(sA, opts.colorA || "#dc2626", "", 2.2) +
+      '<line id="' + elId + 'Cur" x1="-10" y1="' + P.t + '" x2="-10" y2="' + (H - P.b) + '" stroke="#64748b" stroke-dasharray="2 2" stroke-width="1" visibility="hidden"/>' +
+      '<text x="' + P.l + '" y="' + (H - 5) + '" font-size="10" fill="var(--muted)">' + esc(labels[0]) + '</text>' +
+      '<text x="' + (W - P.r) + '" y="' + (H - 5) + '" font-size="10" fill="var(--muted)" text-anchor="end">' + esc(labels[labels.length - 1]) + '</text>' +
+    '</svg>';
+  return { W: W, P: P, xPos: xPos };
+}
+
+function setLtRange(range) {
+  currentLtRange = range;
+  const btns = document.querySelectorAll("#ltTabs .tab");
+  for (let i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("active", btns[i].getAttribute("data-range") === range);
+  }
+  if (lastData) renderLongTerm(lastData);
+}
+
+function renderLongTerm(d) {
+  const tipEl = document.getElementById("ltTip");
+  const legEl = document.getElementById("ltLegend");
+  const metaEl = document.getElementById("ltMeta");
+  const mcalBox = document.getElementById("mcalBox");
+  const mcalGrid = document.getElementById("mcalGrid");
+  const mcalTotal = document.getElementById("mcalTotal");
+
+  const raw = Array.isArray(d.accountCurve) ? d.accountCurve : [];
+  const meta = d.curveMeta || {};
+  let slice = raw;
+  if (raw.length > 0) {
+    if (currentLtRange === "ytd") {
+      const yr = (d.nowBj || "2026").slice(2, 4);
+      const yIdx = raw.findIndex(r => String(r[0]).startsWith(yr + "-"));
+      slice = yIdx > 0 ? raw.slice(yIdx - 1) : raw;
+    } else if (currentLtRange === "6m") {
+      slice = raw.slice(Math.max(0, raw.length - 126));
+    } else if (currentLtRange === "3m") {
+      slice = raw.slice(Math.max(0, raw.length - 64));
+    } else if (currentLtRange === "1m") {
+      slice = raw.slice(Math.max(0, raw.length - 23));
+    } else if (currentLtRange === "reboot") {
+      const rIdx = raw.findIndex(r => String(r[0]) >= "26-12-18");
+      slice = rIdx >= 0 ? raw.slice(rIdx) : raw;
+    }
+  }
+
+  let series = [];
+  if (slice.length > 0) {
+    const p0 = Number(slice[0][1]) || 10000;
+    const h0 = Number(slice[0][2]) || 10000;
+    series = slice.map(r => ({
+      date: "20" + r[0],
+      p: Math.round(((Number(r[1]) / p0) - 1) * 10000) / 100,
+      h: Math.round(((Number(r[2]) / h0) - 1) * 10000) / 100,
+      pnl: r.length >= 4 ? Number(r[3]) : null,
+    }));
+  }
+  metaEl.textContent = "12/18 前按涨乐总账户截图 · 12/21 起由云端每日实盘净值自动接续";
+
+  ltSeriesCache = series;
+  if (series.length === 0) {
+    legEl.innerHTML = "";
+    renderDualChart("ltChart", [], [], [], null, {
+      width: 920, height: 210, svgClass: "chart-lg", emptyText: "尚未导入总账户历史曲线",
+      fmt: v => fmtSignedPct(v)
+    });
+    if (mcalBox) mcalBox.classList.add("hidden");
+    return;
+  }
+
+  const last = series[series.length - 1];
+  const alpha = last.p - last.h;
+  const pCls = last.p > 0 ? "up" : (last.p < 0 ? "down" : "");
+  const hCls = last.h > 0 ? "up" : (last.h < 0 ? "down" : "");
+  const aCls = alpha > 0 ? "up" : (alpha < 0 ? "down" : "");
+  legEl.innerHTML =
+    '<span class="badge ' + (alpha >= 0 ? "b-bad" : "b-ok") + '">区间跑赢沪深300 ' + fmtSignedPct(alpha) + '</span>' +
+    '<span><i class="lg-dot" style="background:#dc2626"></i>总账户 <b class="' + pCls + '">' + fmtSignedPct(last.p) + '</b></span>' +
+    '<span><i class="lg-dot" style="background:#2563eb"></i>沪深300 <b class="' + hCls + '">' + fmtSignedPct(last.h) + '</b></span>' +
+    '<span class="sub">' + esc(series[0].date) + ' → ' + esc(last.date) + '</span>';
+
+  const labels = series.map(s => s.date.slice(5));
+  const geom = renderDualChart(
+    "ltChart", labels,
+    series.map(s => s.p),
+    series.map(s => s.h),
+    null,
+    {
+      width: 920, height: 210, svgClass: "chart-lg", interactiveId: "ltSvg",
+      colorA: "#dc2626", colorB: "#2563eb", minPad: 1,
+      fmt: v => (v > 0 ? "+" : "") + v.toFixed(1) + "%"
+    }
+  );
+  const svg = document.getElementById("ltSvg");
+  if (svg && geom) {
+    const showTip = (clientX) => {
+      const rect = svg.getBoundingClientRect();
+      const vx = ((clientX - rect.left) / rect.width) * geom.W;
+      const ratio = (vx - geom.P.l) / (geom.W - geom.P.l - geom.P.r);
+      const idx = Math.max(0, Math.min(ltSeriesCache.length - 1, Math.round(ratio * Math.max(1, ltSeriesCache.length - 1))));
+      const pt = ltSeriesCache[idx];
+      const cur = document.getElementById("ltChartCur");
+      if (cur) {
+        const cx = geom.xPos(idx).toFixed(1);
+        cur.setAttribute("x1", cx); cur.setAttribute("x2", cx); cur.setAttribute("visibility", "visible");
+      }
+      const ex = pt.p - pt.h;
+      tipEl.innerHTML = '<b>' + esc(pt.date) + '</b> ｜ 总账户 <b class="' + (pt.p >= 0 ? "up" : "down") + '">' + fmtSignedPct(pt.p) +
+        '</b> ｜ 沪深300 <b class="' + (pt.h >= 0 ? "up" : "down") + '">' + fmtSignedPct(pt.h) +
+        '</b> ｜ 超额 <b class="' + (ex >= 0 ? "up" : "down") + '">' + fmtSignedPct(ex) + '</b>' +
+        (pt.pnl !== null ? (' ｜ 当日盈亏 ' + fmtSignedMoney(pt.pnl) + ' 元') : '');
+    };
+    svg.onmousemove = (e) => showTip(e.clientX);
+    svg.ontouchmove = (e) => { if (e.touches && e.touches[0]) showTip(e.touches[0].clientX); };
+    svg.onmouseleave = () => {
+      const cur = document.getElementById("ltChartCur");
+      if (cur) cur.setAttribute("visibility", "hidden");
+    };
+  }
+
+  // 月度收益日历（1–11月固定按截图，12月起自动叠加 12/21 及之后每日实盘盈亏）
+  if (mcalBox && mcalGrid && mcalTotal && meta.monthlyFixed) {
+    let liveDecPnl = 0;
+    for (let i = 0; i < raw.length; i++) {
+      const r = raw[i];
+      if (r.length >= 4 && String(r[0]).startsWith("26-12-")) {
+        liveDecPnl += Number(r[3]) || 0;
+      }
+    }
+    const decTotal = (Number(meta.decBasePnl) || 0) + liveDecPnl;
+    const ytdTotal = (Number(meta.ytdBasePnl) || 0) + liveDecPnl;
+    let html = "";
+    for (let m = 1; m <= 12; m++) {
+      const key = "2026-" + (m < 10 ? "0" + m : "" + m);
+      const val = (m === 12) ? decTotal : Number(meta.monthlyFixed[key] || 0);
+      const wan = (val / 10000);
+      const cls = val > 0 ? "up" : (val < 0 ? "down" : "");
+      html += '<div class="mcell"><div class="ml">' + m + '月</div><div class="mv ' + cls + '">' +
+        (wan > 0 ? "+" : "") + wan.toFixed(2) + '万</div></div>';
+    }
+    mcalGrid.innerHTML = html;
+    mcalTotal.className = ytdTotal >= 0 ? "up" : "down";
+    mcalTotal.textContent = "全年收益额 " + (ytdTotal > 0 ? "+" : "") + Math.round(ytdTotal).toLocaleString("zh-CN") + " 元";
+    mcalBox.classList.remove("hidden");
+  }
+}
+
+function buildSmoothPath_(pts) {
+  if (!pts || pts.length === 0) return "";
+  if (pts.length === 1) return "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+  let d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i > 0 ? i - 1 : i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += " C" + cp1x.toFixed(1) + "," + cp1y.toFixed(1) + " " + cp2x.toFixed(1) + "," + cp2y.toFixed(1) + " " + p2[0].toFixed(1) + "," + p2[1].toFixed(1);
+  }
+  return d;
+}
+
+let currentSleepTab = "session";
+function setSleepTab(tab) {
+  currentSleepTab = tab;
+  if (lastData) renderSleep(lastData);
+}
+
+function renderSleepSessionSvg_(sc) {
+  const W = 900, H = 250;
+  const P = { l: 58, r: 44, t: 18, b: 28 };
+  const plotW = W - P.l - P.r;
+  const plotH = H - P.t - P.b;
+  const totalMin = Math.max(60, Number(sc.totalMin || 480));
+  const xOf = function (offMin) { return P.l + (Math.max(0, Math.min(totalMin, Number(offMin))) / totalMin) * plotW; };
+  const yDepth = function (dVal) {
+    const clamped = Math.max(0, Math.min(3.15, Number(dVal)));
+    return P.t + (1 - clamped / 3.15) * plotH;
+  };
+
+  let hrPts = (sc.hr && Array.isArray(sc.hr.pts)) ? sc.hr.pts : [];
+  let hrMin = sc.hr && sc.hr.min !== undefined ? Number(sc.hr.min) - 5 : 48;
+  let hrMax = sc.hr && sc.hr.max !== undefined ? Number(sc.hr.max) + 6 : 92;
+  if (hrMax <= hrMin) { hrMin = 45; hrMax = 95; }
+  const yHr = function (bpm) { return P.t + (1 - (Number(bpm) - hrMin) / (hrMax - hrMin)) * (plotH * 0.62) - 2; };
+
+  const yAwake = yDepth(3.0).toFixed(1);
+  const yLight = yDepth(2.0).toFixed(1);
+  const yStill = yDepth(1.0).toFixed(1);
+  const yDeep = yDepth(0.15).toFixed(1);
+
+  const stageCoords = (sc.stages || []).map(function (p) { return [xOf(p[0]), yDepth(p[1])]; });
+  const stagePath = buildSmoothPath_(stageCoords);
+
+  let hrSvg = "";
+  if (hrPts.length > 0) {
+    const hCoords = hrPts.map(function (p) { return [xOf(p[0]), yHr(p[1])]; });
+    const hPath = buildSmoothPath_(hCoords);
+    hrSvg += '<path d="' + hPath + '" fill="none" stroke="#f43f5e" stroke-width="2.1" opacity="0.92"/>';
+    for (let i = 0; i < hCoords.length; i++) {
+      hrSvg += '<circle cx="' + hCoords[i][0].toFixed(1) + '" cy="' + hCoords[i][1].toFixed(1) + '" r="2.2" fill="#fb7185"/>';
+    }
+    if (sc.hr && sc.hr.avg !== undefined && sc.hr.avg !== null) {
+      const hyAvg = yHr(sc.hr.avg).toFixed(1);
+      hrSvg += '<line x1="' + P.l + '" y1="' + hyAvg + '" x2="' + (W - P.r) + '" y2="' + hyAvg + '" stroke="#fb7185" stroke-dasharray="4 4" stroke-width="1" opacity="0.45"/>';
+      hrSvg += '<text x="' + (W - P.r + 5) + '" y="' + (Number(hyAvg) + 4).toFixed(1) + '" font-size="11.5" font-weight="700" fill="#fb7185">' + Math.round(Number(sc.hr.avg)) + '♥</text>';
+    }
+  }
+
+  let hourTicks = "";
+  if (sc.bedStartMs && sc.wakeEndMs) {
+    const startMs = Number(sc.bedStartMs);
+    const endMs = Number(sc.wakeEndMs);
+    const firstHourMs = Math.ceil(startMs / 3600000) * 3600000;
+    for (let t = firstHourMs; t <= endMs; t += 3600000) {
+      const off = (t - startMs) / 60000;
+      const tx = xOf(off).toFixed(1);
+      const hr = new Date(t + 8 * 3600000).getUTCHours();
+      hourTicks += '<text x="' + tx + '" y="' + (H - 8) + '" font-size="11" fill="#94a3b8" text-anchor="middle">' + hr + '</text>';
+      if (t + 1800000 < endMs) {
+        const mx = xOf(off + 30).toFixed(1);
+        hourTicks += '<circle cx="' + mx + '" cy="' + (H - 12) + '" r="1.2" fill="#475569"/>';
+      }
+    }
+  }
+
+  return '<svg id="sleepSessionSvg" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair">' +
+    '<defs>' +
+      '<linearGradient id="slpDepthGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#a3e635"/>' +
+        '<stop offset="28%" stop-color="#22d3ee"/>' +
+        '<stop offset="65%" stop-color="#6366f1"/>' +
+        '<stop offset="100%" stop-color="#9333ea"/>' +
+      '</linearGradient>' +
+    '</defs>' +
+    '<line x1="' + P.l + '" y1="' + yAwake + '" x2="' + (W - P.r) + '" y2="' + yAwake + '" stroke="#a3e635" stroke-width="1" opacity="0.55"/>' +
+    '<line x1="' + P.l + '" y1="' + yLight + '" x2="' + (W - P.r) + '" y2="' + yLight + '" stroke="#38bdf8" stroke-width="0.9" opacity="0.35"/>' +
+    '<line x1="' + P.l + '" y1="' + yStill + '" x2="' + (W - P.r) + '" y2="' + yStill + '" stroke="#818cf8" stroke-dasharray="4 4" stroke-width="0.9" opacity="0.4"/>' +
+    '<line x1="' + P.l + '" y1="' + yDeep + '" x2="' + (W - P.r) + '" y2="' + yDeep + '" stroke="#a855f7" stroke-width="0.9" opacity="0.35"/>' +
+    '<text x="' + (P.l - 7) + '" y="' + (Number(yAwake) + 4).toFixed(1) + '" font-size="9.5" fill="#a3e635" text-anchor="end">AWAKE</text>' +
+    '<text x="' + (P.l - 7) + '" y="' + (Number(yLight) + 4).toFixed(1) + '" font-size="9.5" fill="#cbd5e1" text-anchor="end">LIGHT</text>' +
+    '<text x="' + (P.l - 7) + '" y="' + (Number(yStill) + 4).toFixed(1) + '" font-size="9.5" fill="#a5b4fc" text-anchor="end">STILL</text>' +
+    '<text x="' + (P.l - 7) + '" y="' + (Number(yDeep) + 4).toFixed(1) + '" font-size="9.5" fill="#c084fc" text-anchor="end">DEEP</text>' +
+    (stagePath ? '<path d="' + stagePath + '" fill="none" stroke="url(#slpDepthGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
+    hrSvg +
+    '<line id="sleepCurLine" x1="-10" y1="' + P.t + '" x2="-10" y2="' + (H - P.b) + '" stroke="#e2e8f0" stroke-dasharray="2 2" stroke-width="1" visibility="hidden"/>' +
+    hourTicks +
+  '</svg>';
+}
+
+function renderMiniSensorCard_(label, topColor, statsObj, kind, unitSuffix) {
+  let chartSvg = '<div style="height:44px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:11px">无数据</div>';
+  let foot = "--";
+  if (statsObj && statsObj.avg !== undefined && statsObj.avg !== null) {
+    const avgTxt = kind === "spo2" ? Number(statsObj.avg).toFixed(1) : Math.round(Number(statsObj.avg));
+    const minTxt = Math.round(Number(statsObj.min !== undefined ? statsObj.min : statsObj.avg));
+    const maxTxt = Math.round(Number(statsObj.max !== undefined ? statsObj.max : statsObj.avg));
+    foot = avgTxt + " (" + minTxt + "-" + maxTxt + ")" + (unitSuffix || "");
+    const pts = Array.isArray(statsObj.pts) ? statsObj.pts : [];
+    if (pts.length > 0) {
+      const W = 180, H = 44, pad = 4;
+      const xVals = pts.map(function (p) { return Number(p[0]); });
+      const yVals = pts.map(function (p) { return Number(p[1]); });
+      const minX = Math.min.apply(null, xVals);
+      const maxX = Math.max.apply(null, xVals);
+      let minY = Math.min.apply(null, yVals);
+      let maxY = Math.max.apply(null, yVals);
+      if (maxY <= minY) { minY -= 2; maxY += 2; }
+      const mx = function (x) { return maxX <= minX ? W / 2 : pad + ((x - minX) / (maxX - minX)) * (W - pad * 2); };
+      const my = function (y) { return pad + (1 - (y - minY) / (maxY - minY)) * (H - pad * 2); };
+      let inner = "";
+      if (kind === "noise") {
+        const bw = Math.max(2, (W - pad * 2) / Math.max(8, pts.length) - 1.5);
+        for (let i = 0; i < pts.length; i++) {
+          const x = mx(pts[i][0]) - bw / 2;
+          const y = my(pts[i][1]);
+          inner += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(2, H - pad - y).toFixed(1) + '" fill="#eab308" opacity="0.72" rx="1"/>';
+        }
+      } else if (kind === "spo2") {
+        for (let i = 0; i < pts.length; i++) {
+          inner += '<rect x="' + (mx(pts[i][0]) - 2).toFixed(1) + '" y="' + (my(pts[i][1]) - 2).toFixed(1) + '" width="4" height="4" fill="#4ade80" rx="0.8"/>';
+        }
+      } else if (kind === "hrv") {
+        const c = pts.map(function (p) { return [mx(p[0]), my(p[1])]; });
+        inner = '<path d="' + buildSmoothPath_(c) + '" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>';
+      } else {
+        const c = pts.map(function (p) { return [mx(p[0]), my(p[1])]; });
+        inner = '<path d="' + buildSmoothPath_(c) + '" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/>';
+      }
+      chartSvg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:44px;display:block">' + inner + '</svg>';
+    }
+  }
+  return '<div style="background:#0b1120;border:1px solid #1e293b;border-radius:8px;overflow:hidden">' +
+    '<div style="background:' + topColor + ';color:#052e16;font-size:11px;font-weight:700;text-align:center;padding:2px 4px">' + esc(label) + '</div>' +
+    '<div style="padding:5px 6px">' + chartSvg + '</div>' +
+    '<div style="background:#1e293b;color:#f1f5f9;font-size:11.5px;font-weight:600;text-align:center;padding:3px 4px;font-variant-numeric:tabular-nums">' + esc(foot) + '</div>' +
+  '</div>';
+}
+
+function renderSleep(d) {
+  const metaEl = document.getElementById("sleepMeta");
+  const bodyEl = document.getElementById("sleepBody");
+  if (!metaEl || !bodyEl) return;
+  const s = d && d.sleepLatest ? d.sleepLatest : null;
+  const hist = d && Array.isArray(d.sleepHistory) ? d.sleepHistory : [];
+  if (!s) {
+    metaEl.textContent = "等待手机 AutoSleep 首次同步";
+    bodyEl.innerHTML = '<div class="sub" style="padding:10px 0">暂无睡眠数据。请运行手机上的一键快捷指令「一键同步睡眠与曲线」，数据将直推本页面。</div>';
+    return;
+  }
+
+  const tierTag = s.tierTag || "巡航档";
+  const badgeCls = tierTag === "满血档" ? "b-ok" : (tierTag === "保护档" ? "b-bad" : "b-warn");
+  const boxBg = tierTag === "满血档" ? "var(--ok-bg)" : (tierTag === "保护档" ? "var(--danger-bg)" : "var(--warn-bg)");
+  const boxBorder = tierTag === "满血档" ? "var(--ok)" : (tierTag === "保护档" ? "var(--danger)" : "var(--warn)");
+  const sampleBadge = s.isSample ? ' <span class="badge b-warn">🧪 示例预览</span>' : "";
+  metaEl.innerHTML = '<span class="badge ' + badgeCls + '">' + esc(s.tierLabel || tierTag) + '</span>' + sampleBadge +
+    ' <span class="sub" style="margin-left:6px">' + esc(s.date || "") + ' · ' + esc((s.syncedAt || "").slice(11, 16) || "--") + ' 同步</span>';
+
+  const sc = s.sessionCurve || null;
+  const showSession = (currentSleepTab === "session" && sc && Array.isArray(sc.stages) && sc.stages.length > 0);
+  const sleepPct = s.sleepPct !== null && s.sleepPct !== undefined ? Math.max(0, Math.min(100, Number(s.sleepPct))) : (s.sleepHours ? Math.max(0, Math.min(100, Math.round((Number(s.sleepHours) / 8) * 100))) : 0);
+  const sleepBarColor = tierTag === "满血档" ? "var(--ok)" : (tierTag === "保护档" ? "var(--danger)" : "var(--warn)");
+
+  let html =
+    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:' + boxBg + ';border-left:3px solid ' + boxBorder + ';border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12.5px">' +
+      '<div><b>前额叶配速建议：</b>' + esc(s.advice || "按当日精力稳步推进。") + '</div>' +
+      '<div style="display:flex;gap:6px">' +
+        '<button class="tab' + (currentSleepTab === "session" ? " active" : "") + '" onclick="setSleepTab(&#39;session&#39;)">夜间睡眠曲线</button>' +
+        '<button class="tab' + (currentSleepTab === "trend" ? " active" : "") + '" onclick="setSleepTab(&#39;trend&#39;)">近30天趋势</button>' +
+      '</div>' +
+    '</div>';
+
+  if (showSession) {
+    const noiseAvg = sc.noise && sc.noise.avg !== undefined ? Number(sc.noise.avg) : 0;
+    const noiseTop = noiseAvg >= 42 ? "#eab308" : (noiseAvg >= 35 ? "#d97706" : "#22c55e");
+    html +=
+      '<div style="background:#020617;color:#f8fafc;border:1px solid #1e293b;border-radius:12px;padding:12px 14px">' +
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px">' +
+          '<div>' +
+            '<span style="color:#fef08a;font-weight:800;letter-spacing:.6px;font-size:14px">SLEEP SESSION</span>' +
+            '<span style="color:#94a3b8;font-size:12px;margin-left:10px">In Bed: ' + esc(sc.inBedStr || sc.asleepStr || s.sleepStr) + ' ｜ ' + esc(sc.windowStr || "") + '</span>' +
+          '</div>' +
+          '<div style="color:#4ade80;font-size:12.5px;font-weight:700">' + esc(sc.asleepStr || s.sleepStr) + ' · ' + esc(sc.goalPct || s.sleepPct || 100) + '% of goal</div>' +
+        '</div>' +
+        renderSleepSessionSvg_(sc) +
+        '<div id="sleepSessionTip" style="font-size:11.5px;color:#94a3b8;min-height:16px;margin:2px 0 8px;font-variant-numeric:tabular-nums">提示：滑动或移动鼠标查看昨晚任意时刻的睡眠阶段与心率</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">' +
+          renderMiniSensorCard_("bpm", "#22c55e", sc.hr, "hr", "") +
+          renderMiniSensorCard_("HRV", "#22c55e", sc.hrv, "hrv", " ms") +
+          renderMiniSensorCard_("Noise (dB)", noiseTop, sc.noise, "noise", " dB") +
+          renderMiniSensorCard_("SpO2", "#22c55e", sc.spo2, "spo2", "%") +
+        '</div>' +
+      '</div>';
+  } else {
+    html +=
+      '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">' +
+        '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px">' +
+          '<div class="kpi-label">睡眠时长</div>' +
+          '<div style="font-size:19px;font-weight:700;font-variant-numeric:tabular-nums">' + esc(s.sleepStr || "--") + '</div>' +
+          '<div class="bar"><span style="width:' + sleepPct + '%;background:' + sleepBarColor + '"></span></div>' +
+          '<div class="kpi-foot">目标 ' + (s.sleepPct !== null && s.sleepPct !== undefined ? Math.round(Number(s.sleepPct)) + "%" : "--") + ' · 入睡 ' + esc(s.startTime || "--") + '</div>' +
+        '</div>' +
+        '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px">' +
+          '<div class="kpi-label">质量 / 深度睡眠</div>' +
+          '<div style="font-size:19px;font-weight:700;font-variant-numeric:tabular-nums">' + (s.qualityPct !== null && s.qualityPct !== undefined ? Math.round(Number(s.qualityPct)) + "%" : "--") + ' <span style="font-size:13px;color:var(--muted)">/ ' + (s.deepPct !== null && s.deepPct !== undefined ? Math.round(Number(s.deepPct)) + "%" : "--") + '</span></div>' +
+          '<div class="kpi-foot">来源：' + esc(s.source || "AutoSleep") + '</div>' +
+        '</div>' +
+        '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px">' +
+          '<div class="kpi-label">醒来 HRV / 心率</div>' +
+          '<div style="font-size:19px;font-weight:700;font-variant-numeric:tabular-nums">' + (s.hrv !== null && s.hrv !== undefined ? Math.round(Number(s.hrv)) + " ms" : "--") + ' <span style="font-size:13px;color:var(--blue)">' + (s.wakingBpm !== null && s.wakingBpm !== undefined ? Math.round(Number(s.wakingBpm)) + " bpm" : "") + '</span></div>' +
+          '<div class="kpi-foot">基线 ' + (s.baselineHrv !== null && s.baselineHrv !== undefined ? Math.round(Number(s.baselineHrv)) + " ms" : "--") + '</div>' +
+        '</div>' +
+        '<div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px">' +
+          '<div class="kpi-label">血氧 / 噪声</div>' +
+          '<div style="font-size:19px;font-weight:700;font-variant-numeric:tabular-nums">' + (sc && sc.spo2 && sc.spo2.avg !== undefined ? Number(sc.spo2.avg).toFixed(1) + "%" : "--") + '</div>' +
+          '<div class="kpi-foot">噪声 ' + (sc && sc.noise && sc.noise.avg !== undefined ? Math.round(Number(sc.noise.avg)) + " dB" : "--") + '</div>' +
+        '</div>' +
+      '</div>';
+    if (hist.length >= 2) {
+      html += '<div style="margin-top:10px"><div class="sub" style="margin-bottom:4px">近 ' + Math.min(30, hist.length) + ' 天睡眠时长趋势（小时 ｜虚线 7.25h 满血线）</div><div id="sleepChart"></div></div>';
+    } else {
+      html += '<div class="sub" style="margin-top:8px">累计 ≥2 天真实睡眠数据后，此处自动绘制近 30 天睡眠时长与满血线趋势图。</div>';
+    }
+  }
+  bodyEl.innerHTML = html;
+
+  if (showSession) {
+    const svg = document.getElementById("sleepSessionSvg");
+    const tip = document.getElementById("sleepSessionTip");
+    const cur = document.getElementById("sleepCurLine");
+    if (svg && tip && sc) {
+      const stages = sc.stages || [];
+      const hrPts = (sc.hr && Array.isArray(sc.hr.pts)) ? sc.hr.pts : [];
+      const totalMin = Math.max(60, Number(sc.totalMin || 480));
+      const updateTip = function (clientX) {
+        const rect = svg.getBoundingClientRect();
+        const vx = ((clientX - rect.left) / rect.width) * 900;
+        const ratio = Math.max(0, Math.min(1, (vx - 58) / (900 - 58 - 44)));
+        const offMin = Math.round(ratio * totalMin);
+        if (cur) {
+          const cx = (58 + ratio * (900 - 58 - 44)).toFixed(1);
+          cur.setAttribute("x1", cx); cur.setAttribute("x2", cx); cur.setAttribute("visibility", "visible");
+        }
+        const tMs = Number(sc.bedStartMs || 0) + offMin * 60000;
+        const hh = new Date(tMs + 8 * 3600000).getUTCHours();
+        const mm = new Date(tMs + 8 * 3600000).getUTCMinutes();
+        const tmStr = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+        let stLabel = "浅睡";
+        if (stages.length > 0) {
+          let best = stages[0];
+          for (let i = 1; i < stages.length; i++) {
+            if (Math.abs(stages[i][0] - offMin) < Math.abs(best[0] - offMin)) best = stages[i];
+          }
+          const dVal = Number(best[1]);
+          stLabel = dVal >= 2.6 ? "清醒 (AWAKE)" : (dVal >= 1.65 ? "浅睡 / REM (LIGHT)" : (dVal >= 0.65 ? "安静睡眠 (STILL)" : "深度睡眠 (DEEP)"));
+        }
+        let hrTxt = "--";
+        if (hrPts.length > 0) {
+          let bestH = hrPts[0];
+          for (let i = 1; i < hrPts.length; i++) {
+            if (Math.abs(hrPts[i][0] - offMin) < Math.abs(bestH[0] - offMin)) bestH = hrPts[i];
+          }
+          hrTxt = Math.round(Number(bestH[1])) + " bpm";
+        }
+        tip.innerHTML = '<b style="color:#e2e8f0">' + tmStr + '</b> ｜ 阶段：<b style="color:#22d3ee">' + stLabel + '</b> ｜ 心率：<b style="color:#fb7185">' + hrTxt + '</b>';
+      };
+      svg.onmousemove = function (e) { updateTip(e.clientX); };
+      svg.ontouchmove = function (e) { if (e.touches && e.touches[0]) updateTip(e.touches[0].clientX); };
+      svg.onmouseleave = function () { if (cur) cur.setAttribute("visibility", "hidden"); };
+    }
+  } else if (hist.length >= 2) {
+    const recent = hist.slice(Math.max(0, hist.length - 30)).map(function (r) {
+      return { t: String(r[0] || "") + " ", h: Number(r[1] || 0) };
+    });
+    renderSvgChart("sleepChart", recent, "h", {
+      color: "#7c3aed", refVal: 7.25, refColor: "#059669", minPad: 0.5,
+      fmt: function (v) { return Number(v).toFixed(1) + "h"; }
+    });
+  }
+}
+
+function render(d) {
+  if (!d || !d.ok) return;
+  lastData = d;
+  document.getElementById("lockView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+
+  const hb = d.heartbeat;
+  const ageMin = hb && hb.epochMs ? ((d.nowEpochMs - hb.epochMs) / 60000) : 999;
+  const healthy = hb && ageMin <= 12;
+  const trading = d.live && d.live.isTrading;
+
+  const dot = document.getElementById("healthDot");
+  dot.className = "dot " + (!healthy ? "bad" : (trading ? "ok" : "idle"));
+  const badge = document.getElementById("phaseBadge");
+  if (!hb) {
+    badge.className = "badge b-warn";
+    badge.textContent = "等待首次 5 分钟触发";
+  } else if (!healthy) {
+    badge.className = "badge b-bad";
+    badge.textContent = "心跳超时 (" + Math.round(ageMin) + "分)";
+  } else {
+    badge.className = "badge " + (trading ? "b-ok" : "b-blue");
+    badge.textContent = hb.phase || "运行中";
+  }
+  document.getElementById("healthSub").textContent =
+    (hb ? ("最近触发：" + hb.lastCheckAt + "（" + ageText(hb.epochMs, d.nowEpochMs) + "）｜今日巡检 " + hb.todayChecks + " 次｜") : "") +
+    "快照 " + d.snapshotDate + "｜同步于 " + (d.syncedAt || "--") + "｜哈希 " + (d.syncHash || "--");
+
+  const errBox = document.getElementById("liveErrBox");
+  if (d.liveError) {
+    errBox.classList.remove("hidden");
+    errBox.textContent = "实时报价拉取暂时失败（历史巡检记录仍完整）：" + d.liveError;
+  } else {
+    errBox.classList.add("hidden");
+  }
+
+  const L = d.live;
+  const mrColor = !L ? "" : (L.marginRatio < L.marginFloor ? "var(--danger)" : (L.marginRatio < L.marginWarn ? "var(--warn)" : "var(--ok)"));
+  const mrPct = L ? Math.max(0, Math.min(100, ((L.marginRatio - 150) / (300 - 150)) * 100)) : 0;
+  const cycPct = L ? Math.max(0, Math.min(100, L.cycWeight)) : 0;
+  const pnlCls = L ? (L.totalDayPnl > 0 ? "up" : (L.totalDayPnl < 0 ? "down" : "")) : "";
+  const alphaCls = L && L.alphaDailyPct > 0 ? "up" : (L && L.alphaDailyPct < 0 ? "down" : "");
+
+  document.getElementById("kpiGrid").innerHTML =
+    '<div class="kpi">' +
+      '<div class="kpi-label">估算维保比（红线 ' + (L ? L.marginFloor : 180) + '%）</div>' +
+      '<div class="kpi-val" style="color:' + mrColor + '">' + (L ? L.marginRatio.toFixed(2) + "%" : "--") + '</div>' +
+      '<div class="bar"><span style="width:' + mrPct + '%;background:' + mrColor + '"></span></div>' +
+      '<div class="kpi-foot">警戒线 ' + (L ? L.marginWarn : 185) + '% · 分散目标 180%–300%</div>' +
+    '</div>' +
+    '<div class="kpi">' +
+      '<div class="kpi-label">股票总市值（元）</div>' +
+      '<div class="kpi-val">' + (L ? fmtMoney(L.totalStockVal) : "--") + '</div>' +
+      '<div class="kpi-foot">现金 ' + (L ? fmtMoney(L.cash) : "--") + ' ｜ 负债 ' + (L ? fmtMoney(L.debt) : "--") + ' ｜ 净值 ' + (L ? fmtMoney(L.netAsset) : "--") + '</div>' +
+    '</div>' +
+    '<div class="kpi">' +
+      '<div class="kpi-label">当日估算盈亏 / 对比沪深300</div>' +
+      '<div class="kpi-val ' + pnlCls + '">' + (L ? fmtSignedMoney(L.totalDayPnl) : "--") + ' <span style="font-size:13px">' + (L ? fmtSignedPct(L.portDailyPct) : "") + '</span></div>' +
+      '<div class="kpi-foot">沪深300 ' + (L ? fmtSignedPct(L.hsDailyPct) : "--") + ' ｜ 超额 <b class="' + alphaCls + '">' + (L ? fmtSignedPct(L.alphaDailyPct) : "--") + '</b></div>' +
+    '</div>' +
+    '<div class="kpi">' +
+      '<div class="kpi-label">强周期占比（上限 ' + (L ? L.cycCap : 50) + '%）</div>' +
+      '<div class="kpi-val" style="color:' + (L && L.cycWeight > L.cycCap ? "var(--warn)" : "") + '">' + (L ? L.cycWeight.toFixed(1) + "%" : "--") + '</div>' +
+      '<div class="bar"><span style="width:' + cycPct + '%;background:' + (L && L.cycWeight > L.cycCap ? "var(--warn)" : "var(--blue)") + '"></span></div>' +
+      '<div class="kpi-foot">规则来源：' + esc(d.rulesSource) + ' (' + d.rulesBytes + 'B)</div>' +
+    '</div>';
+
+  renderSleep(d);
+  renderLongTerm(d);
+
+  renderSvgChart("mrChart", d.historyChrono, "mr", {
+    color: "#2563eb", refVal: L ? L.marginWarn : 185, refColor: "#d97706", minPad: 1,
+    fmt: v => Number(v).toFixed(1) + "%"
+  });
+
+  const histCh = Array.isArray(d.historyChrono) ? d.historyChrono : [];
+  const intraLabels = histCh.map(r => (r.t || "").slice(6));
+  const intraP = histCh.map(r => r.p !== undefined ? Number(r.p) : ((Number(r.v) - Number(r.pnl)) > 0 ? Math.round((Number(r.pnl) / (Number(r.v) - Number(r.pnl))) * 10000) / 100 : 0));
+  const intraH = histCh.map(r => r.h !== undefined ? Number(r.h) : (L && L.hsDailyPct !== undefined ? Number(L.hsDailyPct) : 0));
+  const intraMeta = document.getElementById("intraMeta");
+  if (L) {
+    intraMeta.textContent = "组合 " + fmtSignedPct(L.portDailyPct) + " vs 300 " + fmtSignedPct(L.hsDailyPct) + "（超额 " + fmtSignedPct(L.alphaDailyPct) + "）";
+  }
+  renderDualChart("pnlChart", intraLabels, intraP, intraH, null, {
+    width: 460, height: 150, colorA: "#dc2626", colorB: "#2563eb", minPad: 0.3,
+    emptyText: "暂无盘中 5 分钟记录", fmt: v => (v > 0 ? "+" : "") + v.toFixed(2) + "%"
+  });
+
+  document.getElementById("histMeta").textContent = "共 " + d.historyCount + " 条（滚动保留最近 80 次交易巡检，最新在上）";
+  document.getElementById("histBody").innerHTML = d.historyDesc.length === 0
+    ? '<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:18px">暂无巡检记录</td></tr>'
+    : d.historyDesc.map(r => {
+        const pc = r.pnl > 0 ? "up" : (r.pnl < 0 ? "down" : "");
+        const pPct = r.p !== undefined ? Number(r.p) : ((Number(r.v) - Number(r.pnl)) > 0 ? Math.round((Number(r.pnl) / (Number(r.v) - Number(r.pnl))) * 10000) / 100 : null);
+        const hPct = r.h !== undefined ? Number(r.h) : null;
+        const exPct = (pPct !== null && hPct !== null) ? (pPct - hPct) : null;
+        const actCls = (r.act || "").indexOf("🔴") >= 0 ? "b-bad" : ((r.act || "").indexOf("🟠") >= 0 || (r.act || "").indexOf("📧") >= 0 ? "b-warn" : "b-ok");
+        return '<tr>' +
+          '<td class="left">' + esc(r.t) + '</td>' +
+          '<td>' + Number(r.mr).toFixed(2) + '%</td>' +
+          '<td class="' + (pPct > 0 ? "up" : (pPct < 0 ? "down" : "")) + '">' + (pPct !== null ? fmtSignedPct(pPct) : "--") + '</td>' +
+          '<td class="' + (hPct > 0 ? "up" : (hPct < 0 ? "down" : "")) + '">' + (hPct !== null ? fmtSignedPct(hPct) : "--") + '</td>' +
+          '<td class="' + (exPct > 0 ? "up" : (exPct < 0 ? "down" : "")) + '">' + (exPct !== null ? fmtSignedPct(exPct) : "--") + '</td>' +
+          '<td class="' + pc + '">' + fmtSignedMoney(r.pnl) + '</td>' +
+          '<td>' + fmtMoney(r.v) + '</td>' +
+          '<td>' + Number(r.cyc).toFixed(1) + '%</td>' +
+          '<td class="left">' + esc(r.top) + '</td>' +
+          '<td class="left"><span class="badge ' + actCls + '">' + esc(r.act) + '</span></td>' +
+        '</tr>';
+      }).join("");
+
+  const fmtFlowCell = (row) => {
+    if (row.smallPct === null || row.smallPct === undefined) return '<span class="sub">--</span>';
+    const s = Number(row.smallPct);
+    const m = (row.mainPct !== null && row.mainPct !== undefined) ? Number(row.mainPct) : null;
+    const sStr = (s > 0 ? "+" : "") + s.toFixed(1) + "%";
+    const mStr = m !== null ? ((m > 0 ? "+" : "") + m.toFixed(1) + "%") : "--";
+    let tag = "";
+    if (row.capSignal === "🟣跌卖吸筹") tag = ' <span class="badge b-purple">🟣跌卖吸筹</span>';
+    else if (row.capSignal === "🟣微跌吸筹") tag = ' <span class="badge b-purple">微跌吸筹</span>';
+    else if (row.capSignal === "散户接盘") tag = ' <span class="badge b-warn">散户接盘</span>';
+    return '<span class="sub">小' + sStr + ' / 主' + mStr + '</span>' + tag;
+  };
+
+  document.getElementById("holdMeta").textContent = L ? ("报价时间 " + L.fetchedAt + "｜" + d.holdings.length + " 只｜沪深300 " + fmtSignedPct(L.hsDailyPct)) : "";
+  document.getElementById("holdBody").innerHTML = d.holdings.map(h => {
+    const dc = h.daily > 0 ? "up" : (h.daily < 0 ? "down" : "");
+    const vc = h.vsHs > 0 ? "up" : (h.vsHs < 0 ? "down" : "");
+    const dots = h.pts > 0 ? "●".repeat(h.pts) : "—";
+    return '<tr>' +
+      '<td class="left"><b>' + esc(h.name) + '</b> <span class="sub">' + esc(h.code) + '</span></td>' +
+      '<td>' + (h.price !== null ? h.price.toFixed(2) : "--") + '</td>' +
+      '<td class="' + dc + '">' + (h.stale ? "停/休" : fmtSignedPct(h.daily)) + '</td>' +
+      '<td class="' + vc + '">' + (h.vsHs !== null && h.vsHs !== undefined ? fmtSignedPct(h.vsHs) : "--") + '</td>' +
+      '<td>' + fmtMoney(h.mv) + '</td>' +
+      '<td>' + h.weight.toFixed(1) + '% <span class="sub">/ ' + (h.code === "510300" ? "≤" : "") + h.target.toFixed(0) + '%</span></td>' +
+      '<td>' + esc(h.wr) + '</td>' +
+      '<td class="pts">' + dots + '</td>' +
+      '<td class="left">' + fmtFlowCell(h) + '</td>' +
+      '<td class="left"><span class="sub">' + esc(h.ind) + '·' + esc(h.cyc) + '</span></td>' +
+    '</tr>';
+  }).join("");
+
+  document.getElementById("watchMeta").textContent = d.watchlist.length + " 只";
+  document.getElementById("watchBody").innerHTML = d.watchlist.map(w => {
+    const dc = w.daily > 0 ? "up" : (w.daily < 0 ? "down" : "");
+    const dots = w.pts > 0 ? "●".repeat(w.pts) : "—";
+    return '<tr>' +
+      '<td class="left"><b>' + esc(w.name) + '</b> <span class="sub">' + esc(w.code) + '</span></td>' +
+      '<td>' + (w.price !== null ? w.price.toFixed(w.code === "510300" ? 3 : 2) : "--") + '</td>' +
+      '<td class="' + dc + '">' + (w.stale ? "停/休" : fmtSignedPct(w.daily)) + '</td>' +
+      '<td>' + (w.code === "510300" ? "≤" : "") + w.target.toFixed(0) + '%</td>' +
+      '<td>' + esc(w.wr) + '</td>' +
+      '<td class="pts">' + dots + '</td>' +
+      '<td class="left">' + fmtFlowCell(w) + '</td>' +
+      '<td class="left"><span class="sub">' + esc(w.ind) + '·' + esc(w.cyc) + '</span></td>' +
+    '</tr>';
+  }).join("");
+
+  document.getElementById("refreshMeta").textContent = "页面更新于 " + d.nowBj.slice(11) + " · 60秒静默刷新";
+}
+
+function showLock(msg) {
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("lockView").classList.remove("hidden");
+  const e = document.getElementById("lockErr");
+  if (msg) { e.textContent = msg; e.classList.remove("hidden"); } else { e.classList.add("hidden"); }
+}
+
+function fetchData(key, isManual) {
+  const btn = document.getElementById("refreshBtn");
+  if (isManual && btn) { btn.disabled = true; btn.textContent = "刷新中..."; }
+  fetch(API_URL, {
+    method: "POST",
+    credentials: "omit",
+    redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "get_dashboard", k: key }),
+  })
+    .then(function (resp) {
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    })
+    .then(function (res) {
+      if (btn) { btn.disabled = false; btn.textContent = "🔄 立即刷新"; }
+      if (!res || !res.ok) {
+        try { localStorage.removeItem("sentinel_view_key"); } catch (e) {}
+        showLock("访问码无效或已变更，请重新输入。");
+        return;
+      }
+      activeKey = key;
+      try { localStorage.setItem("sentinel_view_key", key); } catch (e) {}
+      render(res);
+    })
+    .catch(function (err) {
+      if (btn) { btn.disabled = false; btn.textContent = "🔄 立即刷新"; }
+      if (!lastData) showLock("加载失败：" + (err && err.message || err));
+      else document.getElementById("refreshMeta").textContent = "刷新失败，保留上次数据";
+    });
+}
+
+function unlock() {
+  const k = (document.getElementById("keyInput").value || "").trim();
+  if (!k) { showLock("请输入访问码。"); return; }
+  fetchData(k, true);
+}
+
+function manualRefresh() {
+  if (!activeKey) { showLock(""); return; }
+  fetchData(activeKey, true);
+}
+
+(function init() {
+  let urlKey = "";
+  try {
+    if (location.hash && location.hash.length > 1) {
+      const hp = new URLSearchParams(location.hash.slice(1));
+      urlKey = (hp.get("k") || "").trim();
+    }
+    if (!urlKey && location.search && location.search.length > 1) {
+      const sp = new URLSearchParams(location.search.slice(1));
+      urlKey = (sp.get("k") || "").trim();
+    }
+    if (urlKey) {
+      try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    }
+  } catch (e) {}
+
+  let saved = urlKey;
+  if (!saved) {
+    try { saved = (localStorage.getItem("sentinel_view_key") || "").trim(); } catch (e) {}
+  }
+
+  if (saved) {
+    activeKey = saved;
+    fetchData(saved, false);
+  } else {
+    showLock("");
+  }
+  setInterval(function () {
+    if (activeKey && document.visibilityState === "visible") fetchData(activeKey, false);
+  }, 60000);
+})();
+</script>
+</body>
+</html>
