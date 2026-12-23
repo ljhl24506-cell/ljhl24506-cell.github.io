@@ -164,7 +164,7 @@
         <div id="mrChart"></div>
       </div>
       <div class="card">
-        <h2>盘中 5 分钟对比：组合 vs 沪深300 <span id="intraMeta">% ｜红=组合 蓝=300</span></h2>
+        <h2><span id="intraTitle">今日盘中 5 分钟对比：组合 vs 沪深300</span> <span id="intraMeta">% ｜红=组合 蓝=300</span></h2>
         <div id="pnlChart"></div>
       </div>
     </div>
@@ -179,7 +179,7 @@
               <th>维保比</th>
               <th>组合涨跌</th>
               <th>沪深300</th>
-              <th>超额差价</th>
+              <th>当日超额</th>
               <th>当日盈亏</th>
               <th>股票市值</th>
               <th>强周期</th>
@@ -460,7 +460,7 @@ function renderLongTerm(d) {
       const ex = pt.p - pt.h;
       tipEl.innerHTML = '<b>' + esc(pt.date) + '</b> ｜ 总账户 <b class="' + (pt.p >= 0 ? "up" : "down") + '">' + fmtSignedPct(pt.p) +
         '</b> ｜ 沪深300 <b class="' + (pt.h >= 0 ? "up" : "down") + '">' + fmtSignedPct(pt.h) +
-        '</b> ｜ 超额 <b class="' + (ex >= 0 ? "up" : "down") + '">' + fmtSignedPct(ex) + '</b>' +
+        '</b> ｜ 区间超额 <b class="' + (ex >= 0 ? "up" : "down") + '">' + fmtSignedPct(ex) + '</b>' +
         (pt.pnl !== null ? (' ｜ 当日盈亏 ' + fmtSignedMoney(pt.pnl) + ' 元') : '');
     };
     svg.onmousemove = (e) => showTip(e.clientX);
@@ -574,7 +574,7 @@ function render(d) {
     '<div class="kpi">' +
       '<div class="kpi-label">当日估算盈亏 / 对比沪深300</div>' +
       '<div class="kpi-val ' + pnlCls + '">' + (L ? fmtSignedMoney(L.totalDayPnl) : "--") + ' <span style="font-size:13px">' + (L ? fmtSignedPct(L.portDailyPct) : "") + '</span></div>' +
-      '<div class="kpi-foot">沪深300 ' + (L ? fmtSignedPct(L.hsDailyPct) : "--") + ' ｜ 超额 <b class="' + alphaCls + '">' + (L ? fmtSignedPct(L.alphaDailyPct) : "--") + '</b></div>' +
+      '<div class="kpi-foot">沪深300 ' + (L ? fmtSignedPct(L.hsDailyPct) : "--") + ' ｜ 今日超额 <b class="' + alphaCls + '">' + (L ? fmtSignedPct(L.alphaDailyPct) : "--") + '</b></div>' +
     '</div>' +
     '<div class="kpi">' +
       '<div class="kpi-label">强周期占比（上限 ' + (L ? L.cycCap : 50) + '%）</div>' +
@@ -591,12 +591,23 @@ function render(d) {
   });
 
   const histCh = Array.isArray(d.historyChrono) ? d.historyChrono : [];
-  const intraLabels = histCh.map(r => (r.t || "").slice(6));
-  const intraP = histCh.map(r => r.p !== undefined ? Number(r.p) : ((Number(r.v) - Number(r.pnl)) > 0 ? Math.round((Number(r.pnl) / (Number(r.v) - Number(r.pnl))) * 10000) / 100 : 0));
-  const intraH = histCh.map(r => r.h !== undefined ? Number(r.h) : (L && L.hsDailyPct !== undefined ? Number(L.hsDailyPct) : 0));
+  const latestDay = histCh.length > 0 ? String(histCh[histCh.length - 1].t || "").slice(0, 5) : "";
+  const todayCh = latestDay ? histCh.filter(r => String(r.t || "").slice(0, 5) === latestDay) : histCh;
+  const intraLabels = todayCh.map(r => (r.t || "").slice(6));
+  const intraP = todayCh.map(r => r.p !== undefined ? Number(r.p) : ((Number(r.v) - Number(r.pnl)) > 0 ? Math.round((Number(r.pnl) / (Number(r.v) - Number(r.pnl))) * 10000) / 100 : 0));
+  const intraH = todayCh.map(r => r.h !== undefined ? Number(r.h) : (L && L.hsDailyPct !== undefined ? Number(L.hsDailyPct) : 0));
+  if (intraLabels.length > 0 && intraLabels[0] > "09:30") {
+    intraLabels.unshift("09:30");
+    intraP.unshift(0);
+    intraH.unshift(0);
+  }
+  const intraTitle = document.getElementById("intraTitle");
+  if (intraTitle) {
+    intraTitle.textContent = latestDay ? ("今日盘中 5 分钟对比 (" + latestDay + ")：组合 vs 沪深300") : "今日盘中 5 分钟对比：组合 vs 沪深300";
+  }
   const intraMeta = document.getElementById("intraMeta");
   if (L) {
-    intraMeta.textContent = "组合 " + fmtSignedPct(L.portDailyPct) + " vs 300 " + fmtSignedPct(L.hsDailyPct) + "（超额 " + fmtSignedPct(L.alphaDailyPct) + "）";
+    intraMeta.textContent = "今日组合 " + fmtSignedPct(L.portDailyPct) + " vs 300 " + fmtSignedPct(L.hsDailyPct) + "（今日超额 " + fmtSignedPct(L.alphaDailyPct) + "）";
   }
   renderDualChart("pnlChart", intraLabels, intraP, intraH, null, {
     width: 460, height: 150, colorA: "#dc2626", colorB: "#2563eb", minPad: 0.3,
