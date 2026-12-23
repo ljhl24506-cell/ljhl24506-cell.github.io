@@ -426,10 +426,13 @@ function renderLongTerm(d) {
   const pCls = last.p > 0 ? "up" : (last.p < 0 ? "down" : "");
   const hCls = last.h > 0 ? "up" : (last.h < 0 ? "down" : "");
   const aCls = alpha > 0 ? "up" : (alpha < 0 ? "down" : "");
+  const rb = computeRebootStats_(d);
+  const rbCls = rb.pnl > 0 ? "up" : (rb.pnl < 0 ? "down" : "");
   legEl.innerHTML =
     '<span class="badge ' + (alpha >= 0 ? "b-bad" : "b-ok") + '">区间跑赢沪深300 ' + fmtSignedPct(alpha) + '</span>' +
     '<span><i class="lg-dot" style="background:#dc2626"></i>总账户 <b class="' + pCls + '">' + fmtSignedPct(last.p) + '</b></span>' +
     '<span><i class="lg-dot" style="background:#2563eb"></i>沪深300 <b class="' + hCls + '">' + fmtSignedPct(last.h) + '</b></span>' +
+    (currentLtRange === "reboot" ? ('<span>重启以来盈亏 <b class="' + rbCls + '">' + fmtSignedMoney(rb.pnl) + ' 元</b></span>') : '') +
     '<span class="sub">' + esc(series[0].date) + ' → ' + esc(last.date) + '</span>';
 
   const labels = series.map(s => s.date.slice(5));
@@ -492,10 +495,33 @@ function renderLongTerm(d) {
         (wan > 0 ? "+" : "") + wan.toFixed(2) + '万</div></div>';
     }
     mcalGrid.innerHTML = html;
-    mcalTotal.className = ytdTotal >= 0 ? "up" : "down";
-    mcalTotal.textContent = "全年收益额 " + (ytdTotal > 0 ? "+" : "") + Math.round(ytdTotal).toLocaleString("zh-CN") + " 元";
+    const ytdCls = ytdTotal >= 0 ? "up" : "down";
+    mcalTotal.className = "";
+    mcalTotal.innerHTML = '重启以来(12/18起) <span class="' + rbCls + '">' + fmtSignedMoney(rb.pnl) + ' 元</span> ｜ 全年收益额 <span class="' + ytdCls + '">' + fmtSignedMoney(ytdTotal) + ' 元</span>';
     mcalBox.classList.remove("hidden");
   }
+}
+
+function computeRebootStats_(d) {
+  const raw = Array.isArray(d && d.accountCurve) ? d.accountCurve : [];
+  const meta = (d && d.curveMeta) || {};
+  const rebootBasePnl = (meta && meta.rebootBasePnl !== undefined) ? Number(meta.rebootBasePnl) : -3332;
+  let liveRebootPnl = 0;
+  for (let i = 0; i < raw.length; i++) {
+    const r = raw[i];
+    if (r && r.length >= 4 && String(r[0]) > "26-12-18") {
+      liveRebootPnl += Number(r[3]) || 0;
+    }
+  }
+  const pnl = rebootBasePnl + liveRebootPnl;
+  const rIdx = raw.findIndex(r => r && String(r[0]) >= "26-12-18");
+  let pct = 0;
+  if (rIdx >= 0 && raw.length > rIdx) {
+    const p0 = Number(raw[rIdx][1]) || 0;
+    const pLast = Number(raw[raw.length - 1][1]) || 0;
+    if (p0 > 0) pct = Math.round(((pLast / p0) - 1) * 10000) / 100;
+  }
+  return { pnl: Math.round(pnl), pct: pct };
 }
 
 function buildSmoothPath_(pts) {
@@ -558,6 +584,8 @@ function render(d) {
   const cycPct = L ? Math.max(0, Math.min(100, L.cycWeight)) : 0;
   const pnlCls = L ? (L.totalDayPnl > 0 ? "up" : (L.totalDayPnl < 0 ? "down" : "")) : "";
   const alphaCls = L && L.alphaDailyPct > 0 ? "up" : (L && L.alphaDailyPct < 0 ? "down" : "");
+  const rbTop = computeRebootStats_(d);
+  const rbTopCls = rbTop.pnl > 0 ? "up" : (rbTop.pnl < 0 ? "down" : "");
 
   document.getElementById("kpiGrid").innerHTML =
     '<div class="kpi">' +
@@ -575,6 +603,7 @@ function render(d) {
       '<div class="kpi-label">当日估算盈亏 / 对比沪深300</div>' +
       '<div class="kpi-val ' + pnlCls + '">' + (L ? fmtSignedMoney(L.totalDayPnl) : "--") + ' <span style="font-size:13px">' + (L ? fmtSignedPct(L.portDailyPct) : "") + '</span></div>' +
       '<div class="kpi-foot">沪深300 ' + (L ? fmtSignedPct(L.hsDailyPct) : "--") + ' ｜ 今日超额 <b class="' + alphaCls + '">' + (L ? fmtSignedPct(L.alphaDailyPct) : "--") + '</b></div>' +
+      '<div class="kpi-foot">重启以来(12/18起) <b class="' + rbTopCls + '">' + fmtSignedMoney(rbTop.pnl) + ' 元 (' + fmtSignedPct(rbTop.pct) + ')</b></div>' +
     '</div>' +
     '<div class="kpi">' +
       '<div class="kpi-label">强周期占比（上限 ' + (L ? L.cycCap : 50) + '%）</div>' +
