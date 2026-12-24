@@ -534,20 +534,284 @@
   }
   .copy-toast.show { opacity: 1; transform: translate(-50%, 0); }
   .banner-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lock-alts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .lock-alts .lock-alt { margin-top: 0; }
+  .guest-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .prin-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .prin-head h2 { margin: 0; font-size: 15.5px; letter-spacing: -0.01em; }
+  .prin-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(6, 9, 19, 0.82));
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-left: 3px solid var(--prin-color, #38bdf8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.34);
+    margin-bottom: 14px;
+    transition: border-color 220ms ease;
+  }
+  .prin-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .prin-hero-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .prin-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--prin-color, #38bdf8);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .prin-cat-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+  }
+  .prin-progress-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    color: #6ee7b7;
+    font-variant-numeric: tabular-nums;
+  }
+  .prin-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .prin-btn {
+    appearance: none;
+    background: rgba(30, 41, 59, 0.8);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+  .prin-btn:hover { border-color: var(--prin-color, #38bdf8); color: #ffffff; background: rgba(56, 189, 248, 0.16); transform: translateY(-1px); }
+  .prin-btn.done { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+  .prin-hero-title { font-size: 14px; font-weight: 700; color: var(--prin-color, #38bdf8); margin-bottom: 6px; letter-spacing: 0.01em; }
+  .prin-hero-mantra {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #f8fafc;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .prin-hero-body {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.62;
+    margin: 0 0 14px;
+    max-width: 78ch;
+  }
+  .prin-callouts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .prin-callout {
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.48;
+    text-align: left;
+    font-family: inherit;
+    color: #e2e8f0;
+  }
+  .prin-callout.trap {
+    background: rgba(255, 77, 109, 0.09);
+    border: 1px solid rgba(255, 77, 109, 0.28);
+  }
+  .prin-callout.cue {
+    appearance: none;
+    width: 100%;
+    cursor: pointer;
+    background: rgba(16, 185, 129, 0.09);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+  .prin-callout.cue:hover {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.5);
+    transform: translateY(-1px);
+  }
+  .prin-callout-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .prin-callout.trap .prin-callout-label { color: #fda4af; }
+  .prin-callout.cue .prin-callout-label { color: #6ee7b7; }
+  .prin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .prin-card {
+    position: relative;
+    overflow: hidden;
+    padding: 15px 15px 14px;
+    border-radius: 13px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  }
+  .prin-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--p-color, #38bdf8);
+    opacity: 0.85;
+  }
+  .prin-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--p-color, #38bdf8);
+    background: rgba(15, 23, 42, 0.82);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+  }
+  .prin-card.active {
+    border-color: var(--p-color, #38bdf8);
+    background: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 0 1px var(--p-color, #38bdf8), 0 10px 26px rgba(0, 0, 0, 0.4);
+  }
+  .prin-card.checked { border-color: rgba(16, 185, 129, 0.38); }
+  .prin-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .prin-top-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .prin-num {
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--p-color, #38bdf8);
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(6, 9, 19, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .prin-cat {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .prin-chk {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.34);
+    background: rgba(6, 9, 19, 0.55);
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+  .prin-chk:hover { border-color: #34d399; color: #6ee7b7; }
+  .prin-chk.done { border-color: #10b981; background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+  .prin-title { font-size: 15px; font-weight: 700; color: #f8fafc; line-height: 1.3; }
+  .prin-tag { font-size: 11.5px; font-weight: 600; color: var(--p-color, #38bdf8); margin-top: -4px; }
+  .prin-mantra {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2e8f0;
+    line-height: 1.45;
+    padding-left: 10px;
+    border-left: 2px solid var(--p-color, #38bdf8);
+  }
+  .prin-body { font-size: 12px; color: #94a3b8; line-height: 1.5; flex: 1 1 auto; }
+  .prin-trap {
+    font-size: 11.5px;
+    color: #fecdd3;
+    background: rgba(255, 77, 109, 0.08);
+    border: 1px solid rgba(255, 77, 109, 0.18);
+    border-radius: 8px;
+    padding: 6px 9px;
+    line-height: 1.42;
+  }
+  .prin-cue {
+    appearance: none;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 11.5px;
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-radius: 8px;
+    padding: 6px 9px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+  .prin-cue:hover { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #ecfdf5; }
   @media (max-width: 1023px) {
     .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .insp-actions { justify-content: flex-start; }
   }
   @media (max-width: 640px) {
     .skill-stage { height: 400px; }
     .skill-grid { grid-template-columns: 1fr; }
+    .prin-grid { grid-template-columns: 1fr; }
+    .prin-callouts { grid-template-columns: 1fr; }
+    .prin-hero-mantra { font-size: 17px; }
     .stage-hud { font-size: 11px; padding: 7px 10px; gap: 6px; }
     .seg-ctrl { width: 100%; justify-content: space-between; }
     .seg-btn { flex: 1 1 0; text-align: center; padding: 5px 8px; font-size: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .dot.ok, .dot.idle, .brand-pill { animation: none; }
-    .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back { transition: none; }
+    .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back, .prin-hero, .prin-btn, .prin-callout.cue, .prin-card, .prin-chk, .prin-cue { transition: none; }
   }
 </style>
 </head>
@@ -561,16 +825,25 @@
     <input id="keyInput" type="password" placeholder="Enter 24-character access key" autocomplete="off">
     <button class="btn" style="width:100%" onclick="unlock()">Unlock Dashboard</button>
     <div id="lockErr" class="err hidden"></div>
-    <button class="lock-alt" type="button" onclick="openGuestSkills()">Browse Skill Neural Web (8) →</button>
+    <div class="lock-alts">
+      <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (9) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Skill Neural Web (8) →</button>
+    </div>
   </div>
 
   <div id="appView" class="hidden">
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
-        <span class="title" style="font-size:16px">Antigravity Skill Neural Web</span>
-        <span class="brand-pill">8 ACTIVE SKILLS</span>
+        <span id="guestTitle" class="title" style="font-size:16px">Antigravity Skill Neural Web</span>
+        <span id="guestPill" class="brand-pill">8 ACTIVE SKILLS</span>
       </div>
-      <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
+      <div class="guest-right">
+        <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
+          <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Skill Web (8)</button>
+        </div>
+        <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
+      </div>
     </div>
 
     <div id="sentinelBanner" class="card banner">
@@ -588,6 +861,7 @@
           <button class="seg-btn active" type="button" data-mode="all" onclick="setAppMode('all')">All</button>
           <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Skill Web (8)</button>
           <button class="seg-btn" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
+          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
         </div>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
         <button id="refreshBtn" class="btn" onclick="manualRefresh()">🔄 Refresh</button>
@@ -616,6 +890,21 @@
 
       <div class="skill-inspector" id="skillInspector"></div>
       <div class="skill-grid" id="skillCardsGrid"></div>
+    </section>
+
+    <section id="principlesSection" class="card hidden">
+      <div class="prin-head">
+        <h2>Daily Operating Principles <span id="prinMeta">9 Core Rules · Weak-Spot Guardrails &amp; Self-Reminders</span></h2>
+        <div class="seg-ctrl" id="prinCatSwitch" role="tablist" aria-label="Principle category">
+          <button class="seg-btn active" type="button" data-pcat="all" onclick="setPrinCat('all')">All (9)</button>
+          <button class="seg-btn" type="button" data-pcat="mindset" onclick="setPrinCat('mindset')">Mindset (3)</button>
+          <button class="seg-btn" type="button" data-pcat="execution" onclick="setPrinCat('execution')">Execution (3)</button>
+          <button class="seg-btn" type="button" data-pcat="discipline" onclick="setPrinCat('discipline')">Discipline (3)</button>
+        </div>
+      </div>
+      <div id="principleSpotlight" class="prin-hero"></div>
+      <div id="principlesGrid" class="prin-grid"></div>
+      <div class="foot-note">Personal operating manual · Revisit daily to catch blind spots early and act cleanly</div>
     </section>
 
     <div id="sentinelSections">
@@ -1370,13 +1659,317 @@ var SKILL_LINKS = [
   ["zhouyi", "his1963-invest", true]
 ];
 
+var PRINCIPLES_DATA = [
+  {
+    id: "move-on",
+    num: "01",
+    cat: "mindset",
+    tag: "Anti-Rumination",
+    color: "#38bdf8",
+    title: "Move On to the Next Thing",
+    mantra: "Once it is someone else's turn to decide, stop paying with your own time.",
+    body: "The fastest cure for mental exhaustion is immediately starting the next controllable action. Confessed? Go lift. Finished an interview? Apply to the next company. Published a piece? Write the next one. Never sit around waiting for the world to grade work you already submitted.",
+    trap: "Refreshing for replies, watching outcomes tick, or mentally replaying things no longer in your hands.",
+    cue: "My part is done - close the tab and start the next task."
+  },
+  {
+    id: "ship-60",
+    num: "02",
+    cat: "execution",
+    tag: "Anti-Perfectionism",
+    color: "#fbbf24",
+    title: "60 Beats 100 (Ship Ugly, Iterate Fast)",
+    mantra: "Build a rough version first, then iterate relentlessly.",
+    body: "Perfectionism is procrastination in disguise. Shipping a 60-point rough draft today starts real feedback and fast compounding; an imagined 100-point masterpiece that never leaves your head stays at zero forever.",
+    trap: "Over-polishing, over-planning, or delaying step one because it does not feel ready yet.",
+    cue: "Make an ugly v0.1 in 15 minutes - improve v0.2 after it exists."
+  },
+  {
+    id: "gratitude",
+    num: "03",
+    cat: "mindset",
+    tag: "Grounded Abundance",
+    color: "#34d399",
+    title: "Practice Daily Gratitude",
+    mantra: "Anchor on what is already working before chasing what comes next.",
+    body: "Gratitude is not complacency - it is emotional armor against comparison, envy, and chronic restlessness. Starting from abundance turns ambition from anxious scrambling into calm, durable compounding.",
+    trap: "Fixating on what is missing, comparing upward, or taking everyday stability for granted.",
+    cue: "Name three concrete things already working in my favor today."
+  },
+  {
+    id: "life-baseline",
+    num: "04",
+    cat: "mindset",
+    tag: "Life Main Quest",
+    color: "#2dd4bf",
+    title: "Protect Life's True Baseline",
+    mantra: "Live lightly, stay calm, guard your health, sleep deeply, and eat well.",
+    body: "In a few years, the loud milestones everyone brags about fade away. Anything that brings only crushing pressure without helping you pursue what you truly want is harmful. You only feel how good easy breathing is when sick, or easy walking after a fracture. What life already gave you is enough - protecting your health and peace is the real main quest.",
+    trap: "Trading sleep, mood, and physical health for overload stress or external scoreboards.",
+    cue: "Check the cost: does this protect my sleep, health, and peace?"
+  },
+  {
+    id: "system-focus",
+    num: "05",
+    cat: "execution",
+    tag: "Attention Shield",
+    color: "#818cf8",
+    title: "System Over Willpower",
+    mantra: "Don't wrestle cheap dopamine with willpower - cut the feed.",
+    body: "Frequent checking creates the illusion of control while silently draining focus and inviting impulsive moves. Add friction to distractions, batch checks into fixed windows, and spend 95% of your day on deep craft, movement, and real life.",
+    trap: "Compulsively refreshing screens, feeds, or metrics during tiny fluctuations.",
+    cue: "Step away from the feed and wait for the scheduled window."
+  },
+  {
+    id: "quiet-compound",
+    num: "06",
+    cat: "execution",
+    tag: "Long-Term Craft",
+    color: "#c084fc",
+    title: "Quiet Daily Compounding",
+    mantra: "Stay humble outside, accumulate deeply inside, grow inch by inch.",
+    body: "Lasting breakthroughs come from quiet daily bricks, not loud sprints or showing your cards early. Guard one uninterrupted block each day for high-compounding skills - strength, language, tools, and reflection - and let results speak when the right window opens.",
+    trap: "Showing half-built work too early or letting saved time leak into mindless scrolling.",
+    cue: "Finish one quiet compounding block before chasing anything loud."
+  },
+  {
+    id: "zero-sunk-cost",
+    num: "07",
+    cat: "discipline",
+    tag: "Clear Judgment",
+    color: "#fb7185",
+    title: "Zero Sunk Cost in Decisions",
+    mantra: "Judge strictly by today's reality and future odds - never past cost.",
+    body: "Past time, money, and emotional effort are already spent. On every hard decision, ask one cold question: knowing what I know today, would I choose this from scratch? If not, let go cleanly without anchoring to ego or old entry points.",
+    trap: "Clinging to a poor choice just to break even or prove your earlier self right.",
+    cue: "Reset to zero: would I choose this fresh today?"
+  },
+  {
+    id: "clean-boundaries",
+    num: "08",
+    cat: "discipline",
+    tag: "Clear Boundaries",
+    color: "#60a5fa",
+    title: "Keep Clean Personal Boundaries",
+    mantra: "Help cleanly within limits; never carry someone else's karma.",
+    body: "Kindness and personal boundaries must never blur. Support people in clear, finite ways, but never absorb decisions, risks, or responsibilities that belong to someone else - and never let external noise distort your own rhythm.",
+    trap: "Saying yes out of guilt or obligation and absorbing stress that is not yours.",
+    cue: "Separate kindness from ownership; stay calmly in my own lane."
+  },
+  {
+    id: "verify-floor",
+    num: "09",
+    cat: "discipline",
+    tag: "First-Principles Rigor",
+    color: "#f59e0b",
+    title: "Verify Against the Floor",
+    mantra: "Never mistake surface green lights for verified truth.",
+    body: "Assumptions fail quietly. Before calling any task, plan, or thesis done, check the worst-case floor first, sanity-check the core facts against common sense, and verify the actual end-to-end outcome.",
+    trap: "Rushing past the final check, trusting rosy narratives, or skipping downside math.",
+    cue: "Check the floor first, then verify the actual output."
+  }
+];
+
 var currentAppMode = "all";
 var currentSkillCat = "all";
 var selectedSkillId = "zhouyi";
 var guestSkillsMode = false;
+var guestViewType = "skills";
+var currentPrinCat = "all";
+var selectedPrinId = PRINCIPLES_DATA[new Date().getDate() % PRINCIPLES_DATA.length].id;
 var capturedCount = 0;
 var copyToastTimer = null;
 var skillResizeFn = null;
+
+function prinCatLabel_(cat) {
+  if (cat === "mindset") return "Mindset";
+  if (cat === "execution") return "Execution";
+  if (cat === "discipline") return "Discipline";
+  return "Principle";
+}
+
+function getTodayPrinKey_() {
+  var d = new Date();
+  var y = d.getFullYear();
+  var m = String(d.getMonth() + 1).padStart(2, "0");
+  var day = String(d.getDate()).padStart(2, "0");
+  return "sentinel_prin_" + y + "-" + m + "-" + day;
+}
+
+function loadPrinChecks_() {
+  try {
+    var raw = localStorage.getItem(getTodayPrinKey_());
+    if (!raw) return {};
+    var parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function savePrinChecks_(map) {
+  try {
+    localStorage.setItem(getTodayPrinKey_(), JSON.stringify(map || {}));
+  } catch (e) {}
+}
+
+function getVisiblePrinciples_() {
+  if (currentPrinCat === "all") return PRINCIPLES_DATA;
+  return PRINCIPLES_DATA.filter(function (p) { return p.cat === currentPrinCat; });
+}
+
+function getReviewedPrinCount_(checks) {
+  var map = checks || loadPrinChecks_();
+  var cnt = 0;
+  for (var i = 0; i < PRINCIPLES_DATA.length; i++) {
+    if (map[PRINCIPLES_DATA[i].id]) cnt += 1;
+  }
+  return cnt;
+}
+
+function setPrinCat(cat) {
+  currentPrinCat = (cat === "mindset" || cat === "execution" || cat === "discipline") ? cat : "all";
+  var btns = document.querySelectorAll("#prinCatSwitch .seg-btn");
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute("data-pcat") === currentPrinCat) btns[i].classList.add("active");
+    else btns[i].classList.remove("active");
+  }
+  var visible = getVisiblePrinciples_();
+  var found = visible.some(function (p) { return p.id === selectedPrinId; });
+  if (!found && visible.length) selectedPrinId = visible[0].id;
+  renderPrincipleSpotlight_();
+  renderPrincipleCards_();
+}
+
+function selectPrinciple(id) {
+  selectedPrinId = id;
+  renderPrincipleSpotlight_();
+  renderPrincipleCards_();
+}
+
+function cyclePrincipleSpotlight() {
+  var visible = getVisiblePrinciples_();
+  if (!visible.length) return;
+  var idx = visible.findIndex(function (p) { return p.id === selectedPrinId; });
+  var next = visible[(idx + 1) % visible.length];
+  selectedPrinId = next.id;
+  renderPrincipleSpotlight_();
+  renderPrincipleCards_();
+}
+
+function togglePrincipleCheck(id, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  var map = loadPrinChecks_();
+  if (map[id]) delete map[id];
+  else map[id] = true;
+  savePrinChecks_(map);
+  renderPrincipleSpotlight_();
+  renderPrincipleCards_();
+}
+
+function renderPrincipleSpotlight_() {
+  var el = document.getElementById("principleSpotlight");
+  if (!el) return;
+  var p = PRINCIPLES_DATA.find(function (x) { return x.id === selectedPrinId; }) || PRINCIPLES_DATA[0];
+  var checks = loadPrinChecks_();
+  var isDone = !!checks[p.id];
+  var doneCnt = getReviewedPrinCount_(checks);
+  el.style.setProperty("--prin-color", p.color);
+  el.innerHTML =
+    '<div class="prin-hero-top">' +
+      '<div class="prin-hero-badges">' +
+        '<span class="prin-eyebrow">DAILY FOCUS · #' + esc(p.num) + '</span>' +
+        '<span class="prin-cat-pill">' + esc(prinCatLabel_(p.cat)) + ' · ' + esc(p.tag) + '</span>' +
+        '<span class="prin-progress-pill">' + "Today's Review: " + doneCnt + ' / ' + PRINCIPLES_DATA.length + '</span>' +
+      '</div>' +
+      '<div class="prin-hero-actions">' +
+        '<button type="button" class="prin-btn" onclick="cyclePrincipleSpotlight()">🎲 Next</button>' +
+        '<button type="button" class="prin-btn' + (isDone ? ' done' : '') + '" id="prinHeroChkBtn">' + (isDone ? '✓ Reviewed Today' : '✓ Mark Reviewed') + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="prin-hero-title">' + esc(p.title) + '</div>' +
+    '<div class="prin-hero-mantra">"' + esc(p.mantra) + '"</div>' +
+    '<p class="prin-hero-body">' + esc(p.body) + '</p>' +
+    '<div class="prin-callouts">' +
+      '<div class="prin-callout trap"><span class="prin-callout-label">Weak-Spot Trap</span>' + esc(p.trap) + '</div>' +
+      '<button type="button" class="prin-callout cue" id="prinHeroCueBtn"><span class="prin-callout-label">Instant Reset Cue · Tap to Copy ⧉</span>"' + esc(p.cue) + '"</button>' +
+    '</div>';
+  var heroChkBtn = document.getElementById("prinHeroChkBtn");
+  if (heroChkBtn) {
+    heroChkBtn.onclick = function (ev) { togglePrincipleCheck(p.id, ev); };
+  }
+  var cueBtn = document.getElementById("prinHeroCueBtn");
+  if (cueBtn) {
+    cueBtn.onclick = function (ev) { copyTrigger(p.cue, ev); };
+  }
+}
+
+function renderPrincipleCards_() {
+  var grid = document.getElementById("principlesGrid");
+  if (!grid) return;
+  var checks = loadPrinChecks_();
+  var list = getVisiblePrinciples_();
+  grid.innerHTML = list.map(function (p) {
+    var isSel = p.id === selectedPrinId;
+    var isDone = !!checks[p.id];
+    var cls = "prin-card" + (isSel ? " active" : "") + (isDone ? " checked" : "");
+    return '<article class="' + cls + '" style="--p-color:' + p.color + '" data-pid="' + esc(p.id) + '">' +
+      '<div class="prin-top">' +
+        '<div class="prin-top-left">' +
+          '<span class="prin-num">' + esc(p.num) + '</span>' +
+          '<span class="prin-cat">' + esc(prinCatLabel_(p.cat)) + '</span>' +
+        '</div>' +
+        '<button type="button" class="prin-chk' + (isDone ? ' done' : '') + '" data-pchk="' + esc(p.id) + '" aria-label="Toggle reviewed">' + (isDone ? '✓' : '○') + '</button>' +
+      '</div>' +
+      '<div class="prin-title">' + esc(p.title) + '</div>' +
+      '<div class="prin-tag">' + esc(p.tag) + '</div>' +
+      '<div class="prin-mantra">"' + esc(p.mantra) + '"</div>' +
+      '<div class="prin-body">' + esc(p.body) + '</div>' +
+      '<div class="prin-trap"><b>Trap:</b> ' + esc(p.trap) + '</div>' +
+      '<button type="button" class="prin-cue" data-pcue="' + esc(p.id) + '"><b>Cue:</b> ' + esc(p.cue) + ' ⧉</button>' +
+    '</article>';
+  }).join("");
+
+  var cards = grid.querySelectorAll(".prin-card");
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].onclick = function () {
+      selectPrinciple(this.getAttribute("data-pid"));
+    };
+  }
+  var chks = grid.querySelectorAll(".prin-chk");
+  for (var j = 0; j < chks.length; j++) {
+    chks[j].onclick = function (ev) {
+      togglePrincipleCheck(this.getAttribute("data-pchk"), ev);
+    };
+  }
+  var cues = grid.querySelectorAll(".prin-cue");
+  for (var k = 0; k < cues.length; k++) {
+    cues[k].onclick = function (ev) {
+      var pid = this.getAttribute("data-pcue");
+      var found = PRINCIPLES_DATA.find(function (x) { return x.id === pid; });
+      if (found) copyTrigger(found.cue, ev);
+    };
+  }
+}
+
+function getRequestedPage_() {
+  try {
+    var h = (location.hash || "").toLowerCase();
+    if (h === "#principles" || h === "#rules") return "principles";
+    if (h === "#skills") return "skills";
+    if (h.length > 1) {
+      var hp = new URLSearchParams(location.hash.slice(1));
+      var hPage = (hp.get("page") || "").toLowerCase();
+      if (hPage === "principles" || hPage === "skills") return hPage;
+    }
+    if (location.search && location.search.length > 1) {
+      var sp = new URLSearchParams(location.search.slice(1));
+      var sPage = (sp.get("page") || "").toLowerCase();
+      if (sPage === "principles" || sPage === "skills") return sPage;
+    }
+  } catch (e) {}
+  return "";
+}
 
 function showCopyToast_(msg) {
   var el = document.getElementById("copyToast");
@@ -1427,6 +2020,7 @@ function syncUnlockedView_() {
 
 function applyAppMode_() {
   var sm = document.getElementById("skillMatrixSection");
+  var pm = document.getElementById("principlesSection");
   var ss = document.getElementById("sentinelSections");
   var btns = document.querySelectorAll("#modeSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
@@ -1435,37 +2029,72 @@ function applyAppMode_() {
     else btns[i].classList.remove("active");
   }
   if (guestSkillsMode) {
-    if (sm) sm.classList.remove("hidden");
+    var isPrin = guestViewType === "principles";
+    if (sm) sm.classList.toggle("hidden", isPrin);
+    if (pm) pm.classList.toggle("hidden", !isPrin);
     if (ss) ss.classList.add("hidden");
+    var gt = document.getElementById("guestTitle");
+    var gp = document.getElementById("guestPill");
+    if (gt) gt.textContent = isPrin ? "Daily Operating Principles" : "Antigravity Skill Neural Web";
+    if (gp) gp.textContent = isPrin ? "9 CORE PRINCIPLES" : "8 ACTIVE SKILLS";
+    var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
+    for (var j = 0; j < gBtns.length; j++) {
+      var gm = gBtns[j].getAttribute("data-gmode");
+      if (gm === guestViewType) gBtns[j].classList.add("active");
+      else gBtns[j].classList.remove("active");
+    }
   } else {
-    if (sm) sm.classList.toggle("hidden", currentAppMode === "sentinel");
-    if (ss) ss.classList.toggle("hidden", currentAppMode === "skills");
+    if (sm) sm.classList.toggle("hidden", currentAppMode === "sentinel" || currentAppMode === "principles");
+    if (pm) pm.classList.toggle("hidden", currentAppMode !== "principles");
+    if (ss) ss.classList.toggle("hidden", currentAppMode === "skills" || currentAppMode === "principles");
   }
-  if (currentAppMode !== "sentinel" && typeof skillResizeFn === "function") {
+  if (sm && !sm.classList.contains("hidden") && typeof skillResizeFn === "function") {
     setTimeout(skillResizeFn, 30);
   }
 }
 
 function setAppMode(mode) {
-  currentAppMode = (mode === "skills" || mode === "sentinel") ? mode : "all";
+  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles") ? mode : "all";
+  try {
+    var nextUrl = location.pathname + (currentAppMode === "principles" ? "#principles" : "");
+    if ((location.pathname + location.hash) !== nextUrl) {
+      history.replaceState(null, "", nextUrl);
+    }
+  } catch (e) {}
   applyAppMode_();
 }
 
-function openGuestSkills() {
+function openGuestView(view) {
   guestSkillsMode = true;
+  guestViewType = (view === "principles") ? "principles" : "skills";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
   var sb = document.getElementById("sentinelBanner");
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
+  try {
+    var nextUrl = location.pathname + (guestViewType === "principles" ? "#principles" : "");
+    if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
+      history.replaceState(null, "", nextUrl);
+    }
+  } catch (e) {}
   applyAppMode_();
+}
+
+function openGuestSkills() {
+  openGuestView("skills");
 }
 
 function closeGuestSkills() {
   guestSkillsMode = false;
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("lockView").classList.remove("hidden");
+  try {
+    if (location.hash === "#principles" || location.hash === "#skills") {
+      history.replaceState(null, "", location.pathname);
+    }
+  } catch (e) {}
 }
 
 function setSkillCat(cat) {
@@ -2135,12 +2764,26 @@ function initSkillWeb_(reducedMotion) {
   try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   renderSkillInspector_();
   renderSkillCards_();
+  renderPrincipleSpotlight_();
+  renderPrincipleCards_();
   updateCaptureHud_();
   initAmbientMesh_(reduced);
   initSkillWeb_(reduced);
+  window.addEventListener("hashchange", function () {
+    var rp = getRequestedPage_();
+    if (!rp) return;
+    if (lastData && lastData.ok) {
+      currentAppMode = rp;
+      applyAppMode_();
+    } else {
+      openGuestView(rp);
+    }
+  });
 })();
 
 (function init() {
+  var reqPage = getRequestedPage_();
+  if (reqPage === "principles" || reqPage === "skills") currentAppMode = reqPage;
   let urlKey = "";
   try {
     if (location.hash && location.hash.length > 1) {
@@ -2153,7 +2796,7 @@ function initSkillWeb_(reducedMotion) {
     }
     if (urlKey) {
       try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
-      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : "")); } catch (e) {}
     }
   } catch (e) {}
 
@@ -2164,7 +2807,10 @@ function initSkillWeb_(reducedMotion) {
 
   if (saved) {
     activeKey = saved;
+    if (reqPage === "principles") openGuestView("principles");
     fetchData(saved, false);
+  } else if (reqPage === "principles" || reqPage === "skills") {
+    openGuestView(reqPage);
   } else {
     showLock("");
   }
