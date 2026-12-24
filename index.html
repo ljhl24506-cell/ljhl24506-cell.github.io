@@ -258,7 +258,7 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .tab.active {
     background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #a855f7 100%);
@@ -282,9 +282,270 @@
   }
   .hidden { display: none !important; }
   .foot-note { text-align: center; color: var(--muted); font-size: 11px; padding: 10px 0 20px; letter-spacing: 0.02em; }
+  #ambientMesh {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+  }
+  .wrap { position: relative; z-index: 1; }
+  .seg-ctrl {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(6, 9, 19, 0.68);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    gap: 2px;
+  }
+  .seg-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.85), rgba(99, 102, 241, 0.88));
+    color: #f8fafc;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+  }
+  .lock-alt {
+    display: inline-block;
+    margin-top: 14px;
+    background: none;
+    border: 0;
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 160ms ease, transform 160ms ease;
+  }
+  .lock-alt:hover { color: #7dd3fc; transform: translateX(2px); }
+  .guest-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .guest-back {
+    background: rgba(30, 41, 59, 0.85);
+    color: var(--text);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 10px;
+    padding: 6px 13px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+  .guest-back:hover { border-color: var(--blue); background: rgba(56, 189, 248, 0.14); transform: translateY(-1px); }
+  .skill-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .skill-head h2 { margin: 0; font-size: 15.5px; letter-spacing: -0.01em; }
+  .skill-stage {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    border-radius: 14px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.11), rgba(99, 102, 241, 0.06) 36%, rgba(6, 9, 19, 0.88) 78%),
+      #050812;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    box-shadow: inset 0 0 60px rgba(2, 6, 23, 0.9), 0 8px 28px rgba(0, 0, 0, 0.38);
+    cursor: crosshair;
+  }
+  #skillWebCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: pan-y;
+  }
+  .stage-hud {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    font-size: 12px;
+    color: rgba(203, 213, 225, 0.86);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  }
+  .stage-stat {
+    font-variant-numeric: tabular-nums;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(6, 9, 19, 0.62);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #e0f2fe;
+    font-weight: 600;
+  }
+  .skill-inspector {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(6, 9, 19, 0.56);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-left: 3px solid var(--insp-color, #38bdf8);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 220ms ease;
+  }
+  .insp-main { flex: 1 1 320px; min-width: 0; }
+  .insp-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .insp-title { font-size: 16px; font-weight: 700; color: #f8fafc; }
+  .insp-en { font-size: 12.5px; color: var(--muted); }
+  .insp-slug {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.12);
+    padding: 1px 7px;
+    border-radius: 6px;
+  }
+  .insp-tagline { font-size: 12.5px; color: var(--insp-color, #38bdf8); margin-top: 3px; font-weight: 600; }
+  .insp-desc { font-size: 13px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55; max-width: 72ch; }
+  .insp-actions { flex: 1 1 280px; display: flex; flex-wrap: wrap; gap: 7px; align-content: flex-start; justify-content: flex-end; }
+  .trig-btn {
+    appearance: none;
+    background: rgba(30, 41, 59, 0.72);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.3;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease, color 160ms ease;
+  }
+  .trig-btn:hover {
+    border-color: var(--blue);
+    background: rgba(56, 189, 248, 0.16);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+    margin-top: 12px;
+  }
+  .skill-card {
+    position: relative;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.56);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sk-color, #38bdf8);
+    background: rgba(15, 23, 42, 0.78);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  }
+  .skill-card.active {
+    border-color: var(--sk-color, #38bdf8);
+    background: rgba(15, 23, 42, 0.88);
+    box-shadow: 0 0 0 1px var(--sk-color, #38bdf8), 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+  .sk-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .sk-dot-name { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .sk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--sk-color, #38bdf8); box-shadow: 0 0 10px var(--sk-color, #38bdf8); }
+  .sk-name { font-size: 13.5px; font-weight: 700; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sk-cat { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .sk-sub { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .sk-tag { font-size: 11.5px; color: var(--sk-color, #38bdf8); font-weight: 600; }
+  .sk-desc { font-size: 12px; color: #cbd5e1; line-height: 1.48; flex: 1 1 auto; }
+  .sk-trigs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .sk-trig-mini {
+    appearance: none;
+    background: rgba(6, 9, 19, 0.56);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 6px;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 3px 7px;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  }
+  .sk-trig-mini:hover { border-color: var(--sk-color, #38bdf8); color: #f8fafc; background: rgba(56, 189, 248, 0.14); }
+  .copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translate(-50%, 16px);
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: #f0f9ff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+    transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .copy-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .banner-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 1023px) {
+    .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .insp-actions { justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .skill-stage { height: 340px; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .stage-hud { font-size: 11px; left: 10px; right: 10px; bottom: 8px; }
+    .seg-ctrl { width: 100%; justify-content: space-between; }
+    .seg-btn { flex: 1 1 0; text-align: center; padding: 5px 8px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot.ok, .dot.idle, .brand-pill { animation: none; }
+    .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back { transition: none; }
+  }
 </style>
 </head>
 <body>
+<canvas id="ambientMesh" aria-hidden="true"></canvas>
 <div class="wrap">
   <div id="lockView" class="card lock hidden">
     <div style="font-size:32px;margin-bottom:8px">🔒</div>
@@ -293,10 +554,19 @@
     <input id="keyInput" type="password" placeholder="Enter 24-character access key" autocomplete="off">
     <button class="btn" style="width:100%" onclick="unlock()">Unlock Dashboard</button>
     <div id="lockErr" class="err hidden"></div>
+    <button class="lock-alt" type="button" onclick="openGuestSkills()">Browse Skill Neural Web (8) →</button>
   </div>
 
   <div id="appView" class="hidden">
-    <div class="card banner">
+    <div id="guestBar" class="card guest-bar hidden">
+      <div class="status-line">
+        <span class="title" style="font-size:16px">Antigravity Skill Neural Web</span>
+        <span class="brand-pill">8 ACTIVE SKILLS</span>
+      </div>
+      <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
+    </div>
+
+    <div id="sentinelBanner" class="card banner">
       <div>
         <div class="status-line">
           <span id="healthDot" class="dot ok"></span>
@@ -306,12 +576,40 @@
         </div>
         <div id="healthSub" class="sub" style="margin-top:6px">--</div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="banner-actions">
+        <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
+          <button class="seg-btn active" type="button" data-mode="all" onclick="setAppMode('all')">All</button>
+          <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Skill Web (8)</button>
+          <button class="seg-btn" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
+        </div>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
         <button id="refreshBtn" class="btn" onclick="manualRefresh()">🔄 Refresh</button>
       </div>
     </div>
 
+    <section id="skillMatrixSection" class="card">
+      <div class="skill-head">
+        <h2>Antigravity Skill Neural Web <span id="skillNetMeta">8 Active Skills · Breathing Capture Lattice</span></h2>
+        <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Skill category">
+          <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (8)</button>
+          <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Investment (6)</button>
+          <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (2)</button>
+        </div>
+      </div>
+
+      <div class="skill-stage" id="skillStage">
+        <canvas id="skillWebCanvas"></canvas>
+        <div class="stage-hud">
+          <span>Move to bend web · Tap space to release sparks · Tap orb to inspect</span>
+          <span class="stage-stat" id="captureStat">Nodes: 8 · Captured: 0</span>
+        </div>
+      </div>
+
+      <div class="skill-inspector" id="skillInspector"></div>
+      <div class="skill-grid" id="skillCardsGrid"></div>
+    </section>
+
+    <div id="sentinelSections">
     <div id="liveErrBox" class="card hidden" style="border-color:var(--warn);background:var(--warn-bg);font-size:12px"></div>
 
     <div class="grid3" id="kpiGrid"></div>
@@ -399,8 +697,10 @@
     </div>
 
     <div class="foot-note">Zero-noise read-only dashboard · Antigravity Takeover · 5-min cloud patrol &amp; AI signal monitoring during trading hours</div>
+    </div>
   </div>
 </div>
+<div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxoua0wa4C-GSJf3FY2SflQLzeM1nYXRmOz2nu0oYyHA0ugYOdcI--y-66FN6hU6-wM/exec";
@@ -743,6 +1043,7 @@ function computeRebootStats_(d) {
 function render(d) {
   if (!d || !d.ok) return;
   lastData = d;
+  if (typeof syncUnlockedView_ === "function") syncUnlockedView_();
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
 
@@ -948,6 +1249,886 @@ function manualRefresh() {
   if (!activeKey) { showLock(""); return; }
   fetchData(activeKey, true);
 }
+
+var SKILLS_DATA = [
+  {
+    id: "buffett-invest",
+    cat: "invest",
+    title: "沃伦·巴菲特六层体系",
+    short: "巴菲特",
+    en: "Warren Buffett",
+    tagline: "1951-2022 · 4,839页全集",
+    color: "#38bdf8",
+    rgb: "56, 189, 248",
+    desc: "经济护城河、轻重资产抗通胀、所有者盈余、能力圈、市场先生、资本配置与财报排雷。",
+    triggers: ["用巴菲特视角分析", "评估经济护城河与所有者盈余", "查巴菲特财报排雷清单"]
+  },
+  {
+    id: "zhinanbunan-invest",
+    cat: "invest",
+    title: "知难不难 · 平平安安",
+    short: "知难不难",
+    en: "Zhinanbunan",
+    tagline: "ZH1026282 · 十年26倍 / 年化~39%",
+    color: "#60a5fa",
+    rgb: "96, 165, 250",
+    desc: "选远离内卷的上游资源与垄断行业，靠供给侧出清、实业常识与低估概率赋值动态换仓。",
+    triggers: ["用知难不难分析个股", "评估行业供需与幸存者红利", "按平平安安框架复盘调仓"]
+  },
+  {
+    id: "darenzhiming-invest",
+    cat: "invest",
+    title: "達人知命五层体系",
+    short: "達人知命",
+    en: "Darenzhiming",
+    tagline: "30年年化22.2% · 低估值轮动35倍",
+    color: "#818cf8",
+    rgb: "129, 140, 248",
+    desc: "毒辣内外卷产业法则、实控人与自由现金流四道铁闸、5年复利PB尺与港股通扣税估值。",
+    triggers: ["用達人知命排雷", "算港股通扣税PB合理上限", "分析内外卷产业格局"]
+  },
+  {
+    id: "his1963-invest",
+    cat: "invest",
+    title: "HIS1963 · 重剑无锋",
+    short: "HIS1963",
+    en: "HIS1963 / 剑客2017",
+    tagline: "十年15.7倍 / 年化32.8% · 十年九赚",
+    color: "#2dd4bf",
+    rgb: "45, 212, 191",
+    desc: "自建信用评级表、只买成年苹果树、动态股息率5/6/7%买卖梯子、高息三切法与底线死账。",
+    triggers: ["用HIS1963算动态股息底线", "执行高息三切法比价", "按菜刀门派做信用评级"]
+  },
+  {
+    id: "ludinggong-invest",
+    cat: "invest",
+    title: "超级鹿鼎公 · 乌龟流",
+    short: "鹿鼎公",
+    en: "Ludinggong",
+    tagline: "12农历年41倍 / 年化35.6%",
+    color: "#fbbf24",
+    rgb: "251, 191, 36",
+    desc: "价值选股、趋势选时、估值定仓、波动降本；核查周期盈利铁底与章程分红文字游戏。",
+    triggers: ["用鹿鼎公乌龟流评估", "核查周期盈利铁底与章程分红", "制定估值定仓与做T方案"]
+  },
+  {
+    id: "shanpiaoyan-invest",
+    cat: "invest",
+    title: "单缥烟 · 正道守拙",
+    short: "单缥烟",
+    en: "Shanpiaoyan",
+    tagline: "13年年化28.13% · 垄断周期重估",
+    color: "#fb7185",
+    rgb: "251, 113, 133",
+    desc: "远避高杠杆与民企内卷，重估中国制造降本型全球垄断龙头，心中无成本快斩换车与港股通八折比价。",
+    triggers: ["用单缥烟体系排雷", "重估中国制造降本垄断龙头", "按心中无成本评估换车"]
+  },
+  {
+    id: "zhouyi",
+    cat: "classics",
+    title: "周易 · 六十四卦",
+    short: "周易 64卦",
+    en: "I Ching · 64 Hexagrams",
+    tagline: "上经30卦 + 下经34卦 + 系辞传",
+    color: "#c084fc",
+    rgb: "192, 132, 252",
+    desc: "八卦象意与六十四卦大象传白话精讲，用时、位、中正、无咎四维框架洞察处世、职场与周期风控。",
+    triggers: ["用易经分析这件事", "讲讲周易六十四卦", "每日一卦与周期启示"]
+  },
+  {
+    id: "bazi",
+    cat: "classics",
+    title: "四柱八字命理",
+    short: "四柱八字",
+    en: "Bazi · Four Pillars",
+    tagline: "九大传统典籍排盘解析",
+    color: "#34d399",
+    rgb: "52, 211, 153",
+    desc: "交互式采集出生信息，结合五行十神、大运流年与《穷通宝典》《滴天髓》《子平真诠》专业解析。",
+    triggers: ["帮我排八字命盘", "分析四柱五行与十神", "看大运流年运势"]
+  }
+];
+
+var SKILL_LINKS = [
+  ["buffett-invest", "zhinanbunan-invest", false],
+  ["zhinanbunan-invest", "darenzhiming-invest", false],
+  ["darenzhiming-invest", "his1963-invest", false],
+  ["his1963-invest", "ludinggong-invest", false],
+  ["ludinggong-invest", "shanpiaoyan-invest", false],
+  ["shanpiaoyan-invest", "buffett-invest", false],
+  ["zhouyi", "bazi", false],
+  ["zhouyi", "ludinggong-invest", true],
+  ["zhouyi", "his1963-invest", true]
+];
+
+var currentAppMode = "all";
+var currentSkillCat = "all";
+var selectedSkillId = "zhouyi";
+var guestSkillsMode = false;
+var capturedCount = 0;
+var copyToastTimer = null;
+var skillResizeFn = null;
+
+function showCopyToast_(msg) {
+  var el = document.getElementById("copyToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (copyToastTimer) clearTimeout(copyToastTimer);
+  copyToastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+}
+
+function copyTrigger(text, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  var val = String(text || "");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(function () {
+      showCopyToast_("Copied: " + val);
+    }).catch(function () { fallbackCopy_(val); });
+  } else {
+    fallbackCopy_(val);
+  }
+}
+
+function fallbackCopy_(val) {
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = val;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showCopyToast_("Copied: " + val);
+  } catch (e) {
+    showCopyToast_("Copy failed: " + val);
+  }
+}
+
+function syncUnlockedView_() {
+  guestSkillsMode = false;
+  var gb = document.getElementById("guestBar");
+  var sb = document.getElementById("sentinelBanner");
+  if (gb) gb.classList.add("hidden");
+  if (sb) sb.classList.remove("hidden");
+  applyAppMode_();
+}
+
+function applyAppMode_() {
+  var sm = document.getElementById("skillMatrixSection");
+  var ss = document.getElementById("sentinelSections");
+  var btns = document.querySelectorAll("#modeSwitch .seg-btn");
+  for (var i = 0; i < btns.length; i++) {
+    var m = btns[i].getAttribute("data-mode");
+    if (m === currentAppMode) btns[i].classList.add("active");
+    else btns[i].classList.remove("active");
+  }
+  if (guestSkillsMode) {
+    if (sm) sm.classList.remove("hidden");
+    if (ss) ss.classList.add("hidden");
+  } else {
+    if (sm) sm.classList.toggle("hidden", currentAppMode === "sentinel");
+    if (ss) ss.classList.toggle("hidden", currentAppMode === "skills");
+  }
+  if (currentAppMode !== "sentinel" && typeof skillResizeFn === "function") {
+    setTimeout(skillResizeFn, 30);
+  }
+}
+
+function setAppMode(mode) {
+  currentAppMode = (mode === "skills" || mode === "sentinel") ? mode : "all";
+  applyAppMode_();
+}
+
+function openGuestSkills() {
+  guestSkillsMode = true;
+  document.getElementById("lockView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+  var gb = document.getElementById("guestBar");
+  var sb = document.getElementById("sentinelBanner");
+  if (gb) gb.classList.remove("hidden");
+  if (sb) sb.classList.add("hidden");
+  applyAppMode_();
+}
+
+function closeGuestSkills() {
+  guestSkillsMode = false;
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("lockView").classList.remove("hidden");
+}
+
+function setSkillCat(cat) {
+  currentSkillCat = (cat === "invest" || cat === "classics") ? cat : "all";
+  var btns = document.querySelectorAll("#skillCatSwitch .seg-btn");
+  for (var i = 0; i < btns.length; i++) {
+    if (btns[i].getAttribute("data-cat") === currentSkillCat) btns[i].classList.add("active");
+    else btns[i].classList.remove("active");
+  }
+  var visible = getVisibleSkills_();
+  var found = visible.some(function (s) { return s.id === selectedSkillId; });
+  if (!found && visible.length) selectedSkillId = visible[0].id;
+  renderSkillInspector_();
+  renderSkillCards_();
+  updateCaptureHud_();
+}
+
+function getVisibleSkills_() {
+  if (currentSkillCat === "all") return SKILLS_DATA;
+  return SKILLS_DATA.filter(function (s) { return s.cat === currentSkillCat; });
+}
+
+function selectSkill_(id) {
+  selectedSkillId = id;
+  renderSkillInspector_();
+  renderSkillCards_();
+}
+
+function updateCaptureHud_() {
+  var el = document.getElementById("captureStat");
+  if (!el) return;
+  el.textContent = "Nodes: " + getVisibleSkills_().length + " · Captured: " + capturedCount;
+}
+
+function renderSkillInspector_() {
+  var el = document.getElementById("skillInspector");
+  if (!el) return;
+  var sk = SKILLS_DATA.find(function (s) { return s.id === selectedSkillId; }) || SKILLS_DATA[0];
+  el.style.setProperty("--insp-color", sk.color);
+  var trigHtml = sk.triggers.map(function (t, idx) {
+    return '<button type="button" class="trig-btn" data-sk="' + esc(sk.id) + '" data-ti="' + idx + '">' + esc(t) + ' ⧉</button>';
+  }).join("");
+  el.innerHTML =
+    '<div class="insp-main">' +
+      '<div class="insp-title-row">' +
+        '<span class="insp-title">' + esc(sk.title) + '</span>' +
+        '<span class="insp-en">' + esc(sk.en) + '</span>' +
+        '<span class="insp-slug">' + esc(sk.id) + '</span>' +
+      '</div>' +
+      '<div class="insp-tagline">' + esc(sk.tagline) + '</div>' +
+      '<p class="insp-desc">' + esc(sk.desc) + '</p>' +
+    '</div>' +
+    '<div class="insp-actions">' + trigHtml + '</div>';
+  var tBtns = el.querySelectorAll(".trig-btn");
+  for (var i = 0; i < tBtns.length; i++) {
+    tBtns[i].onclick = function (ev) {
+      var ti = Number(this.getAttribute("data-ti"));
+      copyTrigger(sk.triggers[ti], ev);
+    };
+  }
+}
+
+function renderSkillCards_() {
+  var grid = document.getElementById("skillCardsGrid");
+  if (!grid) return;
+  var list = getVisibleSkills_();
+  grid.innerHTML = list.map(function (sk) {
+    var catLabel = sk.cat === "classics" ? "Classics" : "Invest";
+    var cls = "skill-card" + (sk.id === selectedSkillId ? " active" : "");
+    var tHtml = sk.triggers.slice(0, 2).map(function (t, idx) {
+      return '<button type="button" class="sk-trig-mini" data-sk="' + esc(sk.id) + '" data-ti="' + idx + '">' + esc(t) + '</button>';
+    }).join("");
+    return '<div class="' + cls + '" style="--sk-color:' + sk.color + '" data-card-id="' + esc(sk.id) + '">' +
+      '<div class="sk-top">' +
+        '<div class="sk-dot-name"><span class="sk-dot"></span><span class="sk-name">' + esc(sk.title) + '</span></div>' +
+        '<span class="sk-cat">' + catLabel + '</span>' +
+      '</div>' +
+      '<div class="sk-sub"><span>' + esc(sk.en) + '</span><span>' + esc(sk.id) + '</span></div>' +
+      '<div class="sk-tag">' + esc(sk.tagline) + '</div>' +
+      '<div class="sk-desc">' + esc(sk.desc) + '</div>' +
+      '<div class="sk-trigs">' + tHtml + '</div>' +
+    '</div>';
+  }).join("");
+
+  var cards = grid.querySelectorAll(".skill-card");
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].onclick = function () {
+      selectSkill_(this.getAttribute("data-card-id"));
+    };
+  }
+  var miniBtns = grid.querySelectorAll(".sk-trig-mini");
+  for (var j = 0; j < miniBtns.length; j++) {
+    miniBtns[j].onclick = function (ev) {
+      var sid = this.getAttribute("data-sk");
+      var ti = Number(this.getAttribute("data-ti"));
+      var found = SKILLS_DATA.find(function (s) { return s.id === sid; });
+      if (found) copyTrigger(found.triggers[ti], ev);
+    };
+  }
+}
+
+function initAmbientMesh_(reducedMotion) {
+  var canvas = document.getElementById("ambientMesh");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, dpr = 1;
+  var nodes = [];
+  var pointer = { x: -9999, y: -9999, active: false };
+
+  function resize() {
+    W = window.innerWidth || 1280;
+    H = window.innerHeight || 720;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var target = W < 768 ? 26 : 44;
+    if (nodes.length !== target) {
+      nodes = [];
+      for (var i = 0; i < target; i++) {
+        nodes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.24,
+          vy: (Math.random() - 0.5) * 0.24,
+          r: 1.3 + Math.random() * 1.9,
+          phase: Math.random() * Math.PI * 2,
+          color: i % 3 === 0 ? "56,189,248" : (i % 3 === 1 ? "167,139,250" : "52,211,153")
+        });
+      }
+    }
+  }
+
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", function (e) {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+  }, { passive: true });
+  window.addEventListener("mouseleave", function () { pointer.active = false; });
+  window.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches[0]) {
+      pointer.x = e.touches[0].clientX;
+      pointer.y = e.touches[0].clientY;
+      pointer.active = true;
+    }
+  }, { passive: true });
+  window.addEventListener("touchend", function () { pointer.active = false; }, { passive: true });
+
+  resize();
+
+  function drawFrame(t) {
+    var breath = 0.5 + 0.5 * Math.sin(t * 0.0011);
+    var linkDist = W < 768 ? 128 : 172;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!reducedMotion) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < -20) n.x = W + 20;
+        if (n.x > W + 20) n.x = -20;
+        if (n.y < -20) n.y = H + 20;
+        if (n.y > H + 20) n.y = -20;
+      }
+      var bx = n.x;
+      var by = n.y;
+      if (pointer.active) {
+        var pdx = pointer.x - bx;
+        var pdy = pointer.y - by;
+        var pd = Math.hypot(pdx, pdy);
+        if (pd > 0 && pd < 190) {
+          var pull = (1 - pd / 190) * 18;
+          bx += (pdx / pd) * pull;
+          by += (pdy / pd) * pull;
+        }
+      }
+      n.dx = bx;
+      n.dy = by;
+    }
+
+    for (var a = 0; a < nodes.length; a++) {
+      var na = nodes[a];
+      for (var b = a + 1; b < nodes.length; b++) {
+        var nb = nodes[b];
+        var dist = Math.hypot(na.dx - nb.dx, na.dy - nb.dy);
+        if (dist < linkDist) {
+          var alpha = (1 - dist / linkDist) * (0.09 + 0.06 * breath);
+          ctx.strokeStyle = "rgba(100,180,248," + alpha.toFixed(3) + ")";
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(na.dx, na.dy);
+          ctx.lineTo(nb.dx, nb.dy);
+          ctx.stroke();
+        }
+      }
+      if (pointer.active) {
+        var pDist = Math.hypot(pointer.x - na.dx, pointer.y - na.dy);
+        if (pDist < 175) {
+          ctx.strokeStyle = "rgba(167,139,250," + ((1 - pDist / 175) * 0.24).toFixed(3) + ")";
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.moveTo(na.dx, na.dy);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (var k = 0; k < nodes.length; k++) {
+      var nk = nodes[k];
+      var rPulse = nk.r * (0.9 + 0.24 * Math.sin(t * 0.0014 + nk.phase));
+      ctx.fillStyle = "rgba(" + nk.color + "," + (0.28 + 0.22 * breath).toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(nk.dx, nk.dy, rPulse, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!reducedMotion) requestAnimationFrame(drawFrame);
+  }
+  requestAnimationFrame(drawFrame);
+}
+
+function initSkillWeb_(reducedMotion) {
+  var canvas = document.getElementById("skillWebCanvas");
+  var stage = document.getElementById("skillStage");
+  if (!canvas || !stage || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var W = 800, H = 410, dpr = 1;
+  var cx = 400, cy = 205;
+  var pointer = { x: -999, y: -999, active: false };
+  var orbState = {};
+  var pulses = [];
+  var rings = [];
+  var sparks = [];
+  var packets = [];
+  var orbAngles = {
+    "buffett-invest": -2.56,
+    "zhinanbunan-invest": -1.86,
+    "darenzhiming-invest": -1.16,
+    "zhouyi": -0.42,
+    "bazi": 0.42,
+    "his1963-invest": 1.18,
+    "ludinggong-invest": 1.88,
+    "shanpiaoyan-invest": 2.58
+  };
+  var orbRadii = {
+    "buffett-invest": 1.02,
+    "zhinanbunan-invest": 0.92,
+    "darenzhiming-invest": 0.98,
+    "zhouyi": 1.04,
+    "bazi": 1.04,
+    "his1963-invest": 0.98,
+    "ludinggong-invest": 0.92,
+    "shanpiaoyan-invest": 1.02
+  };
+  var sparkPalette = ["#38bdf8", "#c084fc", "#34d399", "#fbbf24", "#fb7185", "#818cf8"];
+
+  SKILLS_DATA.forEach(function (s, i) {
+    orbState[s.id] = { x: 400, y: 205, flash: 0, phase: i * 0.85, baseR: 22 };
+    packets.push({ id: s.id, p: Math.random(), spd: 0.0022 + Math.random() * 0.0022 });
+  });
+
+  function spawnSpark(x, y, burst) {
+    var edge = Math.floor(Math.random() * 4);
+    var sx = x !== undefined ? x : (edge === 0 ? Math.random() * W : (edge === 1 ? W + 16 : (edge === 2 ? Math.random() * W : -16)));
+    var sy = y !== undefined ? y : (edge === 0 ? -16 : (edge === 1 ? Math.random() * H : (edge === 2 ? H + 16 : Math.random() * H)));
+    var ang = burst ? (Math.random() * Math.PI * 2) : Math.atan2(cy - sy + (Math.random() - 0.5) * 180, cx - sx + (Math.random() - 0.5) * 240);
+    var spd = burst ? (1.1 + Math.random() * 1.4) : (0.55 + Math.random() * 0.65);
+    sparks.push({
+      x: sx, y: sy,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      r: 2.3 + Math.random() * 1.8,
+      color: sparkPalette[Math.floor(Math.random() * sparkPalette.length)],
+      tail: [],
+      capturedBy: null,
+      life: 0
+    });
+  }
+
+  function resize() {
+    var rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    W = rect.width;
+    H = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W * 0.5;
+    cy = H * 0.48;
+  }
+  skillResizeFn = resize;
+  resize();
+  window.addEventListener("resize", resize);
+
+  for (var si = 0; si < 16; si++) {
+    spawnSpark(Math.random() * W, Math.random() * H, false);
+  }
+
+  function localPos(clientX, clientY) {
+    var r = canvas.getBoundingClientRect();
+    return { x: clientX - r.left, y: clientY - r.top };
+  }
+
+  function hitOrb(px, py) {
+    var list = getVisibleSkills_();
+    var best = null, bestD = 999;
+    for (var i = 0; i < list.length; i++) {
+      var st = orbState[list[i].id];
+      if (!st) continue;
+      var d = Math.hypot(px - st.x, py - st.y);
+      if (d < (W < 640 ? 34 : 40) && d < bestD) { best = list[i]; bestD = d; }
+    }
+    return best;
+  }
+
+  canvas.addEventListener("mousemove", function (e) {
+    var p = localPos(e.clientX, e.clientY);
+    pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+    canvas.style.cursor = hitOrb(p.x, p.y) ? "pointer" : "crosshair";
+  });
+  canvas.addEventListener("mouseleave", function () { pointer.active = false; });
+  canvas.addEventListener("click", function (e) {
+    var p = localPos(e.clientX, e.clientY);
+    var orb = hitOrb(p.x, p.y);
+    if (orb) {
+      selectSkill_(orb.id);
+      var st = orbState[orb.id];
+      if (st) {
+        st.flash = 1.0;
+        rings.push({ x: st.x, y: st.y, r: 16, maxR: 68, color: orb.rgb, alpha: 0.78 });
+        pulses.push({ x1: st.x, y1: st.y, x2: cx, y2: cy, color: orb.color, p: 0 });
+      }
+    } else {
+      rings.push({ x: p.x, y: p.y, r: 6, maxR: 48, color: "56, 189, 248", alpha: 0.65 });
+      for (var b = 0; b < 4; b++) spawnSpark(p.x, p.y, true);
+      if (sparks.length > 30) sparks.splice(0, sparks.length - 30);
+    }
+  });
+  canvas.addEventListener("touchstart", function (e) {
+    if (!e.touches || !e.touches[0]) return;
+    var p = localPos(e.touches[0].clientX, e.touches[0].clientY);
+    pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+  }, { passive: true });
+  canvas.addEventListener("touchmove", function (e) {
+    if (!e.touches || !e.touches[0]) return;
+    var p = localPos(e.touches[0].clientX, e.touches[0].clientY);
+    pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+  }, { passive: true });
+  canvas.addEventListener("touchend", function () { pointer.active = false; }, { passive: true });
+
+  function drawQuadFilament(x1, y1, x2, y2, bend, stroke, width, dashed) {
+    var mx = (x1 + x2) * 0.5;
+    var my = (y1 + y2) * 0.5;
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    var len = Math.hypot(dx, dy) || 1;
+    var qx = mx - (dy / len) * bend;
+    var qy = my + (dx / len) * bend;
+    ctx.save();
+    if (dashed) ctx.setLineDash([4, 5]);
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo(qx, qy, x2, y2);
+    ctx.stroke();
+    ctx.restore();
+    return { qx: qx, qy: qy };
+  }
+
+  function quadPoint(x1, y1, qx, qy, x2, y2, t) {
+    var u = 1 - t;
+    return {
+      x: u * u * x1 + 2 * u * t * qx + t * t * x2,
+      y: u * u * y1 + 2 * u * t * qy + t * t * y2
+    };
+  }
+
+  function frame(t) {
+    if (W < 10 || H < 10) {
+      if (!reducedMotion) requestAnimationFrame(frame);
+      return;
+    }
+    var breathRaw = Math.sin(t * 0.00135);
+    var breath = 0.5 + 0.5 * breathRaw;
+    var breathScale = 1 + 0.048 * breathRaw;
+    var rxBase = Math.min(W * 0.37, 355);
+    var ryBase = Math.min(H * 0.34, 142);
+    var visible = getVisibleSkills_();
+    var visMap = {};
+    visible.forEach(function (s) { visMap[s.id] = s; });
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle concentric breathing lattice rings
+    var ringRadii = [Math.min(W, H) * 0.16, Math.min(W, H) * 0.29, Math.min(W, H) * 0.42];
+    for (var ri = 0; ri < ringRadii.length; ri++) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, ringRadii[ri] * (W / Math.min(W, H) * 0.58 + 0.42) * breathScale, ringRadii[ri] * breathScale, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(56,189,248," + (0.055 + 0.03 * breath - ri * 0.01).toFixed(3) + ")";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Update orb positions
+    var isMobile = W < 640;
+    visible.forEach(function (s, idx) {
+      var st = orbState[s.id];
+      var ang = orbAngles[s.id];
+      var mult = orbRadii[s.id] || 1;
+      if (currentSkillCat === "classics") {
+        ang = idx === 0 ? Math.PI : 0;
+        mult = 0.62;
+      }
+      var swayX = reducedMotion ? 0 : Math.sin(t * 0.00095 + st.phase) * (isMobile ? 5 : 9);
+      var swayY = reducedMotion ? 0 : Math.cos(t * 0.0011 + st.phase) * (isMobile ? 4 : 8);
+      var tx = cx + Math.cos(ang) * rxBase * mult * breathScale + swayX;
+      var ty = cy + Math.sin(ang) * ryBase * mult * breathScale + swayY;
+      if (pointer.active) {
+        var pdx = pointer.x - tx;
+        var pdy = pointer.y - ty;
+        var pd = Math.hypot(pdx, pdy);
+        if (pd > 0 && pd < 165) {
+          var pull = (1 - pd / 165) * 18;
+          tx += (pdx / pd) * pull;
+          ty += (pdy / pd) * pull;
+        }
+      }
+      st.x = tx;
+      st.y = ty;
+      st.baseR = isMobile ? 16 : 21;
+      if (st.flash > 0) st.flash = Math.max(0, st.flash - 0.026);
+    });
+
+    // Draw cross-skill silk filaments
+    for (var li = 0; li < SKILL_LINKS.length; li++) {
+      var lk = SKILL_LINKS[li];
+      var sa = visMap[lk[0]], sb = visMap[lk[1]];
+      if (!sa || !sb) continue;
+      var oa = orbState[sa.id], ob = orbState[sb.id];
+      var isHi = (selectedSkillId === sa.id || selectedSkillId === sb.id);
+      var bend = (reducedMotion ? 10 : (14 * Math.sin(t * 0.0012 + li))) + (lk[2] ? 18 : 6);
+      var alpha = isHi ? 0.56 : (lk[2] ? (0.18 + 0.08 * breath) : (0.16 + 0.09 * breath));
+      var col = isHi ? "rgba(" + (selectedSkillId === sa.id ? sa.rgb : sb.rgb) + "," + alpha.toFixed(3) + ")" : (lk[2] ? "rgba(192,132,252," + alpha.toFixed(3) + ")" : "rgba(96,165,250," + alpha.toFixed(3) + ")");
+      drawQuadFilament(oa.x, oa.y, ob.x, ob.y, bend, col, isHi ? 1.8 : 1.05, lk[2]);
+    }
+
+    // Draw Core <-> Skill filaments + streaming energy packets
+    var coreCurveMap = {};
+    visible.forEach(function (s, idx) {
+      var st = orbState[s.id];
+      var isSel = s.id === selectedSkillId;
+      var bend = (idx % 2 === 0 ? 1 : -1) * (10 + (reducedMotion ? 0 : 7 * Math.sin(t * 0.0014 + idx)));
+      var alpha = isSel ? 0.72 : (0.24 + 0.14 * breath + st.flash * 0.35);
+      var q = drawQuadFilament(cx, cy, st.x, st.y, bend, "rgba(" + s.rgb + "," + Math.min(0.92, alpha).toFixed(3) + ")", isSel ? 2.1 : 1.25, false);
+      coreCurveMap[s.id] = q;
+    });
+
+    for (var pi = 0; pi < packets.length; pi++) {
+      var pk = packets[pi];
+      var ps = visMap[pk.id];
+      if (!ps) continue;
+      if (!reducedMotion) pk.p = (pk.p + pk.spd) % 1;
+      var pst = orbState[pk.id];
+      var pq = coreCurveMap[pk.id];
+      var pt = quadPoint(cx, cy, pq.qx, pq.qy, pst.x, pst.y, pk.p);
+      ctx.fillStyle = "rgba(" + ps.rgb + ",0.88)";
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Update & render drifting + captured Signal Sparks
+    var capRadius = isMobile ? 86 : 112;
+    for (var si = sparks.length - 1; si >= 0; si--) {
+      var sp = sparks[si];
+      sp.life += 1;
+      if (!reducedMotion) {
+        var targetOrb = null;
+        var minD = capRadius;
+        for (var vi = 0; vi < visible.length; vi++) {
+          var vs = visible[vi];
+          var vst = orbState[vs.id];
+          var d = Math.hypot(sp.x - vst.x, sp.y - vst.y);
+          if (d < minD) { minD = d; targetOrb = vs; }
+        }
+        if (targetOrb) {
+          var tst = orbState[targetOrb.id];
+          sp.capturedBy = targetOrb.id;
+          var dx = tst.x - sp.x;
+          var dy = tst.y - sp.y;
+          var dd = Math.hypot(dx, dy) || 1;
+          var pull = 0.22 + (1 - Math.min(1, dd / capRadius)) * 0.42;
+          sp.vx = sp.vx * 0.9 + (dx / dd) * pull;
+          sp.vy = sp.vy * 0.9 + (dy / dd) * pull;
+          // Draw luminous capture tendril!
+          ctx.strokeStyle = "rgba(" + targetOrb.rgb + "," + (0.28 + 0.5 * (1 - dd / capRadius)).toFixed(3) + ")";
+          ctx.lineWidth = 1.45;
+          drawQuadFilament(tst.x, tst.y, sp.x, sp.y, Math.sin(t * 0.012 + si) * 10, ctx.strokeStyle, 1.35, false);
+          if (dd < tst.baseR + 4) {
+            capturedCount += 1;
+            updateCaptureHud_();
+            tst.flash = 1.0;
+            rings.push({ x: tst.x, y: tst.y, r: tst.baseR * 0.7, maxR: tst.baseR + 38, color: targetOrb.rgb, alpha: 0.72 });
+            pulses.push({ x1: tst.x, y1: tst.y, x2: cx, y2: cy, color: targetOrb.color, p: 0 });
+            sparks.splice(si, 1);
+            continue;
+          }
+        } else {
+          sp.capturedBy = null;
+          if (pointer.active) {
+            var pdx2 = pointer.x - sp.x;
+            var pdy2 = pointer.y - sp.y;
+            var pd2 = Math.hypot(pdx2, pdy2);
+            if (pd2 > 8 && pd2 < 128) {
+              sp.vx = sp.vx * 0.94 + (pdx2 / pd2) * 0.16;
+              sp.vy = sp.vy * 0.94 + (pdy2 / pd2) * 0.16;
+              ctx.strokeStyle = "rgba(56,189,248," + ((1 - pd2 / 128) * 0.36).toFixed(3) + ")";
+              drawQuadFilament(pointer.x, pointer.y, sp.x, sp.y, 0, ctx.strokeStyle, 1.0, false);
+            }
+          }
+        }
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.tail.push({ x: sp.x, y: sp.y });
+        if (sp.tail.length > 7) sp.tail.shift();
+        if (sp.x < -60 || sp.x > W + 60 || sp.y < -60 || sp.y > H + 60 || sp.life > 1100) {
+          sparks.splice(si, 1);
+          continue;
+        }
+      }
+      if (sp.tail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(sp.tail[0].x, sp.tail[0].y);
+        for (var ti = 1; ti < sp.tail.length; ti++) ctx.lineTo(sp.tail[ti].x, sp.tail[ti].y);
+        ctx.strokeStyle = sp.color;
+        ctx.globalAlpha = 0.36;
+        ctx.lineWidth = sp.r * 0.85;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = sp.color;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (!reducedMotion && sparks.length < 15 && Math.random() < 0.08) spawnSpark();
+
+    // Expanding capture shockwave rings
+    for (var qi = rings.length - 1; qi >= 0; qi--) {
+      var rg = rings[qi];
+      rg.r += 1.5;
+      rg.alpha -= 0.022;
+      if (rg.alpha <= 0 || rg.r >= rg.maxR) { rings.splice(qi, 1); continue; }
+      ctx.strokeStyle = "rgba(" + rg.color + "," + rg.alpha.toFixed(3) + ")";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Synaptic capture pulses travelling to Core
+    for (var pui = pulses.length - 1; pui >= 0; pui--) {
+      var pu = pulses[pui];
+      pu.p += 0.045;
+      if (pu.p >= 1) {
+        rings.push({ x: cx, y: cy, r: 22, maxR: 62, color: "125, 211, 252", alpha: 0.42 });
+        pulses.splice(pui, 1);
+        continue;
+      }
+      var px = pu.x1 + (pu.x2 - pu.x1) * pu.p;
+      var py = pu.y1 + (pu.y2 - pu.y1) * pu.p;
+      ctx.fillStyle = pu.color;
+      ctx.beginPath();
+      ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Central Antigravity Core
+    var coreR = (isMobile ? 25 : 33) * (1 + 0.075 * breathRaw);
+    var cg = ctx.createRadialGradient(cx, cy, coreR * 0.2, cx, cy, coreR * 2.5);
+    cg.addColorStop(0, "rgba(125,211,252,0.52)");
+    cg.addColorStop(0.45, "rgba(99,102,241,0.22)");
+    cg.addColorStop(1, "rgba(6,9,19,0)");
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR * 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(10,16,33,0.92)";
+    ctx.strokeStyle = "rgba(125,211,252," + (0.65 + 0.25 * breath).toFixed(3) + ")";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = (isMobile ? "700 10px " : "700 11.5px ") + "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("SKILL", cx, cy - (isMobile ? 5 : 6));
+    ctx.fillStyle = "#7dd3fc";
+    ctx.font = (isMobile ? "600 9.5px " : "600 10.5px ") + "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
+    ctx.fillText("CORE · " + visible.length, cx, cy + (isMobile ? 7 : 8));
+
+    // Skill Orbs
+    visible.forEach(function (s) {
+      var st = orbState[s.id];
+      var isSel = s.id === selectedSkillId;
+      var rr = st.baseR * (isSel ? 1.18 : 1.0) * (1 + 0.04 * breathRaw) + st.flash * 4;
+      var og = ctx.createRadialGradient(st.x, st.y, rr * 0.2, st.x, st.y, rr * 2.15);
+      og.addColorStop(0, "rgba(" + s.rgb + "," + (isSel ? 0.56 : (0.34 + st.flash * 0.35)).toFixed(3) + ")");
+      og.addColorStop(1, "rgba(" + s.rgb + ",0)");
+      ctx.fillStyle = og;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, rr * 2.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isSel ? "rgba(15,23,42,0.96)" : "rgba(9,14,28,0.88)";
+      ctx.strokeStyle = isSel ? "#ffffff" : s.color;
+      ctx.lineWidth = isSel ? 2.4 : 1.6;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, rr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, isSel ? 4.5 : 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      var labelY = st.y + rr + (isMobile ? 12 : 14);
+      ctx.fillStyle = isSel ? "#ffffff" : "#e2e8f0";
+      ctx.font = (isMobile ? "700 11px " : "700 12.5px ") + "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
+      ctx.fillText(s.short, st.x, labelY);
+      if (!isMobile) {
+        ctx.fillStyle = "rgba(148,163,184,0.86)";
+        ctx.font = "500 10px -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
+        ctx.fillText(s.cat === "classics" ? "Classics" : "Invest", st.x, labelY + 13);
+      }
+    });
+
+    // Pointer Capture Probe halo
+    if (pointer.active) {
+      ctx.strokeStyle = "rgba(56,189,248," + (0.35 + 0.18 * breath).toFixed(3) + ")";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, 16 + 4 * breath, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    if (!reducedMotion) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+(function initSkillMatrix() {
+  var reduced = false;
+  try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  renderSkillInspector_();
+  renderSkillCards_();
+  updateCaptureHud_();
+  initAmbientMesh_(reduced);
+  initSkillWeb_(reduced);
+})();
 
 (function init() {
   let urlKey = "";
