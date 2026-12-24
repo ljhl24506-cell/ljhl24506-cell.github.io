@@ -797,7 +797,7 @@ function render(d) {
     '<div class="kpi kpi-mv">' +
       '<div class="kpi-label">Total Equity Value (CNY)</div>' +
       '<div class="kpi-val">' + (L ? fmtMoney(L.totalStockVal) : "--") + '</div>' +
-      '<div class="kpi-foot">Cash ' + (L ? fmtMoney(L.cash) : "--") + ' | Debt ' + (L ? fmtMoney(L.debt) : "--") + ' | Net ' + (L ? fmtMoney(L.netAsset) : "--") + '</div>' +
+      '<div class="kpi-foot">Cash ' + (L ? fmtMoney(L.cash) : "--") + ' CNY | ' + (d.holdings ? d.holdings.length : 0) + ' Active Positions</div>' +
     '</div>';
 
   renderLongTerm(d);
