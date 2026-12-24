@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>A股云端哨兵 · 实时看板</title>
+<title>Antigravity Sentinel · Live Dashboard</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="云端哨兵看板">
+<meta name="apple-mobile-web-app-title" content="Antigravity Sentinel">
 <meta name="theme-color" content="#0f172a">
 <style>
   :root {
@@ -288,10 +288,10 @@
 <div class="wrap">
   <div id="lockView" class="card lock hidden">
     <div style="font-size:32px;margin-bottom:8px">🔒</div>
-    <div class="title">A股云端哨兵 · 只读看板</div>
-    <div class="sub" style="margin-top:6px">请输入只读访问码（或使用本地生成的「云端哨兵实时看板.html」一键直达）。</div>
-    <input id="keyInput" type="password" placeholder="输入 24 位只读访问码" autocomplete="off">
-    <button class="btn" style="width:100%" onclick="unlock()">打开看板</button>
+    <div class="title">Antigravity Sentinel · Read-Only</div>
+    <div class="sub" style="margin-top:6px">Enter your read-only access key to unlock the live dashboard.</div>
+    <input id="keyInput" type="password" placeholder="Enter 24-character access key" autocomplete="off">
+    <button class="btn" style="width:100%" onclick="unlock()">Unlock Dashboard</button>
     <div id="lockErr" class="err hidden"></div>
   </div>
 
@@ -300,15 +300,15 @@
       <div>
         <div class="status-line">
           <span id="healthDot" class="dot ok"></span>
-          <span id="healthTitle" class="title">A股云端哨兵</span>
+          <span id="healthTitle" class="title">Antigravity Sentinel</span>
           <span class="brand-pill">ANTIGRAVITY TAKEOVER</span>
-          <span id="phaseBadge" class="badge b-ok">加载中</span>
+          <span id="phaseBadge" class="badge b-ok">Loading</span>
         </div>
         <div id="healthSub" class="sub" style="margin-top:6px">--</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span id="refreshMeta" class="sub">每60秒静默刷新</span>
-        <button id="refreshBtn" class="btn" onclick="manualRefresh()">🔄 立即刷新</button>
+        <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
+        <button id="refreshBtn" class="btn" onclick="manualRefresh()">🔄 Refresh</button>
       </div>
     </div>
 
@@ -317,36 +317,36 @@
     <div class="grid3" id="kpiGrid"></div>
 
     <div class="card">
-      <h2>总账户累计收益走势：我的实盘 vs 沪深300 <span id="ltMeta">--</span></h2>
+      <h2>Cumulative Return: Live Portfolio vs CSI 300 <span id="ltMeta">--</span></h2>
       <div class="tabs" id="ltTabs">
         <button class="tab active" data-range="reboot" onclick="setLtRange('reboot')">Antigravity Takeover (Since 12/18)</button>
       </div>
       <div class="legend" id="ltLegend"></div>
       <div class="chart-tip">
         <div id="ltChart"></div>
-        <div id="ltTip" class="tip-box">提示：移动鼠标或手指滑过曲线可查看任意日期的总账户、沪深300及累计超额差价</div>
+        <div id="ltTip" class="tip-box">Hover or drag along the curve to inspect daily Portfolio, CSI 300, and Alpha</div>
       </div>
     </div>
 
     <div class="card">
-      <h2><span id="intraTitle">今日盘中 5 分钟对比：组合 vs 沪深300</span> <span id="intraMeta">% ｜红=组合 蓝=300</span></h2>
+      <h2><span id="intraTitle">Intraday 5-Min Comparison: Portfolio vs CSI 300</span> <span id="intraMeta">% | Red=Portfolio Blue=CSI 300</span></h2>
       <div id="pnlChart"></div>
     </div>
 
     <div class="card">
-      <h2>每 5 分钟云端巡检记录 <span id="histMeta">--</span></h2>
+      <h2>5-Min Cloud Patrol Log <span id="histMeta">--</span></h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th class="left">时间</th>
-              <th>组合涨跌</th>
-              <th>沪深300</th>
-              <th>当日超额</th>
-              <th>当日盈亏</th>
-              <th>股票市值</th>
-              <th class="left">最大异动</th>
-              <th class="left">哨兵动作</th>
+              <th class="left">Time</th>
+              <th>Portfolio</th>
+              <th>CSI 300</th>
+              <th>Daily Alpha</th>
+              <th>Day PnL</th>
+              <th>Equity Value</th>
+              <th class="left">Top Mover</th>
+              <th class="left">Action</th>
             </tr>
           </thead>
           <tbody id="histBody"></tbody>
@@ -355,21 +355,21 @@
     </div>
 
     <div class="card">
-      <h2>实盘持仓实时报价 <span id="holdMeta">--</span></h2>
+      <h2>Live Holdings <span id="holdMeta">--</span></h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th class="left">标的</th>
-              <th>现价</th>
-              <th>日涨跌</th>
-              <th>较300差价</th>
-              <th>市值</th>
-              <th>实时 / S目标</th>
-              <th>加权收益</th>
-              <th>紫点</th>
-              <th class="left">小单 / 主力</th>
-              <th class="left">行业</th>
+              <th class="left">Ticker</th>
+              <th>Price</th>
+              <th>Day Chg</th>
+              <th>vs CSI 300</th>
+              <th>Market Val</th>
+              <th>Actual / Target</th>
+              <th>Wtd Return</th>
+              <th>Rating</th>
+              <th class="left">Retail / Main Flow</th>
+              <th class="left">Sector</th>
             </tr>
           </thead>
           <tbody id="holdBody"></tbody>
@@ -378,19 +378,19 @@
     </div>
 
     <div class="card">
-      <h2>观察池与蓄水池 <span id="watchMeta"></span></h2>
+      <h2>Watchlist &amp; Buffer <span id="watchMeta"></span></h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th class="left">标的</th>
-              <th>现价</th>
-              <th>日涨跌</th>
-              <th>S目标</th>
-              <th>加权收益</th>
-              <th>紫点</th>
-              <th class="left">小单 / 主力</th>
-              <th class="left">行业</th>
+              <th class="left">Ticker</th>
+              <th>Price</th>
+              <th>Day Chg</th>
+              <th>Target</th>
+              <th>Wtd Return</th>
+              <th>Rating</th>
+              <th class="left">Retail / Main Flow</th>
+              <th class="left">Sector</th>
             </tr>
           </thead>
           <tbody id="watchBody"></tbody>
@@ -398,7 +398,7 @@
       </div>
     </div>
 
-    <div class="foot-note">零通知只读看板 · Antigravity Takeover · 全交易时段每 5 分钟云端巡检并由 AI 实时监控买卖点</div>
+    <div class="foot-note">Zero-noise read-only dashboard · Antigravity Takeover · 5-min cloud patrol &amp; AI signal monitoring during trading hours</div>
   </div>
 </div>
 
@@ -416,12 +416,12 @@ function esc(s) {
 }
 function fmtMoney(n) {
   if (n === null || n === undefined || isNaN(n)) return "--";
-  return Math.round(Number(n)).toLocaleString("zh-CN");
+  return Math.round(Number(n)).toLocaleString("en-US");
 }
 function fmtSignedMoney(n) {
   if (n === null || n === undefined || isNaN(n)) return "--";
   const v = Math.round(Number(n));
-  return (v > 0 ? "+" : "") + v.toLocaleString("zh-CN");
+  return (v > 0 ? "+" : "") + v.toLocaleString("en-US");
 }
 function fmtSignedPct(n) {
   if (n === null || n === undefined || isNaN(n)) return "--";
@@ -429,13 +429,93 @@ function fmtSignedPct(n) {
   return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
 }
 function ageText(epochMs, nowMs) {
-  if (!epochMs) return "暂无心跳";
+  if (!epochMs) return "No heartbeat";
   const sec = Math.max(0, Math.round(((nowMs || Date.now()) - epochMs) / 1000));
-  if (sec < 60) return sec + " 秒前";
+  if (sec < 60) return sec + "s ago";
   const min = Math.floor(sec / 60);
-  if (min < 60) return min + " 分钟前";
+  if (min < 60) return min + "m ago";
   const hr = Math.floor(min / 60);
-  return hr + " 小时 " + (min % 60) + " 分前";
+  return hr + "h " + (min % 60) + "m ago";
+}
+
+function trPhase_(p) {
+  const s = String(p || "");
+  const map = {
+    "盘中交易巡检": "Live Trading",
+    "盘后休市待命": "After-Hours",
+    "周末休市待命": "Weekend Standby",
+    "盘前待命": "Pre-Market",
+    "午间休市待命": "Midday Break",
+    "节假日休市待命": "Holiday Standby",
+    "手动初始化快照": "Manual Snapshot",
+    "待命": "Standby",
+    "运行中": "Active"
+  };
+  return map[s] || s || "Active";
+}
+function trAct_(a) {
+  let s = String(a || "Silent · Normal");
+  s = s.replace("静默正常", "Silent · Normal")
+       .replace("11:00快报", "11:00 Brief")
+       .replace(/跌破.*红线/g, "Risk Alert")
+       .replace(/.*预警/g, "Risk Warning")
+       .replace("已发邮件", "Email Sent")
+       .replace("邮件", "Email")
+       .replace("触发", "Triggered")
+       .replace("忽略", "Ignored");
+  return s;
+}
+function trSector_(s) {
+  const k = String(s || "").trim();
+  const map = {
+    "电解铝": "Aluminum",
+    "家电": "Appliances",
+    "物流": "Logistics",
+    "新能源": "New Energy",
+    "电力": "Power",
+    "航运": "Shipping",
+    "煤炭": "Coal",
+    "铜金": "Copper & Gold",
+    "宽基": "Index ETF",
+    "银行": "Banking",
+    "化工": "Chemicals",
+    "有色": "Metals",
+    "盐湖": "Lithium",
+    "医药": "Healthcare",
+    "消费": "Consumer",
+    "食品饮料": "Food & Bev",
+    "白酒": "Spirits",
+    "保险": "Insurance",
+    "电信": "Telecom",
+    "运营商": "Telecom",
+    "交运": "Transport",
+    "公路": "Highways",
+    "港口": "Ports",
+    "水电": "Hydropower",
+    "石油": "Oil & Gas",
+    "油气": "Oil & Gas",
+    "半导体": "Semis",
+    "电子": "Electronics",
+    "汽车": "Auto",
+    "机械": "Machinery",
+    "建材": "Materials",
+    "农林牧渔": "Agriculture",
+    "游戏": "Gaming",
+    "传媒": "Media",
+    "非银": "Financials",
+    "券商": "Brokerage",
+    "房地产": "Real Estate",
+    "建筑": "Construction",
+    "纺织服装": "Apparel",
+    "公用事业": "Utilities",
+    "其他": "Other"
+  };
+  return map[k] || k;
+}
+function trWr_(wr) {
+  const s = String(wr || "");
+  if (s.indexOf("豁免") >= 0) return "Exempt (Buffer)";
+  return s;
 }
 
 function buildSmoothPath_(pts) {
@@ -459,7 +539,7 @@ function buildSmoothPath_(pts) {
 function renderDualChart(elId, labels, sA, sB, sC, opts) {
   const el = document.getElementById(elId);
   if (!labels || labels.length === 0) {
-    el.innerHTML = '<div class="sub" style="padding:52px 0;text-align:center">' + esc(opts.emptyText || "暂无数据") + '</div>';
+    el.innerHTML = '<div class="sub" style="padding:52px 0;text-align:center">' + esc(opts.emptyText || "No data") + '</div>';
     return null;
   }
   const W = opts.width || 920, H = opts.height || 200;
@@ -566,13 +646,13 @@ function renderLongTerm(d) {
       pnl: r.length >= 4 ? Number(r[3]) : null,
     }));
   }
-  metaEl.textContent = "2026-12-18 起由 Antigravity 接管 · 云端每日实盘净值自动追踪";
+  metaEl.textContent = "Antigravity Takeover since 2026-12-18 · Daily Cloud NAV Tracking";
 
   ltSeriesCache = series;
   if (series.length === 0) {
     legEl.innerHTML = "";
     renderDualChart("ltChart", [], [], [], null, {
-      width: 920, height: 220, svgClass: "chart-lg", emptyText: "尚未导入总账户历史曲线",
+      width: 920, height: 220, svgClass: "chart-lg", emptyText: "No historical curve data imported yet",
       fmt: v => fmtSignedPct(v)
     });
     return;
@@ -585,10 +665,10 @@ function renderLongTerm(d) {
   const rb = computeRebootStats_(d);
   const rbCls = rb.pnl > 0 ? "up" : (rb.pnl < 0 ? "down" : "");
   legEl.innerHTML =
-    '<span class="badge ' + (alpha >= 0 ? "b-bad" : "b-ok") + '">区间跑赢沪深300 ' + fmtSignedPct(alpha) + '</span>' +
-    '<span><i class="lg-dot" style="background:#ff4d6d;color:#ff4d6d"></i>总账户 <b class="' + pCls + '">' + fmtSignedPct(last.p) + '</b></span>' +
-    '<span><i class="lg-dot" style="background:#38bdf8;color:#38bdf8"></i>沪深300 <b class="' + hCls + '">' + fmtSignedPct(last.h) + '</b></span>' +
-    '<span>Antigravity Takeover PnL <b class="' + rbCls + '">' + fmtSignedMoney(rb.pnl) + ' 元</b></span>' +
+    '<span class="badge ' + (alpha >= 0 ? "b-bad" : "b-ok") + '">Alpha vs CSI 300 ' + fmtSignedPct(alpha) + '</span>' +
+    '<span><i class="lg-dot" style="background:#ff4d6d;color:#ff4d6d"></i>Portfolio <b class="' + pCls + '">' + fmtSignedPct(last.p) + '</b></span>' +
+    '<span><i class="lg-dot" style="background:#38bdf8;color:#38bdf8"></i>CSI 300 <b class="' + hCls + '">' + fmtSignedPct(last.h) + '</b></span>' +
+    '<span>Takeover PnL <b class="' + rbCls + '">' + fmtSignedMoney(rb.pnl) + ' CNY</b></span>' +
     '<span class="sub">' + esc(series[0].date) + ' → ' + esc(last.date) + '</span>';
 
   const labels = series.map(s => s.date.slice(5));
@@ -617,10 +697,10 @@ function renderLongTerm(d) {
         cur.setAttribute("x1", cx); cur.setAttribute("x2", cx); cur.setAttribute("visibility", "visible");
       }
       const ex = pt.p - pt.h;
-      tipEl.innerHTML = '<b>' + esc(pt.date) + '</b> ｜ 总账户 <b class="' + (pt.p >= 0 ? "up" : "down") + '">' + fmtSignedPct(pt.p) +
-        '</b> ｜ 沪深300 <b class="' + (pt.h >= 0 ? "up" : "down") + '">' + fmtSignedPct(pt.h) +
-        '</b> ｜ 区间超额 <b class="' + (ex >= 0 ? "up" : "down") + '">' + fmtSignedPct(ex) + '</b>' +
-        (pt.pnl !== null ? (' ｜ 当日盈亏 ' + fmtSignedMoney(pt.pnl) + ' 元') : '');
+      tipEl.innerHTML = '<b>' + esc(pt.date) + '</b> | Portfolio <b class="' + (pt.p >= 0 ? "up" : "down") + '">' + fmtSignedPct(pt.p) +
+        '</b> | CSI 300 <b class="' + (pt.h >= 0 ? "up" : "down") + '">' + fmtSignedPct(pt.h) +
+        '</b> | Alpha <b class="' + (ex >= 0 ? "up" : "down") + '">' + fmtSignedPct(ex) + '</b>' +
+        (pt.pnl !== null ? (' | Day PnL ' + fmtSignedMoney(pt.pnl) + ' CNY') : '');
     };
     svg.onmousemove = (e) => showTip(e.clientX);
     svg.ontouchmove = (e) => { if (e.touches && e.touches[0]) showTip(e.touches[0].clientX); };
@@ -676,22 +756,22 @@ function render(d) {
   const badge = document.getElementById("phaseBadge");
   if (!hb) {
     badge.className = "badge b-warn";
-    badge.textContent = "等待首次 5 分钟触发";
+    badge.textContent = "Waiting for first 5-min tick";
   } else if (!healthy) {
     badge.className = "badge b-bad";
-    badge.textContent = "心跳超时 (" + Math.round(ageMin) + "分)";
+    badge.textContent = "Heartbeat timeout (" + Math.round(ageMin) + "m)";
   } else {
     badge.className = "badge " + (trading ? "b-ok" : "b-blue");
-    badge.textContent = hb.phase || "运行中";
+    badge.textContent = trPhase_(hb.phase);
   }
   document.getElementById("healthSub").textContent =
-    (hb ? ("最近触发：" + hb.lastCheckAt + "（" + ageText(hb.epochMs, d.nowEpochMs) + "）｜今日巡检 " + hb.todayChecks + " 次｜") : "") +
-    "快照 " + d.snapshotDate + "｜同步于 " + (d.syncedAt || "--") + "｜哈希 " + (d.syncHash || "--");
+    (hb ? ("Last check: " + hb.lastCheckAt + " (" + ageText(hb.epochMs, d.nowEpochMs) + ") | Today: " + hb.todayChecks + " checks | ") : "") +
+    "Snapshot " + d.snapshotDate + " | Synced " + (d.syncedAt || "--") + " | Hash " + (d.syncHash || "--");
 
   const errBox = document.getElementById("liveErrBox");
   if (d.liveError) {
     errBox.classList.remove("hidden");
-    errBox.textContent = "实时报价拉取暂时失败（历史巡检记录仍完整）：" + d.liveError;
+    errBox.textContent = "Live quote fetch temporarily failed (history intact): " + d.liveError;
   } else {
     errBox.classList.add("hidden");
   }
@@ -707,17 +787,17 @@ function render(d) {
     '<div class="kpi kpi-takeover">' +
       '<div class="kpi-label">Antigravity Takeover (Since 12/18)</div>' +
       '<div class="kpi-val ' + rbTopCls + '">' + fmtSignedPct(rbTop.pct) + '</div>' +
-      '<div class="kpi-foot">累计盈亏 <b class="' + rbTopCls + '">' + fmtSignedMoney(rbTop.pnl) + ' 元</b> ｜ 累计超额 <b class="' + rbAlphaCls + '">' + fmtSignedPct(rbTop.alpha) + '</b></div>' +
+      '<div class="kpi-foot">Cum. PnL <b class="' + rbTopCls + '">' + fmtSignedMoney(rbTop.pnl) + ' CNY</b> | Alpha <b class="' + rbAlphaCls + '">' + fmtSignedPct(rbTop.alpha) + '</b></div>' +
     '</div>' +
     '<div class="kpi kpi-pnl">' +
-      '<div class="kpi-label">当日估算盈亏 / 对比沪深300</div>' +
+      '<div class="kpi-label">Est. Daily PnL vs CSI 300</div>' +
       '<div class="kpi-val ' + pnlCls + '">' + (L ? fmtSignedMoney(L.totalDayPnl) : "--") + ' <span style="font-size:14px">' + (L ? fmtSignedPct(L.portDailyPct) : "") + '</span></div>' +
-      '<div class="kpi-foot">沪深300 ' + (L ? fmtSignedPct(L.hsDailyPct) : "--") + ' ｜ 今日超额 <b class="' + alphaCls + '">' + (L ? fmtSignedPct(L.alphaDailyPct) : "--") + '</b></div>' +
+      '<div class="kpi-foot">CSI 300 ' + (L ? fmtSignedPct(L.hsDailyPct) : "--") + ' | Daily Alpha <b class="' + alphaCls + '">' + (L ? fmtSignedPct(L.alphaDailyPct) : "--") + '</b></div>' +
     '</div>' +
     '<div class="kpi kpi-mv">' +
-      '<div class="kpi-label">股票总市值（元）</div>' +
+      '<div class="kpi-label">Total Equity Value (CNY)</div>' +
       '<div class="kpi-val">' + (L ? fmtMoney(L.totalStockVal) : "--") + '</div>' +
-      '<div class="kpi-foot">现金 ' + (L ? fmtMoney(L.cash) : "--") + ' ｜ 负债 ' + (L ? fmtMoney(L.debt) : "--") + ' ｜ 净值 ' + (L ? fmtMoney(L.netAsset) : "--") + '</div>' +
+      '<div class="kpi-foot">Cash ' + (L ? fmtMoney(L.cash) : "--") + ' | Debt ' + (L ? fmtMoney(L.debt) : "--") + ' | Net ' + (L ? fmtMoney(L.netAsset) : "--") + '</div>' +
     '</div>';
 
   renderLongTerm(d);
@@ -735,26 +815,27 @@ function render(d) {
   }
   const intraTitle = document.getElementById("intraTitle");
   if (intraTitle) {
-    intraTitle.textContent = latestDay ? ("今日盘中 5 分钟对比 (" + latestDay + ")：组合 vs 沪深300") : "今日盘中 5 分钟对比：组合 vs 沪深300";
+    intraTitle.textContent = latestDay ? ("Intraday 5-Min Comparison (" + latestDay + "): Portfolio vs CSI 300") : "Intraday 5-Min Comparison: Portfolio vs CSI 300";
   }
   const intraMeta = document.getElementById("intraMeta");
   if (L) {
-    intraMeta.textContent = "今日组合 " + fmtSignedPct(L.portDailyPct) + " vs 300 " + fmtSignedPct(L.hsDailyPct) + "（今日超额 " + fmtSignedPct(L.alphaDailyPct) + "）";
+    intraMeta.textContent = "Portfolio " + fmtSignedPct(L.portDailyPct) + " vs CSI 300 " + fmtSignedPct(L.hsDailyPct) + " (Alpha " + fmtSignedPct(L.alphaDailyPct) + ")";
   }
   renderDualChart("pnlChart", intraLabels, intraP, intraH, null, {
     width: 920, height: 185, svgClass: "chart-lg", colorA: "#ff4d6d", colorB: "#38bdf8", minPad: 0.3,
-    emptyText: "暂无盘中 5 分钟记录", fmt: v => (v > 0 ? "+" : "") + v.toFixed(2) + "%"
+    emptyText: "No intraday 5-min ticks yet", fmt: v => (v > 0 ? "+" : "") + v.toFixed(2) + "%"
   });
 
-  document.getElementById("histMeta").textContent = "共 " + d.historyCount + " 条（滚动保留最近 80 次交易巡检，最新在上）";
+  document.getElementById("histMeta").textContent = d.historyCount + " records (rolling last 80 trading ticks, newest first)";
   document.getElementById("histBody").innerHTML = d.historyDesc.length === 0
-    ? '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px">暂无巡检记录</td></tr>'
+    ? '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px">No patrol logs yet</td></tr>'
     : d.historyDesc.map(r => {
         const pc = r.pnl > 0 ? "up" : (r.pnl < 0 ? "down" : "");
         const pPct = r.p !== undefined ? Number(r.p) : ((Number(r.v) - Number(r.pnl)) > 0 ? Math.round((Number(r.pnl) / (Number(r.v) - Number(r.pnl))) * 10000) / 100 : null);
         const hPct = r.h !== undefined ? Number(r.h) : null;
         const exPct = (pPct !== null && hPct !== null) ? (pPct - hPct) : null;
-        const actCls = (r.act || "").indexOf("🔴") >= 0 ? "b-bad" : ((r.act || "").indexOf("🟠") >= 0 || (r.act || "").indexOf("📧") >= 0 ? "b-warn" : "b-ok");
+        const actRaw = String(r.act || "");
+        const actCls = actRaw.indexOf("🔴") >= 0 ? "b-bad" : (actRaw.indexOf("🟠") >= 0 || actRaw.indexOf("📧") >= 0 ? "b-warn" : "b-ok");
         return '<tr>' +
           '<td class="left">' + esc(r.t) + '</td>' +
           '<td class="' + (pPct > 0 ? "up" : (pPct < 0 ? "down" : "")) + '">' + (pPct !== null ? fmtSignedPct(pPct) : "--") + '</td>' +
@@ -763,7 +844,7 @@ function render(d) {
           '<td class="' + pc + '">' + fmtSignedMoney(r.pnl) + '</td>' +
           '<td>' + fmtMoney(r.v) + '</td>' +
           '<td class="left">' + esc(r.top) + '</td>' +
-          '<td class="left"><span class="badge ' + actCls + '">' + esc(r.act) + '</span></td>' +
+          '<td class="left"><span class="badge ' + actCls + '">' + esc(trAct_(r.act)) + '</span></td>' +
         '</tr>';
       }).join("");
 
@@ -774,13 +855,13 @@ function render(d) {
     const sStr = (s > 0 ? "+" : "") + s.toFixed(1) + "%";
     const mStr = m !== null ? ((m > 0 ? "+" : "") + m.toFixed(1) + "%") : "--";
     let tag = "";
-    if (row.capSignal === "🟣跌卖吸筹") tag = ' <span class="badge b-purple">🟣跌卖吸筹</span>';
-    else if (row.capSignal === "🟣微跌吸筹") tag = ' <span class="badge b-purple">微跌吸筹</span>';
-    else if (row.capSignal === "散户接盘") tag = ' <span class="badge b-warn">散户接盘</span>';
-    return '<span class="sub">小' + sStr + ' / 主' + mStr + '</span>' + tag;
+    if (row.capSignal === "🟣跌卖吸筹") tag = ' <span class="badge b-purple">🟣 Dip Accum</span>';
+    else if (row.capSignal === "🟣微跌吸筹") tag = ' <span class="badge b-purple">Mild Accum</span>';
+    else if (row.capSignal === "散户接盘") tag = ' <span class="badge b-warn">Retail Buy</span>';
+    return '<span class="sub">Ret ' + sStr + ' / Main ' + mStr + '</span>' + tag;
   };
 
-  document.getElementById("holdMeta").textContent = L ? ("报价时间 " + L.fetchedAt + "｜" + d.holdings.length + " 只｜沪深300 " + fmtSignedPct(L.hsDailyPct)) : "";
+  document.getElementById("holdMeta").textContent = L ? ("Quoted " + L.fetchedAt + " | " + d.holdings.length + " positions | CSI 300 " + fmtSignedPct(L.hsDailyPct)) : "";
   document.getElementById("holdBody").innerHTML = d.holdings.map(h => {
     const dc = h.daily > 0 ? "up" : (h.daily < 0 ? "down" : "");
     const vc = h.vsHs > 0 ? "up" : (h.vsHs < 0 ? "down" : "");
@@ -788,34 +869,34 @@ function render(d) {
     return '<tr>' +
       '<td class="left"><b>' + esc(h.name) + '</b> <span class="sub">' + esc(h.code) + '</span></td>' +
       '<td>' + (h.price !== null ? h.price.toFixed(2) : "--") + '</td>' +
-      '<td class="' + dc + '">' + (h.stale ? "停/休" : fmtSignedPct(h.daily)) + '</td>' +
+      '<td class="' + dc + '">' + (h.stale ? "Halted" : fmtSignedPct(h.daily)) + '</td>' +
       '<td class="' + vc + '">' + (h.vsHs !== null && h.vsHs !== undefined ? fmtSignedPct(h.vsHs) : "--") + '</td>' +
       '<td>' + fmtMoney(h.mv) + '</td>' +
       '<td>' + h.weight.toFixed(1) + '% <span class="sub">/ ' + (h.code === "510300" ? "≤" : "") + h.target.toFixed(0) + '%</span></td>' +
-      '<td>' + esc(h.wr) + '</td>' +
+      '<td>' + esc(trWr_(h.wr)) + '</td>' +
       '<td class="pts">' + dots + '</td>' +
       '<td class="left">' + fmtFlowCell(h) + '</td>' +
-      '<td class="left"><span class="sub">' + esc(h.ind) + '</span></td>' +
+      '<td class="left"><span class="sub">' + esc(trSector_(h.ind)) + '</span></td>' +
     '</tr>';
   }).join("");
 
-  document.getElementById("watchMeta").textContent = d.watchlist.length + " 只";
+  document.getElementById("watchMeta").textContent = d.watchlist.length + " tickers";
   document.getElementById("watchBody").innerHTML = d.watchlist.map(w => {
     const dc = w.daily > 0 ? "up" : (w.daily < 0 ? "down" : "");
     const dots = w.pts > 0 ? "●".repeat(w.pts) : "—";
     return '<tr>' +
       '<td class="left"><b>' + esc(w.name) + '</b> <span class="sub">' + esc(w.code) + '</span></td>' +
       '<td>' + (w.price !== null ? w.price.toFixed(w.code === "510300" ? 3 : 2) : "--") + '</td>' +
-      '<td class="' + dc + '">' + (w.stale ? "停/休" : fmtSignedPct(w.daily)) + '</td>' +
+      '<td class="' + dc + '">' + (w.stale ? "Halted" : fmtSignedPct(w.daily)) + '</td>' +
       '<td>' + (w.code === "510300" ? "≤" : "") + w.target.toFixed(0) + '%</td>' +
-      '<td>' + esc(w.wr) + '</td>' +
+      '<td>' + esc(trWr_(w.wr)) + '</td>' +
       '<td class="pts">' + dots + '</td>' +
       '<td class="left">' + fmtFlowCell(w) + '</td>' +
-      '<td class="left"><span class="sub">' + esc(w.ind) + '</span></td>' +
+      '<td class="left"><span class="sub">' + esc(trSector_(w.ind)) + '</span></td>' +
     '</tr>';
   }).join("");
 
-  document.getElementById("refreshMeta").textContent = "页面更新于 " + d.nowBj.slice(11) + " · 60秒静默刷新";
+  document.getElementById("refreshMeta").textContent = "Updated " + d.nowBj.slice(11) + " · Auto-refresh 60s";
 }
 
 function showLock(msg) {
@@ -827,7 +908,7 @@ function showLock(msg) {
 
 function fetchData(key, isManual) {
   const btn = document.getElementById("refreshBtn");
-  if (isManual && btn) { btn.disabled = true; btn.textContent = "刷新中..."; }
+  if (isManual && btn) { btn.disabled = true; btn.textContent = "Refreshing..."; }
   fetch(API_URL, {
     method: "POST",
     credentials: "omit",
@@ -840,10 +921,10 @@ function fetchData(key, isManual) {
       return resp.json();
     })
     .then(function (res) {
-      if (btn) { btn.disabled = false; btn.textContent = "🔄 立即刷新"; }
+      if (btn) { btn.disabled = false; btn.textContent = "🔄 Refresh"; }
       if (!res || !res.ok) {
         try { localStorage.removeItem("sentinel_view_key"); } catch (e) {}
-        showLock("访问码无效或已变更，请重新输入。");
+        showLock("Invalid or expired access key. Please re-enter.");
         return;
       }
       activeKey = key;
@@ -851,15 +932,15 @@ function fetchData(key, isManual) {
       render(res);
     })
     .catch(function (err) {
-      if (btn) { btn.disabled = false; btn.textContent = "🔄 立即刷新"; }
-      if (!lastData) showLock("加载失败：" + (err && err.message || err));
-      else document.getElementById("refreshMeta").textContent = "刷新失败，保留上次数据";
+      if (btn) { btn.disabled = false; btn.textContent = "🔄 Refresh"; }
+      if (!lastData) showLock("Load failed: " + (err && err.message || err));
+      else document.getElementById("refreshMeta").textContent = "Refresh failed, keeping previous data";
     });
 }
 
 function unlock() {
   const k = (document.getElementById("keyInput").value || "").trim();
-  if (!k) { showLock("请输入访问码。"); return; }
+  if (!k) { showLock("Please enter your access key."); return; }
   fetchData(k, true);
 }
 
