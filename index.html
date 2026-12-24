@@ -365,19 +365,65 @@
     margin-bottom: 12px;
   }
   .skill-head h2 { margin: 0; font-size: 15.5px; letter-spacing: -0.01em; }
+  .skill-head-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .atlas-search {
+    width: 170px;
+    max-width: 100%;
+    background: rgba(6, 9, 19, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 999px;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 5px 12px;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, width 180ms ease;
+  }
+  .atlas-search::placeholder { color: rgba(148, 163, 184, 0.72); }
+  .atlas-search:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    width: 205px;
+  }
   .skill-stage {
     position: relative;
     width: 100%;
-    height: 446px;
+    height: 620px;
     display: flex;
     flex-direction: column;
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
     background:
-      radial-gradient(circle at 50% 46%, rgba(56, 189, 248, 0.11), rgba(99, 102, 241, 0.06) 36%, rgba(6, 9, 19, 0.88) 78%),
-      #050812;
+      radial-gradient(circle at 22% 24%, rgba(56, 189, 248, 0.08), transparent 42%),
+      radial-gradient(circle at 78% 28%, rgba(251, 191, 36, 0.06), transparent 42%),
+      radial-gradient(circle at 72% 76%, rgba(192, 132, 252, 0.07), transparent 44%),
+      radial-gradient(circle at 28% 78%, rgba(52, 211, 153, 0.06), transparent 44%),
+      radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.55), rgba(3, 6, 14, 0.96) 78%),
+      #040711;
     border: 1px solid rgba(56, 189, 248, 0.24);
-    box-shadow: inset 0 0 60px rgba(2, 6, 23, 0.9), 0 8px 28px rgba(0, 0, 0, 0.38);
+    box-shadow: inset 0 0 72px rgba(2, 6, 23, 0.92), 0 12px 34px rgba(0, 0, 0, 0.42);
+  }
+  .skill-stage.expanded {
+    position: fixed;
+    inset: 14px;
+    height: auto;
+    z-index: 60;
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.88), inset 0 0 90px rgba(2, 6, 23, 0.92);
+  }
+  .atlas-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 55;
   }
   .skill-canvas-wrap {
     position: relative;
@@ -385,7 +431,7 @@
     min-height: 0;
     width: 100%;
     overflow: hidden;
-    cursor: crosshair;
+    cursor: default;
   }
   #skillWebCanvas {
     width: 100%;
@@ -393,24 +439,84 @@
     display: block;
     touch-action: pan-y;
   }
+  .breath-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(5, 8, 18, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(226, 232, 240, 0.88);
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    user-select: none;
+  }
+  .breath-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    transition: transform 240ms ease, opacity 240ms ease;
+  }
+  .stage-tools {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .stage-tool-btn {
+    appearance: none;
+    background: rgba(5, 8, 18, 0.74);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+  .stage-tool-btn:hover {
+    border-color: var(--blue);
+    background: rgba(56, 189, 248, 0.16);
+    color: #ffffff;
+  }
   .stage-hud {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 13px;
-    background: rgba(5, 8, 18, 0.82);
+    padding: 8px 14px;
+    background: rgba(4, 7, 17, 0.88);
     border-top: 1px solid rgba(148, 163, 184, 0.14);
     font-size: 11.5px;
-    color: rgba(203, 213, 225, 0.86);
+    color: rgba(203, 213, 225, 0.84);
     flex-shrink: 0;
   }
   .stage-stat {
     font-variant-numeric: tabular-nums;
     padding: 3px 10px;
     border-radius: 999px;
-    background: rgba(6, 9, 19, 0.62);
+    background: rgba(6, 9, 19, 0.66);
     border: 1px solid rgba(56, 189, 248, 0.28);
     color: #e0f2fe;
     font-weight: 600;
@@ -419,30 +525,73 @@
     margin-top: 12px;
     padding: 14px 16px;
     border-radius: 12px;
-    background: rgba(6, 9, 19, 0.56);
+    background: rgba(6, 9, 19, 0.6);
     border: 1px solid rgba(148, 163, 184, 0.2);
     border-left: 3px solid var(--insp-color, #38bdf8);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
     transition: border-color 220ms ease;
   }
-  .insp-main { flex: 1 1 320px; min-width: 0; }
-  .insp-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .insp-main { flex: 1 1 360px; min-width: 0; }
+  .insp-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
   .insp-title { font-size: 16px; font-weight: 700; color: #f8fafc; }
+  .insp-domain-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--insp-color, #38bdf8);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid var(--insp-color, #38bdf8);
+  }
   .insp-en { font-size: 12.5px; color: var(--muted); }
   .insp-slug {
-    font-size: 11.5px;
+    font-size: 11px;
     color: #cbd5e1;
     background: rgba(148, 163, 184, 0.12);
     padding: 1px 7px;
     border-radius: 6px;
   }
-  .insp-tagline { font-size: 12.5px; color: var(--insp-color, #38bdf8); margin-top: 3px; font-weight: 600; }
-  .insp-desc { font-size: 13px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55; max-width: 72ch; }
-  .insp-actions { flex: 1 1 280px; display: flex; flex-wrap: wrap; gap: 7px; align-content: flex-start; justify-content: flex-end; }
+  .insp-tagline { font-size: 12.5px; color: var(--insp-color, #38bdf8); margin-top: 4px; font-weight: 600; }
+  .insp-desc { font-size: 13px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55; max-width: 74ch; }
+  .insp-links-wrap { margin-top: 10px; }
+  .insp-links-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .insp-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .insp-link-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 3px 9px;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+  .insp-link-pill:hover {
+    border-color: var(--lp-color, #38bdf8);
+    background: rgba(30, 41, 59, 0.9);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .insp-link-pill.cross { border-style: dashed; }
+  .insp-link-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lp-color, #38bdf8); flex-shrink: 0; }
+  .insp-actions { flex: 0 1 290px; display: flex; flex-wrap: wrap; gap: 7px; align-content: flex-start; justify-content: flex-end; }
   .trig-btn {
     appearance: none;
     background: rgba(30, 41, 59, 0.72);
@@ -463,11 +612,51 @@
     color: #ffffff;
     transform: translateY(-1px);
   }
+  .insp-jump-btn {
+    appearance: none;
+    background: rgba(56, 189, 248, 0.14);
+    color: #e0f2fe;
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+  .insp-jump-btn:hover { background: rgba(56, 189, 248, 0.26); border-color: #7dd3fc; transform: translateY(-1px); }
+  .cards-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 2px 2px 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cards-bar strong { color: #e2e8f0; }
+  .cards-toggle-btn {
+    appearance: none;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 999px;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  }
+  .cards-toggle-btn:hover { border-color: var(--blue); color: #f8fafc; background: rgba(56, 189, 248, 0.14); }
   .skill-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 11px;
-    margin-top: 12px;
+    margin-top: 10px;
   }
   .skill-card {
     position: relative;
@@ -481,22 +670,26 @@
     gap: 6px;
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
   }
+  .skill-card.hub-card {
+    border-top: 2px solid var(--sk-color, #38bdf8);
+    background: rgba(15, 23, 42, 0.68);
+  }
   .skill-card:hover {
     transform: translateY(-2px);
     border-color: var(--sk-color, #38bdf8);
-    background: rgba(15, 23, 42, 0.78);
+    background: rgba(15, 23, 42, 0.8);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
   }
   .skill-card.active {
     border-color: var(--sk-color, #38bdf8);
-    background: rgba(15, 23, 42, 0.88);
+    background: rgba(15, 23, 42, 0.9);
     box-shadow: 0 0 0 1px var(--sk-color, #38bdf8), 0 8px 24px rgba(0, 0, 0, 0.38);
   }
   .sk-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .sk-dot-name { display: flex; align-items: center; gap: 7px; min-width: 0; }
   .sk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--sk-color, #38bdf8); box-shadow: 0 0 10px var(--sk-color, #38bdf8); }
   .sk-name { font-size: 13.5px; font-weight: 700; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sk-cat { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .sk-cat { font-size: 10.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .sk-sub { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .sk-tag { font-size: 11.5px; color: var(--sk-color, #38bdf8); font-weight: 600; }
   .sk-desc { font-size: 12px; color: #cbd5e1; line-height: 1.48; flex: 1 1 auto; }
@@ -514,6 +707,20 @@
     transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
   }
   .sk-trig-mini:hover { border-color: var(--sk-color, #38bdf8); color: #f8fafc; background: rgba(56, 189, 248, 0.14); }
+  .sk-explore-btn {
+    appearance: none;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid var(--sk-color, #38bdf8);
+    border-radius: 6px;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+  .sk-explore-btn:hover { background: rgba(56, 189, 248, 0.18); transform: translateY(-1px); }
   .copy-toast {
     position: fixed;
     left: 50%;
@@ -797,21 +1004,28 @@
   @media (max-width: 1023px) {
     .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .prin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .insp-actions { justify-content: flex-start; }
+    .insp-actions { justify-content: flex-start; flex: 1 1 100%; }
+    .skill-head-controls { width: 100%; justify-content: flex-start; }
   }
   @media (max-width: 640px) {
-    .skill-stage { height: 400px; }
+    .skill-stage { height: 460px; }
+    .skill-stage.expanded { inset: 8px; }
     .skill-grid { grid-template-columns: 1fr; }
     .prin-grid { grid-template-columns: 1fr; }
     .prin-callouts { grid-template-columns: 1fr; }
     .prin-hero-mantra { font-size: 17px; }
     .stage-hud { font-size: 11px; padding: 7px 10px; gap: 6px; }
-    .seg-ctrl { width: 100%; justify-content: space-between; }
-    .seg-btn { flex: 1 1 0; text-align: center; padding: 5px 8px; font-size: 12px; }
+    .breath-pill { top: 8px; left: 8px; padding: 3px 9px; font-size: 10px; }
+    .stage-tools { top: 8px; right: 8px; gap: 4px; }
+    .stage-tool-btn { padding: 3px 8px; font-size: 10.5px; }
+    .atlas-search { width: 100%; }
+    .atlas-search:focus { width: 100%; }
+    .seg-ctrl { width: 100%; justify-content: space-between; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .seg-btn { flex: 0 0 auto; text-align: center; padding: 5px 8px; font-size: 11.5px; white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) {
     .dot.ok, .dot.idle, .brand-pill { animation: none; }
-    .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back, .prin-hero, .prin-btn, .prin-callout.cue, .prin-card, .prin-chk, .prin-cue { transition: none; }
+    .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back, .prin-hero, .prin-btn, .prin-callout.cue, .prin-card, .prin-chk, .prin-cue, .stage-tool-btn, .insp-link-pill, .cards-toggle-btn, .atlas-search, .insp-jump-btn, .sk-explore-btn, .breath-dot { transition: none; }
   }
 </style>
 </head>
@@ -827,20 +1041,20 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (9) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Skill Neural Web (8) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (48) →</button>
     </div>
   </div>
 
   <div id="appView" class="hidden">
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
-        <span id="guestTitle" class="title" style="font-size:16px">Antigravity Skill Neural Web</span>
-        <span id="guestPill" class="brand-pill">8 ACTIVE SKILLS</span>
+        <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 48 NODES</span>
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Skill Web (8)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (48)</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
@@ -859,7 +1073,7 @@
       <div class="banner-actions">
         <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
           <button class="seg-btn active" type="button" data-mode="all" onclick="setAppMode('all')">All</button>
-          <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Skill Web (8)</button>
+          <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
           <button class="seg-btn" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
         </div>
@@ -868,27 +1082,45 @@
       </div>
     </div>
 
+    <div id="atlasBackdrop" class="atlas-backdrop hidden" onclick="toggleAtlasExpand(false)"></div>
+
     <section id="skillMatrixSection" class="card">
       <div class="skill-head">
-        <h2>Antigravity Skill Neural Web <span id="skillNetMeta">8 Active Skills · Breathing Capture Lattice</span></h2>
-        <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Skill category">
-          <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (8)</button>
-          <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Investment (6)</button>
-          <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (2)</button>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 48 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <div class="skill-head-controls">
+          <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
+          <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (48)</button>
+            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (12)</button>
+            <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
+            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (8)</button>
+            <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
+            <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (7)</button>
+            <button class="seg-btn" type="button" data-cat="principles" onclick="setSkillCat('principles')">Principles (6)</button>
+          </div>
         </div>
       </div>
 
       <div class="skill-stage" id="skillStage">
         <div class="skill-canvas-wrap" id="skillCanvasWrap">
+          <div class="breath-pill" id="breathPill"><span class="breath-dot" id="breathDot"></span><span id="breathPhaseText">Inhale · Slow</span></div>
+          <div class="stage-tools">
+            <button type="button" class="stage-tool-btn" id="paceBtn" onclick="cycleBreathPace()" title="Adjust breathing and flow pace">Pace: Slow</button>
+            <button type="button" class="stage-tool-btn" onclick="atlasZoom(1.18)" title="Zoom in">＋</button>
+            <button type="button" class="stage-tool-btn" onclick="atlasZoom(0.85)" title="Zoom out">－</button>
+            <button type="button" class="stage-tool-btn" onclick="atlasResetView()" title="Reset view">Fit</button>
+            <button type="button" class="stage-tool-btn" id="expandBtn" onclick="toggleAtlasExpand()" title="Expand or collapse graph">⤢</button>
+          </div>
           <canvas id="skillWebCanvas"></canvas>
         </div>
         <div class="stage-hud">
-          <span>Move to bend web · Tap space to release sparks · Tap orb to inspect</span>
-          <span class="stage-stat" id="captureStat">Nodes: 8 · Captured: 0</span>
+          <span>Drag nodes · Hover to spotlight links · Click space for slow motes · Tap node to inspect</span>
+          <span class="stage-stat" id="captureStat">Nodes: 49 · Links: 100 · Motes: 0</span>
         </div>
       </div>
 
       <div class="skill-inspector" id="skillInspector"></div>
+      <div class="cards-bar" id="skillCardsBar"></div>
       <div class="skill-grid" id="skillCardsGrid"></div>
     </section>
 
@@ -1548,115 +1780,520 @@ function manualRefresh() {
   fetchData(activeKey, true);
 }
 
+var LIFE_DOMAINS = [
+  { id: "invest", label: "Invest & Risk", short: "Invest", color: "#38bdf8", rgb: "56, 189, 248", angle: -2.62 },
+  { id: "health", label: "Health & Vitality", short: "Health", color: "#34d399", rgb: "52, 211, 153", angle: 2.62 },
+  { id: "craft", label: "Work & AI Craft", short: "Work & AI", color: "#fbbf24", rgb: "251, 191, 36", angle: -1.57 },
+  { id: "learn", label: "Cognition & Language", short: "Learn", color: "#818cf8", rgb: "129, 140, 248", angle: -0.52 },
+  { id: "classics", label: "Classics & Horizon", short: "Classics", color: "#c084fc", rgb: "192, 132, 252", angle: 0.52 },
+  { id: "principles", label: "Operating Principles", short: "Principles", color: "#fb7185", rgb: "251, 113, 133", angle: 1.57 }
+];
+
 var SKILLS_DATA = [
+  // ===== 1. INVEST & RISK (12 nodes: 1 hub + 11 leaves) =====
   {
-    id: "buffett-invest",
-    cat: "invest",
-    title: "Warren Buffett · 6-Layer System",
-    short: "Buffett",
-    en: "Value & Moat",
+    id: "hub-invest", cat: "invest", tier: 1, parent: null,
+    title: "Investment Engine", short: "Invest Engine", en: "Domain Hub",
+    tagline: "Dual-Helix · Sentinel · 6 Master Lenses",
+    color: "#38bdf8", rgb: "56, 189, 248",
+    desc: "Core capital-compounding architecture uniting the Dual-Helix CSI 300 reservoir, 3-zone trend state machine, 5-minute cloud sentinel, portfolio tracker, and six classic master frameworks.",
+    triggers: ["Review portfolio positioning", "Run cross-system stock audit", "Check Dual-Helix rules"]
+  },
+  {
+    id: "inv-dual-helix", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Dual-Helix Engine", short: "Dual-Helix", en: "Pacing & Reservoir",
+    tagline: "Stocks <-> CSI 300 <-> Liquidity",
+    color: "#38bdf8", rgb: "56, 189, 248",
+    desc: "Two-ring balancing protocol separating stock-to-index spread rotation (inner ring) from index-to-cash reservoir pacing (outer ring), keeping high-conviction leaders anchored with strict no-skip discipline.",
+    triggers: ["Check Dual-Helix swap signal", "Explain inner vs outer ring", "Evaluate CSI 300 spread"]
+  },
+  {
+    id: "inv-sentinel", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Cloud Sentinel 5m", short: "Sentinel 5m", en: "Live Monitor",
+    tagline: "Apps Script · 5-Min Silent Guard",
+    color: "#38bdf8", rgb: "56, 189, 248",
+    desc: "Serverless 5-minute market monitor polling quotes, tracking risk floors, logging snapshots silently, and dispatching ultra-concise one-line action alerts only when real thresholds trigger.",
+    triggers: ["Check sentinel status", "Summarize today's alerts", "Verify cloud snapshot sync"]
+  },
+  {
+    id: "inv-state-machine", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "3-Zone State Machine", short: "State Machine", en: "Valuation & Trend",
+    tagline: "Blue / Red / Black · Purple Dots",
+    color: "#38bdf8", rgb: "56, 189, 248",
+    desc: "Unified regime classifier blending 50/30/20 weighted cashflow, PE, and dividend yield with multi-horizon trend guardrails and purple-dot conviction sizing across A-share and HK watchlists.",
+    triggers: ["Explain Blue/Red/Black zones", "Check weighted yield math", "Audit purple-dot ranking"]
+  },
+  {
+    id: "inv-xueqiu", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Portfolio Tracker", short: "Portfolios", en: "Composite Sync",
+    tagline: "9 Masters · Stepped Weighting",
+    color: "#38bdf8", rgb: "56, 189, 248",
+    desc: "Automated browser-backed tracker combining nine reference portfolios by historical CAGR share, capping single-stock concentration in clean 5% allocation tiers with refreshed pie visuals.",
+    triggers: ["Sync reference portfolios", "Compare merged top holdings", "Check sector exposure"]
+  },
+  {
+    id: "inv-harness", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Harness2 Audit", short: "Harness2", en: "Read-Only QA",
+    tagline: "Automated Assertion Suite",
+    color: "#38bdf8", rgb: "56, 189, 248",
+    desc: "Non-destructive local verification harness checking trend-state formulas, balance-sheet consistency, security hygiene, and concise four-system cross-audit cards.",
+    triggers: ["Run market formula audit", "Verify balance consistency", "Load four-system quick card"]
+  },
+  {
+    id: "buffett-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Warren Buffett · 6-Layer", short: "Buffett", en: "Value & Moat",
     tagline: "1951-2022 · 4,839-Page Anthology",
-    color: "#38bdf8",
-    rgb: "56, 189, 248",
+    color: "#38bdf8", rgb: "56, 189, 248",
     desc: "Economic moats, asset-light inflation resilience, Owner Earnings, Circle of Competence, Mr. Market, capital allocation, and accounting red flags.",
     triggers: ["Analyze with Buffett's lens", "Evaluate moat & Owner Earnings", "Run Buffett red-flag audit"]
   },
   {
-    id: "zhinanbunan-invest",
-    cat: "invest",
-    title: "Zhinanbunan · Pingping An'an",
-    short: "Zhinanbunan",
-    en: "Supply & Monopoly",
+    id: "zhinanbunan-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Zhinanbunan · Pingping", short: "Zhinanbunan", en: "Supply & Monopoly",
     tagline: "ZH1026282 · 26x in 10Y (~39% CAGR)",
-    color: "#60a5fa",
-    rgb: "96, 165, 250",
+    color: "#60a5fa", rgb: "96, 165, 250",
     desc: "Targets non-cutthroat upstream resources and monopolies, leveraging supply-side clearance, industrial common sense, and probability-weighted rotation.",
     triggers: ["Analyze via Zhinanbunan", "Check supply-side survivor moat", "Review rotation & allocation"]
   },
   {
-    id: "darenzhiming-invest",
-    cat: "invest",
-    title: "Darenzhiming · 5-Layer System",
-    short: "Darenzhiming",
-    en: "Cashflow & PB",
+    id: "darenzhiming-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Darenzhiming · 5-Layer", short: "Darenzhiming", en: "Cashflow & PB",
     tagline: "22.2% CAGR (30Y) · 35x Rotation",
-    color: "#818cf8",
-    rgb: "129, 140, 248",
+    color: "#60a5fa", rgb: "96, 165, 250",
     desc: "Domestic vs. global competition rules, 4-gate governance & FCF vetting, 5-year compounding PB ruler, and HK Connect tax-adjusted valuation.",
     triggers: ["Vet via Darenzhiming gates", "Calc HK Connect after-tax PB", "Assess domestic vs global moat"]
   },
   {
-    id: "his1963-invest",
-    cat: "invest",
-    title: "HIS1963 · Dynamic Dividend",
-    short: "HIS1963",
-    en: "Yield & Floor",
+    id: "his1963-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "HIS1963 · Dynamic Yield", short: "HIS1963", en: "Yield & Floor",
     tagline: "15.7x in 10Y (32.8% CAGR) · 9/10 Wins",
-    color: "#2dd4bf",
-    rgb: "45, 212, 191",
+    color: "#2dd4bf", rgb: "45, 212, 191",
     desc: "Personal credit rating table, mature cash-cow focus, 5/6/7% dynamic dividend ladder, three-way high-yield switching, and worst-case floor math.",
     triggers: ["Calc HIS1963 dividend floor", "Run 3-way yield switch check", "Score credit rating table"]
   },
   {
-    id: "ludinggong-invest",
-    cat: "invest",
-    title: "Ludinggong · Turtle Strategy",
-    short: "Ludinggong",
-    en: "Defense & Sizing",
+    id: "ludinggong-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Ludinggong · Turtle", short: "Ludinggong", en: "Defense & Sizing",
     tagline: "41x in 12Y · 35.6% CAGR",
-    color: "#fbbf24",
-    rgb: "251, 191, 36",
+    color: "#2dd4bf", rgb: "45, 212, 191",
     desc: "Value selection, trend timing, valuation-based sizing, and swing cost reduction; verifies cycle earnings floor and bylaw dividend wording.",
     triggers: ["Evaluate with Turtle Strategy", "Audit cycle floor & bylaws", "Plan valuation sizing & swings"]
   },
   {
-    id: "shanpiaoyan-invest",
-    cat: "invest",
-    title: "Shanpiaoyan · Costless Cut",
-    short: "Shanpiaoyan",
-    en: "Global Cost Edge",
+    id: "shanpiaoyan-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Shanpiaoyan · Costless Cut", short: "Shanpiaoyan", en: "Global Cost Edge",
     tagline: "28.13% CAGR (13Y) · Cycle Re-Rating",
-    color: "#fb7185",
-    rgb: "251, 113, 133",
-    desc: "Avoids high leverage and domestic price wars, re-rates Chinese cost-cutting global monopolies, executes sunk-cost-free switches and HK 20% discount parity.",
+    color: "#60a5fa", rgb: "96, 165, 250",
+    desc: "Avoids high leverage and domestic price wars, re-rates Chinese cost-cutting global monopolies, executes sunk-cost-free switches and HK discount parity.",
     triggers: ["Screen with Shanpiaoyan", "Re-rate global cost monopoly", "Run sunk-cost-free switch"]
   },
+
+  // ===== 2. HEALTH & VITALITY (8 nodes: 1 hub + 7 leaves) =====
   {
-    id: "zhouyi",
-    cat: "classics",
-    title: "I Ching · 64 Hexagrams",
-    short: "I Ching 64",
-    en: "Eastern Philosophy",
-    tagline: "Upper 30 + Lower 34 + Great Treatise",
-    color: "#c084fc",
-    rgb: "192, 132, 252",
-    desc: "Plain-language Bagua & 64 Hexagrams wisdom applying Time, Position, Balance, and Blamelessness to life, career, mindset, and cycle risk control.",
+    id: "hub-health", cat: "health", tier: 1, parent: null,
+    title: "Health & Vitality", short: "Health Hub", en: "Domain Hub",
+    tagline: "14-Item Daily Protocol · Body Baseline",
+    color: "#34d399", rgb: "52, 211, 153",
+    desc: "The physical foundation behind sustainable focus and calm judgment: daily micronutrients, metabolic fasting rhythm, functional strength, mobility flow, sunlight, and longitudinal habit tracking.",
+    triggers: ["Log today's health check-in", "Review 7-day habit trend", "Adjust daily recovery routine"]
+  },
+  {
+    id: "hlth-supplements", cat: "health", tier: 2, parent: "hub-health",
+    title: "5-Supplement Stack", short: "Supplements", en: "Micronutrients",
+    tagline: "Zinc · Mg · D3+K2 · Fish Oil · Creatine",
+    color: "#34d399", rgb: "52, 211, 153",
+    desc: "Consistent five-item baseline supporting immune resilience, sleep recovery, bone and vascular balance, cognitive energy, and strength adaptation with native daily checkboxes.",
+    triggers: ["Mark supplements complete", "Check supplement timing", "Review stack synergy"]
+  },
+  {
+    id: "hlth-fasting", cat: "health", tier: 2, parent: "hub-health",
+    title: "18h+ Fasting Window", short: "Fasting 18h+", en: "Metabolic Rhythm",
+    tagline: "Daily Window · 7-Day Rolling Mean",
+    color: "#34d399", rgb: "52, 211, 153",
+    desc: "Structured intermittent fasting target tracking both daily completion and actual duration hours to sustain daytime clarity, insulin sensitivity, and effortless calorie discipline.",
+    triggers: ["Log fasting duration", "Compare 7-day fasting average", "Plan eating window"]
+  },
+  {
+    id: "hlth-kettlebell", cat: "health", tier: 2, parent: "hub-health",
+    title: "Kettlebell Circuit", short: "Kettlebell", en: "Torque & Power",
+    tagline: "Left/Right Halos 50+ · Swings",
+    color: "#34d399", rgb: "52, 211, 153",
+    desc: "Compact full-body conditioning routine combining left/right rotational halos and vertical swings to build shoulder resilience, core anti-rotation, and posterior-chain power.",
+    triggers: ["Log kettlebell reps", "Check shoulder halo form", "Progress swing volume"]
+  },
+  {
+    id: "hlth-jingang", cat: "health", tier: 2, parent: "hub-health",
+    title: "Jingang & Slapping", short: "Jingang Flow", en: "Traditional Mobility",
+    tagline: "Circulation · Tension Release",
+    color: "#34d399", rgb: "52, 211, 153",
+    desc: "Daily Jingang Gong sequence paired with rhythmic meridian slapping to open thoracic posture, stimulate blood flow, and reset nervous-system tension between desk blocks.",
+    triggers: ["Mark mobility flow done", "Guide breathing cadence", "Evening recovery stretch"]
+  },
+  {
+    id: "hlth-squats", cat: "health", tier: 2, parent: "hub-health",
+    title: "Squats & Strength", short: "Squats", en: "Lower-Body Engine",
+    tagline: "15m Squats · Progressive Strength",
+    color: "#34d399", rgb: "52, 211, 153",
+    desc: "Daily 15-minute squat endurance paired with strength sessions to keep hip mobility, metabolic demand, and mental grit sharp without requiring gym friction.",
+    triggers: ["Log squat session", "Plan strength progression", "Check knee & hip warm-up"]
+  },
+  {
+    id: "hlth-sunlight", cat: "health", tier: 2, parent: "hub-health",
+    title: "Daily Sunlight", short: "Sunlight", en: "Circadian Anchor",
+    tagline: "Standalone Outdoor Hours Metric",
+    color: "#2dd4bf", rgb: "45, 212, 191",
+    desc: "Independent outdoor light exposure metric tracked alongside the core 14 items to anchor melatonin timing, deepen restorative sleep, and stabilize baseline mood.",
+    triggers: ["Log outdoor sunlight hours", "Optimize morning light cue", "Link light to sleep quality"]
+  },
+  {
+    id: "hlth-body-comp", cat: "health", tier: 2, parent: "hub-health",
+    title: "Weight & Streak", short: "Streak & Trend", en: "Longitudinal Metrics",
+    tagline: "Target Weight · Rolling Streak",
+    color: "#2dd4bf", rgb: "45, 212, 191",
+    desc: "Tracks bodyweight trend, daily completion rate, current streak, and monthly averages in one native spreadsheet so small steady wins compound visibly over 12 months.",
+    triggers: ["Update latest weight", "Check monthly completion rate", "Celebrate active streak"]
+  },
+
+  // ===== 3. WORK & AI CRAFT (8 nodes: 1 hub + 7 leaves) =====
+  {
+    id: "hub-craft", cat: "craft", tier: 1, parent: null,
+    title: "Engineering & AI Craft", short: "Work & AI", en: "Domain Hub",
+    tagline: "90-Day Top 1% · Multi-Agent Swarms",
+    color: "#fbbf24", rgb: "251, 191, 36",
+    desc: "High-leverage industrial engineering and AI systems stack applying multi-agent orchestration, offline CAD automation, headless databases, and clean security isolation.",
+    triggers: ["Start Pilot Mode", "Plan weekly engineering sprint", "Audit AI workflow ROI"]
+  },
+  {
+    id: "craft-pilot", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Pilot Mode · 90-Day", short: "Pilot Mode", en: "Execution Anchor",
+    tagline: "AI Top 1% · Small Daily Steps",
+    color: "#fbbf24", rgb: "251, 191, 36",
+    desc: "Single-command operating rhythm where AI prepares drafts and scripts first and surfaces just 1-2 crisp 10-minute decisions per session to protect flow and momentum.",
+    triggers: ["Launch Pilot Mode", "Check 90-day milestone queue", "Pick next 10-min step"]
+  },
+  {
+    id: "craft-swarm", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Triage Swarm", short: "Triage Swarm", en: "Multi-Agent Pipeline",
+    tagline: "3 Specialists + 1 Synthesis Brief",
+    color: "#fbbf24", rgb: "251, 191, 36",
+    desc: "Parallel multi-agent workflow ingesting anonymized engineering status streams and synthesizing clean weekly command briefs and executive-ready DOCX deliverables.",
+    triggers: ["Run weekly triage swarm", "Generate DOCX brief", "Review swarm bottleneck"]
+  },
+  {
+    id: "craft-cad", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "CAD / Vault / iLogic", short: "CAD & iLogic", en: "Offline Automation",
+    tagline: "Testable Engineering Scripts",
+    color: "#fbbf24", rgb: "251, 191, 36",
+    desc: "Decoupled mechanical-engineering scripts, ECO validation routines, and batch automation utilities built locally with synthetic fixtures so sensitive production assets stay safe.",
+    triggers: ["Draft iLogic validator", "Review ECO check pipeline", "Design offline test fixture"]
+  },
+  {
+    id: "craft-cases", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Headless Cases DB", short: "Cases DB", en: "Agent-Native Memory",
+    tagline: "SQLite + Markdown · Concurrent",
+    color: "#fbbf24", rgb: "251, 191, 36",
+    desc: "Structured, zero-GUI engineering knowledge store replacing sprawling manual spreadsheets with fast concurrent Markdown and SQLite retrieval for multi-agent workflows.",
+    triggers: ["Query anonymized case pattern", "Add structured failure note", "Design schema index"]
+  },
+  {
+    id: "craft-security", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Zero-Secret Guard", short: "Zero-Secret", en: "Security Hygiene",
+    tagline: "Strict Isolation · Clean Audits",
+    color: "#f59e0b", rgb: "245, 158, 11",
+    desc: "Physical separation of personal, investment, and engineering workspaces paired with automated pre-flight checks ensuring zero plaintext secrets or sensitive metadata leak.",
+    triggers: ["Run strict security audit", "Verify workspace separation", "Check credential hygiene"]
+  },
+  {
+    id: "craft-infra", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Network & Daemons", short: "Infra & Net", en: "System Plumbing",
+    tagline: "Low-Latency AI · Auto-Sync",
+    color: "#f59e0b", rgb: "245, 158, 11",
+    desc: "Background reliability layer spanning low-latency cross-region routing, voice responsiveness tuning, automated native spreadsheet syncs, and lightweight system daemons.",
+    triggers: ["Diagnose sync daemon status", "Benchmark AI voice latency", "Check background jobs"]
+  },
+  {
+    id: "craft-ledger", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Life Ledger & Subs", short: "Life Ledger", en: "Finance Hygiene",
+    tagline: "Unified Currency · ROI Audits",
+    color: "#f59e0b", rgb: "245, 158, 11",
+    desc: "Calm annual tracking of recurring subscriptions, service renewal dates, personal quick-reference index, and tool ROI gates so zero silent waste accumulates.",
+    triggers: ["Audit upcoming renewals", "Evaluate subscription ROI", "Update quick-reference index"]
+  },
+
+  // ===== 4. COGNITION & LANGUAGE (7 nodes: 1 hub + 6 leaves) =====
+  {
+    id: "hub-learn", cat: "learn", tier: 1, parent: null,
+    title: "Cognition & Language", short: "Learn Hub", en: "Domain Hub",
+    tagline: "Spanish DELE B1 · Daily ZPD Engine",
+    color: "#818cf8", rgb: "129, 140, 248",
+    desc: "Compounding mental software across Castilian Spanish fluency, adaptive cross-disciplinary learning in the Zone of Proximal Development, cybernetics, Bayes, and curated books.",
+    triggers: ["Start daily Spanish block", "Generate next ZPD brief", "Connect cross-domain model"]
+  },
+  {
+    id: "lrn-spanish-input", cat: "learn", tier: 2, parent: "hub-learn",
+    title: "Dreaming Spanish", short: "Spanish Input", en: "Comprehensible Input",
+    tagline: "Castilian · Offline Listening Library",
+    color: "#818cf8", rgb: "129, 140, 248",
+    desc: "Offline library of Superbeginner and Beginner Castilian videos building intuitive ear, cadence, and vocabulary comprehension through relaxed subtitle-free immersion.",
+    triggers: ["Log listening minutes", "Pick next Spanish video", "Track 30h milestone"]
+  },
+  {
+    id: "lrn-dele-b1", cat: "learn", tier: 2, parent: "hub-learn",
+    title: "DELE B1 Roadmap", short: "DELE B1", en: "Structured Fluency",
+    tagline: "A1 -> A2 -> B1 · 1h/Day Protocol",
+    color: "#818cf8", rgb: "129, 140, 248",
+    desc: "Three-stage Spanish plan covering 20 core verbs, three past tenses, subjunctive foundations, mock exams, and practical workplace speaking drills.",
+    triggers: ["Drill 10 core Spanish verbs", "Write 5 work sentences", "Review Spanish error log"]
+  },
+  {
+    id: "lrn-zpd", cat: "learn", tier: 2, parent: "hub-learn",
+    title: "Daily ZPD Engine", short: "ZPD Engine", en: "Adaptive Learning",
+    tagline: "L1 -> L4 Calibration · Zero Repeats",
+    color: "#818cf8", rgb: "129, 140, 248",
+    desc: "Personal Zone of Proximal Development curriculum rotating across eight disciplines with difficulty auto-calibrated from three-question mastery checks.",
+    triggers: ["Deliver today's ZPD topic", "Answer 3 mastery questions", "Adjust learning difficulty"]
+  },
+  {
+    id: "lrn-cybernetics", cat: "learn", tier: 2, parent: "hub-learn",
+    title: "Cybernetics & Systems", short: "Cybernetics", en: "Control Loops",
+    tagline: "Requisite Variety · Feedback Design",
+    color: "#a78bfa", rgb: "167, 139, 250",
+    desc: "Mental models from Ashby's Law of Requisite Variety, negative feedback, attenuators vs. amplifiers, emergence, and robust complex-system architecture.",
+    triggers: ["Apply Ashby's Law to life", "Map feedback loops", "Find variety bottleneck"]
+  },
+  {
+    id: "lrn-game-bayes", cat: "learn", tier: 2, parent: "hub-learn",
+    title: "Bayes & Game Theory", short: "Bayes & Games", en: "Decision Science",
+    tagline: "Priors · Incentives · Causal Clarity",
+    color: "#a78bfa", rgb: "167, 139, 250",
+    desc: "Probabilistic updating, base rates, falsification, Nash equilibria, commitment devices, and cognitive-bias checks sharpening both work and investing calls.",
+    triggers: ["Run Bayesian probability check", "Analyze incentive alignment", "Spot survivorship bias"]
+  },
+  {
+    id: "lrn-reading", cat: "learn", tier: 2, parent: "hub-learn",
+    title: "Books & Media Vault", short: "Books & Vault", en: "Curated Archive",
+    tagline: "Anthologies · Reading & Film List",
+    color: "#a78bfa", rgb: "167, 139, 250",
+    desc: "Distilled primary-source anthologies, curated book and film lists, and evergreen notes forming long-term cross-disciplinary reference memory.",
+    triggers: ["Recommend next book", "Summarize master anthology", "Extract key mental model"]
+  },
+
+  // ===== 5. CLASSICS & HORIZON (7 nodes: 1 hub + 6 leaves) =====
+  {
+    id: "hub-classics", cat: "classics", tier: 1, parent: null,
+    title: "Classics & Horizon", short: "Classics Hub", en: "Domain Hub",
+    tagline: "Eastern Wisdom · 2026-2037 Roadmap",
+    color: "#c084fc", rgb: "192, 132, 252",
+    desc: "Long-horizon compass blending classical Eastern cycle wisdom (I Ching & Bazi) with structured decade planning, yearly checkpoints, dependency ladders, and life basecards.",
+    triggers: ["Read long-horizon compass", "Draw daily hexagram reflection", "Review stepwise goals"]
+  },
+  {
+    id: "zhouyi", cat: "classics", tier: 2, parent: "hub-classics",
+    title: "I Ching · 64 Hexagrams", short: "I Ching 64", en: "Eastern Philosophy",
+    tagline: "Time · Position · Balance · Blameless",
+    color: "#c084fc", rgb: "192, 132, 252",
+    desc: "Plain-language Bagua & 64 Hexagrams wisdom applying Time, Position, Balance, and Blamelessness to humility, patient accumulation, career moves, and cycle risk.",
     triggers: ["Analyze with I Ching", "Explain a 64-Hexagram reading", "Daily hexagram & cycle insight"]
   },
   {
-    id: "bazi",
-    cat: "classics",
-    title: "Bazi · Four Pillars",
-    short: "Bazi Pillars",
-    en: "Classical Destiny",
-    tagline: "9 Classical Texts Chart Analysis",
-    color: "#34d399",
-    rgb: "52, 211, 153",
-    desc: "Interactive birth-chart builder combining Five Elements, Ten Gods, Luck Pillars, and nine classical Bazi texts for structured life-cycle analysis.",
-    triggers: ["Build my Bazi Four Pillars", "Analyze Five Elements & Ten Gods", "Read Luck Pillars & annual cycle"]
+    id: "bazi", cat: "classics", tier: 2, parent: "hub-classics",
+    title: "Bazi · Four Pillars", short: "Bazi Pillars", en: "Classical Cycles",
+    tagline: "9 Classical Texts · Pacing Lens",
+    color: "#c084fc", rgb: "192, 132, 252",
+    desc: "Interactive classical framework uniting Five Elements balance, Ten Gods dynamics, and nine canonical texts for reflective timing and cycle-awareness exercises.",
+    triggers: ["Review Five Elements model", "Explain classical cycle lens", "Compare seasonal balance"]
+  },
+  {
+    id: "cls-10y", cat: "classics", tier: 2, parent: "hub-classics",
+    title: "2026-2037 Horizon", short: "10Y Horizon", en: "Decade Blueprint",
+    tagline: "Dual-Wheel AI + Compounding Arc",
+    color: "#c084fc", rgb: "192, 132, 252",
+    desc: "Three-phase decade strategy pairing AI-amplified career leverage with calm low-friction investing, grounded in humility, steady accumulation, and health first.",
+    triggers: ["Check decade flywheel status", "Re-align quarterly focus", "Audit dual-wheel energy split"]
+  },
+  {
+    id: "cls-2027", cat: "classics", tier: 2, parent: "hub-classics",
+    title: "2027 Execution Map", short: "2027 Map", en: "Annual Rhythm",
+    tagline: "12-Month Tactical Calendar",
+    color: "#e879f9", rgb: "232, 121, 249",
+    desc: "Month-by-month execution calendar balancing offensive growth windows, defensive guard months, recovery pacing, and clean year-end transitions.",
+    triggers: ["Preview next month anchor", "Review defensive windows", "Check milestone alignment"]
+  },
+  {
+    id: "cls-ladder", cat: "classics", tier: 2, parent: "hub-classics",
+    title: "Stepwise Goals", short: "Goal Ladder", en: "Prerequisite Map",
+    tagline: "Sequenced Dependency Milestones",
+    color: "#e879f9", rgb: "232, 121, 249",
+    desc: "Step-ladder roadmap organizing multi-stage personal infrastructure goals by prerequisites, timing windows, and bottleneck dependencies from bottom-left to top-right.",
+    triggers: ["Check next unlocked step", "Unblock prerequisite gate", "Update ladder progress"]
+  },
+  {
+    id: "cls-basecards", cat: "classics", tier: 2, parent: "hub-classics",
+    title: "Life Floor & Basecards", short: "Basecards", en: "Constitution & Safety",
+    tagline: "Charter · Safety Net · Perks",
+    color: "#e879f9", rgb: "232, 121, 249",
+    desc: "Personal long-term investment charter, non-negotiable downside safety inventory, and hidden-benefits catalog anchoring calm conviction through market turbulence.",
+    triggers: ["Review personal charter", "Verify downside safety floor", "Scan unused perks"]
+  },
+
+  // ===== 6. OPERATING PRINCIPLES (6 nodes: 1 hub + 5 leaves) =====
+  {
+    id: "hub-principles", cat: "principles", tier: 1, parent: null,
+    title: "Operating Principles", short: "Principles Hub", en: "Domain Hub",
+    tagline: "9 Core Rules · Weak-Spot Guardrails",
+    color: "#fb7185", rgb: "251, 113, 133",
+    desc: "Concise daily mental operating manual designed to interrupt rumination, perfectionism, sunk-cost traps, cheap dopamine loops, and blurred boundaries early.",
+    triggers: ["Open Daily Principles view", "Draw random principle", "Check today's review count"]
+  },
+  {
+    id: "prn-move-on", cat: "principles", tier: 2, parent: "hub-principles",
+    title: "Move On & Ship 60", short: "Ship & Move On", en: "Anti-Rumination",
+    tagline: "Rules #01 #02 · Act Cleanly",
+    color: "#fb7185", rgb: "251, 113, 133",
+    desc: "Once it is someone else's turn, start the next controllable action immediately. Ship an ugly v0.1 today instead of polishing an imaginary masterpiece forever.",
+    triggers: ["Copy Move On reset cue", "Ship an ugly v0.1 now", "Break rumination loop"]
+  },
+  {
+    id: "prn-baseline", cat: "principles", tier: 2, parent: "hub-principles",
+    title: "Health & Gratitude", short: "Baseline", en: "Life Main Quest",
+    tagline: "Rules #03 #04 · Calm Abundance",
+    color: "#fb7185", rgb: "251, 113, 133",
+    desc: "Anchor daily on three things already working well, and never trade sleep, peace of mind, or physical health for overload stress or loud external scoreboards.",
+    triggers: ["Name 3 gratitudes", "Run sleep/peace cost check", "Protect main quest"]
+  },
+  {
+    id: "prn-focus", cat: "principles", tier: 2, parent: "hub-principles",
+    title: "System > Willpower", short: "Focus Shield", en: "Quiet Compounding",
+    tagline: "Rules #05 #06 · Cut the Feed",
+    color: "#fb7185", rgb: "251, 113, 133",
+    desc: "Design friction against cheap dopamine and compulsively refreshing feeds; guard one quiet daily block for deep compounding craft before chasing anything loud.",
+    triggers: ["Copy Focus Shield cue", "Batch check window", "Start quiet craft block"]
+  },
+  {
+    id: "prn-sunk-cost", cat: "principles", tier: 2, parent: "hub-principles",
+    title: "Zero Sunk Cost", short: "No Sunk Cost", en: "Clear Judgment",
+    tagline: "Rule #07 · Reset to Zero",
+    color: "#fb7185", rgb: "251, 113, 133",
+    desc: "Past time, money, and ego are gone. Evaluate every holding, project, and habit strictly by today's reality and future expected payoff: would I choose this fresh today?",
+    triggers: ["Run reset-to-zero test", "Check forward expected odds", "Drop deadweight cleanly"]
+  },
+  {
+    id: "prn-verify", cat: "principles", tier: 2, parent: "hub-principles",
+    title: "Boundaries & Floor", short: "Verify Floor", en: "Rigor & Limits",
+    tagline: "Rules #08 #09 · End-to-End Check",
+    color: "#fb7185", rgb: "251, 113, 133",
+    desc: "Help cleanly within clear personal limits without carrying someone else's karma. Never trust surface green lights—check the downside floor and actual end-to-end output.",
+    triggers: ["Check worst-case floor", "Separate kindness & ownership", "Verify actual output"]
   }
 ];
 
+// Explicit Obsidian edge graph: 42 Hub-Leaf spokes + 24 intra-cluster links + 28 cross-domain bridges = 94 edges
+// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 100 total visible links)
 var SKILL_LINKS = [
+  // Structural Hub -> Leaf spokes (Invest: 11)
+  ["hub-invest", "inv-dual-helix", false],
+  ["hub-invest", "inv-sentinel", false],
+  ["hub-invest", "inv-state-machine", false],
+  ["hub-invest", "inv-xueqiu", false],
+  ["hub-invest", "inv-harness", false],
+  ["hub-invest", "buffett-invest", false],
+  ["hub-invest", "zhinanbunan-invest", false],
+  ["hub-invest", "darenzhiming-invest", false],
+  ["hub-invest", "his1963-invest", false],
+  ["hub-invest", "ludinggong-invest", false],
+  ["hub-invest", "shanpiaoyan-invest", false],
+  // Structural Hub -> Leaf spokes (Health: 7)
+  ["hub-health", "hlth-supplements", false],
+  ["hub-health", "hlth-fasting", false],
+  ["hub-health", "hlth-kettlebell", false],
+  ["hub-health", "hlth-jingang", false],
+  ["hub-health", "hlth-squats", false],
+  ["hub-health", "hlth-sunlight", false],
+  ["hub-health", "hlth-body-comp", false],
+  // Structural Hub -> Leaf spokes (Work & AI: 7)
+  ["hub-craft", "craft-pilot", false],
+  ["hub-craft", "craft-swarm", false],
+  ["hub-craft", "craft-cad", false],
+  ["hub-craft", "craft-cases", false],
+  ["hub-craft", "craft-security", false],
+  ["hub-craft", "craft-infra", false],
+  ["hub-craft", "craft-ledger", false],
+  // Structural Hub -> Leaf spokes (Learn: 6)
+  ["hub-learn", "lrn-spanish-input", false],
+  ["hub-learn", "lrn-dele-b1", false],
+  ["hub-learn", "lrn-zpd", false],
+  ["hub-learn", "lrn-cybernetics", false],
+  ["hub-learn", "lrn-game-bayes", false],
+  ["hub-learn", "lrn-reading", false],
+  // Structural Hub -> Leaf spokes (Classics: 6)
+  ["hub-classics", "zhouyi", false],
+  ["hub-classics", "bazi", false],
+  ["hub-classics", "cls-10y", false],
+  ["hub-classics", "cls-2027", false],
+  ["hub-classics", "cls-ladder", false],
+  ["hub-classics", "cls-basecards", false],
+  // Structural Hub -> Leaf spokes (Principles: 5)
+  ["hub-principles", "prn-move-on", false],
+  ["hub-principles", "prn-baseline", false],
+  ["hub-principles", "prn-focus", false],
+  ["hub-principles", "prn-sunk-cost", false],
+  ["hub-principles", "prn-verify", false],
+
+  // Intra-cluster sibling & ring links (18)
   ["buffett-invest", "zhinanbunan-invest", false],
   ["zhinanbunan-invest", "darenzhiming-invest", false],
   ["darenzhiming-invest", "his1963-invest", false],
   ["his1963-invest", "ludinggong-invest", false],
   ["ludinggong-invest", "shanpiaoyan-invest", false],
   ["shanpiaoyan-invest", "buffett-invest", false],
+  ["inv-dual-helix", "inv-state-machine", false],
+  ["inv-state-machine", "inv-sentinel", false],
+  ["inv-sentinel", "inv-xueqiu", false],
+  ["inv-harness", "inv-state-machine", false],
+  ["hlth-supplements", "hlth-fasting", false],
+  ["hlth-kettlebell", "hlth-squats", false],
+  ["hlth-squats", "hlth-jingang", false],
+  ["hlth-sunlight", "hlth-body-comp", false],
+  ["craft-pilot", "craft-swarm", false],
+  ["craft-swarm", "craft-cases", false],
+  ["craft-cases", "craft-cad", false],
+  ["craft-security", "craft-infra", false],
+  ["lrn-spanish-input", "lrn-dele-b1", false],
+  ["lrn-zpd", "lrn-cybernetics", false],
+  ["lrn-cybernetics", "lrn-game-bayes", false],
   ["zhouyi", "bazi", false],
+  ["cls-10y", "cls-2027", false],
+  ["cls-2027", "cls-ladder", false],
+
+  // Cross-domain Obsidian wikilink bridges (28)
+  ["inv-dual-helix", "lrn-cybernetics", true],
+  ["inv-state-machine", "prn-sunk-cost", true],
+  ["shanpiaoyan-invest", "prn-sunk-cost", true],
   ["zhouyi", "ludinggong-invest", true],
-  ["zhouyi", "his1963-invest", true]
+  ["zhouyi", "his1963-invest", true],
+  ["zhouyi", "craft-pilot", true],
+  ["zhouyi", "cls-10y", true],
+  ["bazi", "cls-10y", true],
+  ["bazi", "cls-2027", true],
+  ["hlth-sunlight", "prn-baseline", true],
+  ["hlth-fasting", "prn-focus", true],
+  ["hlth-body-comp", "lrn-dele-b1", true],
+  ["hlth-kettlebell", "prn-baseline", true],
+  ["craft-swarm", "inv-sentinel", true],
+  ["craft-security", "inv-harness", true],
+  ["craft-security", "prn-verify", true],
+  ["inv-harness", "prn-verify", true],
+  ["craft-pilot", "prn-move-on", true],
+  ["craft-pilot", "lrn-dele-b1", true],
+  ["craft-pilot", "cls-10y", true],
+  ["craft-ledger", "cls-basecards", true],
+  ["craft-ledger", "cls-ladder", true],
+  ["cls-basecards", "inv-dual-helix", true],
+  ["lrn-game-bayes", "buffett-invest", true],
+  ["lrn-game-bayes", "zhinanbunan-invest", true],
+  ["lrn-reading", "buffett-invest", true],
+  ["lrn-reading", "zhouyi", true],
+  ["lrn-zpd", "prn-focus", true]
 ];
 
 var PRINCIPLES_DATA = [
@@ -1772,7 +2409,7 @@ var PRINCIPLES_DATA = [
 
 var currentAppMode = "all";
 var currentSkillCat = "all";
-var selectedSkillId = "zhouyi";
+var selectedSkillId = "hub-invest";
 var guestSkillsMode = false;
 var guestViewType = "skills";
 var currentPrinCat = "all";
@@ -1780,6 +2417,19 @@ var selectedPrinId = PRINCIPLES_DATA[new Date().getDate() % PRINCIPLES_DATA.leng
 var capturedCount = 0;
 var copyToastTimer = null;
 var skillResizeFn = null;
+var atlasSearchQuery = "";
+var showAllAtlasCards = false;
+var atlasPaceIdx = 0;
+var atlasPacePresets = [
+  { label: "Slow", mult: 1.0 },
+  { label: "Deep", mult: 0.65 },
+  { label: "Flow", mult: 1.55 }
+];
+var atlasRelayoutFn = null;
+var atlasZoomFn = null;
+var atlasResetFn = null;
+var atlasPulseFn = null;
+var atlasExpanded = false;
 
 function prinCatLabel_(cat) {
   if (cat === "mindset") return "Mindset";
@@ -1956,16 +2606,18 @@ function getRequestedPage_() {
   try {
     var h = (location.hash || "").toLowerCase();
     if (h === "#principles" || h === "#rules") return "principles";
-    if (h === "#skills") return "skills";
+    if (h === "#skills" || h === "#atlas" || h === "#graph") return "skills";
     if (h.length > 1) {
       var hp = new URLSearchParams(location.hash.slice(1));
       var hPage = (hp.get("page") || "").toLowerCase();
-      if (hPage === "principles" || hPage === "skills") return hPage;
+      if (hPage === "principles") return "principles";
+      if (hPage === "skills" || hPage === "atlas" || hPage === "graph") return "skills";
     }
     if (location.search && location.search.length > 1) {
       var sp = new URLSearchParams(location.search.slice(1));
       var sPage = (sp.get("page") || "").toLowerCase();
-      if (sPage === "principles" || sPage === "skills") return sPage;
+      if (sPage === "principles") return "principles";
+      if (sPage === "skills" || sPage === "atlas" || sPage === "graph") return "skills";
     }
   } catch (e) {}
   return "";
@@ -2035,8 +2687,8 @@ function applyAppMode_() {
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isPrin ? "Daily Operating Principles" : "Antigravity Skill Neural Web";
-    if (gp) gp.textContent = isPrin ? "9 CORE PRINCIPLES" : "8 ACTIVE SKILLS";
+    if (gt) gt.textContent = isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation";
+    if (gp) gp.textContent = isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 48 NODES";
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -2097,8 +2749,20 @@ function closeGuestSkills() {
   } catch (e) {}
 }
 
+function getDomainMeta_(cat) {
+  for (var i = 0; i < LIFE_DOMAINS.length; i++) {
+    if (LIFE_DOMAINS[i].id === cat) return LIFE_DOMAINS[i];
+  }
+  return LIFE_DOMAINS[0];
+}
+
+function getValidCats_() {
+  return { all: 1, invest: 1, health: 1, craft: 1, learn: 1, classics: 1, principles: 1 };
+}
+
 function setSkillCat(cat) {
-  currentSkillCat = (cat === "invest" || cat === "classics") ? cat : "all";
+  var valid = getValidCats_();
+  currentSkillCat = valid[cat] ? cat : "all";
   var btns = document.querySelectorAll("#skillCatSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
     if (btns[i].getAttribute("data-cat") === currentSkillCat) btns[i].classList.add("active");
@@ -2107,6 +2771,7 @@ function setSkillCat(cat) {
   var visible = getVisibleSkills_();
   var found = visible.some(function (s) { return s.id === selectedSkillId; });
   if (!found && visible.length) selectedSkillId = visible[0].id;
+  if (typeof atlasRelayoutFn === "function") atlasRelayoutFn();
   renderSkillInspector_();
   renderSkillCards_();
   updateCaptureHud_();
@@ -2117,37 +2782,155 @@ function getVisibleSkills_() {
   return SKILLS_DATA.filter(function (s) { return s.cat === currentSkillCat; });
 }
 
+function nodeMatchesSearch_(sk, q) {
+  if (!q) return false;
+  var hay = (sk.title + " " + sk.short + " " + sk.en + " " + sk.tagline + " " + sk.desc + " " + sk.id + " " + sk.cat).toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+
 function selectSkill_(id) {
   selectedSkillId = id;
   renderSkillInspector_();
   renderSkillCards_();
 }
 
+function jumpToAtlasNode(id) {
+  var target = SKILLS_DATA.find(function (s) { return s.id === id; });
+  if (!target) return;
+  if (currentSkillCat !== "all" && target.cat !== currentSkillCat) {
+    setSkillCat("all");
+  }
+  selectedSkillId = id;
+  renderSkillInspector_();
+  renderSkillCards_();
+  if (typeof atlasPulseFn === "function") atlasPulseFn(id);
+}
+
+function jumpToMode_(mode) {
+  if (guestSkillsMode) {
+    openGuestView(mode === "principles" ? "principles" : "skills");
+  } else {
+    setAppMode(mode);
+  }
+}
+
+function toggleAllAtlasCards() {
+  showAllAtlasCards = !showAllAtlasCards;
+  renderSkillCards_();
+}
+
+function cycleBreathPace() {
+  atlasPaceIdx = (atlasPaceIdx + 1) % atlasPacePresets.length;
+  var btn = document.getElementById("paceBtn");
+  if (btn) btn.textContent = "Pace: " + atlasPacePresets[atlasPaceIdx].label;
+}
+
+function atlasZoom(factor) {
+  if (typeof atlasZoomFn === "function") atlasZoomFn(factor);
+}
+
+function atlasResetView() {
+  if (typeof atlasResetFn === "function") atlasResetFn();
+}
+
+function toggleAtlasExpand(forceVal) {
+  var stage = document.getElementById("skillStage");
+  var bd = document.getElementById("atlasBackdrop");
+  var btn = document.getElementById("expandBtn");
+  if (!stage) return;
+  atlasExpanded = (typeof forceVal === "boolean") ? forceVal : !atlasExpanded;
+  stage.classList.toggle("expanded", atlasExpanded);
+  if (bd) bd.classList.toggle("hidden", !atlasExpanded);
+  if (btn) btn.textContent = atlasExpanded ? "✕" : "⤢";
+  document.body.style.overflow = atlasExpanded ? "hidden" : "";
+  if (typeof skillResizeFn === "function") {
+    setTimeout(skillResizeFn, 40);
+  }
+}
+
+function getVisibleLinkCount_() {
+  var visible = getVisibleSkills_();
+  var visMap = {};
+  for (var i = 0; i < visible.length; i++) visMap[visible[i].id] = 1;
+  var cnt = 0;
+  for (var j = 0; j < SKILL_LINKS.length; j++) {
+    if (visMap[SKILL_LINKS[j][0]] && visMap[SKILL_LINKS[j][1]]) cnt += 1;
+  }
+  var hubs = 0;
+  for (var k = 0; k < visible.length; k++) {
+    if (visible[k].tier === 1) hubs += 1;
+  }
+  return cnt + hubs;
+}
+
 function updateCaptureHud_() {
   var el = document.getElementById("captureStat");
   if (!el) return;
-  el.textContent = "Nodes: " + getVisibleSkills_().length + " · Captured: " + capturedCount;
+  var nNodes = getVisibleSkills_().length + 1;
+  var nLinks = getVisibleLinkCount_();
+  el.textContent = "Nodes: " + nNodes + " · Links: " + nLinks + " · Motes: " + capturedCount;
+}
+
+function getConnectedNodes_(id) {
+  var out = [];
+  var seen = {};
+  for (var i = 0; i < SKILL_LINKS.length; i++) {
+    var lk = SKILL_LINKS[i];
+    var otherId = null;
+    if (lk[0] === id) otherId = lk[1];
+    else if (lk[1] === id) otherId = lk[0];
+    if (otherId && !seen[otherId]) {
+      seen[otherId] = lk[2] ? 2 : 1;
+      var other = SKILLS_DATA.find(function (s) { return s.id === otherId; });
+      if (other) out.push({ node: other, isCross: !!lk[2] });
+    }
+  }
+  out.sort(function (a, b) {
+    if (a.isCross !== b.isCross) return a.isCross ? -1 : 1;
+    if (a.node.tier !== b.node.tier) return a.node.tier - b.node.tier;
+    return a.node.short.localeCompare(b.node.short);
+  });
+  return out;
 }
 
 function renderSkillInspector_() {
   var el = document.getElementById("skillInspector");
   if (!el) return;
   var sk = SKILLS_DATA.find(function (s) { return s.id === selectedSkillId; }) || SKILLS_DATA[0];
+  var dm = getDomainMeta_(sk.cat);
   el.style.setProperty("--insp-color", sk.color);
+  var conns = getConnectedNodes_(sk.id);
+  var linkHtml = conns.slice(0, 12).map(function (c) {
+    return '<button type="button" class="insp-link-pill' + (c.isCross ? ' cross' : '') + '" style="--lp-color:' + c.node.color + '" data-jump-id="' + esc(c.node.id) + '">' +
+      '<span class="insp-link-dot"></span>' + esc(c.node.short) + '</button>';
+  }).join("");
   var trigHtml = sk.triggers.map(function (t, idx) {
     return '<button type="button" class="trig-btn" data-sk="' + esc(sk.id) + '" data-ti="' + idx + '">' + esc(t) + ' ⧉</button>';
   }).join("");
+  var jumpHtml = "";
+  if (sk.cat === "principles") {
+    jumpHtml = '<button type="button" class="insp-jump-btn" onclick="jumpToMode_(\'principles\')">Open Full Principles View →</button>';
+  } else if (sk.id === "inv-sentinel" && !guestSkillsMode) {
+    jumpHtml = '<button type="button" class="insp-jump-btn" onclick="setAppMode(\'sentinel\')">Open Live Sentinel →</button>';
+  } else if (sk.tier === 1) {
+    jumpHtml = '<button type="button" class="insp-jump-btn" onclick="setSkillCat(\'' + esc(sk.cat) + '\')">Focus ' + esc(dm.short) + ' Cluster →</button>';
+  }
   el.innerHTML =
     '<div class="insp-main">' +
       '<div class="insp-title-row">' +
         '<span class="insp-title">' + esc(sk.title) + '</span>' +
+        '<span class="insp-domain-pill">' + esc(dm.label) + (sk.tier === 1 ? ' · Hub' : '') + '</span>' +
         '<span class="insp-en">' + esc(sk.en) + '</span>' +
         '<span class="insp-slug">' + esc(sk.id) + '</span>' +
       '</div>' +
       '<div class="insp-tagline">' + esc(sk.tagline) + '</div>' +
       '<p class="insp-desc">' + esc(sk.desc) + '</p>' +
+      '<div class="insp-links-wrap">' +
+        '<div class="insp-links-label">Linked Notes (' + conns.length + ') · Click to Jump</div>' +
+        '<div class="insp-links">' + linkHtml + '</div>' +
+      '</div>' +
     '</div>' +
-    '<div class="insp-actions">' + trigHtml + '</div>';
+    '<div class="insp-actions">' + jumpHtml + trigHtml + '</div>';
   var tBtns = el.querySelectorAll(".trig-btn");
   for (var i = 0; i < tBtns.length; i++) {
     tBtns[i].onclick = function (ev) {
@@ -2155,24 +2938,64 @@ function renderSkillInspector_() {
       copyTrigger(sk.triggers[ti], ev);
     };
   }
+  var lBtns = el.querySelectorAll(".insp-link-pill");
+  for (var j = 0; j < lBtns.length; j++) {
+    lBtns[j].onclick = function () {
+      jumpToAtlasNode(this.getAttribute("data-jump-id"));
+    };
+  }
 }
 
 function renderSkillCards_() {
   var grid = document.getElementById("skillCardsGrid");
+  var bar = document.getElementById("skillCardsBar");
   if (!grid) return;
-  var list = getVisibleSkills_();
+  var q = atlasSearchQuery.trim().toLowerCase();
+  var base = getVisibleSkills_();
+  var list = base;
+  var barHtml = "";
+
+  if (q) {
+    list = base.filter(function (s) { return nodeMatchesSearch_(s, q); });
+    barHtml = '<span>Showing <strong>' + list.length + '</strong> match' + (list.length === 1 ? '' : 'es') + ' for "' + esc(atlasSearchQuery.trim()) + '"</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="clearAtlasSearch_()">Clear Search</button>';
+  } else if (currentSkillCat === "all" && !showAllAtlasCards) {
+    list = base.filter(function (s) { return s.tier === 1; });
+    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 48 interconnected nodes</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 48 Nodes</button>';
+  } else if (currentSkillCat === "all" && showAllAtlasCards) {
+    list = base.slice().sort(function (a, b) {
+      if (a.tier !== b.tier) return a.tier - b.tier;
+      return a.cat.localeCompare(b.cat);
+    });
+    barHtml = '<span>Showing all <strong>' + list.length + '</strong> nodes across 6 domains</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Collapse to 6 Hubs</button>';
+  } else {
+    var dm = getDomainMeta_(currentSkillCat);
+    list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
+    barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (48)</button>';
+  }
+
+  if (bar) bar.innerHTML = barHtml;
+
   grid.innerHTML = list.map(function (sk) {
-    var catLabel = sk.cat === "classics" ? "Classics" : "Invest";
-    var cls = "skill-card" + (sk.id === selectedSkillId ? " active" : "");
+    var dm = getDomainMeta_(sk.cat);
+    var conns = getConnectedNodes_(sk.id).length;
+    var cls = "skill-card" + (sk.tier === 1 ? " hub-card" : "") + (sk.id === selectedSkillId ? " active" : "");
     var tHtml = sk.triggers.slice(0, 2).map(function (t, idx) {
       return '<button type="button" class="sk-trig-mini" data-sk="' + esc(sk.id) + '" data-ti="' + idx + '">' + esc(t) + '</button>';
     }).join("");
+    if (sk.tier === 1 && currentSkillCat === "all" && !q) {
+      var domCount = SKILLS_DATA.filter(function (x) { return x.cat === sk.cat; }).length;
+      tHtml = '<button type="button" class="sk-explore-btn" data-explore="' + esc(sk.cat) + '">Explore ' + esc(dm.short) + ' (' + domCount + ') →</button>' + tHtml;
+    }
     return '<div class="' + cls + '" style="--sk-color:' + sk.color + '" data-card-id="' + esc(sk.id) + '">' +
       '<div class="sk-top">' +
         '<div class="sk-dot-name"><span class="sk-dot"></span><span class="sk-name">' + esc(sk.title) + '</span></div>' +
-        '<span class="sk-cat">' + catLabel + '</span>' +
+        '<span class="sk-cat">' + conns + ' links</span>' +
       '</div>' +
-      '<div class="sk-sub"><span>' + esc(sk.en) + '</span><span>' + esc(sk.id) + '</span></div>' +
+      '<div class="sk-sub"><span>' + esc(dm.short) + ' · ' + esc(sk.en) + '</span><span>' + esc(sk.id) + '</span></div>' +
       '<div class="sk-tag">' + esc(sk.tagline) + '</div>' +
       '<div class="sk-desc">' + esc(sk.desc) + '</div>' +
       '<div class="sk-trigs">' + tHtml + '</div>' +
@@ -2182,7 +3005,9 @@ function renderSkillCards_() {
   var cards = grid.querySelectorAll(".skill-card");
   for (var i = 0; i < cards.length; i++) {
     cards[i].onclick = function () {
-      selectSkill_(this.getAttribute("data-card-id"));
+      var cid = this.getAttribute("data-card-id");
+      selectSkill_(cid);
+      if (typeof atlasPulseFn === "function") atlasPulseFn(cid);
     };
   }
   var miniBtns = grid.querySelectorAll(".sk-trig-mini");
@@ -2194,6 +3019,20 @@ function renderSkillCards_() {
       if (found) copyTrigger(found.triggers[ti], ev);
     };
   }
+  var expBtns = grid.querySelectorAll(".sk-explore-btn");
+  for (var k = 0; k < expBtns.length; k++) {
+    expBtns[k].onclick = function (ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      setSkillCat(this.getAttribute("data-explore"));
+    };
+  }
+}
+
+function clearAtlasSearch_() {
+  atlasSearchQuery = "";
+  var inp = document.getElementById("atlasSearch");
+  if (inp) inp.value = "";
+  renderSkillCards_();
 }
 
 function initAmbientMesh_(reducedMotion) {
@@ -2203,6 +3042,7 @@ function initAmbientMesh_(reducedMotion) {
   var W = 0, H = 0, dpr = 1;
   var nodes = [];
   var pointer = { x: -9999, y: -9999, active: false };
+  var lastT = 0;
 
   function resize() {
     W = window.innerWidth || 1280;
@@ -2213,16 +3053,16 @@ function initAmbientMesh_(reducedMotion) {
     canvas.style.width = W + "px";
     canvas.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var target = W < 768 ? 26 : 44;
+    var target = W < 768 ? 24 : 40;
     if (nodes.length !== target) {
       nodes = [];
       for (var i = 0; i < target; i++) {
         nodes.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.24,
-          vy: (Math.random() - 0.5) * 0.24,
-          r: 1.3 + Math.random() * 1.9,
+          vx: (Math.random() - 0.5) * 0.085,
+          vy: (Math.random() - 0.5) * 0.085,
+          r: 1.2 + Math.random() * 1.7,
           phase: Math.random() * Math.PI * 2,
           color: i % 3 === 0 ? "56,189,248" : (i % 3 === 1 ? "167,139,250" : "52,211,153")
         });
@@ -2249,14 +3089,17 @@ function initAmbientMesh_(reducedMotion) {
   resize();
 
   function drawFrame(t) {
-    var breath = 0.5 + 0.5 * Math.sin(t * 0.0011);
+    var dt = lastT ? Math.min(40, Math.max(0, t - lastT)) : 16.67;
+    lastT = t;
+    var dtScale = dt / 16.6667;
+    var breath = 0.5 + 0.5 * Math.sin(t * 0.00074);
     var linkDist = W < 768 ? 128 : 172;
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
       if (!reducedMotion) {
-        n.x += n.vx;
-        n.y += n.vy;
+        n.x += n.vx * dtScale;
+        n.y += n.vy * dtScale;
         if (n.x < -20) n.x = W + 20;
         if (n.x > W + 20) n.x = -20;
         if (n.y < -20) n.y = H + 20;
@@ -2268,8 +3111,8 @@ function initAmbientMesh_(reducedMotion) {
         var pdx = pointer.x - bx;
         var pdy = pointer.y - by;
         var pd = Math.hypot(pdx, pdy);
-        if (pd > 0 && pd < 190) {
-          var pull = (1 - pd / 190) * 18;
+        if (pd > 0 && pd < 180) {
+          var pull = (1 - pd / 180) * 12;
           bx += (pdx / pd) * pull;
           by += (pdy / pd) * pull;
         }
@@ -2284,9 +3127,9 @@ function initAmbientMesh_(reducedMotion) {
         var nb = nodes[b];
         var dist = Math.hypot(na.dx - nb.dx, na.dy - nb.dy);
         if (dist < linkDist) {
-          var alpha = (1 - dist / linkDist) * (0.09 + 0.06 * breath);
+          var alpha = (1 - dist / linkDist) * (0.07 + 0.055 * breath);
           ctx.strokeStyle = "rgba(100,180,248," + alpha.toFixed(3) + ")";
-          ctx.lineWidth = 0.85;
+          ctx.lineWidth = 0.8;
           ctx.beginPath();
           ctx.moveTo(na.dx, na.dy);
           ctx.lineTo(nb.dx, nb.dy);
@@ -2295,9 +3138,9 @@ function initAmbientMesh_(reducedMotion) {
       }
       if (pointer.active) {
         var pDist = Math.hypot(pointer.x - na.dx, pointer.y - na.dy);
-        if (pDist < 175) {
-          ctx.strokeStyle = "rgba(167,139,250," + ((1 - pDist / 175) * 0.24).toFixed(3) + ")";
-          ctx.lineWidth = 1.0;
+        if (pDist < 165) {
+          ctx.strokeStyle = "rgba(167,139,250," + ((1 - pDist / 165) * 0.2).toFixed(3) + ")";
+          ctx.lineWidth = 0.9;
           ctx.beginPath();
           ctx.moveTo(na.dx, na.dy);
           ctx.lineTo(pointer.x, pointer.y);
@@ -2308,8 +3151,8 @@ function initAmbientMesh_(reducedMotion) {
 
     for (var k = 0; k < nodes.length; k++) {
       var nk = nodes[k];
-      var rPulse = nk.r * (0.9 + 0.24 * Math.sin(t * 0.0014 + nk.phase));
-      ctx.fillStyle = "rgba(" + nk.color + "," + (0.28 + 0.22 * breath).toFixed(3) + ")";
+      var rPulse = nk.r * (0.9 + 0.2 * Math.sin(t * 0.00074 + nk.phase));
+      ctx.fillStyle = "rgba(" + nk.color + "," + (0.24 + 0.2 * breath).toFixed(3) + ")";
       ctx.beginPath();
       ctx.arc(nk.dx, nk.dy, rPulse, 0, Math.PI * 2);
       ctx.fill();
@@ -2324,55 +3167,299 @@ function initSkillWeb_(reducedMotion) {
   var stage = document.getElementById("skillStage");
   if (!canvas || !stage || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
-  var W = 800, H = 410, dpr = 1;
-  var cx = 400, cy = 205;
+  var W = 980, H = 580, dpr = 1;
+  var cx = 490, cy = 290;
+  var zoom = 1.0, panX = 0, panY = 0;
   var pointer = { x: -999, y: -999, active: false };
+  var hoveredId = null;
+  var dragNodeId = null;
+  var isPanning = false;
+  var dragStart = { x: 0, y: 0, panX: 0, panY: 0, wx: 0, wy: 0, moved: 0 };
   var orbState = {};
   var pulses = [];
   var rings = [];
   var sparks = [];
   var packets = [];
-  var orbAngles = {
-    "buffett-invest": -2.56,
-    "zhinanbunan-invest": -1.86,
-    "darenzhiming-invest": -1.16,
-    "zhouyi": -0.42,
-    "bazi": 0.42,
-    "his1963-invest": 1.18,
-    "ludinggong-invest": 1.88,
-    "shanpiaoyan-invest": 2.58
-  };
-  var orbRadii = {
-    "buffett-invest": 1.02,
-    "zhinanbunan-invest": 0.92,
-    "darenzhiming-invest": 0.98,
-    "zhouyi": 1.04,
-    "bazi": 1.04,
-    "his1963-invest": 0.98,
-    "ludinggong-invest": 0.92,
-    "shanpiaoyan-invest": 1.02
-  };
-  var sparkPalette = ["#38bdf8", "#c084fc", "#34d399", "#fbbf24", "#fb7185", "#818cf8"];
+  var stars = [];
+  var adjMap = {};
+  var degMap = {};
+  var simTime = 0;
+  var lastT = 0;
+  var lastHudUpdate = 0;
+  var lastPhaseText = "";
+  var sparkPalette = ["#38bdf8", "#34d399", "#fbbf24", "#818cf8", "#c084fc", "#fb7185"];
+  var fontFam = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
 
+  function seededRng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function breathWave_(p) {
+    return Math.sin(p - 0.28 * Math.sin(p));
+  }
+
+  // Build adjacency & degree maps
   SKILLS_DATA.forEach(function (s, i) {
-    orbState[s.id] = { x: 400, y: 205, flash: 0, phase: i * 0.85, baseR: 22 };
-    packets.push({ id: s.id, p: Math.random(), spd: 0.0022 + Math.random() * 0.0022 });
+    adjMap[s.id] = {};
+    degMap[s.id] = s.tier === 1 ? 2 : 0;
+    orbState[s.id] = {
+      wx: 0, wy: 0, ox: 0, oy: 0,
+      sx: 0, sy: 0,
+      flash: 0, phase: i * 0.43, r: s.tier === 1 ? 14 : 6.5
+    };
   });
+  SKILL_LINKS.forEach(function (lk) {
+    if (adjMap[lk[0]] && adjMap[lk[1]]) {
+      adjMap[lk[0]][lk[1]] = 1;
+      adjMap[lk[1]][lk[0]] = 1;
+      degMap[lk[0]] = (degMap[lk[0]] || 0) + 1;
+      degMap[lk[1]] = (degMap[lk[1]] || 0) + 1;
+    }
+  });
+
+  // Static subtle cosmic micro-stars
+  var starRng = seededRng(20261224);
+  for (var sti = 0; sti < 44; sti++) {
+    stars.push({
+      fx: starRng(),
+      fy: starRng(),
+      r: 0.55 + starRng() * 1.15,
+      ph: starRng() * Math.PI * 2,
+      al: 0.09 + starRng() * 0.14
+    });
+  }
+
+  // Build slow, curated edge flow packets (6 core arteries + ~22 selected cross/spoke links)
+  function rebuildPackets_() {
+    packets = [];
+    var rng = seededRng(7719);
+    LIFE_DOMAINS.forEach(function (d) {
+      packets.push({ from: "__core__", to: "hub-" + d.id, p: rng(), spd: 0.00046 + rng() * 0.00032, color: d.rgb, isCore: true });
+    });
+    for (var i = 0; i < SKILL_LINKS.length; i++) {
+      var lk = SKILL_LINKS[i];
+      if (lk[2] && (i % 2 === 0)) {
+        packets.push({ from: lk[0], to: lk[1], p: rng(), spd: 0.00042 + rng() * 0.00038, color: "192, 132, 252", isCore: false });
+      } else if (!lk[2] && i % 5 === 0) {
+        var sA = SKILLS_DATA.find(function (s) { return s.id === lk[0]; });
+        packets.push({ from: lk[0], to: lk[1], p: rng(), spd: 0.00044 + rng() * 0.00038, color: sA ? sA.rgb : "56, 189, 248", isCore: false });
+      }
+    }
+  }
+  rebuildPackets_();
+
+  // Deterministic pre-warmed force-directed Obsidian layout
+  function computeAtlasLayout_() {
+    if (W < 10 || H < 10) return;
+    var visible = getVisibleSkills_();
+    var visMap = {};
+    visible.forEach(function (s) { visMap[s.id] = s; });
+    var isMobile = W < 640;
+    var isSingle = currentSkillCat !== "all";
+    var rng = seededRng(isSingle ? 9137 : 42019);
+
+    var limX = Math.max(120, W * 0.5 - (isMobile ? 44 : 68));
+    var limY = Math.max(110, H * 0.5 - (isMobile ? 42 : 52));
+    var pos = {};
+
+    if (isSingle) {
+      var hub = visible.find(function (s) { return s.tier === 1; }) || visible[0];
+      var leaves = visible.filter(function (s) { return s.id !== hub.id; });
+      pos[hub.id] = { x: 0, y: -limY * 0.08 };
+      var nLeaf = Math.max(1, leaves.length);
+      var rxF = Math.min(limX * 0.72, isMobile ? 132 : 265);
+      var ryF = Math.min(limY * 0.74, isMobile ? 128 : 185);
+      leaves.forEach(function (lf, idx) {
+        var ang = -Math.PI / 2 + (idx / nLeaf) * Math.PI * 2 + (rng() - 0.5) * 0.28;
+        var jit = 0.8 + rng() * 0.3;
+        pos[lf.id] = { x: Math.cos(ang) * rxF * jit, y: Math.sin(ang) * ryF * jit };
+      });
+    } else {
+      var rxHub = Math.min(limX * 0.48, isMobile ? 84 : 210);
+      var ryHub = Math.min(limY * 0.48, isMobile ? 82 : 122);
+      var domAngleMap = {};
+      LIFE_DOMAINS.forEach(function (d) {
+        var a = d.angle + (rng() - 0.5) * 0.09;
+        domAngleMap[d.id] = a;
+        pos["hub-" + d.id] = {
+          x: Math.cos(a) * rxHub,
+          y: Math.sin(a) * ryHub
+        };
+      });
+      var grouped = {};
+      LIFE_DOMAINS.forEach(function (d) { grouped[d.id] = []; });
+      visible.forEach(function (s) {
+        if (s.tier === 2 && grouped[s.cat]) grouped[s.cat].push(s);
+      });
+      LIFE_DOMAINS.forEach(function (d) {
+        var list = grouped[d.id];
+        var baseAng = domAngleMap[d.id];
+        var hp = pos["hub-" + d.id];
+        var spread = isMobile ? 1.55 : 2.15;
+        list.forEach(function (lf, idx) {
+          var frac = list.length > 1 ? (idx / (list.length - 1) - 0.5) : 0;
+          var ang = baseAng + frac * spread + (rng() - 0.5) * 0.28;
+          var dist = (isMobile ? 46 : 74) + (idx % 2) * (isMobile ? 20 : 34) + rng() * (isMobile ? 16 : 26);
+          pos[lf.id] = {
+            x: hp.x + Math.cos(ang) * dist,
+            y: hp.y + Math.sin(ang) * dist * 0.88
+          };
+        });
+      });
+    }
+
+    // Collect active edges
+    var activeLinks = [];
+    for (var li = 0; li < SKILL_LINKS.length; li++) {
+      var lk = SKILL_LINKS[li];
+      if (visMap[lk[0]] && visMap[lk[1]]) activeLinks.push(lk);
+    }
+
+    // Force relaxation iterations
+    var disp = {};
+    var iters = isSingle ? 120 : 185;
+    for (var it = 0; it < iters; it++) {
+      var cooling = 1 - it / (iters + 15);
+      for (var vi = 0; vi < visible.length; vi++) {
+        disp[visible[vi].id] = { x: 0, y: 0 };
+      }
+
+      // Repulsion from central LIFE OS nucleus (only in All view)
+      if (!isSingle) {
+        var coreMin = isMobile ? 52 : 84;
+        for (var ci = 0; ci < visible.length; ci++) {
+          var cv = visible[ci];
+          var cp = pos[cv.id];
+          var cd = Math.hypot(cp.x, cp.y) || 0.1;
+          var targetCore = cv.tier === 1 ? (isMobile ? 88 : 148) : coreMin;
+          if (cd < targetCore) {
+            var push = (targetCore - cd) * 0.28;
+            disp[cv.id].x += (cp.x / cd) * push;
+            disp[cv.id].y += (cp.y / cd) * push;
+          }
+        }
+      }
+
+      // Pairwise node repulsion
+      for (var i = 0; i < visible.length; i++) {
+        var a = visible[i];
+        var pa = pos[a.id];
+        for (var j = i + 1; j < visible.length; j++) {
+          var b = visible[j];
+          var pb = pos[b.id];
+          var dx = pa.x - pb.x;
+          var dy = pa.y - pb.y;
+          var d = Math.hypot(dx, dy) || 0.1;
+          var minSep = (a.tier === 1 || b.tier === 1) ? (isMobile ? 48 : 74) : (isMobile ? 38 : 54);
+          var repMax = minSep * 1.9;
+          if (d < repMax) {
+            var f = ((minSep - d) / minSep);
+            var mag = d < minSep ? (minSep - d) * 0.34 : Math.max(0, 1 - d / repMax) * 1.3;
+            var ux = dx / d;
+            var uy = dy / d;
+            disp[a.id].x += ux * mag;
+            disp[a.id].y += uy * mag;
+            disp[b.id].x -= ux * mag;
+            disp[b.id].y -= uy * mag;
+          }
+        }
+      }
+
+      // Edge springs
+      for (var ei = 0; ei < activeLinks.length; ei++) {
+        var e = activeLinks[ei];
+        var sa = visMap[e[0]], sb = visMap[e[1]];
+        var p1 = pos[e[0]], p2 = pos[e[1]];
+        var ex = p2.x - p1.x;
+        var ey = p2.y - p1.y;
+        var ed = Math.hypot(ex, ey) || 0.1;
+        var isCross = !!e[2];
+        var isSpoke = (sa.tier === 1 || sb.tier === 1) && sa.cat === sb.cat;
+        var restLen = isSingle ? (isSpoke ? (isMobile ? 96 : 155) : (isMobile ? 74 : 112))
+          : (isCross ? (isMobile ? 120 : 210) : (isSpoke ? (isMobile ? 64 : 102) : (isMobile ? 54 : 84)));
+        var kSpr = isCross ? 0.012 : (isSpoke ? 0.055 : 0.025);
+        var sf = (ed - restLen) * kSpr;
+        var sx = (ex / ed) * sf;
+        var sy = (ey / ed) * sf;
+        disp[e[0]].x += sx;
+        disp[e[0]].y += sy;
+        disp[e[1]].x -= sx;
+        disp[e[1]].y -= sy;
+      }
+
+      // Gentle radial pull for hubs so clusters stay balanced
+      if (!isSingle) {
+        LIFE_DOMAINS.forEach(function (d) {
+          var hid = "hub-" + d.id;
+          var hp = pos[hid];
+          if (!hp) return;
+          var tx = Math.cos(d.angle) * (isMobile ? 84 : Math.min(limX * 0.48, 210));
+          var ty = Math.sin(d.angle) * (isMobile ? 82 : Math.min(limY * 0.48, 122));
+          disp[hid].x += (tx - hp.x) * 0.08;
+          disp[hid].y += (ty - hp.y) * 0.08;
+        });
+      } else {
+        var hubSingle = visible.find(function (s) { return s.tier === 1; }) || visible[0];
+        if (hubSingle && pos[hubSingle.id]) {
+          disp[hubSingle.id].x += (0 - pos[hubSingle.id].x) * 0.14;
+          disp[hubSingle.id].y += (-limY * 0.05 - pos[hubSingle.id].y) * 0.14;
+        }
+      }
+
+      // Integrate with soft elliptical containment
+      var stepCap = 12 * (0.25 + 0.75 * cooling);
+      for (var mi = 0; mi < visible.length; mi++) {
+        var id = visible[mi].id;
+        var dm = disp[id];
+        var mLen = Math.hypot(dm.x, dm.y);
+        if (mLen > stepCap) {
+          dm.x = (dm.x / mLen) * stepCap;
+          dm.y = (dm.y / mLen) * stepCap;
+        }
+        pos[id].x += dm.x;
+        pos[id].y += dm.y;
+        // Soft containment inside canvas bounds
+        var nx = pos[id].x / limX;
+        var ny = pos[id].y / limY;
+        var el = Math.hypot(nx, ny);
+        if (el > 0.98) {
+          pos[id].x *= 0.98 / el;
+          pos[id].y *= 0.98 / el;
+        }
+      }
+    }
+
+    // Write back world coordinates
+    visible.forEach(function (s) {
+      var st = orbState[s.id];
+      st.wx = pos[s.id].x;
+      st.wy = pos[s.id].y;
+      st.ox = 0;
+      st.oy = 0;
+      var deg = degMap[s.id] || 1;
+      st.r = s.tier === 1 ? (isMobile ? 11.5 : 14.5) : (isMobile ? 5.0 + Math.min(2.4, deg * 0.4) : 5.8 + Math.min(3.4, deg * 0.52));
+    });
+  }
 
   function spawnSpark(x, y, burst) {
     var edge = Math.floor(Math.random() * 4);
     var sx = x !== undefined ? x : (edge === 0 ? Math.random() * W : (edge === 1 ? W + 16 : (edge === 2 ? Math.random() * W : -16)));
     var sy = y !== undefined ? y : (edge === 0 ? -16 : (edge === 1 ? Math.random() * H : (edge === 2 ? H + 16 : Math.random() * H)));
-    var ang = burst ? (Math.random() * Math.PI * 2) : Math.atan2(cy - sy + (Math.random() - 0.5) * 180, cx - sx + (Math.random() - 0.5) * 240);
-    var spd = burst ? (1.1 + Math.random() * 1.4) : (0.55 + Math.random() * 0.65);
+    var ang = burst ? (Math.random() * Math.PI * 2) : Math.atan2(cy - sy + (Math.random() - 0.5) * 200, cx - sx + (Math.random() - 0.5) * 280);
+    var spd = burst ? (0.32 + Math.random() * 0.3) : (0.14 + Math.random() * 0.17);
     sparks.push({
       x: sx, y: sy,
       vx: Math.cos(ang) * spd,
       vy: Math.sin(ang) * spd,
-      r: 2.3 + Math.random() * 1.8,
+      r: 1.8 + Math.random() * 1.6,
       color: sparkPalette[Math.floor(Math.random() * sparkPalette.length)],
       tail: [],
-      capturedBy: null,
       life: 0
     });
   }
@@ -2388,13 +3475,41 @@ function initSkillWeb_(reducedMotion) {
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = W * 0.5;
-    cy = H * 0.46;
+    cy = H * 0.5;
+    computeAtlasLayout_();
   }
   skillResizeFn = resize;
+  atlasRelayoutFn = function () {
+    panX = 0; panY = 0; zoom = 1.0;
+    computeAtlasLayout_();
+  };
+  atlasZoomFn = function (factor) {
+    zoom = Math.max(0.62, Math.min(2.4, zoom * factor));
+  };
+  atlasResetFn = function () {
+    zoom = 1.0; panX = 0; panY = 0;
+    SKILLS_DATA.forEach(function (s) {
+      if (orbState[s.id]) { orbState[s.id].ox = 0; orbState[s.id].oy = 0; }
+    });
+  };
+  atlasPulseFn = function (id) {
+    var st = orbState[id];
+    var sk = SKILLS_DATA.find(function (s) { return s.id === id; });
+    if (!st || !sk) return;
+    st.flash = 1.0;
+    rings.push({ x: st.sx, y: st.sy, r: st.r * 0.8, maxR: st.r + 48, color: sk.rgb, alpha: 0.72 });
+    if (sk.parent && orbState[sk.parent]) {
+      var pst = orbState[sk.parent];
+      pulses.push({ x1: st.sx, y1: st.sy, x2: pst.sx, y2: pst.sy, color: sk.color, p: 0 });
+    } else {
+      pulses.push({ x1: st.sx, y1: st.sy, x2: cx + panX, y2: cy + panY, color: sk.color, p: 0 });
+    }
+  };
+
   resize();
   window.addEventListener("resize", resize);
 
-  for (var si = 0; si < 16; si++) {
+  for (var si = 0; si < 12; si++) {
     spawnSpark(Math.random() * W, Math.random() * H, false);
   }
 
@@ -2403,52 +3518,159 @@ function initSkillWeb_(reducedMotion) {
     return { x: clientX - r.left, y: clientY - r.top };
   }
 
-  function hitOrb(px, py) {
-    var list = getVisibleSkills_();
+  function hitNode(px, py) {
+    var visible = getVisibleSkills_();
     var best = null, bestD = 999;
-    for (var i = 0; i < list.length; i++) {
-      var st = orbState[list[i].id];
+    var coreDist = Math.hypot(px - (cx + panX), py - (cy + panY));
+    if (currentSkillCat === "all" && coreDist < (W < 640 ? 28 : 34) * Math.max(0.85, zoom)) {
+      return { id: "__core__" };
+    }
+    for (var i = 0; i < visible.length; i++) {
+      var s = visible[i];
+      var st = orbState[s.id];
       if (!st) continue;
-      var d = Math.hypot(px - st.x, py - st.y);
-      if (d < (W < 640 ? 34 : 40) && d < bestD) { best = list[i]; bestD = d; }
+      var hitR = Math.max(st.r + 10, s.tier === 1 ? 24 : 18);
+      var d = Math.hypot(px - st.sx, py - st.sy);
+      if (d < hitR && d < bestD) { best = s; bestD = d; }
     }
     return best;
   }
 
-  canvas.addEventListener("mousemove", function (e) {
-    var p = localPos(e.clientX, e.clientY);
-    pointer.x = p.x; pointer.y = p.y; pointer.active = true;
-    canvas.style.cursor = hitOrb(p.x, p.y) ? "pointer" : "crosshair";
-  });
-  canvas.addEventListener("mouseleave", function () { pointer.active = false; });
-  canvas.addEventListener("click", function (e) {
-    var p = localPos(e.clientX, e.clientY);
-    var orb = hitOrb(p.x, p.y);
-    if (orb) {
-      selectSkill_(orb.id);
-      var st = orbState[orb.id];
-      if (st) {
-        st.flash = 1.0;
-        rings.push({ x: st.x, y: st.y, r: 16, maxR: 68, color: orb.rgb, alpha: 0.78 });
-        pulses.push({ x1: st.x, y1: st.y, x2: cx, y2: cy, color: orb.color, p: 0 });
+  function beginDrag(px, py) {
+    var hit = hitNode(px, py);
+    dragStart.x = px;
+    dragStart.y = py;
+    dragStart.moved = 0;
+    if (hit && hit.id !== "__core__") {
+      dragNodeId = hit.id;
+      var st = orbState[hit.id];
+      dragStart.wx = st.wx + st.ox;
+      dragStart.wy = st.wy + st.oy;
+      canvas.style.cursor = "grabbing";
+    } else if (!hit) {
+      isPanning = true;
+      dragStart.panX = panX;
+      dragStart.panY = panY;
+    }
+  }
+
+  function moveDrag(px, py) {
+    pointer.x = px;
+    pointer.y = py;
+    pointer.active = true;
+    var dx = px - dragStart.x;
+    var dy = py - dragStart.y;
+    if (dragNodeId) {
+      dragStart.moved = Math.max(dragStart.moved, Math.hypot(dx, dy));
+      var st = orbState[dragNodeId];
+      var nx = (px - cx - panX) / zoom;
+      var ny = (py - cy - panY) / zoom;
+      var ox = nx - st.wx;
+      var oy = ny - st.wy;
+      st.ox = ox;
+      st.oy = oy;
+      // Gently tug immediate neighbors
+      var adj = adjMap[dragNodeId] || {};
+      for (var nid in adj) {
+        if (orbState[nid]) {
+          orbState[nid].ox += (ox * 0.14 - orbState[nid].ox) * 0.08;
+          orbState[nid].oy += (oy * 0.14 - orbState[nid].oy) * 0.08;
+        }
       }
+      return;
+    }
+    if (isPanning && (zoom > 1.02 || Math.hypot(dx, dy) > 6)) {
+      dragStart.moved = Math.max(dragStart.moved, Math.hypot(dx, dy));
+      panX = Math.max(-W * 0.55, Math.min(W * 0.55, dragStart.panX + dx));
+      panY = Math.max(-H * 0.55, Math.min(H * 0.55, dragStart.panY + dy));
+      canvas.style.cursor = "grabbing";
+      return;
+    }
+    var hit = hitNode(px, py);
+    hoveredId = hit && hit.id !== "__core__" ? hit.id : null;
+    canvas.style.cursor = hit ? (hit.id === "__core__" ? "pointer" : "grab") : (zoom > 1.02 ? "move" : "default");
+  }
+
+  function endDrag(px, py, isClick) {
+    var moved = dragStart.moved;
+    dragNodeId = null;
+    isPanning = false;
+    canvas.style.cursor = "default";
+    if (!isClick || moved >= 6) return;
+    var hit = hitNode(px, py);
+    if (hit && hit.id === "__core__") {
+      if (currentSkillCat !== "all") setSkillCat("all");
+      atlasResetFn();
+      LIFE_DOMAINS.forEach(function (d) {
+        var pst = orbState["hub-" + d.id];
+        if (pst) {
+          pulses.push({ x1: cx + panX, y1: cy + panY, x2: pst.sx, y2: pst.sy, color: d.color, p: 0 });
+        }
+      });
+      rings.push({ x: cx + panX, y: cy + panY, r: 24, maxR: 92, color: "125, 211, 252", alpha: 0.65 });
+      return;
+    }
+    if (hit) {
+      selectSkill_(hit.id);
+      atlasPulseFn(hit.id);
     } else {
-      rings.push({ x: p.x, y: p.y, r: 6, maxR: 48, color: "56, 189, 248", alpha: 0.65 });
-      for (var b = 0; b < 4; b++) spawnSpark(p.x, p.y, true);
-      if (sparks.length > 30) sparks.splice(0, sparks.length - 30);
+      rings.push({ x: px, y: py, r: 5, maxR: 46, color: "56, 189, 248", alpha: 0.52 });
+      for (var b = 0; b < 3; b++) spawnSpark(px, py, true);
+      if (sparks.length > 22) sparks.splice(0, sparks.length - 22);
+    }
+  }
+
+  canvas.addEventListener("mousedown", function (e) {
+    var p = localPos(e.clientX, e.clientY);
+    beginDrag(p.x, p.y);
+  });
+  window.addEventListener("mousemove", function (e) {
+    var r = canvas.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+      moveDrag(e.clientX - r.left, e.clientY - r.top);
+    } else if (dragNodeId || isPanning) {
+      moveDrag(e.clientX - r.left, e.clientY - r.top);
     }
   });
+  window.addEventListener("mouseup", function (e) {
+    if (!dragNodeId && !isPanning) return;
+    var p = localPos(e.clientX, e.clientY);
+    endDrag(p.x, p.y, true);
+  });
+  canvas.addEventListener("mouseleave", function () {
+    if (!dragNodeId && !isPanning) {
+      pointer.active = false;
+      hoveredId = null;
+    }
+  });
+  canvas.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      var f = e.deltaY < 0 ? 1.1 : 0.91;
+      atlasZoomFn(f);
+    }
+  }, { passive: false });
   canvas.addEventListener("touchstart", function (e) {
     if (!e.touches || !e.touches[0]) return;
     var p = localPos(e.touches[0].clientX, e.touches[0].clientY);
     pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+    var hit = hitNode(p.x, p.y);
+    if (hit && hit.id !== "__core__") {
+      beginDrag(p.x, p.y);
+    } else {
+      dragStart.x = p.x; dragStart.y = p.y; dragStart.moved = 0;
+    }
   }, { passive: true });
   canvas.addEventListener("touchmove", function (e) {
     if (!e.touches || !e.touches[0]) return;
     var p = localPos(e.touches[0].clientX, e.touches[0].clientY);
-    pointer.x = p.x; pointer.y = p.y; pointer.active = true;
+    if (dragNodeId) moveDrag(p.x, p.y);
+    else { pointer.x = p.x; pointer.y = p.y; }
   }, { passive: true });
-  canvas.addEventListener("touchend", function () { pointer.active = false; }, { passive: true });
+  canvas.addEventListener("touchend", function () {
+    endDrag(pointer.x, pointer.y, true);
+    pointer.active = false;
+  }, { passive: true });
 
   function drawQuadFilament(x1, y1, x2, y2, bend, stroke, width, dashed) {
     var mx = (x1 + x2) * 0.5;
@@ -2459,7 +3681,7 @@ function initSkillWeb_(reducedMotion) {
     var qx = mx - (dy / len) * bend;
     var qy = my + (dx / len) * bend;
     ctx.save();
-    if (dashed) ctx.setLineDash([4, 5]);
+    if (dashed) ctx.setLineDash([4, 6]);
     ctx.strokeStyle = stroke;
     ctx.lineWidth = width;
     ctx.beginPath();
@@ -2478,155 +3700,254 @@ function initSkillWeb_(reducedMotion) {
     };
   }
 
+  function drawLabel_(text, x, y, font, fill, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.font = font;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.lineWidth = 3.2;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(4, 7, 17, 0.88)";
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = fill;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
   function frame(t) {
     if (W < 10 || H < 10) {
       if (!reducedMotion) requestAnimationFrame(frame);
       return;
     }
-    var breathRaw = Math.sin(t * 0.00135);
+    var dt = lastT ? Math.min(40, Math.max(0, t - lastT)) : 16.67;
+    lastT = t;
+    var dtScale = dt / 16.6667;
+    var preset = atlasPacePresets[atlasPaceIdx] || atlasPacePresets[0];
+    var paceMult = preset.mult;
+    if (!reducedMotion) simTime += dt * paceMult;
+
+    // Meditative asymmetric "一呼一吸" (~8.5s full cycle on Slow)
+    var bPhase = simTime * 0.00074;
+    var breathRaw = breathWave_(bPhase);
+    var breathHub = breathWave_(bPhase - 0.35);
+    var breathLeaf = breathWave_(bPhase - 0.72);
     var breath = 0.5 + 0.5 * breathRaw;
-    var breathScale = 1 + 0.044 * breathRaw;
+    var isInhale = Math.cos(bPhase) >= 0;
+
+    // Throttled breath indicator update (~4Hz)
+    if (t - lastHudUpdate > 240) {
+      lastHudUpdate = t;
+      var phaseTxt = (isInhale ? "Inhale" : "Exhale") + " · " + preset.label;
+      if (phaseTxt !== lastPhaseText) {
+        lastPhaseText = phaseTxt;
+        var ptEl = document.getElementById("breathPhaseText");
+        if (ptEl) ptEl.textContent = phaseTxt;
+      }
+      var bdEl = document.getElementById("breathDot");
+      if (bdEl) {
+        var dotScale = (0.75 + 0.55 * breath).toFixed(2);
+        bdEl.style.transform = "scale(" + dotScale + ")";
+        bdEl.style.opacity = (0.55 + 0.45 * breath).toFixed(2);
+      }
+    }
+
     var isMobile = W < 640;
-    var rxBase = Math.min(W * (isMobile ? 0.355 : 0.365), 355);
-    var ryBase = Math.min(H * (isMobile ? 0.30 : 0.325), 134);
+    var isSingle = currentSkillCat !== "all";
     var visible = getVisibleSkills_();
     var visMap = {};
-    visible.forEach(function (s) { visMap[s.id] = s; });
+    for (var vi = 0; vi < visible.length; vi++) visMap[visible[vi].id] = visible[vi];
+    var q = atlasSearchQuery.trim().toLowerCase();
+    var hasSearch = q.length > 0;
+    var searchHits = {};
+    if (hasSearch) {
+      visible.forEach(function (s) { if (nodeMatchesSearch_(s, q)) searchHits[s.id] = 1; });
+    }
+    var focusId = hoveredId || selectedSkillId;
+    var isSpotlight = !!hoveredId || hasSearch;
+    var focusAdj = adjMap[focusId] || {};
+
+    var originX = cx + panX;
+    var originY = cy + panY;
 
     ctx.clearRect(0, 0, W, H);
 
-    // Subtle concentric breathing lattice rings
-    var ringRadii = [Math.min(W, H) * 0.16, Math.min(W, H) * 0.29, Math.min(W, H) * 0.42];
-    for (var ri = 0; ri < ringRadii.length; ri++) {
+    // Subtle twinkling deep-space micro-stars
+    for (var sti = 0; sti < stars.length; sti++) {
+      var st0 = stars[sti];
+      var tw = st0.al * (0.65 + 0.35 * Math.sin(bPhase * 0.9 + st0.ph));
+      ctx.fillStyle = "rgba(226,232,240," + tw.toFixed(3) + ")";
       ctx.beginPath();
-      ctx.ellipse(cx, cy, ringRadii[ri] * (W / Math.min(W, H) * 0.58 + 0.42) * breathScale, ringRadii[ri] * breathScale, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(56,189,248," + (0.055 + 0.03 * breath - ri * 0.01).toFixed(3) + ")";
+      ctx.arc(st0.fx * W, st0.fy * H, st0.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Whisper-soft concentric breathing lattice ellipses
+    var bScaleLat = 1 + 0.036 * breathRaw;
+    var minDim = Math.min(W, H) * zoom;
+    var ringFracs = [0.21, 0.36, 0.49];
+    for (var ri = 0; ri < ringFracs.length; ri++) {
+      var rR = minDim * ringFracs[ri] * bScaleLat;
+      ctx.beginPath();
+      ctx.ellipse(originX, originY, rR * (isMobile ? 1.06 : 1.38), rR * 0.94, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(56,189,248," + (0.042 + 0.025 * breath - ri * 0.008).toFixed(3) + ")";
       ctx.lineWidth = 1;
       ctx.stroke();
     }
 
-    // Update orb positions
-    visible.forEach(function (s, idx) {
+    // Update node screen positions with staggered radial breath & gentle float
+    for (var ni = 0; ni < visible.length; ni++) {
+      var s = visible[ni];
       var st = orbState[s.id];
-      var ang = orbAngles[s.id];
-      var mult = orbRadii[s.id] || 1;
-      if (currentSkillCat === "classics") {
-        ang = idx === 0 ? Math.PI : 0;
-        mult = 0.62;
+      if (!dragNodeId || dragNodeId !== s.id) {
+        st.ox *= Math.pow(0.985, dtScale);
+        st.oy *= Math.pow(0.985, dtScale);
+        if (Math.abs(st.ox) < 0.1) st.ox = 0;
+        if (Math.abs(st.oy) < 0.1) st.oy = 0;
       }
-      var swayX = reducedMotion ? 0 : Math.sin(t * 0.00095 + st.phase) * (isMobile ? 5 : 9);
-      var swayY = reducedMotion ? 0 : Math.cos(t * 0.0011 + st.phase) * (isMobile ? 4 : 8);
-      var tx = cx + Math.cos(ang) * rxBase * mult * breathScale + swayX;
-      var ty = cy + Math.sin(ang) * ryBase * mult * breathScale + swayY;
-      if (pointer.active) {
-        var pdx = pointer.x - tx;
-        var pdy = pointer.y - ty;
-        var pd = Math.hypot(pdx, pdy);
-        if (pd > 0 && pd < 165) {
-          var pull = (1 - pd / 165) * 18;
-          tx += (pdx / pd) * pull;
-          ty += (pdy / pd) * pull;
-        }
-      }
-      st.x = tx;
-      st.y = ty;
-      st.baseR = isMobile ? 16 : 21;
-      if (st.flash > 0) st.flash = Math.max(0, st.flash - 0.026);
-    });
+      var wave = s.tier === 1 ? breathHub : breathLeaf;
+      var radScale = 1 + (s.tier === 1 ? 0.038 : 0.048) * wave;
+      var swayX = reducedMotion ? 0 : Math.sin(bPhase * 0.7 + st.phase) * (s.tier === 1 ? 2.5 : 4.2);
+      var swayY = reducedMotion ? 0 : Math.cos(bPhase * 0.65 + st.phase) * (s.tier === 1 ? 2.2 : 3.8);
+      var wx = (st.wx + st.ox) * radScale + swayX;
+      var wy = (st.wy + st.oy) * radScale + swayY;
+      st.sx = originX + wx * zoom;
+      st.sy = originY + wy * zoom;
+      if (st.flash > 0) st.flash = Math.max(0, st.flash - 0.012 * dtScale * paceMult);
+    }
 
-    // Draw cross-skill silk filaments
+    // Soft Domain Nebula Clouds behind clusters
+    var domList = isSingle ? [getDomainMeta_(currentSkillCat)] : LIFE_DOMAINS;
+    for (var di = 0; di < domList.length; di++) {
+      var dm = domList[di];
+      var hubSt = orbState["hub-" + dm.id];
+      if (!hubSt) continue;
+      var nebR = (isSingle ? Math.min(W, H) * 0.48 : Math.min(W, H) * 0.25) * zoom * (1 + 0.045 * breathHub);
+      var ng = ctx.createRadialGradient(hubSt.sx, hubSt.sy, 8, hubSt.sx, hubSt.sy, nebR);
+      ng.addColorStop(0, "rgba(" + dm.rgb + "," + (0.08 + 0.035 * breathHub).toFixed(3) + ")");
+      ng.addColorStop(0.55, "rgba(" + dm.rgb + "," + (0.025 + 0.012 * breathHub).toFixed(3) + ")");
+      ng.addColorStop(1, "rgba(" + dm.rgb + ",0)");
+      ctx.fillStyle = ng;
+      ctx.beginPath();
+      ctx.arc(hubSt.sx, hubSt.sy, nebR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Draw edges & capture curve control points for slow flow packets
+    var curveMap = {};
+
+    // Core -> Hub arteries (in All view)
+    if (!isSingle) {
+      for (var hi = 0; hi < LIFE_DOMAINS.length; hi++) {
+        var hd = LIFE_DOMAINS[hi];
+        var hId = "hub-" + hd.id;
+        var hSt = orbState[hId];
+        if (!hSt) continue;
+        var isCoreHi = !hasSearch && (focusId === hId);
+        var bendC = (hi % 2 === 0 ? 1 : -1) * (8 + (reducedMotion ? 0 : 4 * Math.sin(bPhase + hi)));
+        var alC = isSpotlight ? (isCoreHi ? 0.68 : 0.09) : (isCoreHi ? 0.68 : (0.22 + 0.12 * breath));
+        curveMap["__core__|" + hId] = drawQuadFilament(originX, originY, hSt.sx, hSt.sy, bendC, "rgba(" + hd.rgb + "," + alC.toFixed(3) + ")", isCoreHi ? 2.1 : 1.3, false);
+      }
+    }
+
+    // Explicit graph edges (spokes, intra-cluster, cross-domain wikilinks)
     for (var li = 0; li < SKILL_LINKS.length; li++) {
       var lk = SKILL_LINKS[li];
       var sa = visMap[lk[0]], sb = visMap[lk[1]];
       if (!sa || !sb) continue;
       var oa = orbState[sa.id], ob = orbState[sb.id];
-      var isHi = (selectedSkillId === sa.id || selectedSkillId === sb.id);
-      var bend = (reducedMotion ? 10 : (14 * Math.sin(t * 0.0012 + li))) + (lk[2] ? 18 : 6);
-      var alpha = isHi ? 0.56 : (lk[2] ? (0.18 + 0.08 * breath) : (0.16 + 0.09 * breath));
-      var col = isHi ? "rgba(" + (selectedSkillId === sa.id ? sa.rgb : sb.rgb) + "," + alpha.toFixed(3) + ")" : (lk[2] ? "rgba(192,132,252," + alpha.toFixed(3) + ")" : "rgba(96,165,250," + alpha.toFixed(3) + ")");
-      drawQuadFilament(oa.x, oa.y, ob.x, ob.y, bend, col, isHi ? 1.8 : 1.05, lk[2]);
+      var isCross = !!lk[2];
+      var isHitEdge = hasSearch
+        ? (!!searchHits[sa.id] && !!searchHits[sb.id])
+        : (focusId === sa.id || focusId === sb.id);
+      var bend = (reducedMotion ? 6 : 6 * Math.sin(bPhase * 0.8 + li * 0.7)) + (isCross ? 14 : 4);
+      var alpha, lw, col;
+      if (isHitEdge) {
+        alpha = hasSearch ? 0.72 : (hoveredId ? 0.74 : 0.56);
+        lw = isCross ? 1.75 : 1.65;
+        col = "rgba(" + (focusId === sa.id ? sa.rgb : sb.rgb) + "," + alpha.toFixed(3) + ")";
+      } else if (isSpotlight) {
+        alpha = 0.055;
+        lw = 0.7;
+        col = isCross ? "rgba(192,132,252," + alpha + ")" : "rgba(148,163,184," + alpha + ")";
+      } else {
+        alpha = isCross ? (0.14 + 0.06 * breath) : ((sa.tier === 1 || sb.tier === 1) ? (0.2 + 0.09 * breath) : (0.11 + 0.05 * breath));
+        lw = isCross ? 0.95 : ((sa.tier === 1 || sb.tier === 1) ? 1.15 : 0.82);
+        col = isCross ? "rgba(192,132,252," + alpha.toFixed(3) + ")" : "rgba(" + sa.rgb + "," + alpha.toFixed(3) + ")";
+      }
+      curveMap[lk[0] + "|" + lk[1]] = drawQuadFilament(oa.sx, oa.sy, ob.sx, ob.sy, bend, col, lw, isCross);
     }
 
-    // Draw Core <-> Skill filaments + streaming energy packets
-    var coreCurveMap = {};
-    visible.forEach(function (s, idx) {
-      var st = orbState[s.id];
-      var isSel = s.id === selectedSkillId;
-      var bend = (idx % 2 === 0 ? 1 : -1) * (10 + (reducedMotion ? 0 : 7 * Math.sin(t * 0.0014 + idx)));
-      var alpha = isSel ? 0.72 : (0.24 + 0.14 * breath + st.flash * 0.35);
-      var q = drawQuadFilament(cx, cy, st.x, st.y, bend, "rgba(" + s.rgb + "," + Math.min(0.92, alpha).toFixed(3) + ")", isSel ? 2.1 : 1.25, false);
-      coreCurveMap[s.id] = q;
-    });
-
+    // Slow silky edge flow packets (speed modulates gently with inhale/exhale!)
+    var breathFlowMod = 0.55 + 0.65 * breath;
     for (var pi = 0; pi < packets.length; pi++) {
       var pk = packets[pi];
-      var ps = visMap[pk.id];
-      if (!ps) continue;
-      if (!reducedMotion) pk.p = (pk.p + pk.spd) % 1;
-      var pst = orbState[pk.id];
-      var pq = coreCurveMap[pk.id];
-      var pt = quadPoint(cx, cy, pq.qx, pq.qy, pst.x, pst.y, pk.p);
-      ctx.fillStyle = "rgba(" + ps.rgb + ",0.88)";
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 2.2, 0, Math.PI * 2);
-      ctx.fill();
+      var key = pk.from + "|" + pk.to;
+      var q = curveMap[key];
+      if (!q) continue;
+      if (!reducedMotion) {
+        pk.p = (pk.p + pk.spd * dtScale * paceMult * breathFlowMod) % 1;
+      }
+      var x1 = pk.from === "__core__" ? originX : orbState[pk.from].sx;
+      var y1 = pk.from === "__core__" ? originY : orbState[pk.from].sy;
+      var x2 = orbState[pk.to].sx;
+      var y2 = orbState[pk.to].sy;
+      var edgeDim = isSpotlight && !(focusId === pk.from || focusId === pk.to);
+      var baseOp = edgeDim ? 0.16 : 0.86;
+      // Soft 3-step glowing comet trail
+      for (var tr = 2; tr >= 0; tr--) {
+        var tp = pk.p - tr * 0.028;
+        if (tp < 0) tp += 1;
+        var pt = quadPoint(x1, y1, q.qx, q.qy, x2, y2, tp);
+        var trAl = baseOp * (tr === 0 ? 1 : (tr === 1 ? 0.42 : 0.18));
+        var trR = tr === 0 ? (pk.isCore ? 2.5 : 1.9) : (pk.isCore ? 1.8 : 1.3);
+        ctx.fillStyle = "rgba(" + pk.color + "," + trAl.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, trR, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    // Update & render drifting + captured Signal Sparks
-    var capRadius = isMobile ? 86 : 112;
+    // Drifting ambient thought motes (slow, dreamy firefly speed)
+    var capRadius = isMobile ? 64 : 88;
     for (var si = sparks.length - 1; si >= 0; si--) {
       var sp = sparks[si];
-      sp.life += 1;
+      sp.life += dtScale;
       if (!reducedMotion) {
         var targetOrb = null;
         var minD = capRadius;
-        for (var vi = 0; vi < visible.length; vi++) {
-          var vs = visible[vi];
+        for (var vj = 0; vj < visible.length; vj++) {
+          var vs = visible[vj];
           var vst = orbState[vs.id];
-          var d = Math.hypot(sp.x - vst.x, sp.y - vst.y);
+          var d = Math.hypot(sp.x - vst.sx, sp.y - vst.sy);
           if (d < minD) { minD = d; targetOrb = vs; }
         }
         if (targetOrb) {
           var tst = orbState[targetOrb.id];
-          sp.capturedBy = targetOrb.id;
-          var dx = tst.x - sp.x;
-          var dy = tst.y - sp.y;
+          var dx = tst.sx - sp.x;
+          var dy = tst.sy - sp.y;
           var dd = Math.hypot(dx, dy) || 1;
-          var pull = 0.22 + (1 - Math.min(1, dd / capRadius)) * 0.42;
-          sp.vx = sp.vx * 0.9 + (dx / dd) * pull;
-          sp.vy = sp.vy * 0.9 + (dy / dd) * pull;
-          // Draw luminous capture tendril!
-          ctx.strokeStyle = "rgba(" + targetOrb.rgb + "," + (0.28 + 0.5 * (1 - dd / capRadius)).toFixed(3) + ")";
-          ctx.lineWidth = 1.45;
-          drawQuadFilament(tst.x, tst.y, sp.x, sp.y, Math.sin(t * 0.012 + si) * 10, ctx.strokeStyle, 1.35, false);
-          if (dd < tst.baseR + 4) {
+          var pull = (0.045 + (1 - Math.min(1, dd / capRadius)) * 0.065) * paceMult;
+          sp.vx = sp.vx * 0.94 + (dx / dd) * pull * dtScale;
+          sp.vy = sp.vy * 0.94 + (dy / dd) * pull * dtScale;
+          ctx.strokeStyle = "rgba(" + targetOrb.rgb + "," + (0.14 + 0.28 * (1 - dd / capRadius)).toFixed(3) + ")";
+          drawQuadFilament(tst.sx, tst.sy, sp.x, sp.y, Math.sin(bPhase * 2.4 + si) * 7, ctx.strokeStyle, 1.0, false);
+          if (dd < tst.r + 3) {
             capturedCount += 1;
             updateCaptureHud_();
-            tst.flash = 1.0;
-            rings.push({ x: tst.x, y: tst.y, r: tst.baseR * 0.7, maxR: tst.baseR + 38, color: targetOrb.rgb, alpha: 0.72 });
-            pulses.push({ x1: tst.x, y1: tst.y, x2: cx, y2: cy, color: targetOrb.color, p: 0 });
+            tst.flash = Math.min(1.0, tst.flash + 0.75);
+            rings.push({ x: tst.sx, y: tst.sy, r: tst.r * 0.7, maxR: tst.r + 30, color: targetOrb.rgb, alpha: 0.56 });
+            var dstSt = (targetOrb.parent && orbState[targetOrb.parent]) ? orbState[targetOrb.parent] : { sx: originX, sy: originY };
+            pulses.push({ x1: tst.sx, y1: tst.sy, x2: dstSt.sx, y2: dstSt.sy, color: targetOrb.color, p: 0 });
             sparks.splice(si, 1);
             continue;
           }
-        } else {
-          sp.capturedBy = null;
-          if (pointer.active) {
-            var pdx2 = pointer.x - sp.x;
-            var pdy2 = pointer.y - sp.y;
-            var pd2 = Math.hypot(pdx2, pdy2);
-            if (pd2 > 8 && pd2 < 128) {
-              sp.vx = sp.vx * 0.94 + (pdx2 / pd2) * 0.16;
-              sp.vy = sp.vy * 0.94 + (pdy2 / pd2) * 0.16;
-              ctx.strokeStyle = "rgba(56,189,248," + ((1 - pd2 / 128) * 0.36).toFixed(3) + ")";
-              drawQuadFilament(pointer.x, pointer.y, sp.x, sp.y, 0, ctx.strokeStyle, 1.0, false);
-            }
-          }
         }
-        sp.x += sp.vx;
-        sp.y += sp.vy;
+        sp.x += sp.vx * dtScale * paceMult;
+        sp.y += sp.vy * dtScale * paceMult;
         sp.tail.push({ x: sp.x, y: sp.y });
-        if (sp.tail.length > 7) sp.tail.shift();
-        if (sp.x < -60 || sp.x > W + 60 || sp.y < -60 || sp.y > H + 60 || sp.life > 1100) {
+        if (sp.tail.length > 6) sp.tail.shift();
+        if (sp.x < -50 || sp.x > W + 50 || sp.y < -50 || sp.y > H + 50 || sp.life > 1900) {
           sparks.splice(si, 1);
           continue;
         }
@@ -2636,39 +3957,41 @@ function initSkillWeb_(reducedMotion) {
         ctx.moveTo(sp.tail[0].x, sp.tail[0].y);
         for (var ti = 1; ti < sp.tail.length; ti++) ctx.lineTo(sp.tail[ti].x, sp.tail[ti].y);
         ctx.strokeStyle = sp.color;
-        ctx.globalAlpha = 0.36;
-        ctx.lineWidth = sp.r * 0.85;
+        ctx.globalAlpha = 0.28;
+        ctx.lineWidth = sp.r * 0.75;
         ctx.lineCap = "round";
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
       ctx.fillStyle = sp.color;
+      ctx.globalAlpha = 0.78;
       ctx.beginPath();
       ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
       ctx.fill();
+      ctx.globalAlpha = 1;
     }
 
-    if (!reducedMotion && sparks.length < 15 && Math.random() < 0.08) spawnSpark();
+    if (!reducedMotion && sparks.length < 12 && Math.random() < 0.028 * dtScale) spawnSpark();
 
-    // Expanding capture shockwave rings
+    // Unhurried expanding rings
     for (var qi = rings.length - 1; qi >= 0; qi--) {
       var rg = rings[qi];
-      rg.r += 1.5;
-      rg.alpha -= 0.022;
+      rg.r += 0.52 * dtScale * paceMult;
+      rg.alpha -= 0.0085 * dtScale * paceMult;
       if (rg.alpha <= 0 || rg.r >= rg.maxR) { rings.splice(qi, 1); continue; }
       ctx.strokeStyle = "rgba(" + rg.color + "," + rg.alpha.toFixed(3) + ")";
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // Synaptic capture pulses travelling to Core
+    // Slow synaptic pulses travelling along links
     for (var pui = pulses.length - 1; pui >= 0; pui--) {
       var pu = pulses[pui];
-      pu.p += 0.045;
+      pu.p += 0.011 * dtScale * paceMult;
       if (pu.p >= 1) {
-        rings.push({ x: cx, y: cy, r: 22, maxR: 62, color: "125, 211, 252", alpha: 0.42 });
+        rings.push({ x: pu.x2, y: pu.y2, r: 8, maxR: 38, color: "125, 211, 252", alpha: 0.36 });
         pulses.splice(pui, 1);
         continue;
       }
@@ -2676,82 +3999,100 @@ function initSkillWeb_(reducedMotion) {
       var py = pu.y1 + (pu.y2 - pu.y1) * pu.p;
       ctx.fillStyle = pu.color;
       ctx.beginPath();
-      ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+      ctx.arc(px, py, 3.0, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Central Antigravity Core
-    var coreR = (isMobile ? 25 : 33) * (1 + 0.075 * breathRaw);
-    var cg = ctx.createRadialGradient(cx, cy, coreR * 0.2, cx, cy, coreR * 2.5);
-    cg.addColorStop(0, "rgba(125,211,252,0.52)");
-    cg.addColorStop(0.45, "rgba(99,102,241,0.22)");
-    cg.addColorStop(1, "rgba(6,9,19,0)");
-    ctx.fillStyle = cg;
-    ctx.beginPath();
-    ctx.arc(cx, cy, coreR * 2.5, 0, Math.PI * 2);
-    ctx.fill();
+    // Central LIFE OS Nucleus (in All view)
+    if (!isSingle) {
+      var coreR = (isMobile ? 24 : 31) * (1 + 0.068 * breathRaw);
+      var cg = ctx.createRadialGradient(originX, originY, coreR * 0.2, originX, originY, coreR * 2.8);
+      cg.addColorStop(0, "rgba(125,211,252," + (0.38 + 0.16 * breath).toFixed(3) + ")");
+      cg.addColorStop(0.45, "rgba(99,102,241," + (0.14 + 0.08 * breath).toFixed(3) + ")");
+      cg.addColorStop(1, "rgba(4,7,17,0)");
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(originX, originY, coreR * 2.8, 0, Math.PI * 2);
+      ctx.fill();
 
-    ctx.fillStyle = "rgba(10,16,33,0.92)";
-    ctx.strokeStyle = "rgba(125,211,252," + (0.65 + 0.25 * breath).toFixed(3) + ")";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+      // Outer breathing progress arc
+      ctx.strokeStyle = "rgba(56,189,248," + (0.24 + 0.22 * breath).toFixed(3) + ")";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(originX, originY, coreR + 6 + 3 * breath, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (0.12 + 0.88 * breath));
+      ctx.stroke();
 
-    ctx.fillStyle = "#f8fafc";
-    ctx.font = (isMobile ? "700 10px " : "700 11.5px ") + "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("SKILL", cx, cy - (isMobile ? 5 : 6));
-    ctx.fillStyle = "#7dd3fc";
-    ctx.font = (isMobile ? "600 9.5px " : "600 10.5px ") + "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
-    ctx.fillText("CORE · " + visible.length, cx, cy + (isMobile ? 7 : 8));
+      ctx.fillStyle = "rgba(8,13,26,0.94)";
+      ctx.strokeStyle = "rgba(125,211,252," + (0.62 + 0.28 * breath).toFixed(3) + ")";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(originX, originY, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
 
-    // Skill Orbs
-    visible.forEach(function (s) {
-      var st = orbState[s.id];
-      var isSel = s.id === selectedSkillId;
-      var rr = st.baseR * (isSel ? 1.18 : 1.0) * (1 + 0.04 * breathRaw) + st.flash * 4;
-      var og = ctx.createRadialGradient(st.x, st.y, rr * 0.2, st.x, st.y, rr * 2.15);
-      og.addColorStop(0, "rgba(" + s.rgb + "," + (isSel ? 0.56 : (0.34 + st.flash * 0.35)).toFixed(3) + ")");
-      og.addColorStop(1, "rgba(" + s.rgb + ",0)");
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = (isMobile ? "700 9.5px " : "700 11.5px ") + fontFam;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("LIFE OS", originX, originY - (isMobile ? 5 : 6));
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = (isMobile ? "600 8.5px " : "600 9.5px ") + fontFam;
+      ctx.fillText(visible.length + " NODES", originX, originY + (isMobile ? 6 : 7.5));
+    }
+
+    // Draw nodes & crisp labels (leaves first, hubs on top)
+    var ordered = visible.slice().sort(function (a, b) {
+      if (a.id === focusId) return 1;
+      if (b.id === focusId) return -1;
+      return b.tier - a.tier;
+    });
+    for (var oi = 0; oi < ordered.length; oi++) {
+      var s2 = ordered[oi];
+      var st2 = orbState[s2.id];
+      var isSel = s2.id === selectedSkillId;
+      var isHov = s2.id === hoveredId;
+      var isHit = hasSearch ? !!searchHits[s2.id] : (s2.id === focusId || !!focusAdj[s2.id]);
+      var dimAlpha = isSpotlight ? (isHit ? 1.0 : 0.22) : 1.0;
+      var rr = st2.r * (isHov ? 1.24 : (isSel ? 1.18 : 1.0)) * (1 + (s2.tier === 1 ? 0.04 : 0.025) * (s2.tier === 1 ? breathHub : breathLeaf)) + st2.flash * 3.5;
+
+      // Halo
+      ctx.save();
+      ctx.globalAlpha = dimAlpha;
+      var og = ctx.createRadialGradient(st2.sx, st2.sy, rr * 0.2, st2.sx, st2.sy, rr * (s2.tier === 1 ? 2.5 : 2.3));
+      og.addColorStop(0, "rgba(" + s2.rgb + "," + ((isSel || isHov) ? 0.6 : (s2.tier === 1 ? 0.36 : 0.28) + st2.flash * 0.3).toFixed(3) + ")");
+      og.addColorStop(1, "rgba(" + s2.rgb + ",0)");
       ctx.fillStyle = og;
       ctx.beginPath();
-      ctx.arc(st.x, st.y, rr * 2.15, 0, Math.PI * 2);
+      ctx.arc(st2.sx, st2.sy, rr * (s2.tier === 1 ? 2.5 : 2.3), 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = isSel ? "rgba(15,23,42,0.96)" : "rgba(9,14,28,0.88)";
-      ctx.strokeStyle = isSel ? "#ffffff" : s.color;
-      ctx.lineWidth = isSel ? 2.4 : 1.6;
+      // Node disk
+      ctx.fillStyle = s2.tier === 1 ? (isSel || isHov ? "rgba(15,23,42,0.96)" : "rgba(8,13,26,0.9)") : (isSel || isHov ? "#f8fafc" : s2.color);
+      ctx.strokeStyle = (isSel || isHov) ? "#ffffff" : s2.color;
+      ctx.lineWidth = s2.tier === 1 ? ((isSel || isHov) ? 2.4 : 1.7) : ((isSel || isHov) ? 2.2 : 1.1);
       ctx.beginPath();
-      ctx.arc(st.x, st.y, rr, 0, Math.PI * 2);
+      ctx.arc(st2.sx, st2.sy, rr, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
+      if (s2.tier === 1 || isSel || isHov) ctx.stroke();
 
-      ctx.fillStyle = s.color;
-      ctx.beginPath();
-      ctx.arc(st.x, st.y, isSel ? 4.5 : 3.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      var labelY = st.y + rr + (isMobile ? 12 : 14);
-      ctx.fillStyle = isSel ? "#ffffff" : "#e2e8f0";
-      ctx.font = (isMobile ? "700 11px " : "700 12.5px ") + "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
-      ctx.fillText(s.short, st.x, labelY);
-      if (!isMobile) {
-        ctx.fillStyle = "rgba(148,163,184,0.86)";
-        ctx.font = "500 10px -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
-        ctx.fillText(s.cat === "classics" ? "Classics" : "Invest", st.x, labelY + 13);
+      if (s2.tier === 1) {
+        ctx.fillStyle = s2.color;
+        ctx.beginPath();
+        ctx.arc(st2.sx, st2.sy, isSel || isHov ? 4.4 : 3.4, 0, Math.PI * 2);
+        ctx.fill();
       }
-    });
+      ctx.restore();
 
-    // Pointer Capture Probe halo
-    if (pointer.active) {
-      ctx.strokeStyle = "rgba(56,189,248," + (0.35 + 0.18 * breath).toFixed(3) + ")";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, 16 + 4 * breath, 0, Math.PI * 2);
-      ctx.stroke();
+      // Label visibility: desktop shows all (dimmed when unfocused); mobile shows hubs, selected, neighbors, search hits
+      var showLabel = !isMobile || s2.tier === 1 || isSel || isHov || isHit || isSingle;
+      if (showLabel) {
+        var lblFont = s2.tier === 1
+          ? ((isMobile ? "700 10.5px " : "700 12px ") + fontFam)
+          : ((isSel || isHov ? "700 " : "500 ") + (isMobile ? "9.5px " : "10.5px ") + fontFam);
+        var lblCol = (isSel || isHov) ? "#ffffff" : (s2.tier === 1 ? "#f1f5f9" : "rgba(226,232,240,0.92)");
+        var lblAlpha = isSpotlight ? (isHit ? 1.0 : 0.16) : (s2.tier === 1 || isSel ? 1.0 : 0.88);
+        drawLabel_(s2.short, st2.sx, st2.sy + rr + (s2.tier === 1 ? 5 : 4), lblFont, lblCol, lblAlpha);
+      }
     }
 
     if (!reducedMotion) requestAnimationFrame(frame);
@@ -2762,6 +4103,16 @@ function initSkillWeb_(reducedMotion) {
 (function initSkillMatrix() {
   var reduced = false;
   try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  var searchEl = document.getElementById("atlasSearch");
+  if (searchEl) {
+    searchEl.addEventListener("input", function () {
+      atlasSearchQuery = this.value || "";
+      renderSkillCards_();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && atlasExpanded) toggleAtlasExpand(false);
+  });
   renderSkillInspector_();
   renderSkillCards_();
   renderPrincipleSpotlight_();
