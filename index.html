@@ -1041,7 +1041,7 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (9) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (49) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (51) →</button>
     </div>
   </div>
 
@@ -1054,7 +1054,7 @@
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (49)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
@@ -1086,14 +1086,14 @@
 
     <section id="skillMatrixSection" class="card">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 49 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 51 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (49)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (51)</button>
             <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (13)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
-            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (8)</button>
+            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (10)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
             <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (7)</button>
             <button class="seg-btn" type="button" data-cat="principles" onclick="setSkillCat('principles')">Principles (6)</button>
@@ -1115,7 +1115,7 @@
         </div>
         <div class="stage-hud">
           <span>Drag nodes · Hover to spotlight links · Click space for slow motes · Tap node to inspect</span>
-          <span class="stage-stat" id="captureStat">Nodes: 49 · Links: 100 · Motes: 0</span>
+          <span class="stage-stat" id="captureStat">Nodes: 51 · Links: 106 · Motes: 0</span>
         </div>
       </div>
 
@@ -1963,7 +1963,7 @@ var SKILLS_DATA = [
     triggers: ["Update latest weight", "Check monthly completion rate", "Celebrate active streak"]
   },
 
-  // ===== 3. WORK & AI CRAFT (8 nodes: 1 hub + 7 leaves) =====
+  // ===== 3. WORK & AI CRAFT (10 nodes: 1 hub + 9 leaves) =====
   {
     id: "hub-craft", cat: "craft", tier: 1, parent: null,
     title: "Engineering & AI Craft", short: "Work & AI", en: "Domain Hub",
@@ -2027,6 +2027,22 @@ var SKILLS_DATA = [
     color: "#f59e0b", rgb: "245, 158, 11",
     desc: "Calm annual tracking of recurring subscriptions, service renewal dates, personal quick-reference index, and tool ROI gates so zero silent waste accumulates.",
     triggers: ["Audit upcoming renewals", "Evaluate subscription ROI", "Update quick-reference index"]
+  },
+  {
+    id: "foundry-mech-rca", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Foundry Mech RCA", short: "Foundry RCA", en: "Failure Analysis Skill",
+    tagline: "Problem → Root Cause → Prevention",
+    color: "#fbbf24", rgb: "251, 191, 36",
+    desc: "Sanitized mining wear-parts and foundry mechanical failure one-page RCA framework covering SAG/ball mill liners, crushers, metallurgy, fasteners, rubber backing, and GA/BOM sync.",
+    triggers: ["Run liner failure RCA", "Triage casting defect", "Draft one-page prevention brief"]
+  },
+  {
+    id: "cross-region-comms", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Cross-Region Comms", short: "Region Comms", en: "Bilingual Field Playbook",
+    tagline: "EN/ES Bilingual · Two-Option De-Escalation",
+    color: "#f59e0b", rgb: "245, 158, 11",
+    desc: "Eurasia and SE Asia cross-region technical communication playbook with English and Castilian Spanish templates, field troubleshooting checklists, and two-option timeline templates.",
+    triggers: ["Draft bilingual status email", "Build field checklist", "Send two-option alignment update"]
   },
 
   // ===== 4. COGNITION & LANGUAGE (7 nodes: 1 hub + 6 leaves) =====
@@ -2220,7 +2236,7 @@ var SKILL_LINKS = [
   ["hub-health", "hlth-squats", false],
   ["hub-health", "hlth-sunlight", false],
   ["hub-health", "hlth-body-comp", false],
-  // Structural Hub -> Leaf spokes (Work & AI: 7)
+  // Structural Hub -> Leaf spokes (Work & AI: 9)
   ["hub-craft", "craft-pilot", false],
   ["hub-craft", "craft-swarm", false],
   ["hub-craft", "craft-cad", false],
@@ -2228,6 +2244,8 @@ var SKILL_LINKS = [
   ["hub-craft", "craft-security", false],
   ["hub-craft", "craft-infra", false],
   ["hub-craft", "craft-ledger", false],
+  ["hub-craft", "foundry-mech-rca", false],
+  ["hub-craft", "cross-region-comms", false],
   // Structural Hub -> Leaf spokes (Learn: 6)
   ["hub-learn", "lrn-spanish-input", false],
   ["hub-learn", "lrn-dele-b1", false],
@@ -2268,6 +2286,8 @@ var SKILL_LINKS = [
   ["craft-pilot", "craft-swarm", false],
   ["craft-swarm", "craft-cases", false],
   ["craft-cases", "craft-cad", false],
+  ["foundry-mech-rca", "craft-cases", false],
+  ["cross-region-comms", "craft-swarm", false],
   ["craft-security", "craft-infra", false],
   ["lrn-spanish-input", "lrn-dele-b1", false],
   ["lrn-zpd", "lrn-cybernetics", false],
@@ -2284,6 +2304,8 @@ var SKILL_LINKS = [
   ["modest-invest", "prn-sunk-cost", true],
   ["zhouyi", "ludinggong-invest", true],
   ["zhouyi", "his1963-invest", true],
+  ["cross-region-comms", "lrn-dele-b1", true],
+  ["foundry-mech-rca", "prn-verify", true],
   ["zhouyi", "craft-pilot", true],
   ["zhouyi", "cls-10y", true],
   ["bazi", "cls-10y", true],
@@ -2987,7 +3009,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (49)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (51)</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
