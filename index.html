@@ -1023,6 +1023,22 @@
     .seg-ctrl { width: 100%; justify-content: space-between; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .seg-btn { flex: 0 0 auto; text-align: center; padding: 5px 8px; font-size: 11.5px; white-space: nowrap; }
   }
+  .ss-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .ss-head h2 { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+  .ss-head h2 span { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .ss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .ss-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); display: flex; flex-direction: column; gap: 10px; }
+  .ss-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ss-card-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .ss-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .ss-tag.ok { background: rgba(16, 185, 129, 0.14); color: #059669; }
+  .ss-tag.wait { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+  .ss-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+  .ss-links { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+  .ss-link { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600; transition: border-color .15s, transform .15s; }
+  .ss-link:hover { border-color: #2563eb; color: #2563eb; transform: translateY(-1px); }
+  .ss-link.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .ss-link.primary:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
   @media (prefers-reduced-motion: reduce) {
     .dot.ok, .dot.idle, .brand-pill { animation: none; }
     .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back, .prin-hero, .prin-btn, .prin-callout.cue, .prin-card, .prin-chk, .prin-cue, .stage-tool-btn, .insp-link-pill, .cards-toggle-btn, .atlas-search, .insp-jump-btn, .sk-explore-btn, .breath-dot { transition: none; }
@@ -1042,6 +1058,7 @@
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (9) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (51) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
     </div>
   </div>
 
@@ -1055,6 +1072,7 @@
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
           <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
+          <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
@@ -1076,6 +1094,7 @@
           <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
           <button class="seg-btn" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
+          <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
         </div>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
         <button id="refreshBtn" class="btn" onclick="manualRefresh()">🔄 Refresh</button>
@@ -1137,6 +1156,77 @@
       <div id="principleSpotlight" class="prin-hero"></div>
       <div id="principlesGrid" class="prin-grid"></div>
       <div class="foot-note">Personal operating manual · Revisit daily to catch blind spots early and act cleanly</div>
+    </section>
+
+    <section id="signalStackSection" class="card hidden">
+      <div class="ss-head">
+        <h2>SignalStack · Overseas AI Monetization <span>Live Checkout · 5 Channels · Updated 2026-12-25</span></h2>
+      </div>
+      <div class="ss-grid">
+        <div class="ss-card">
+          <div class="ss-card-top">
+            <span class="ss-card-title">💳 Gumroad 收款与订单</span>
+            <span class="ss-tag ok">✅ Live · $29</span>
+          </div>
+          <p class="ss-desc">Solo Operator AI Automation Vault 已公开发售，优惠码 SIGNAL20（8折）已生效。</p>
+          <div class="ss-links">
+            <a class="ss-link primary" href="https://gumroad.com/dashboard" target="_blank" rel="noopener noreferrer"><span>订单与收益后台</span><span>↗</span></a>
+            <a class="ss-link" href="https://5026056601902.gumroad.com/l/ttrlcr" target="_blank" rel="noopener noreferrer"><span>商品页 (SIGNAL20)</span><span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="ss-card">
+          <div class="ss-card-top">
+            <span class="ss-card-title">🌐 Netlify 工具站与部署</span>
+            <span class="ss-tag ok">✅ Live · 3 Pages</span>
+          </div>
+          <p class="ss-desc">FlowCost Studio 公网站点已切 live 正式结账（部署 ID 6b2e6aa5f11865dddec4ed8f）。</p>
+          <div class="ss-links">
+            <a class="ss-link primary" href="https://app.netlify.com/projects/signalstack-studio/overview" target="_blank" rel="noopener noreferrer"><span>Netlify 部署后台</span><span>↗</span></a>
+            <a class="ss-link" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer"><span>FlowCost 工具站</span><span>↗</span></a>
+            <a class="ss-link" href="https://signalstack-studio.netlify.app/pricing" target="_blank" rel="noopener noreferrer"><span>定价页 (/pricing)</span><span>↗</span></a>
+            <a class="ss-link" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer"><span>Bio-Link (/links)</span><span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="ss-card">
+          <div class="ss-card-top">
+            <span class="ss-card-title">𝕏 X（Twitter）引流矩阵</span>
+            <span class="ss-tag ok">✅ 2/5 帖已发</span>
+          </div>
+          <p class="ss-desc">@Dkansjxj3hf · 算法 v2（主帖 0 外链 + 配图卡 + Reply #2 挂 UTM 链接）。</p>
+          <div class="ss-links">
+            <a class="ss-link primary" href="https://x.com/Dkansjxj3hf" target="_blank" rel="noopener noreferrer"><span>@Dkansjxj3hf 主页</span><span>↗</span></a>
+            <a class="ss-link" href="https://x.com/Dkansjxj3hf/status/2136424540129685563" target="_blank" rel="noopener noreferrer"><span>第 1 帖 (Number)</span><span>↗</span></a>
+            <a class="ss-link" href="https://x.com/Dkansjxj3hf/status/2136448264065126799" target="_blank" rel="noopener noreferrer"><span>第 2 帖 (Mistake)</span><span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="ss-card">
+          <div class="ss-card-top">
+            <span class="ss-card-title">▶ YouTube Shorts</span>
+            <span class="ss-tag ok">✅ 已公开</span>
+          </div>
+          <p class="ss-desc">30-Second ROI Math 竖屏成片已公开上线，简介与导流评论已发布。</p>
+          <div class="ss-links">
+            <a class="ss-link primary" href="https://studio.youtube.com/channel/UCVrGHkP_RNYTNLCTyFy29Dw" target="_blank" rel="noopener noreferrer"><span>YouTube Studio 后台</span><span>↗</span></a>
+            <a class="ss-link" href="https://www.youtube.com/shorts/AyyRuXEh4Ms" target="_blank" rel="noopener noreferrer"><span>已发布 Shorts</span><span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="ss-card">
+          <div class="ss-card-top">
+            <span class="ss-card-title">♪ TikTok 短视频</span>
+            <span class="ss-tag wait">⏳ 机审中</span>
+          </div>
+          <p class="ss-desc">@danxiaogu888 · 已提交发布并进入例行机审队列（预计 12 小时内放行公开）。</p>
+          <div class="ss-links">
+            <a class="ss-link primary" href="https://www.tiktok.com/tiktokstudio/content" target="_blank" rel="noopener noreferrer"><span>TikTok Studio 后台</span><span>↗</span></a>
+            <a class="ss-link" href="https://www.tiktok.com/@danxiaogu888/video/7723235285533855007" target="_blank" rel="noopener noreferrer"><span>@danxiaogu888 视频</span><span>↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-note">Public quick-links hub · No emails, passwords, tokens, or private revenue figures embedded</div>
     </section>
 
     <div id="sentinelSections">
@@ -2641,11 +2731,13 @@ function getRequestedPage_() {
   try {
     var h = (location.hash || "").toLowerCase();
     if (h === "#principles" || h === "#rules") return "principles";
+    if (h === "#signalstack" || h === "#ss") return "signalstack";
     if (h === "#skills" || h === "#atlas" || h === "#graph") return "skills";
     if (h.length > 1) {
       var hp = new URLSearchParams(location.hash.slice(1));
       var hPage = (hp.get("page") || "").toLowerCase();
       if (hPage === "principles") return "principles";
+      if (hPage === "signalstack" || hPage === "ss") return "signalstack";
       if (hPage === "skills" || hPage === "atlas" || hPage === "graph") return "skills";
     }
     if (location.search && location.search.length > 1) {
@@ -2708,6 +2800,7 @@ function syncUnlockedView_() {
 function applyAppMode_() {
   var sm = document.getElementById("skillMatrixSection");
   var pm = document.getElementById("principlesSection");
+  var ssm = document.getElementById("signalStackSection");
   var ss = document.getElementById("sentinelSections");
   var btns = document.querySelectorAll("#modeSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
@@ -2717,13 +2810,15 @@ function applyAppMode_() {
   }
   if (guestSkillsMode) {
     var isPrin = guestViewType === "principles";
-    if (sm) sm.classList.toggle("hidden", isPrin);
+    var isSS = guestViewType === "signalstack";
+    if (sm) sm.classList.toggle("hidden", isPrin || isSS);
     if (pm) pm.classList.toggle("hidden", !isPrin);
+    if (ssm) ssm.classList.toggle("hidden", !isSS);
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation";
-    if (gp) gp.textContent = isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 48 NODES";
+    if (gt) gt.textContent = isSS ? "SignalStack · Overseas Monetization" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation");
+    if (gp) gp.textContent = isSS ? "LIVE · 5 CHANNELS" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES");
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -2731,9 +2826,10 @@ function applyAppMode_() {
       else gBtns[j].classList.remove("active");
     }
   } else {
-    if (sm) sm.classList.toggle("hidden", currentAppMode === "sentinel" || currentAppMode === "principles");
+    if (sm) sm.classList.toggle("hidden", currentAppMode === "sentinel" || currentAppMode === "principles" || currentAppMode === "signalstack");
     if (pm) pm.classList.toggle("hidden", currentAppMode !== "principles");
-    if (ss) ss.classList.toggle("hidden", currentAppMode === "skills" || currentAppMode === "principles");
+    if (ssm) ssm.classList.toggle("hidden", currentAppMode !== "signalstack");
+    if (ss) ss.classList.toggle("hidden", currentAppMode === "skills" || currentAppMode === "principles" || currentAppMode === "signalstack");
   }
   if (sm && !sm.classList.contains("hidden") && typeof skillResizeFn === "function") {
     setTimeout(skillResizeFn, 30);
@@ -2741,9 +2837,10 @@ function applyAppMode_() {
 }
 
 function setAppMode(mode) {
-  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles") ? mode : "all";
+  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack") ? mode : "all";
   try {
-    var nextUrl = location.pathname + (currentAppMode === "principles" ? "#principles" : "");
+    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : "");
+    var nextUrl = location.pathname + hashPart;
     if ((location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
     }
@@ -2753,7 +2850,7 @@ function setAppMode(mode) {
 
 function openGuestView(view) {
   guestSkillsMode = true;
-  guestViewType = (view === "principles") ? "principles" : "skills";
+  guestViewType = (view === "principles" || view === "signalstack") ? view : "skills";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
@@ -2761,7 +2858,8 @@ function openGuestView(view) {
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
   try {
-    var nextUrl = location.pathname + (guestViewType === "principles" ? "#principles" : "");
+    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : "");
+    var nextUrl = location.pathname + hashPart;
     if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
     }
@@ -2778,7 +2876,7 @@ function closeGuestSkills() {
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("lockView").classList.remove("hidden");
   try {
-    if (location.hash === "#principles" || location.hash === "#skills") {
+    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack") {
       history.replaceState(null, "", location.pathname);
     }
   } catch (e) {}
@@ -4169,7 +4267,7 @@ function initSkillWeb_(reducedMotion) {
 
 (function init() {
   var reqPage = getRequestedPage_();
-  if (reqPage === "principles" || reqPage === "skills") currentAppMode = reqPage;
+  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack") currentAppMode = reqPage;
   let urlKey = "";
   try {
     if (location.hash && location.hash.length > 1) {
@@ -4182,7 +4280,7 @@ function initSkillWeb_(reducedMotion) {
     }
     if (urlKey) {
       try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
-      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : "")); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : ""))); } catch (e) {}
     }
   } catch (e) {}
 
@@ -4193,9 +4291,9 @@ function initSkillWeb_(reducedMotion) {
 
   if (saved) {
     activeKey = saved;
-    if (reqPage === "principles") openGuestView("principles");
+    if (reqPage === "principles" || reqPage === "signalstack") openGuestView(reqPage);
     fetchData(saved, false);
-  } else if (reqPage === "principles" || reqPage === "skills") {
+  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack") {
     openGuestView(reqPage);
   } else {
     showLock("");
