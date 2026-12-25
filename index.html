@@ -1041,7 +1041,7 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (9) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (48) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (49) →</button>
     </div>
   </div>
 
@@ -1054,7 +1054,7 @@
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (48)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (49)</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
@@ -1086,12 +1086,12 @@
 
     <section id="skillMatrixSection" class="card">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 48 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 49 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (48)</button>
-            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (12)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (49)</button>
+            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (13)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
             <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (8)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
@@ -1791,7 +1791,7 @@ var LIFE_DOMAINS = [
 ];
 
 var SKILLS_DATA = [
-  // ===== 1. INVEST & RISK (12 nodes: 1 hub + 11 leaves) =====
+  // ===== 1. INVEST & RISK (13 nodes: 1 hub + 12 leaves) =====
   {
     id: "hub-invest", cat: "invest", tier: 1, parent: null,
     title: "Investment Engine", short: "Invest Engine", en: "Domain Hub",
@@ -1887,6 +1887,14 @@ var SKILLS_DATA = [
     color: "#60a5fa", rgb: "96, 165, 250",
     desc: "Avoids high leverage and domestic price wars, re-rates Chinese cost-cutting global monopolies, executes sunk-cost-free switches and HK discount parity.",
     triggers: ["Screen with Shanpiaoyan", "Re-rate global cost monopoly", "Run sunk-cost-free switch"]
+  },
+  {
+    id: "modest-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Modest_ · Common Sense", short: "Modest_", en: "Prob · Odds · Speed",
+    tagline: "18.75% CAGR (8.5Y) · A8 Track",
+    color: "#60a5fa", rgb: "96, 165, 250",
+    desc: "Probability x Odds x Efficiency 3D framework, dividend/FCF first principles, white-goods buyback-cancel & bank/aluminum cost edge, and liquidity vs. logic drop split.",
+    triggers: ["Screen with Modest_ 3D", "Check buyback-cancel & FCF", "Split liquidity vs. logic drop"]
   },
 
   // ===== 2. HEALTH & VITALITY (8 nodes: 1 hub + 7 leaves) =====
@@ -2203,6 +2211,7 @@ var SKILL_LINKS = [
   ["hub-invest", "his1963-invest", false],
   ["hub-invest", "ludinggong-invest", false],
   ["hub-invest", "shanpiaoyan-invest", false],
+  ["hub-invest", "modest-invest", false],
   // Structural Hub -> Leaf spokes (Health: 7)
   ["hub-health", "hlth-supplements", false],
   ["hub-health", "hlth-fasting", false],
@@ -2246,7 +2255,8 @@ var SKILL_LINKS = [
   ["darenzhiming-invest", "his1963-invest", false],
   ["his1963-invest", "ludinggong-invest", false],
   ["ludinggong-invest", "shanpiaoyan-invest", false],
-  ["shanpiaoyan-invest", "buffett-invest", false],
+  ["shanpiaoyan-invest", "modest-invest", false],
+  ["modest-invest", "buffett-invest", false],
   ["inv-dual-helix", "inv-state-machine", false],
   ["inv-state-machine", "inv-sentinel", false],
   ["inv-sentinel", "inv-xueqiu", false],
@@ -2270,6 +2280,8 @@ var SKILL_LINKS = [
   ["inv-dual-helix", "lrn-cybernetics", true],
   ["inv-state-machine", "prn-sunk-cost", true],
   ["shanpiaoyan-invest", "prn-sunk-cost", true],
+  ["modest-invest", "lrn-game-bayes", true],
+  ["modest-invest", "prn-sunk-cost", true],
   ["zhouyi", "ludinggong-invest", true],
   ["zhouyi", "his1963-invest", true],
   ["zhouyi", "craft-pilot", true],
@@ -2975,7 +2987,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (48)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (49)</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
