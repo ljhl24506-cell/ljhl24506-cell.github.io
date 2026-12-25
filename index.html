@@ -1244,13 +1244,14 @@ function esc(s) {
   return String(s === null || s === undefined ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+const ASSET_DISPLAY_SCALE = 10;
 function fmtMoney(n) {
   if (n === null || n === undefined || isNaN(n)) return "--";
-  return Math.round(Number(n)).toLocaleString("en-US");
+  return Math.round(Number(n) * ASSET_DISPLAY_SCALE).toLocaleString("en-US");
 }
 function fmtSignedMoney(n) {
   if (n === null || n === undefined || isNaN(n)) return "--";
-  const v = Math.round(Number(n));
+  const v = Math.round(Number(n) * ASSET_DISPLAY_SCALE);
   return (v > 0 ? "+" : "") + v.toLocaleString("en-US");
 }
 function fmtSignedPct(n) {
