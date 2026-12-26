@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26 15:35 BJT",
+  "updated_at": "2026-12-26 15:47 BJT",
   "sync_interval": "Auto-sync 4h",
   "strategy": "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
   "totals": {
@@ -130,22 +130,6 @@
           "label": "FlowCost 主站",
           "url": "https://signalstack-studio.netlify.app/",
           "primary": true
-        },
-        {
-          "label": "LLM API 成本算账",
-          "url": "https://signalstack-studio.netlify.app/llm-api-cost"
-        },
-        {
-          "label": "自动化 ROI 计算",
-          "url": "https://signalstack-studio.netlify.app/automation-roi"
-        },
-        {
-          "label": "SaaS 订阅审计",
-          "url": "https://signalstack-studio.netlify.app/saas-audit"
-        },
-        {
-          "label": "定价页 (/pricing)",
-          "url": "https://signalstack-studio.netlify.app/pricing"
         },
         {
           "label": "Bio-Link (/links)",

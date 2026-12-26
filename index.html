@@ -1039,6 +1039,11 @@
   .ss-link:hover { border-color: #2563eb; color: #2563eb; transform: translateY(-1px); }
   .ss-link.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
   .ss-link.primary:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+  .ss-quickbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
+  .ss-qbtn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: border-color .15s, color .15s; }
+  .ss-qbtn:hover { border-color: #2563eb; color: #2563eb; }
+  .ss-qbtn.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .ss-qbtn.primary:hover { background: #1e293b; color: #fff; }
   .ss-refresh-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s; }
   .ss-refresh-btn:hover { border-color: #2563eb; color: #2563eb; }
   .ss-refresh-btn:disabled { opacity: 0.6; cursor: default; }
@@ -1186,14 +1191,14 @@
         <h2>SignalStack · Overseas AI Growth <span id="ssMeta">Growth-First (TikTok 60% / X 30% / Shorts 10%) · Updated 2026-12-26 08:36 BJT · Auto-sync 4h</span></h2>
         <button id="ssRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSignalStackMetrics_(true)">↻ Sync Metrics</button>
       </div>
-      <div class="ss-links" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px">
-        <a class="ss-link primary" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer"><span>🧮 FlowCost 工具主站</span><span>↗</span></a>
-        <a class="ss-link" href="https://signalstack-studio.netlify.app/llm-api-cost" target="_blank" rel="noopener noreferrer"><span>LLM API 成本</span><span>↗</span></a>
-        <a class="ss-link" href="https://signalstack-studio.netlify.app/automation-roi" target="_blank" rel="noopener noreferrer"><span>自动化 ROI</span><span>↗</span></a>
-        <a class="ss-link" href="https://signalstack-studio.netlify.app/saas-audit" target="_blank" rel="noopener noreferrer"><span>SaaS 订阅审计</span><span>↗</span></a>
-        <a class="ss-link" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer"><span>聚合页 /links</span><span>↗</span></a>
-        <a class="ss-link" href="https://signalstack-studio.netlify.app/pricing" target="_blank" rel="noopener noreferrer"><span>定价 /pricing</span><span>↗</span></a>
-        <a class="ss-link" href="https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" target="_blank" rel="noopener noreferrer"><span>GA4 数据后台</span><span>↗</span></a>
+      <div class="ss-quickbar">
+        <a class="ss-qbtn primary" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer">🧮 FlowCost 主站 ↗</a>
+        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/llm-api-cost" target="_blank" rel="noopener noreferrer">LLM API 成本 ↗</a>
+        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/automation-roi" target="_blank" rel="noopener noreferrer">自动化 ROI ↗</a>
+        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/saas-audit" target="_blank" rel="noopener noreferrer">SaaS 审计 ↗</a>
+        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer">聚合 /links ↗</a>
+        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/pricing" target="_blank" rel="noopener noreferrer">定价 /pricing ↗</a>
+        <a class="ss-qbtn" href="https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" target="_blank" rel="noopener noreferrer">GA4 后台 ↗</a>
       </div>
       <div id="ssKpiRow" class="ss-kpi-row"></div>
       <div id="ssGrid" class="ss-grid"></div>
@@ -4278,10 +4283,6 @@ var SIGNALSTACK_FALLBACK = {
       desc: "FlowCost Studio 全部 6 个路由（含 3 个免费计算器 + 定价 + 聚合页）均已在线实测 HTTP 200；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自然社媒会话 0）。",
       links: [
         { label: "FlowCost 主站", url: "https://signalstack-studio.netlify.app/", primary: true },
-        { label: "LLM API 成本算账", url: "https://signalstack-studio.netlify.app/llm-api-cost" },
-        { label: "自动化 ROI 计算", url: "https://signalstack-studio.netlify.app/automation-roi" },
-        { label: "SaaS 订阅审计", url: "https://signalstack-studio.netlify.app/saas-audit" },
-        { label: "定价页 (/pricing)", url: "https://signalstack-studio.netlify.app/pricing" },
         { label: "Bio-Link (/links)", url: "https://signalstack-studio.netlify.app/links" },
         { label: "GA4 数据后台", url: "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" }
       ]
