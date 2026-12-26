@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27 07:06 BJT",
-  "sync_interval": "Cloud Auto-sync 3h (GitHub Actions)",
+  "updated_at": "2026-12-27 07:10 BJT",
+  "sync_interval": "Cloud 3h + Local 4h",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 1635,
-    "views_label": "1635+",
-    "views_sub": "TikTok 1534 · Shorts 55 · X 38+ · Web 8",
+    "views_total": 1636,
+    "views_label": "1636+",
+    "views_sub": "TikTok 1535 · Shorts 55 · X 38+ · Web 8",
     "likes_total": 19,
     "likes_label": "19",
     "likes_sub": "TikTok 18 · X 1",
@@ -27,16 +27,16 @@
       "followers": 11,
       "following": 67,
       "profile_likes": 18,
-      "views_sum": 1534,
+      "views_sum": 1535,
       "published_count": 12,
       "scheduled_count": 4,
-      "updated_at": "2026-12-27 07:06 BJT"
+      "updated_at": "2026-12-27 07:10 BJT"
     },
     "youtube": {
       "views_sum": 55,
       "published_count": 6,
       "comments_sum": 3,
-      "updated_at": "2026-12-27 07:06 BJT"
+      "updated_at": "2026-12-27 07:10 BJT"
     },
     "x": {
       "posts": 65,
@@ -44,7 +44,7 @@
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-27 06:42 BJT"
+      "updated_at": "2026-12-27 07:10 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -53,16 +53,16 @@
       "key_events_7d": 0,
       "verify_sessions": 5,
       "organic_sessions": 0,
-      "updated_at": "2026-12-27 06:42 BJT"
+      "updated_at": "2026-12-27 07:10 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
-      "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
+      "title": "♪ TikTok 短视频 (60%)",
       "tag": "✅ 12公开 + 4排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 1534 播 / 18 赞 / 11 粉 / 67 关注；7 条破百（最高 258 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 1535 播 / 18 赞 / 11 粉 / 67 关注；7 条破百（最高 258 播、单条 13 赞）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -80,11 +80,33 @@
       ]
     },
     {
+      "id": "x",
+      "title": "𝕏 X（Twitter）(30%)",
+      "tag": "✅ 65帖 · 3粉",
+      "tag_class": "ok",
+      "desc": "@Dkansjxj3hf · 65 帖 / 71 关注 / 3 粉；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
+      "links": [
+        {
+          "label": "@Dkansjxj3hf 主页",
+          "url": "https://x.com/Dkansjxj3hf",
+          "primary": true
+        },
+        {
+          "label": "Day 1 置顶帖 (Number)",
+          "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"
+        },
+        {
+          "label": "Day 2 第 1 帖 (Caching)",
+          "url": "https://x.com/Dkansjxj3hf/status/2136522933186986334"
+        }
+      ]
+    },
+    {
       "id": "youtube",
-      "title": "▶ YouTube Shorts (爆款搬运)",
+      "title": "▶ YouTube Shorts (10%)",
       "tag": "✅ 6条已公开",
       "tag_class": "ok",
-      "desc": "@ljh ljh · 累计 55 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
+      "desc": "@ljh ljh · 累计 55 播 / 3 条评论（6 条公开测试中）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -98,34 +120,20 @@
       ]
     },
     {
-      "id": "x",
-      "title": "𝕏 X（Twitter）(轻维护)",
-      "tag": "✅ 65帖 · 3粉",
-      "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 65 帖 / 71 关注 / 3 粉（随本机同步更新）。",
-      "links": [
-        {
-          "label": "@Dkansjxj3hf 主页",
-          "url": "https://x.com/Dkansjxj3hf",
-          "primary": true
-        },
-        {
-          "label": "Day 1 置顶帖",
-          "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"
-        }
-      ]
-    },
-    {
       "id": "web",
       "title": "🌐 Netlify 免费工具站 & GA4",
-      "tag": "✅ Live · 静置留存",
+      "tag": "✅ Live · 6 Pages",
       "tag_class": "ok",
-      "desc": "零成本 SEO 长期门面，不额外砸工时；GA4 近 7 天 8 Views / 1 活跃（随本机同步更新）。",
+      "desc": "定位：工具本身没有技术护城河 · 零成本的 SEO 长期彩票（仅作社媒承接门面，不额外砸工时）。6 路由均在线 HTTP 200；GA4 近 7 天 8 Views / 1 活跃 / 21 事件（自然社媒会话 0）。",
       "links": [
         {
           "label": "FlowCost 主站",
           "url": "https://signalstack-studio.netlify.app/",
           "primary": true
+        },
+        {
+          "label": "Bio-Link (/links)",
+          "url": "https://signalstack-studio.netlify.app/links"
         },
         {
           "label": "GA4 数据后台",
@@ -136,9 +144,9 @@
     {
       "id": "gumroad",
       "title": "💳 Gumroad ($29 商品)",
-      "tag": "⏸ 暂缓变现",
+      "tag": "⏸ 增长优先 · 降权",
       "tag_class": "pause",
-      "desc": "现阶段聚焦纯搞笑涨粉与播放破池，暂不向短视频植入付费转化话术。",
+      "desc": "Solo Operator AI Automation Vault 已 Live（优惠码 SIGNAL20 8折）。当前阶段聚焦涨粉与触达，暂不强推转化。",
       "links": [
         {
           "label": "Gumroad 后台",
@@ -146,7 +154,7 @@
           "primary": true
         },
         {
-          "label": "商品页",
+          "label": "商品页 (SIGNAL20)",
           "url": "https://5026056601902.gumroad.com/l/ttrlcr"
         }
       ]
@@ -303,7 +311,7 @@
       "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "date": "12-27 07:00",
@@ -336,7 +344,7 @@
     {
       "platform": "Shorts",
       "id": "RlfIJ8czboI",
-      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图 (重传)",
+      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
       "status": "已公开",
       "status_class": "ok",
       "views": 0,
@@ -488,13 +496,13 @@
     },
     {
       "date": "2026-12-27",
-      "cum_views": 1635,
+      "cum_views": 1636,
       "cum_likes": 19,
       "cum_followers": 14,
-      "tt_views": 1534,
+      "tt_views": 1535,
       "yt_views": 55,
       "tt_likes": 18,
-      "delta_views": 303,
+      "delta_views": 304,
       "delta_likes": 0,
       "delta_followers": 0
     }
