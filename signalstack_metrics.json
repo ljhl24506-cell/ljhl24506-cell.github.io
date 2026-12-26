@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26 18:58 BJT",
+  "updated_at": "2026-12-26 19:22 BJT",
   "sync_interval": "Auto-sync 4h",
   "strategy": "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
   "totals": {
-    "views_total": 1313,
-    "views_label": "1313+",
-    "views_sub": "TikTok 1206 · Shorts 61 · X 38+ · Web 8",
-    "likes_total": 18,
-    "likes_label": "18",
-    "likes_sub": "TikTok 17 · X 1",
+    "views_total": 1332,
+    "views_label": "1332+",
+    "views_sub": "TikTok 1225 · Shorts 61 · X 38+ · Web 8",
+    "likes_total": 19,
+    "likes_label": "19",
+    "likes_sub": "TikTok 18 · X 1",
     "followers_total": 14,
     "followers_label": "14",
     "followers_sub": "TikTok 11 · X 3",
@@ -26,25 +26,25 @@
     "tiktok": {
       "followers": 11,
       "following": 67,
-      "profile_likes": 17,
-      "views_sum": 1206,
+      "profile_likes": 18,
+      "views_sum": 1225,
       "published_count": 9,
       "scheduled_count": 2,
-      "updated_at": "2026-12-26 18:58 BJT"
+      "updated_at": "2026-12-26 19:22 BJT"
     },
     "youtube": {
       "views_sum": 61,
       "published_count": 6,
       "comments_sum": 3,
-      "updated_at": "2026-12-26 18:58 BJT"
+      "updated_at": "2026-12-26 19:22 BJT"
     },
     "x": {
-      "posts": 59,
-      "following": 65,
+      "posts": 65,
+      "following": 71,
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-26 18:58 BJT"
+      "updated_at": "2026-12-26 19:22 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -53,7 +53,7 @@
       "key_events_7d": 0,
       "verify_sessions": 5,
       "organic_sessions": 0,
-      "updated_at": "2026-12-26 18:58 BJT"
+      "updated_at": "2026-12-26 19:22 BJT"
     }
   },
   "channels": [
@@ -62,7 +62,7 @@
       "title": "♪ TikTok 短视频 (60%)",
       "tag": "✅ 9公开 + 2排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 1206 播 / 17 赞 / 11 粉 / 67 关注；6 条破百（最高 253 播、单条 12 赞）。",
+      "desc": "@danxiaogu888 · 1225 播 / 18 赞 / 11 粉 / 67 关注；6 条破百（最高 253 播、单条 13 赞）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -82,9 +82,9 @@
     {
       "id": "x",
       "title": "𝕏 X（Twitter）(30%)",
-      "tag": "✅ 59帖 · 3粉",
+      "tag": "✅ 65帖 · 3粉",
       "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 59 帖 / 65 关注 / 3 粉；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
+      "desc": "@Dkansjxj3hf · 65 帖 / 71 关注 / 3 粉；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
       "links": [
         {
           "label": "@Dkansjxj3hf 主页",
@@ -191,7 +191,7 @@
       "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
       "status": "已公开",
       "status_class": "ok",
-      "views": 227,
+      "views": 233,
       "likes": 1,
       "comments": 0,
       "date": "12-26 01:33",
@@ -203,7 +203,7 @@
       "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
       "status": "已公开",
       "status_class": "ok",
-      "views": 213,
+      "views": 214,
       "likes": 3,
       "comments": 0,
       "date": "12-25 22:43",
@@ -215,8 +215,8 @@
       "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
       "status": "已公开",
       "status_class": "ok",
-      "views": 171,
-      "likes": 12,
+      "views": 183,
+      "likes": 13,
       "comments": 0,
       "date": "12-25 22:43",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723252305415392526"
