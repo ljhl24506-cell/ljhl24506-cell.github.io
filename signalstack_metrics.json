@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26 09:07 BJT",
+  "updated_at": "2026-12-26 09:15 BJT",
   "sync_interval": "Auto-sync 4h",
   "strategy": "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
   "totals": {
@@ -13,9 +13,9 @@
     "followers_total": 14,
     "followers_label": "14",
     "followers_sub": "TikTok 11 · X 3",
-    "published_total": 13,
-    "published_label": "13 公开",
-    "published_sub": "TikTok 9+2排期 · Shorts 4",
+    "published_total": 15,
+    "published_label": "15 公开",
+    "published_sub": "TikTok 9+2排期 · Shorts 6",
     "ga4_views_7d": 4,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 12,
@@ -34,9 +34,9 @@
     },
     "youtube": {
       "views_sum": 39,
-      "published_count": 4,
+      "published_count": 6,
       "comments_sum": 3,
-      "updated_at": "2026-12-26 09:07 BJT"
+      "updated_at": "2026-12-26 09:15 BJT"
     },
     "x": {
       "posts": 56,
@@ -104,9 +104,9 @@
     {
       "id": "youtube",
       "title": "▶ YouTube Shorts (10%)",
-      "tag": "✅ 4条已公开",
+      "tag": "✅ 6条已公开",
       "tag_class": "ok",
-      "desc": "@ljh ljh · 累计 39 播 / 3 条评论（4 条公开测试中）。",
+      "desc": "@ljh ljh · 累计 39 播 / 3 条评论（6 条公开，含 1 条同封面重复稿待确认）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -340,6 +340,30 @@
       "comments": 0,
       "date": "12-27 00:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
+    },
+    {
+      "platform": "Shorts",
+      "id": "Z2wKAACQgRA",
+      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": null,
+      "comments": 0,
+      "date": "12-26",
+      "url": "https://www.youtube.com/shorts/Z2wKAACQgRA"
+    },
+    {
+      "platform": "Shorts",
+      "id": "RlfIJ8czboI",
+      "label": "Batch 1 BP1 · 重复稿 (待确认去留)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": null,
+      "comments": 0,
+      "date": "12-26",
+      "url": "https://www.youtube.com/shorts/RlfIJ8czboI"
     }
   ]
 }
