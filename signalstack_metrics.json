@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26 09:15 BJT",
+  "updated_at": "2026-12-26 12:21 BJT",
   "sync_interval": "Auto-sync 4h",
   "strategy": "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
   "totals": {
-    "views_total": 928,
-    "views_label": "928+",
-    "views_sub": "TikTok 847 · Shorts 39 · X 38+ · Web 4",
-    "likes_total": 13,
-    "likes_label": "13",
-    "likes_sub": "TikTok 12 · X 1",
+    "views_total": 1034,
+    "views_label": "1034+",
+    "views_sub": "TikTok 940 · Shorts 52 · X 38+ · Web 4",
+    "likes_total": 14,
+    "likes_label": "14",
+    "likes_sub": "TikTok 13 · X 1",
     "followers_total": 14,
     "followers_label": "14",
     "followers_sub": "TikTok 11 · X 3",
@@ -26,25 +26,25 @@
     "tiktok": {
       "followers": 11,
       "following": 67,
-      "profile_likes": 12,
-      "views_sum": 847,
+      "profile_likes": 13,
+      "views_sum": 940,
       "published_count": 9,
       "scheduled_count": 2,
-      "updated_at": "2026-12-26 09:07 BJT"
+      "updated_at": "2026-12-26 12:21 BJT"
     },
     "youtube": {
-      "views_sum": 39,
+      "views_sum": 52,
       "published_count": 6,
       "comments_sum": 3,
-      "updated_at": "2026-12-26 09:15 BJT"
+      "updated_at": "2026-12-26 12:21 BJT"
     },
     "x": {
       "posts": 56,
-      "following": 58,
+      "following": 60,
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-26 09:07 BJT"
+      "updated_at": "2026-12-26 12:21 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -53,7 +53,7 @@
       "key_events_7d": 0,
       "verify_sessions": 3,
       "organic_sessions": 0,
-      "updated_at": "2026-12-26 09:07 BJT"
+      "updated_at": "2026-12-26 12:21 BJT"
     }
   },
   "channels": [
@@ -62,7 +62,7 @@
       "title": "♪ TikTok 短视频 (60%)",
       "tag": "✅ 9公开 + 2排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 847 播 / 12 赞 / 11 粉 / 67 关注；6 条破百（最高 212 播、单条 9 赞）。",
+      "desc": "@danxiaogu888 · 940 播 / 13 赞 / 11 粉 / 67 关注；6 条破百（最高 250 播、单条 9 赞）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -74,7 +74,7 @@
           "url": "https://www.tiktok.com/@danxiaogu888"
         },
         {
-          "label": "Top 1 · 212播",
+          "label": "Top 1 · 250播",
           "url": "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238"
         }
       ]
@@ -84,7 +84,7 @@
       "title": "𝕏 X（Twitter）(30%)",
       "tag": "✅ 56帖 · 3粉",
       "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 56 帖 / 58 关注 / 3 粉；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
+      "desc": "@Dkansjxj3hf · 56 帖 / 60 关注 / 3 粉；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
       "links": [
         {
           "label": "@Dkansjxj3hf 主页",
@@ -106,7 +106,7 @@
       "title": "▶ YouTube Shorts (10%)",
       "tag": "✅ 6条已公开",
       "tag_class": "ok",
-      "desc": "@ljh ljh · 累计 39 播 / 3 条评论（6 条公开，含 1 条同封面重复稿待确认）。",
+      "desc": "@ljh ljh · 累计 52 播 / 3 条评论（6 条公开测试中）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -114,7 +114,7 @@
           "primary": true
         },
         {
-          "label": "Top 1 · 21播",
+          "label": "Top 1 · 22播",
           "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
         }
       ]
@@ -167,7 +167,7 @@
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
       "status": "已公开",
       "status_class": "ok",
-      "views": 212,
+      "views": 250,
       "likes": 1,
       "comments": 0,
       "date": "12-25 22:53",
@@ -179,7 +179,7 @@
       "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
       "status": "已公开",
       "status_class": "ok",
-      "views": 191,
+      "views": 213,
       "likes": 0,
       "comments": 0,
       "date": "12-25 22:53",
@@ -191,7 +191,7 @@
       "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
       "status": "已公开",
       "status_class": "ok",
-      "views": 135,
+      "views": 137,
       "likes": 9,
       "comments": 0,
       "date": "12-25 22:43",
@@ -199,11 +199,23 @@
     },
     {
       "platform": "TikTok",
+      "id": "7723252184116137246",
+      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 119,
+      "likes": 2,
+      "comments": 0,
+      "date": "12-25 22:43",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723296014609829150",
       "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
       "status": "已公开",
       "status_class": "ok",
-      "views": 105,
+      "views": 118,
       "likes": 1,
       "comments": 0,
       "date": "12-26 01:33",
@@ -222,24 +234,12 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
     },
     {
-      "platform": "TikTok",
-      "id": "7723252184116137246",
-      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 101,
-      "likes": 1,
-      "comments": 0,
-      "date": "12-25 22:43",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246"
-    },
-    {
       "platform": "Shorts",
       "id": "gWd1HO_ZeAU",
       "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
       "status": "已公开",
       "status_class": "ok",
-      "views": 21,
+      "views": 22,
       "likes": null,
       "comments": 1,
       "date": "12-25",
@@ -256,6 +256,18 @@
       "comments": 1,
       "date": "12-25",
       "url": "https://www.youtube.com/shorts/AyyRuXEh4Ms"
+    },
+    {
+      "platform": "Shorts",
+      "id": "Z2wKAACQgRA",
+      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 12,
+      "likes": null,
+      "comments": 0,
+      "date": "12-26",
+      "url": "https://www.youtube.com/shorts/Z2wKAACQgRA"
     },
     {
       "platform": "Shorts",
@@ -307,6 +319,18 @@
     },
     {
       "platform": "Shorts",
+      "id": "RlfIJ8czboI",
+      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": null,
+      "comments": 0,
+      "date": "12-26",
+      "url": "https://www.youtube.com/shorts/RlfIJ8czboI"
+    },
+    {
+      "platform": "Shorts",
       "id": "XbIFM6_ylAE",
       "label": "Batch 2 BP2 · $15/M Cron vs Mini 路由",
       "status": "已公开",
@@ -340,30 +364,6 @@
       "comments": 0,
       "date": "12-27 00:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
-    },
-    {
-      "platform": "Shorts",
-      "id": "Z2wKAACQgRA",
-      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": null,
-      "comments": 0,
-      "date": "12-26",
-      "url": "https://www.youtube.com/shorts/Z2wKAACQgRA"
-    },
-    {
-      "platform": "Shorts",
-      "id": "RlfIJ8czboI",
-      "label": "Batch 1 BP1 · 重复稿 (待确认去留)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": null,
-      "comments": 0,
-      "date": "12-26",
-      "url": "https://www.youtube.com/shorts/RlfIJ8czboI"
     }
   ]
 }
