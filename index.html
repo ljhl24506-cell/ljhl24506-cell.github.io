@@ -1026,16 +1026,20 @@
   .ss-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
   .ss-head h2 { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
   .ss-head h2 span { font-size: 12px; font-weight: 500; color: var(--muted); }
-  .ss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-  .ss-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); display: flex; flex-direction: column; gap: 10px; }
-  .ss-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .ss-card-title { font-size: 14px; font-weight: 700; color: var(--ink); }
-  .ss-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .ss-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .ss-card { border: 1px solid var(--border); border-radius: 12px; padding: 11px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .ss-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 6px; }
+  .ss-card-title { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .ss-tag { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
   .ss-tag.ok { background: rgba(16, 185, 129, 0.14); color: #059669; }
   .ss-tag.wait { background: rgba(245, 158, 11, 0.16); color: #b45309; }
-  .ss-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
-  .ss-links { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
-  .ss-link { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600; transition: border-color .15s, transform .15s; }
+  .ss-desc { font-size: 11.2px; color: var(--muted); line-height: 1.4; margin: 0; }
+  .ss-links { display: flex; flex-direction: column; gap: 5px; margin-top: auto; }
+  .ss-link { display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-size: 11px; font-weight: 600; gap: 4px; transition: border-color .15s, transform .15s; }
+  .ss-link span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 1020px) { .ss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 680px) { .ss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px) { .ss-grid { grid-template-columns: 1fr; } }
   .ss-link:hover { border-color: #2563eb; color: #2563eb; transform: translateY(-1px); }
   .ss-link.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
   .ss-link.primary:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
@@ -1055,7 +1059,9 @@
   .ss-kpi-sub { font-size: 11px; color: #10b981; margin-top: 3px; line-height: 1.35; }
   .ss-tag.pause { background: rgba(148, 163, 184, 0.16); color: #64748b; }
   .ss-table-wrap { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); overflow-x: auto; }
-  .ss-table-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .ss-table-scroll { max-height: 290px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--border); }
+  .ss-table-scroll .ss-table thead th { position: sticky; top: 0; background: var(--card); z-index: 2; box-shadow: inset 0 -1px 0 var(--border); }
+  .ss-table-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
   .ss-table-head span { font-size: 11px; font-weight: 500; color: var(--muted); }
   .ss-table { width: 100%; border-collapse: collapse; font-size: 12px; }
   .ss-table th, .ss-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
@@ -4467,30 +4473,61 @@ function renderSignalStack_(data) {
   }
   var vpEl = document.getElementById("ssVideoPanel");
   if (vpEl && Array.isArray(d.videos)) {
-    var rows = d.videos.slice().sort(function (a, b) {
-      var as = a.status_class === "wait" ? 1 : 0;
-      var bs = b.status_class === "wait" ? 1 : 0;
-      if (as !== bs) return as - bs;
-      return (Number(b.views) || 0) - (Number(a.views) || 0);
-    }).map(function (v) {
-      var pCls = v.platform === "TikTok" ? "ss-plat tt" : "ss-plat yt";
-      var tCls = v.status_class === "wait" ? "ss-tag wait" : "ss-tag ok";
-      var likesTxt = v.likes === null || v.likes === undefined ? "—" : String(v.likes);
-      var titleInner = v.url ? ('<a class="ss-vlink" href="' + escapeSsHtml_(v.url) + '" target="_blank" rel="noopener noreferrer">' + escapeSsHtml_(v.label) + ' ↗</a>') : escapeSsHtml_(v.label);
-      return '<tr><td><span class="' + pCls + '">' + escapeSsHtml_(v.platform) + '</span></td><td class="title-cell">' + titleInner + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(v.status) + '</span></td><td class="num">' + escapeSsHtml_(String(v.views == null ? 0 : v.views)) + '</td><td class="num">' + escapeSsHtml_(likesTxt) + '</td><td>' + escapeSsHtml_(v.date || "") + '</td></tr>';
-    }).join("");
-    vpEl.innerHTML = '<div class="ss-table-head"><span>单条视频实时表现明细（按播放量降序）</span><span>共 ' + d.videos.length + ' 条 · Shorts 列表暂不返回单条点赞</span></div><table class="ss-table"><thead><tr><th>平台</th><th>内容</th><th>状态</th><th class="num">播放</th><th class="num">点赞</th><th>时间 (BJT)</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    renderSsVideoPanel_(d);
   }
   var ppEl = document.getElementById("ssPipelinePanel");
   var pipeList = Array.isArray(d.pipeline) ? d.pipeline : (SIGNALSTACK_FALLBACK.pipeline || []);
   if (ppEl && pipeList.length) {
     var pRows = pipeList.map(function (p) {
-      var tCls = p.status_class === "wait" ? "ss-tag wait" : "ss-tag ok";
+      var tCls = p.status_class === "wait" ? "ss-tag wait" : (p.status_class === "pause" ? "ss-tag pause" : "ss-tag ok");
       var gCls = String(p.group || "").indexOf("Flow") >= 0 ? "ss-plat yt" : (String(p.group || "").indexOf("B站") >= 0 ? "ss-plat" : "ss-plat tt");
       return '<tr><td><span class="' + gCls + '">' + escapeSsHtml_(p.group) + '</span></td><td class="title-cell">' + escapeSsHtml_(p.label) + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(p.status) + '</span></td><td>' + escapeSsHtml_(p.window || "") + '</td><td>' + escapeSsHtml_(p.note || "") + '</td></tr>';
     }).join("");
-    ppEl.innerHTML = '<div class="ss-table-head"><span>离线备货与排期队列（Option A 已锁定 · 8/8 QA 全绿）</span><span>共 ' + pipeList.length + ' 项 · 含 B站中长视频样本实验</span></div><table class="ss-table"><thead><tr><th>批次 / 频道</th><th>内容与资产</th><th>状态</th><th>目标窗口 (BJT)</th><th>备注</th></tr></thead><tbody>' + pRows + '</tbody></table>';
+    ppEl.innerHTML = '<div class="ss-table-head"><span>排期队列与备货（精简滚动视图）</span><span>共 ' + pipeList.length + ' 项</span></div><div class="ss-table-scroll" style="max-height:220px"><table class="ss-table"><thead><tr><th>批次 / 频道</th><th>内容与资产</th><th>状态</th><th>目标窗口 (BJT)</th><th>备注</th></tr></thead><tbody>' + pRows + '</tbody></table></div>';
   }
+}
+
+var ssVideoFilter_ = "top8";
+
+function setSsVideoFilter_(mode) {
+  if (mode !== "top8" && mode !== "tiktok" && mode !== "shorts" && mode !== "all") return;
+  ssVideoFilter_ = mode;
+  renderSsVideoPanel_(ssLastData_ || SIGNALSTACK_FALLBACK);
+}
+
+function renderSsVideoPanel_(d) {
+  var vpEl = document.getElementById("ssVideoPanel");
+  if (!vpEl || !d || !Array.isArray(d.videos)) return;
+  var sorted = d.videos.slice().sort(function (a, b) {
+    var as = a.status_class === "wait" ? 1 : 0;
+    var bs = b.status_class === "wait" ? 1 : 0;
+    if (as !== bs) return as - bs;
+    return (Number(b.views) || 0) - (Number(a.views) || 0);
+  });
+  var filtered = sorted;
+  if (ssVideoFilter_ === "top8") {
+    filtered = sorted.slice(0, 8);
+  } else if (ssVideoFilter_ === "tiktok") {
+    filtered = sorted.filter(function (v) { return v.platform === "TikTok"; });
+  } else if (ssVideoFilter_ === "shorts") {
+    filtered = sorted.filter(function (v) { return v.platform === "Shorts"; });
+  }
+  var rows = filtered.map(function (v) {
+    var pCls = v.platform === "TikTok" ? "ss-plat tt" : "ss-plat yt";
+    var tCls = v.status_class === "wait" ? "ss-tag wait" : "ss-tag ok";
+    var likesTxt = v.likes === null || v.likes === undefined ? "—" : String(v.likes);
+    var titleInner = v.url ? ('<a class="ss-vlink" href="' + escapeSsHtml_(v.url) + '" target="_blank" rel="noopener noreferrer">' + escapeSsHtml_(v.label) + ' ↗</a>') : escapeSsHtml_(v.label);
+    return '<tr><td><span class="' + pCls + '">' + escapeSsHtml_(v.platform) + '</span></td><td class="title-cell">' + titleInner + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(v.status) + '</span></td><td class="num">' + escapeSsHtml_(String(v.views == null ? 0 : v.views)) + '</td><td class="num">' + escapeSsHtml_(likesTxt) + '</td><td>' + escapeSsHtml_(v.date || "") + '</td></tr>';
+  }).join("");
+  var tabs = [
+    { k: "top8", t: "Top 8" },
+    { k: "tiktok", t: "TikTok" },
+    { k: "shorts", t: "Shorts" },
+    { k: "all", t: "全部 (" + sorted.length + ")" }
+  ].map(function (tb) {
+    return '<button type="button" class="ss-chart-tab' + (ssVideoFilter_ === tb.k ? " active" : "") + '" onclick="setSsVideoFilter_(\'' + tb.k + '\')">' + tb.t + '</button>';
+  }).join("");
+  vpEl.innerHTML = '<div class="ss-table-head"><div>单条视频实时表现明细 <span>显示 ' + filtered.length + '/' + sorted.length + ' 条 · 框内可滚动</span></div><div class="ss-chart-tabs">' + tabs + '</div></div><div class="ss-table-scroll"><table class="ss-table"><thead><tr><th>平台</th><th>内容</th><th>状态</th><th class="num">播放</th><th class="num">点赞</th><th>时间 (BJT)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 
 function fetchSignalStackMetrics_(isManual) {

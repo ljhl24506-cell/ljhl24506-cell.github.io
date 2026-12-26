@@ -55,6 +55,8 @@ TT_CATALOG: list[tuple[str, str, str]] = [
 ]
 
 YT_KNOWN_LABELS: dict[str, str] = {
+    "yqKq_ZfS7_E": "Track B Ep 2 · 猫咪打断 Zoom 会议",
+    "JWNHxOxEcMg": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
     "gWd1HO_ZeAU": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
     "Z2wKAACQgRA": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
     "AyyRuXEh4Ms": "Track C · 30秒内容复用 ROI 算账",
@@ -579,7 +581,7 @@ def main() -> int:
         {"group": "TikTok · Track B 加发", "label": "猫咪拒掉周一废会 + 周五四爪护键盘（2 条）", "status": "⏰ 已排期", "status_class": "wait", "window": "12-27 21:30 / 12-28 00:30", "note": "覆盖美国早/午黄金档"},
         {"group": "TikTok · Batch 10", "label": "剩余 8 条猫咪/职场搞笑储备片（已上线 2 条）", "status": "✅ 备货就绪", "status_class": "ok", "window": "12-28 起接续", "note": "全量围绕搞笑猫咪涨粉"},
         {"group": "TikTok · Batch 4 AI", "label": "AI 审批闸门架构 + Auto-Send Meme（2 条）", "status": "⏸ 已停用", "status_class": "pause", "window": "不上传 TikTok", "note": "按 12-27 策略转向暂停"},
-        {"group": "Shorts · 爆款搬运", "label": "同步 TikTok 最高播 2 条喜剧（Zoom 猫 + 5分钟需求）", "status": "✅ 跟进中", "status_class": "ok", "window": "12-27 今日", "note": "哪条火搬哪条"},
+        {"group": "Shorts · 爆款搬运", "label": "同步 TikTok 最高播 2 条喜剧（Zoom 猫 + 5分钟需求）", "status": "✅ 已公开 2/2", "status_class": "ok", "window": "12-27 已上线", "note": "频道共 8 条公开 Shorts"},
     ]
 
     METRICS_PATH.write_text(json.dumps(base, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
