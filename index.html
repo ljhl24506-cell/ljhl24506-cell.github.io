@@ -1186,6 +1186,15 @@
         <h2>SignalStack · Overseas AI Growth <span id="ssMeta">Growth-First (TikTok 60% / X 30% / Shorts 10%) · Updated 2026-12-26 08:36 BJT · Auto-sync 4h</span></h2>
         <button id="ssRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSignalStackMetrics_(true)">↻ Sync Metrics</button>
       </div>
+      <div class="ss-links" style="margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px">
+        <a class="ss-link primary" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer"><span>🧮 FlowCost 工具主站</span><span>↗</span></a>
+        <a class="ss-link" href="https://signalstack-studio.netlify.app/llm-api-cost" target="_blank" rel="noopener noreferrer"><span>LLM API 成本</span><span>↗</span></a>
+        <a class="ss-link" href="https://signalstack-studio.netlify.app/automation-roi" target="_blank" rel="noopener noreferrer"><span>自动化 ROI</span><span>↗</span></a>
+        <a class="ss-link" href="https://signalstack-studio.netlify.app/saas-audit" target="_blank" rel="noopener noreferrer"><span>SaaS 订阅审计</span><span>↗</span></a>
+        <a class="ss-link" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer"><span>聚合页 /links</span><span>↗</span></a>
+        <a class="ss-link" href="https://signalstack-studio.netlify.app/pricing" target="_blank" rel="noopener noreferrer"><span>定价 /pricing</span><span>↗</span></a>
+        <a class="ss-link" href="https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" target="_blank" rel="noopener noreferrer"><span>GA4 数据后台</span><span>↗</span></a>
+      </div>
       <div id="ssKpiRow" class="ss-kpi-row"></div>
       <div id="ssGrid" class="ss-grid"></div>
       <div id="ssVideoPanel" class="ss-table-wrap"></div>
@@ -4263,14 +4272,18 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       id: "web",
-      title: "🌐 Netlify 工具站 & GA4",
-      tag: "✅ Live · 3 Pages",
+      title: "🌐 Netlify 免费工具站 & GA4",
+      tag: "✅ Live · 6 Pages",
       tag_class: "ok",
-      desc: "FlowCost Studio /pricing /links 均在线；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自测 verify 流量，自然社媒点击 0）。",
+      desc: "FlowCost Studio 全部 6 个路由（含 3 个免费计算器 + 定价 + 聚合页）均已在线实测 HTTP 200；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自然社媒会话 0）。",
       links: [
-        { label: "FlowCost 工具站", url: "https://signalstack-studio.netlify.app/", primary: true },
-        { label: "GA4 数据后台", url: "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" },
-        { label: "Bio-Link (/links)", url: "https://signalstack-studio.netlify.app/links" }
+        { label: "FlowCost 主站", url: "https://signalstack-studio.netlify.app/", primary: true },
+        { label: "LLM API 成本算账", url: "https://signalstack-studio.netlify.app/llm-api-cost" },
+        { label: "自动化 ROI 计算", url: "https://signalstack-studio.netlify.app/automation-roi" },
+        { label: "SaaS 订阅审计", url: "https://signalstack-studio.netlify.app/saas-audit" },
+        { label: "定价页 (/pricing)", url: "https://signalstack-studio.netlify.app/pricing" },
+        { label: "Bio-Link (/links)", url: "https://signalstack-studio.netlify.app/links" },
+        { label: "GA4 数据后台", url: "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" }
       ]
     },
     {
@@ -4305,7 +4318,7 @@ var SIGNALSTACK_FALLBACK = {
   pipeline: [
     { group: "Google Flow · Ep 1", label: "Deleting \"Hope You're Well\"（13.50s 广播级成片 + 6宫格 QA）", status: "✅ 成品待发", status_class: "ok", window: "12-28 21:30", note: "Option A 槽1（置换 Batch 10）" },
     { group: "Google Flow · Ep 2", label: "Works on My Laptop（14.00s 广播级成片 + 6宫格 QA）", status: "✅ 成品待发", status_class: "ok", window: "12-29 00:30", note: "Option A 槽2（红光眼镜+推鼠标）" },
-    { group: "Google Flow · Ep 3", label: "4:58 PM \"Quick Question\"（Veo 1080p 生成中）", status: "⏳ 生成中", status_class: "wait", window: "12-29 21:30", note: "Option A 槽3（余 10,010 积分）" },
+    { group: "Google Flow · Ep 3", label: "4:58 PM \"Quick Question\"（14.50s 广播级成片 + 6宫格 QA）", status: "✅ 成品待发", status_class: "ok", window: "12-29 21:30", note: "Option A 槽3（全3集齐·余 9,990 积分）" },
     { group: "TikTok · Batch 4", label: "Human-Gate 白纸架构 + Auto-Send 双栏 Meme（2条离线验毕）", status: "✅ 成品待排", status_class: "ok", window: "12-27 21:30 / 12-28 00:30", note: "明日冷启动 2/2 名额" },
     { group: "TikTok · Batch 10", label: "爆款放量 10 连发（8 猫咪 + 2 职场，10/10 视觉 QA 通过）", status: "✅ 10条备齐", status_class: "ok", window: "12-30 起顺延", note: "前 3 槽已让位 Flow A/B 测试" },
     { group: "X · Day 2–4 队列", label: "Day 2 #5（今晚 21:30）+ Day 3（5/5 已排期）+ Day 4 离线包", status: "✅ 队列就绪", status_class: "ok", window: "12-26 21:30 起", note: "主帖 0 外链 + Reply #2 导流" },

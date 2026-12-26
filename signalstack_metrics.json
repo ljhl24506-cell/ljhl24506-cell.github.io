@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26 15:33 BJT",
+  "updated_at": "2026-12-26 15:35 BJT",
   "sync_interval": "Auto-sync 4h",
   "strategy": "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
   "totals": {
@@ -121,23 +121,39 @@
     },
     {
       "id": "web",
-      "title": "🌐 Netlify 工具站 & GA4",
-      "tag": "✅ Live · 3 Pages",
+      "title": "🌐 Netlify 免费工具站 & GA4",
+      "tag": "✅ Live · 6 Pages",
       "tag_class": "ok",
-      "desc": "FlowCost Studio /pricing /links 均在线；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自然社媒会话 0）。",
+      "desc": "FlowCost Studio 全部 6 个路由（含 3 个免费计算器 + 定价 + 聚合页）均已在线实测 HTTP 200；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自然社媒会话 0）。",
       "links": [
         {
-          "label": "FlowCost 工具站",
+          "label": "FlowCost 主站",
           "url": "https://signalstack-studio.netlify.app/",
           "primary": true
         },
         {
-          "label": "GA4 数据后台",
-          "url": "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome"
+          "label": "LLM API 成本算账",
+          "url": "https://signalstack-studio.netlify.app/llm-api-cost"
+        },
+        {
+          "label": "自动化 ROI 计算",
+          "url": "https://signalstack-studio.netlify.app/automation-roi"
+        },
+        {
+          "label": "SaaS 订阅审计",
+          "url": "https://signalstack-studio.netlify.app/saas-audit"
+        },
+        {
+          "label": "定价页 (/pricing)",
+          "url": "https://signalstack-studio.netlify.app/pricing"
         },
         {
           "label": "Bio-Link (/links)",
           "url": "https://signalstack-studio.netlify.app/links"
+        },
+        {
+          "label": "GA4 数据后台",
+          "url": "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome"
         }
       ]
     },
@@ -385,11 +401,11 @@
     },
     {
       "group": "Google Flow · Ep 3",
-      "label": "4:58 PM \"Quick Question\"（Veo 1080p 生成中）",
-      "status": "⏳ 生成中",
-      "status_class": "wait",
+      "label": "4:58 PM \"Quick Question\"（14.50s 广播级成片 + 6宫格 QA）",
+      "status": "✅ 成品待发",
+      "status_class": "ok",
       "window": "12-29 21:30",
-      "note": "Option A 槽3（余 10,010 积分）"
+      "note": "Option A 槽3（全3集齐·余 9,990 积分）"
     },
     {
       "group": "TikTok · Batch 4",
