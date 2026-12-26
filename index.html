@@ -1039,6 +1039,29 @@
   .ss-link:hover { border-color: #2563eb; color: #2563eb; transform: translateY(-1px); }
   .ss-link.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
   .ss-link.primary:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+  .ss-refresh-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s; }
+  .ss-refresh-btn:hover { border-color: #2563eb; color: #2563eb; }
+  .ss-refresh-btn:disabled { opacity: 0.6; cursor: default; }
+  .ss-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .ss-kpi { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); }
+  .ss-kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .ss-kpi-val { font-size: 22px; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .ss-kpi-sub { font-size: 11px; color: #10b981; margin-top: 3px; line-height: 1.35; }
+  .ss-tag.pause { background: rgba(148, 163, 184, 0.16); color: #64748b; }
+  .ss-table-wrap { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); overflow-x: auto; }
+  .ss-table-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+  .ss-table-head span { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .ss-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ss-table th, .ss-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .ss-table tr:last-child td { border-bottom: none; }
+  .ss-table th { color: var(--muted); font-weight: 600; font-size: 11px; }
+  .ss-table td.num, .ss-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .ss-table td.title-cell { white-space: normal; min-width: 180px; max-width: 340px; }
+  .ss-table a.ss-vlink { color: var(--ink); text-decoration: none; font-weight: 600; }
+  .ss-table a.ss-vlink:hover { color: #2563eb; text-decoration: underline; }
+  .ss-plat { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: rgba(37, 99, 235, 0.1); color: #2563eb; }
+  .ss-plat.tt { background: rgba(15, 23, 42, 0.12); color: var(--ink); }
+  .ss-plat.yt { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
   @media (prefers-reduced-motion: reduce) {
     .dot.ok, .dot.idle, .brand-pill { animation: none; }
     .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back, .prin-hero, .prin-btn, .prin-callout.cue, .prin-card, .prin-chk, .prin-cue, .stage-tool-btn, .insp-link-pill, .cards-toggle-btn, .atlas-search, .insp-jump-btn, .sk-explore-btn, .breath-dot { transition: none; }
@@ -1160,73 +1183,13 @@
 
     <section id="signalStackSection" class="card hidden">
       <div class="ss-head">
-        <h2>SignalStack · Overseas AI Monetization <span>Live Checkout · 5 Channels · Updated 2026-12-25</span></h2>
+        <h2>SignalStack · Overseas AI Growth <span id="ssMeta">Growth-First (TikTok 60% / X 30% / Shorts 10%) · Updated 2026-12-26 08:36 BJT · Auto-sync 4h</span></h2>
+        <button id="ssRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSignalStackMetrics_(true)">↻ Sync Metrics</button>
       </div>
-      <div class="ss-grid">
-        <div class="ss-card">
-          <div class="ss-card-top">
-            <span class="ss-card-title">💳 Gumroad 收款与订单</span>
-            <span class="ss-tag ok">✅ Live · $29</span>
-          </div>
-          <p class="ss-desc">Solo Operator AI Automation Vault 已公开发售，优惠码 SIGNAL20（8折）已生效。</p>
-          <div class="ss-links">
-            <a class="ss-link primary" href="https://gumroad.com/dashboard" target="_blank" rel="noopener noreferrer"><span>订单与收益后台</span><span>↗</span></a>
-            <a class="ss-link" href="https://5026056601902.gumroad.com/l/ttrlcr" target="_blank" rel="noopener noreferrer"><span>商品页 (SIGNAL20)</span><span>↗</span></a>
-          </div>
-        </div>
-
-        <div class="ss-card">
-          <div class="ss-card-top">
-            <span class="ss-card-title">🌐 Netlify 工具站与部署</span>
-            <span class="ss-tag ok">✅ Live · 3 Pages</span>
-          </div>
-          <p class="ss-desc">FlowCost Studio 公网站点已切 live 正式结账（部署 ID 6b2e6aa5f11865dddec4ed8f）。</p>
-          <div class="ss-links">
-            <a class="ss-link primary" href="https://app.netlify.com/projects/signalstack-studio/overview" target="_blank" rel="noopener noreferrer"><span>Netlify 部署后台</span><span>↗</span></a>
-            <a class="ss-link" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer"><span>FlowCost 工具站</span><span>↗</span></a>
-            <a class="ss-link" href="https://signalstack-studio.netlify.app/pricing" target="_blank" rel="noopener noreferrer"><span>定价页 (/pricing)</span><span>↗</span></a>
-            <a class="ss-link" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer"><span>Bio-Link (/links)</span><span>↗</span></a>
-          </div>
-        </div>
-
-        <div class="ss-card">
-          <div class="ss-card-top">
-            <span class="ss-card-title">𝕏 X（Twitter）引流矩阵</span>
-            <span class="ss-tag ok">✅ 2/5 帖已发</span>
-          </div>
-          <p class="ss-desc">@Dkansjxj3hf · 算法 v2（主帖 0 外链 + 配图卡 + Reply #2 挂 UTM 链接）。</p>
-          <div class="ss-links">
-            <a class="ss-link primary" href="https://x.com/Dkansjxj3hf" target="_blank" rel="noopener noreferrer"><span>@Dkansjxj3hf 主页</span><span>↗</span></a>
-            <a class="ss-link" href="https://x.com/Dkansjxj3hf/status/2136424540129685563" target="_blank" rel="noopener noreferrer"><span>第 1 帖 (Number)</span><span>↗</span></a>
-            <a class="ss-link" href="https://x.com/Dkansjxj3hf/status/2136448264065126799" target="_blank" rel="noopener noreferrer"><span>第 2 帖 (Mistake)</span><span>↗</span></a>
-          </div>
-        </div>
-
-        <div class="ss-card">
-          <div class="ss-card-top">
-            <span class="ss-card-title">▶ YouTube Shorts</span>
-            <span class="ss-tag ok">✅ 已公开</span>
-          </div>
-          <p class="ss-desc">30-Second ROI Math 竖屏成片已公开上线，简介与导流评论已发布。</p>
-          <div class="ss-links">
-            <a class="ss-link primary" href="https://studio.youtube.com/channel/UCVrGHkP_RNYTNLCTyFy29Dw" target="_blank" rel="noopener noreferrer"><span>YouTube Studio 后台</span><span>↗</span></a>
-            <a class="ss-link" href="https://www.youtube.com/shorts/AyyRuXEh4Ms" target="_blank" rel="noopener noreferrer"><span>已发布 Shorts</span><span>↗</span></a>
-          </div>
-        </div>
-
-        <div class="ss-card">
-          <div class="ss-card-top">
-            <span class="ss-card-title">♪ TikTok 短视频</span>
-            <span class="ss-tag wait">⏳ 机审中</span>
-          </div>
-          <p class="ss-desc">@danxiaogu888 · 已提交发布并进入例行机审队列（预计 12 小时内放行公开）。</p>
-          <div class="ss-links">
-            <a class="ss-link primary" href="https://www.tiktok.com/tiktokstudio/content" target="_blank" rel="noopener noreferrer"><span>TikTok Studio 后台</span><span>↗</span></a>
-            <a class="ss-link" href="https://www.tiktok.com/@danxiaogu888/video/7723235285533855007" target="_blank" rel="noopener noreferrer"><span>@danxiaogu888 视频</span><span>↗</span></a>
-          </div>
-        </div>
-      </div>
-      <div class="foot-note">Public quick-links hub · No emails, passwords, tokens, or private revenue figures embedded</div>
+      <div id="ssKpiRow" class="ss-kpi-row"></div>
+      <div id="ssGrid" class="ss-grid"></div>
+      <div id="ssVideoPanel" class="ss-table-wrap"></div>
+      <div class="foot-note" id="ssFoot">Public growth telemetry hub · Auto-synced every 4h from local read-only capture · No secrets or private revenue embedded</div>
     </section>
 
     <div id="sentinelSections">
@@ -1867,7 +1830,15 @@ function unlock() {
 }
 
 function manualRefresh() {
-  if (!activeKey) { showLock(""); return; }
+  var ssm = document.getElementById("signalStackSection");
+  if (ssm && !ssm.classList.contains("hidden") && typeof fetchSignalStackMetrics_ === "function") {
+    fetchSignalStackMetrics_(true);
+  }
+  if (!activeKey) {
+    if (guestSkillsMode && guestViewType === "signalstack") return;
+    showLock("");
+    return;
+  }
   fetchData(activeKey, true);
 }
 
@@ -2817,8 +2788,8 @@ function applyAppMode_() {
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isSS ? "SignalStack · Overseas Monetization" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation");
-    if (gp) gp.textContent = isSS ? "LIVE · 5 CHANNELS" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES");
+    if (gt) gt.textContent = isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation");
+    if (gp) gp.textContent = isSS ? "AUTO-SYNC · 4H" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES");
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -2833,6 +2804,9 @@ function applyAppMode_() {
   }
   if (sm && !sm.classList.contains("hidden") && typeof skillResizeFn === "function") {
     setTimeout(skillResizeFn, 30);
+  }
+  if (ssm && !ssm.classList.contains("hidden") && typeof fetchSignalStackMetrics_ === "function") {
+    if (!signalStackLoadedOnce_) fetchSignalStackMetrics_(false);
   }
 }
 
@@ -4233,6 +4207,183 @@ function initSkillWeb_(reducedMotion) {
   requestAnimationFrame(frame);
 }
 
+var signalStackLoadedOnce_ = false;
+var SIGNALSTACK_FALLBACK = {
+  updated_at: "2026-12-26 08:36 BJT",
+  sync_interval: "Auto-sync 4h",
+  strategy: "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
+  totals: {
+    views_label: "894+",
+    views_sub: "TikTok 813 · Shorts 39 · X 38+ · Web 4",
+    likes_label: "13",
+    likes_sub: "TikTok 12 · X 1",
+    followers_label: "14",
+    followers_sub: "TikTok 11 · X 3",
+    published_label: "13 公开",
+    published_sub: "TikTok 9+2排期 · Shorts 4",
+    ga4_views_7d: 4,
+    ga4_organic_sessions: 0
+  },
+  channels: [
+    {
+      id: "tiktok",
+      title: "♪ TikTok 短视频 (60%)",
+      tag: "✅ 9公开 + 2排期",
+      tag_class: "ok",
+      desc: "@danxiaogu888 · 813 播 / 12 赞 / 11 粉 / 67 关注；5 条破百（最高 196 播、单条 9 赞）。Batch 3 已排期今晚 21:30 与明早 00:30 BJT。",
+      links: [
+        { label: "TikTok Studio 后台", url: "https://www.tiktok.com/tiktokstudio/content", primary: true },
+        { label: "@danxiaogu888 主页", url: "https://www.tiktok.com/@danxiaogu888" },
+        { label: "Top 1 · 猫咪 Zoom (196播)", url: "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238" }
+      ]
+    },
+    {
+      id: "x",
+      title: "𝕏 X（Twitter）(30%)",
+      tag: "✅ 48帖 · 3粉",
+      tag_class: "ok",
+      desc: "@Dkansjxj3hf · 48 帖 / 51 关注 / 3 粉；获 @braunprinz 点赞与追问；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
+      links: [
+        { label: "@Dkansjxj3hf 主页", url: "https://x.com/Dkansjxj3hf", primary: true },
+        { label: "Day 1 置顶帖 (Number)", url: "https://x.com/Dkansjxj3hf/status/2136424540129685563" },
+        { label: "Day 2 第 1 帖 (Caching)", url: "https://x.com/Dkansjxj3hf/status/2136522933186986334" }
+      ]
+    },
+    {
+      id: "youtube",
+      title: "▶ YouTube Shorts (10%)",
+      tag: "✅ 4条已公开",
+      tag_class: "ok",
+      desc: "@ljh ljh · 累计 39 播 / 3 条导流评（Track B 21 播、Track C 15 播、Track A 3 播、Batch 2 BP2 0 播冷启动）。",
+      links: [
+        { label: "YouTube Studio 后台", url: "https://studio.youtube.com/channel/UCVrGHkP_RNYTNLCTyFy29Dw/videos/short", primary: true },
+        { label: "Top 1 · 猫咪账单 (21播)", url: "https://www.youtube.com/shorts/gWd1HO_ZeAU" }
+      ]
+    },
+    {
+      id: "web",
+      title: "🌐 Netlify 工具站 & GA4",
+      tag: "✅ Live · 3 Pages",
+      tag_class: "ok",
+      desc: "FlowCost Studio /pricing /links 均在线；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自测 verify 流量，自然社媒点击 0）。",
+      links: [
+        { label: "FlowCost 工具站", url: "https://signalstack-studio.netlify.app/", primary: true },
+        { label: "GA4 数据后台", url: "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" },
+        { label: "Bio-Link (/links)", url: "https://signalstack-studio.netlify.app/links" }
+      ]
+    },
+    {
+      id: "gumroad",
+      title: "💳 Gumroad ($29 商品)",
+      tag: "⏸ 增长优先 · 降权",
+      tag_class: "pause",
+      desc: "Solo Operator AI Automation Vault 已 Live（优惠码 SIGNAL20 8折）。当前阶段聚焦涨粉与触达，暂不强推转化。",
+      links: [
+        { label: "Gumroad 后台", url: "https://gumroad.com/dashboard", primary: true },
+        { label: "商品页 (SIGNAL20)", url: "https://5026056601902.gumroad.com/l/ttrlcr" }
+      ]
+    }
+  ],
+  videos: [
+    { platform: "TikTok", label: "Track B Ep 2 · 猫咪打断 Zoom 会议", status: "已公开", status_class: "ok", views: 196, likes: 1, date: "12-25 22:53", url: "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238" },
+    { platform: "TikTok", label: "Track A Ep 2 · 5分钟小改动变凌晨2点重构", status: "已公开", status_class: "ok", views: 179, likes: 0, date: "12-25 22:53", url: "https://www.tiktok.com/@danxiaogu888/video/7723254676090604831" },
+    { platform: "TikTok", label: "Track B Ep 1 · 猫咪发现 AI 订阅账单", status: "已公开", status_class: "ok", views: 135, likes: 9, date: "12-25 22:43", url: "https://www.tiktok.com/@danxiaogu888/video/7723252305415392526" },
+    { platform: "TikTok", label: "Batch 1 BP1 · 1人 AI 团队 $24/月架构图", status: "已公开", status_class: "ok", views: 102, likes: 1, date: "12-26 01:33", url: "https://www.tiktok.com/@danxiaogu888/video/7723296014609829150" },
+    { platform: "TikTok", label: "Track C · 30秒内容复用 ROI 算账", status: "已公开", status_class: "ok", views: 101, likes: 0, date: "12-25 21:38", url: "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007" },
+    { platform: "TikTok", label: "Track A Ep 1 · 周五 4:59 PM 改错别字", status: "已公开", status_class: "ok", views: 98, likes: 1, date: "12-25 22:43", url: "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246" },
+    { platform: "TikTok", label: "Batch 2 BP1 · Notion 清单 (裸文件名)", status: "已公开", status_class: "ok", views: 1, likes: 0, date: "12-26 02:31", url: "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078" },
+    { platform: "TikTok", label: "Batch 2 BP2 · 双栏分流 Meme (裸文件名)", status: "已公开", status_class: "ok", views: 1, likes: 0, date: "12-26 02:31", url: "https://www.tiktok.com/@danxiaogu888/video/7723311030104755487" },
+    { platform: "TikTok", label: "Batch 1 BP2 · Claude 限流双栏 Meme", status: "已公开", status_class: "ok", views: 0, likes: 0, date: "12-26 01:33", url: "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359" },
+    { platform: "TikTok", label: "Batch 3 BP1 · 7个免费 AI 工作流清单", status: "⏰ 已排期", status_class: "wait", views: 0, likes: 0, date: "12-26 21:30", url: "https://www.tiktok.com/@danxiaogu888/video/7723371211891199263" },
+    { platform: "TikTok", label: "Batch 3 BP2 · 6订阅 vs 1路由器 Meme", status: "⏰ 已排期", status_class: "wait", views: 0, likes: 0, date: "12-27 00:30", url: "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423" },
+    { platform: "Shorts", label: "Track B Ep 1 · 猫咪发现 AI 订阅账单", status: "已公开", status_class: "ok", views: 21, likes: null, date: "12-25", url: "https://www.youtube.com/shorts/gWd1HO_ZeAU" },
+    { platform: "Shorts", label: "Track C · 30秒内容复用 ROI 算账", status: "已公开", status_class: "ok", views: 15, likes: null, date: "12-25", url: "https://www.youtube.com/shorts/AyyRuXEh4Ms" },
+    { platform: "Shorts", label: "Track A Ep 1 · 周五 4:59 PM 改错别字", status: "已公开", status_class: "ok", views: 3, likes: null, date: "12-25", url: "https://www.youtube.com/shorts/_VzpdXV_0As" },
+    { platform: "Shorts", label: "Batch 2 BP2 · $15/M Cron vs Mini 路由", status: "已公开", status_class: "ok", views: 0, likes: null, date: "12-26", url: "https://www.youtube.com/shorts/XbIFM6_ylAE" }
+  ]
+};
+
+function escapeSsHtml_(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderSignalStack_(data) {
+  var d = data || SIGNALSTACK_FALLBACK;
+  var metaEl = document.getElementById("ssMeta");
+  if (metaEl) {
+    metaEl.textContent = (d.strategy || "Growth-First") + " · Updated " + (d.updated_at || "--") + " · " + (d.sync_interval || "Auto-sync 4h");
+  }
+  var t = d.totals || {};
+  var kpiEl = document.getElementById("ssKpiRow");
+  if (kpiEl) {
+    var kpis = [
+      { lbl: "跨平台总播放 / 浏览", val: t.views_label || "--", sub: t.views_sub || "" },
+      { lbl: "累计点赞", val: t.likes_label != null ? String(t.likes_label) : "--", sub: t.likes_sub || "" },
+      { lbl: "跨平台粉丝", val: t.followers_label != null ? String(t.followers_label) : "--", sub: t.followers_sub || "" },
+      { lbl: "已发布内容", val: t.published_label || "--", sub: t.published_sub || "" },
+      { lbl: "微工具站 7日自然会话", val: t.ga4_organic_sessions != null ? String(t.ga4_organic_sessions) : "0", sub: "GA4 7日总浏览 " + (t.ga4_views_7d != null ? t.ga4_views_7d : 0) + " (多为自测)" }
+    ];
+    kpiEl.innerHTML = kpis.map(function (k) {
+      return '<div class="ss-kpi"><div class="ss-kpi-lbl">' + escapeSsHtml_(k.lbl) + '</div><div class="ss-kpi-val">' + escapeSsHtml_(k.val) + '</div><div class="ss-kpi-sub">' + escapeSsHtml_(k.sub) + '</div></div>';
+    }).join("");
+  }
+  var gridEl = document.getElementById("ssGrid");
+  if (gridEl && Array.isArray(d.channels)) {
+    gridEl.innerHTML = d.channels.map(function (c) {
+      var tagCls = c.tag_class === "wait" ? "wait" : (c.tag_class === "pause" ? "pause" : "ok");
+      var linksHtml = (c.links || []).map(function (lk) {
+        var cls = lk.primary ? "ss-link primary" : "ss-link";
+        return '<a class="' + cls + '" href="' + escapeSsHtml_(lk.url) + '" target="_blank" rel="noopener noreferrer"><span>' + escapeSsHtml_(lk.label) + '</span><span>↗</span></a>';
+      }).join("");
+      return '<div class="ss-card"><div class="ss-card-top"><span class="ss-card-title">' + escapeSsHtml_(c.title) + '</span><span class="ss-tag ' + tagCls + '">' + escapeSsHtml_(c.tag) + '</span></div><p class="ss-desc">' + escapeSsHtml_(c.desc) + '</p><div class="ss-links">' + linksHtml + '</div></div>';
+    }).join("");
+  }
+  var vpEl = document.getElementById("ssVideoPanel");
+  if (vpEl && Array.isArray(d.videos)) {
+    var rows = d.videos.slice().sort(function (a, b) {
+      var as = a.status_class === "wait" ? 1 : 0;
+      var bs = b.status_class === "wait" ? 1 : 0;
+      if (as !== bs) return as - bs;
+      return (Number(b.views) || 0) - (Number(a.views) || 0);
+    }).map(function (v) {
+      var pCls = v.platform === "TikTok" ? "ss-plat tt" : "ss-plat yt";
+      var tCls = v.status_class === "wait" ? "ss-tag wait" : "ss-tag ok";
+      var likesTxt = v.likes === null || v.likes === undefined ? "—" : String(v.likes);
+      var titleInner = v.url ? ('<a class="ss-vlink" href="' + escapeSsHtml_(v.url) + '" target="_blank" rel="noopener noreferrer">' + escapeSsHtml_(v.label) + ' ↗</a>') : escapeSsHtml_(v.label);
+      return '<tr><td><span class="' + pCls + '">' + escapeSsHtml_(v.platform) + '</span></td><td class="title-cell">' + titleInner + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(v.status) + '</span></td><td class="num">' + escapeSsHtml_(String(v.views == null ? 0 : v.views)) + '</td><td class="num">' + escapeSsHtml_(likesTxt) + '</td><td>' + escapeSsHtml_(v.date || "") + '</td></tr>';
+    }).join("");
+    vpEl.innerHTML = '<div class="ss-table-head"><span>单条视频实时表现明细（按播放量降序）</span><span>共 ' + d.videos.length + ' 条 · Shorts 列表暂不返回单条点赞</span></div><table class="ss-table"><thead><tr><th>平台</th><th>内容</th><th>状态</th><th class="num">播放</th><th class="num">点赞</th><th>时间 (BJT)</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+}
+
+function fetchSignalStackMetrics_(isManual) {
+  if (location.protocol !== "https:" && location.protocol !== "http:") {
+    renderSignalStack_(SIGNALSTACK_FALLBACK);
+    return;
+  }
+  var btn = document.getElementById("ssRefreshBtn");
+  if (isManual && btn) { btn.disabled = true; btn.textContent = "Syncing..."; }
+  signalStackLoadedOnce_ = true;
+  fetch("./signalstack_metrics.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (resp) {
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    })
+    .then(function (json) {
+      if (json && json.totals && Array.isArray(json.channels)) {
+        renderSignalStack_(json);
+      }
+      if (btn) { btn.disabled = false; btn.textContent = "↻ Sync Metrics"; }
+    })
+    .catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = "↻ Sync Metrics"; }
+    });
+}
+
 (function initSkillMatrix() {
   var reduced = false;
   try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -4250,6 +4401,8 @@ function initSkillWeb_(reducedMotion) {
   renderSkillCards_();
   renderPrincipleSpotlight_();
   renderPrincipleCards_();
+  renderSignalStack_(SIGNALSTACK_FALLBACK);
+  fetchSignalStackMetrics_(false);
   updateCaptureHud_();
   initAmbientMesh_(reduced);
   initSkillWeb_(reduced);

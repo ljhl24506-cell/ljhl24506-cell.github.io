@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-26 08:36 BJT",
+  "sync_interval": "Auto-sync 4h",
+  "strategy": "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
+  "totals": {
+    "views_total": 894,
+    "views_label": "894+",
+    "views_sub": "TikTok 813 · Shorts 39 · X 38+ · Web 4",
+    "likes_total": 13,
+    "likes_label": "13",
+    "likes_sub": "TikTok 12 · X 1 · 较凌晨 +5",
+    "followers_total": 14,
+    "followers_label": "14",
+    "followers_sub": "TikTok 11 · X 3 (+1)",
+    "published_total": 13,
+    "published_label": "13 公开",
+    "published_sub": "TikTok 9+2排期 · Shorts 4",
+    "ga4_views_7d": 4,
+    "ga4_active_users_7d": 1,
+    "ga4_events_7d": 12,
+    "ga4_key_events_7d": 0,
+    "ga4_organic_sessions": 0
+  },
+  "raw": {
+    "tiktok": {
+      "followers": 11,
+      "following": 67,
+      "profile_likes": 12,
+      "views_sum": 813,
+      "published_count": 9,
+      "scheduled_count": 2,
+      "updated_at": "2026-12-26 08:36 BJT"
+    },
+    "youtube": {
+      "views_sum": 39,
+      "published_count": 4,
+      "comments_sum": 3,
+      "updated_at": "2026-12-26 08:36 BJT"
+    },
+    "x": {
+      "posts": 48,
+      "following": 51,
+      "followers": 3,
+      "known_views": 38,
+      "known_likes": 1,
+      "updated_at": "2026-12-26 08:36 BJT"
+    },
+    "ga4": {
+      "active_users_7d": 1,
+      "views_7d": 4,
+      "events_7d": 12,
+      "key_events_7d": 0,
+      "verify_sessions": 3,
+      "organic_sessions": 0,
+      "updated_at": "2026-12-26 08:36 BJT"
+    }
+  },
+  "channels": [
+    {
+      "id": "tiktok",
+      "title": "♪ TikTok 短视频 (60%)",
+      "tag": "✅ 9公开 + 2排期",
+      "tag_class": "ok",
+      "desc": "@danxiaogu888 · 813 播 / 12 赞 / 11 粉 / 67 关注；5 条破百（最高 196 播、单条 9 赞）。Batch 3 已排期今晚 21:30 与明早 00:30 BJT。",
+      "links": [
+        {
+          "label": "TikTok Studio 后台",
+          "url": "https://www.tiktok.com/tiktokstudio/content",
+          "primary": true
+        },
+        {
+          "label": "@danxiaogu888 主页",
+          "url": "https://www.tiktok.com/@danxiaogu888"
+        },
+        {
+          "label": "Top 1 · 猫咪 Zoom (196播)",
+          "url": "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238"
+        }
+      ]
+    },
+    {
+      "id": "x",
+      "title": "𝕏 X（Twitter）(30%)",
+      "tag": "✅ 48帖 · 3粉",
+      "tag_class": "ok",
+      "desc": "@Dkansjxj3hf · 48 帖 / 51 关注 / 3 粉；获 @braunprinz 点赞与追问；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
+      "links": [
+        {
+          "label": "@Dkansjxj3hf 主页",
+          "url": "https://x.com/Dkansjxj3hf",
+          "primary": true
+        },
+        {
+          "label": "Day 1 置顶帖 (Number)",
+          "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"
+        },
+        {
+          "label": "Day 2 第 1 帖 (Caching)",
+          "url": "https://x.com/Dkansjxj3hf/status/2136522933186986334"
+        }
+      ]
+    },
+    {
+      "id": "youtube",
+      "title": "▶ YouTube Shorts (10%)",
+      "tag": "✅ 4条已公开",
+      "tag_class": "ok",
+      "desc": "@ljh ljh · 累计 39 播 / 3 条导流评（Track B 21 播、Track C 15 播、Track A 3 播、Batch 2 BP2 0 播冷启动）。",
+      "links": [
+        {
+          "label": "YouTube Studio 后台",
+          "url": "https://studio.youtube.com/channel/UCVrGHkP_RNYTNLCTyFy29Dw/videos/short",
+          "primary": true
+        },
+        {
+          "label": "Top 1 · 猫咪账单 (21播)",
+          "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "title": "🌐 Netlify 工具站 & GA4",
+      "tag": "✅ Live · 3 Pages",
+      "tag_class": "ok",
+      "desc": "FlowCost Studio /pricing /links 均在线；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自测 verify 流量，自然社媒点击 0）。",
+      "links": [
+        {
+          "label": "FlowCost 工具站",
+          "url": "https://signalstack-studio.netlify.app/",
+          "primary": true
+        },
+        {
+          "label": "GA4 数据后台",
+          "url": "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome"
+        },
+        {
+          "label": "Bio-Link (/links)",
+          "url": "https://signalstack-studio.netlify.app/links"
+        }
+      ]
+    },
+    {
+      "id": "gumroad",
+      "title": "💳 Gumroad ($29 商品)",
+      "tag": "⏸ 增长优先 · 降权",
+      "tag_class": "pause",
+      "desc": "Solo Operator AI Automation Vault 已 Live（优惠码 SIGNAL20 8折）。当前阶段聚焦涨粉与触达，暂不强推转化。",
+      "links": [
+        {
+          "label": "Gumroad 后台",
+          "url": "https://gumroad.com/dashboard",
+          "primary": true
+        },
+        {
+          "label": "商品页 (SIGNAL20)",
+          "url": "https://5026056601902.gumroad.com/l/ttrlcr"
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "platform": "TikTok",
+      "id": "7723254830466174238",
+      "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 196,
+      "likes": 1,
+      "comments": 0,
+      "date": "12-25 22:53",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723254676090604831",
+      "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 179,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-25 22:53",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723254676090604831"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723252305415392526",
+      "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 135,
+      "likes": 9,
+      "comments": 0,
+      "date": "12-25 22:43",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723252305415392526"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723296014609829150",
+      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 102,
+      "likes": 1,
+      "comments": 0,
+      "date": "12-26 01:33",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723296014609829150"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723235285533855007",
+      "label": "Track C · 30秒内容复用 ROI 算账",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 101,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-25 21:38",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723252184116137246",
+      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 98,
+      "likes": 1,
+      "comments": 0,
+      "date": "12-25 22:43",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723310948689186078",
+      "label": "Batch 2 BP1 · Notion 清单 (裸文件名)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 02:31",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723311030104755487",
+      "label": "Batch 2 BP2 · 双栏分流 Meme (裸文件名)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 02:31",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723311030104755487"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723296142829571359",
+      "label": "Batch 1 BP2 · Claude 限流双栏 Meme",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 01:33",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723371211891199263",
+      "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723371211891199263"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723372052668763423",
+      "label": "Batch 3 BP2 · 6订阅 vs 1路由器 Meme",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 00:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
+    },
+    {
+      "platform": "Shorts",
+      "id": "gWd1HO_ZeAU",
+      "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 21,
+      "likes": null,
+      "comments": 1,
+      "date": "12-25",
+      "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
+    },
+    {
+      "platform": "Shorts",
+      "id": "AyyRuXEh4Ms",
+      "label": "Track C · 30秒内容复用 ROI 算账",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 15,
+      "likes": null,
+      "comments": 1,
+      "date": "12-25",
+      "url": "https://www.youtube.com/shorts/AyyRuXEh4Ms"
+    },
+    {
+      "platform": "Shorts",
+      "id": "_VzpdXV_0As",
+      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 3,
+      "likes": null,
+      "comments": 1,
+      "date": "12-25",
+      "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
+    },
+    {
+      "platform": "Shorts",
+      "id": "XbIFM6_ylAE",
+      "label": "Batch 2 BP2 · $15/M Cron vs Mini 路由",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": null,
+      "comments": 0,
+      "date": "12-26",
+      "url": "https://www.youtube.com/shorts/XbIFM6_ylAE"
+    }
+  ]
+}
