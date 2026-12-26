@@ -1189,6 +1189,7 @@
       <div id="ssKpiRow" class="ss-kpi-row"></div>
       <div id="ssGrid" class="ss-grid"></div>
       <div id="ssVideoPanel" class="ss-table-wrap"></div>
+      <div id="ssPipelinePanel" class="ss-table-wrap"></div>
       <div class="foot-note" id="ssFoot">Public growth telemetry hub · Auto-synced every 4h from local read-only capture · No secrets or private revenue embedded</div>
     </section>
 
@@ -4300,6 +4301,15 @@ var SIGNALSTACK_FALLBACK = {
     { platform: "Shorts", label: "Track C · 30秒内容复用 ROI 算账", status: "已公开", status_class: "ok", views: 15, likes: null, date: "12-25", url: "https://www.youtube.com/shorts/AyyRuXEh4Ms" },
     { platform: "Shorts", label: "Track A Ep 1 · 周五 4:59 PM 改错别字", status: "已公开", status_class: "ok", views: 3, likes: null, date: "12-25", url: "https://www.youtube.com/shorts/_VzpdXV_0As" },
     { platform: "Shorts", label: "Batch 2 BP2 · $15/M Cron vs Mini 路由", status: "已公开", status_class: "ok", views: 0, likes: null, date: "12-26", url: "https://www.youtube.com/shorts/XbIFM6_ylAE" }
+  ],
+  pipeline: [
+    { group: "Google Flow · Ep 1", label: "Deleting \"Hope You're Well\"（13.50s 广播级成片 + 6宫格 QA）", status: "✅ 成品待发", status_class: "ok", window: "12-28 21:30", note: "Option A 槽1（置换 Batch 10）" },
+    { group: "Google Flow · Ep 2", label: "Works on My Laptop（4 镜头 Veo 生成中 + finish_episodes.py 就绪）", status: "⏳ 生成中", status_class: "wait", window: "12-29 00:30", note: "Option A 槽2（48h A/B 对比）" },
+    { group: "Google Flow · Ep 3", label: "4:58 PM \"Quick Question\"（提示词与后期脚本就绪）", status: "⏰ 待生成", status_class: "wait", window: "12-29 21:30", note: "Option A 槽3（48h A/B 对比）" },
+    { group: "TikTok · Batch 4", label: "Human-Gate 白纸架构 + Auto-Send 双栏 Meme（2条离线验毕）", status: "✅ 成品待排", status_class: "ok", window: "12-27 21:30 / 12-28 00:30", note: "明日冷启动 2/2 名额" },
+    { group: "TikTok · Batch 10", label: "爆款放量 10 连发（8 猫咪 + 2 职场，10/10 视觉 QA 通过）", status: "✅ 10条备齐", status_class: "ok", window: "12-30 起顺延", note: "前 3 槽已让位 Flow A/B 测试" },
+    { group: "X · Day 2–4 队列", label: "Day 2 #5（今晚 21:30）+ Day 3（5/5 已排期）+ Day 4 离线包", status: "✅ 队列就绪", status_class: "ok", window: "12-26 21:30 起", note: "主帖 0 外链 + Reply #2 导流" },
+    { group: "B站 · 中长视频实验", label: "16:9 原创深度样本（非搬运·重逻辑与实测拆解）", status: "⏳ 样本制作中", status_class: "wait", window: "待看片评估", note: "非盈利导向·沉淀深度粉丝" }
   ]
 };
 
@@ -4357,6 +4367,16 @@ function renderSignalStack_(data) {
       return '<tr><td><span class="' + pCls + '">' + escapeSsHtml_(v.platform) + '</span></td><td class="title-cell">' + titleInner + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(v.status) + '</span></td><td class="num">' + escapeSsHtml_(String(v.views == null ? 0 : v.views)) + '</td><td class="num">' + escapeSsHtml_(likesTxt) + '</td><td>' + escapeSsHtml_(v.date || "") + '</td></tr>';
     }).join("");
     vpEl.innerHTML = '<div class="ss-table-head"><span>单条视频实时表现明细（按播放量降序）</span><span>共 ' + d.videos.length + ' 条 · Shorts 列表暂不返回单条点赞</span></div><table class="ss-table"><thead><tr><th>平台</th><th>内容</th><th>状态</th><th class="num">播放</th><th class="num">点赞</th><th>时间 (BJT)</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+  var ppEl = document.getElementById("ssPipelinePanel");
+  var pipeList = Array.isArray(d.pipeline) ? d.pipeline : (SIGNALSTACK_FALLBACK.pipeline || []);
+  if (ppEl && pipeList.length) {
+    var pRows = pipeList.map(function (p) {
+      var tCls = p.status_class === "wait" ? "ss-tag wait" : "ss-tag ok";
+      var gCls = String(p.group || "").indexOf("Flow") >= 0 ? "ss-plat yt" : (String(p.group || "").indexOf("B站") >= 0 ? "ss-plat" : "ss-plat tt");
+      return '<tr><td><span class="' + gCls + '">' + escapeSsHtml_(p.group) + '</span></td><td class="title-cell">' + escapeSsHtml_(p.label) + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(p.status) + '</span></td><td>' + escapeSsHtml_(p.window || "") + '</td><td>' + escapeSsHtml_(p.note || "") + '</td></tr>';
+    }).join("");
+    ppEl.innerHTML = '<div class="ss-table-head"><span>离线备货与排期队列（Option A 已锁定 · 8/8 QA 全绿）</span><span>共 ' + pipeList.length + ' 项 · 含 B站中长视频样本实验</span></div><table class="ss-table"><thead><tr><th>批次 / 频道</th><th>内容与资产</th><th>状态</th><th>目标窗口 (BJT)</th><th>备注</th></tr></thead><tbody>' + pRows + '</tbody></table>';
   }
 }
 
