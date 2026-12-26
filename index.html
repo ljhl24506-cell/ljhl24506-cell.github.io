@@ -1068,6 +1068,27 @@
   .ss-plat { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: rgba(37, 99, 235, 0.1); color: #2563eb; }
   .ss-plat.tt { background: rgba(15, 23, 42, 0.12); color: var(--ink); }
   .ss-plat.yt { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
+  .ss-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .ss-chart-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .ss-chart-sub { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .ss-chart-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
+  .ss-chart-tab { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; white-space: nowrap; }
+  .ss-chart-tab:hover { color: var(--ink); }
+  .ss-chart-tab.active { background: #0f172a; color: #fff; }
+  .ss-bars { display: flex; align-items: flex-end; gap: 10px; min-height: 172px; padding: 20px 8px 6px; overflow-x: auto; border-bottom: 1px solid var(--border); }
+  .ss-bar-col { flex: 1 0 42px; max-width: 78px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; border-radius: 8px; padding: 4px 2px 2px; transition: background .15s; }
+  .ss-bar-col:hover, .ss-bar-col.selected { background: rgba(37, 99, 235, 0.06); }
+  .ss-bar-val { font-size: 11.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+  .ss-bar-val.zero { color: var(--muted); font-weight: 600; }
+  .ss-bar-track { width: 100%; height: 118px; display: flex; align-items: flex-end; justify-content: center; }
+  .ss-bar-fill { width: 68%; min-width: 18px; max-width: 40px; border-radius: 6px 6px 2px 2px; transition: height .25s ease; }
+  .ss-bar-fill.likes { background: linear-gradient(180deg, #f43f5e, #fb7185); }
+  .ss-bar-fill.views { background: linear-gradient(180deg, #2563eb, #60a5fa); }
+  .ss-bar-fill.followers { background: linear-gradient(180deg, #10b981, #34d399); }
+  .ss-bar-fill.zero { background: rgba(148, 163, 184, 0.35); }
+  .ss-bar-date { font-size: 10.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ss-chart-summary { margin-top: 8px; font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
+  .ss-chart-summary strong { color: var(--ink); }
   @media (prefers-reduced-motion: reduce) {
     .dot.ok, .dot.idle, .brand-pill { animation: none; }
     .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back, .prin-hero, .prin-btn, .prin-callout.cue, .prin-card, .prin-chk, .prin-cue, .stage-tool-btn, .insp-link-pill, .cards-toggle-btn, .atlas-search, .insp-jump-btn, .sk-explore-btn, .breath-dot { transition: none; }
@@ -1203,10 +1224,11 @@
         <span class="ss-qnote">定位备注：工具本身没有技术护城河 · 零成本的 SEO 长期彩票（仅作社媒免费承接门面，不额外砸工时）</span>
       </div>
       <div id="ssKpiRow" class="ss-kpi-row"></div>
+      <div id="ssDailyChartPanel" class="ss-table-wrap"></div>
       <div id="ssGrid" class="ss-grid"></div>
       <div id="ssVideoPanel" class="ss-table-wrap"></div>
       <div id="ssPipelinePanel" class="ss-table-wrap"></div>
-      <div class="foot-note" id="ssFoot">Public growth telemetry hub · Auto-synced every 4h from local read-only capture · No secrets or private revenue embedded</div>
+      <div class="foot-note" id="ssFoot">Public growth telemetry hub · Cloud auto-synced every 3h via GitHub Actions (24/7) + local Studio sync · No secrets embedded</div>
     </section>
 
     <div id="sentinelSections">
@@ -4225,22 +4247,30 @@ function initSkillWeb_(reducedMotion) {
 }
 
 var signalStackLoadedOnce_ = false;
+var ssChartMetric_ = "likes";
+var ssSelectedDate_ = "";
+var ssLastData_ = null;
 var SIGNALSTACK_FALLBACK = {
-  updated_at: "2026-12-26 08:36 BJT",
-  sync_interval: "Auto-sync 4h",
-  strategy: "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
+  updated_at: "2026-12-27 07:03 BJT",
+  sync_interval: "Cloud Auto-sync 3h (GitHub Actions)",
+  strategy: "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   totals: {
-    views_label: "894+",
-    views_sub: "TikTok 813 · Shorts 39 · X 38+ · Web 4",
-    likes_label: "13",
-    likes_sub: "TikTok 12 · X 1",
+    views_label: "1633+",
+    views_sub: "TikTok 1532 · Shorts 55 · X 38+ · Web 8",
+    likes_label: "19",
+    likes_sub: "TikTok 18 · X 1",
     followers_label: "14",
     followers_sub: "TikTok 11 · X 3",
-    published_label: "13 公开",
-    published_sub: "TikTok 9+2排期 · Shorts 4",
-    ga4_views_7d: 4,
+    published_label: "17 公开",
+    published_sub: "TikTok 10+4排期 · Shorts 6",
+    ga4_views_7d: 8,
     ga4_organic_sessions: 0
   },
+  daily_history: [
+    { date: "2026-12-25", cum_views: 387, cum_likes: 6, cum_followers: 13, delta_views: 387, delta_likes: 6, delta_followers: 13 },
+    { date: "2026-12-26", cum_views: 1332, cum_likes: 19, cum_followers: 14, delta_views: 945, delta_likes: 13, delta_followers: 1 },
+    { date: "2026-12-27", cum_views: 1633, cum_likes: 19, cum_followers: 14, delta_views: 301, delta_likes: 0, delta_followers: 0 }
+  ],
   channels: [
     {
       id: "tiktok",
@@ -4337,11 +4367,77 @@ function escapeSsHtml_(s) {
     .replace(/"/g, "&quot;");
 }
 
+function setSsChartMetric_(metric) {
+  if (metric !== "likes" && metric !== "views" && metric !== "followers") return;
+  ssChartMetric_ = metric;
+  renderSsDailyChart_(ssLastData_ || SIGNALSTACK_FALLBACK);
+}
+
+function selectSsChartDay_(dateStr) {
+  ssSelectedDate_ = String(dateStr || "");
+  renderSsDailyChart_(ssLastData_ || SIGNALSTACK_FALLBACK);
+}
+
+function renderSsDailyChart_(data) {
+  var el = document.getElementById("ssDailyChartPanel");
+  if (!el) return;
+  var d = data || SIGNALSTACK_FALLBACK;
+  var hist = Array.isArray(d.daily_history) ? d.daily_history.slice(-14) : [];
+  if (!hist.length) {
+    el.innerHTML = '<div class="ss-chart-head"><span class="ss-chart-title">每日增长变化（近 14 天）</span></div><div class="ss-chart-summary">暂无历史日记录，等待云端首次自动同步生成。</div>';
+    return;
+  }
+  var metricCfg = {
+    likes: { label: "每日新增点赞", deltaKey: "delta_likes", cumKey: "cum_likes", cls: "likes", unit: "赞" },
+    views: { label: "每日新增播放", deltaKey: "delta_views", cumKey: "cum_views", cls: "views", unit: "播" },
+    followers: { label: "每日新增粉丝", deltaKey: "delta_followers", cumKey: "cum_followers", cls: "followers", unit: "粉" }
+  };
+  var cfg = metricCfg[ssChartMetric_] || metricCfg.likes;
+  var maxVal = 1;
+  var i;
+  for (i = 0; i < hist.length; i++) {
+    var v = Number(hist[i][cfg.deltaKey] || 0);
+    if (v > maxVal) maxVal = v;
+  }
+  var selected = hist[hist.length - 1];
+  if (ssSelectedDate_) {
+    for (i = 0; i < hist.length; i++) {
+      if (hist[i].date === ssSelectedDate_) { selected = hist[i]; break; }
+    }
+  }
+  var barsHtml = hist.map(function (row) {
+    var dv = Number(row[cfg.deltaKey] || 0);
+    var cv = Number(row[cfg.cumKey] || 0);
+    var hPx = dv > 0 ? Math.max(10, Math.round((dv / maxVal) * 108)) : 4;
+    var valTxt = dv > 0 ? ("+" + dv) : (dv < 0 ? String(dv) : "0");
+    var zeroCls = dv === 0 ? " zero" : "";
+    var selCls = row.date === selected.date ? " selected" : "";
+    var shortDate = String(row.date || "").slice(5);
+    var tip = row.date + "：新增点赞 +" + (row.delta_likes || 0) + "（累计 " + (row.cum_likes || 0) + "）· 新增播放 +" + (row.delta_views || 0) + "（累计 " + (row.cum_views || 0) + "）· 新增粉丝 " + ((row.delta_followers || 0) >= 0 ? "+" : "") + (row.delta_followers || 0) + "（累计 " + (row.cum_followers || 0) + "）";
+    return '<div class="ss-bar-col' + selCls + '" data-date="' + escapeSsHtml_(row.date) + '" title="' + escapeSsHtml_(tip) + '" onclick="selectSsChartDay_(this.getAttribute(\'data-date\'))">' +
+      '<div class="ss-bar-val' + zeroCls + '">' + escapeSsHtml_(valTxt) + '</div>' +
+      '<div class="ss-bar-track"><div class="ss-bar-fill ' + cfg.cls + zeroCls + '" style="height:' + hPx + 'px"></div></div>' +
+      '<div class="ss-bar-date">' + escapeSsHtml_(shortDate) + '</div>' +
+      '</div>';
+  }).join("");
+  var tabHtml = [
+    { k: "likes", t: "👍 每日点赞" },
+    { k: "views", t: "▶ 每日播放" },
+    { k: "followers", t: "👥 每日粉丝" }
+  ].map(function (tb) {
+    return '<button type="button" class="ss-chart-tab' + (ssChartMetric_ === tb.k ? " active" : "") + '" onclick="setSsChartMetric_(\'' + tb.k + '\')">' + tb.t + '</button>';
+  }).join("");
+  var sumLeft = "<strong>" + escapeSsHtml_(selected.date) + "</strong>：" + cfg.label + " <strong>" + ((Number(selected[cfg.deltaKey] || 0) > 0 ? "+" : "") + Number(selected[cfg.deltaKey] || 0)) + " " + cfg.unit + "</strong>（累计 " + Number(selected[cfg.cumKey] || 0) + " " + cfg.unit + "）";
+  var sumRight = "点赞 +" + Number(selected.delta_likes || 0) + " · 播放 +" + Number(selected.delta_views || 0) + " · 粉丝 " + (Number(selected.delta_followers || 0) >= 0 ? "+" : "") + Number(selected.delta_followers || 0);
+  el.innerHTML = '<div class="ss-chart-head"><div><span class="ss-chart-title">📊 每日增长柱状图</span><span class="ss-chart-sub">滚动近 ' + hist.length + ' 天 · 点击柱子看当天详情</span></div><div class="ss-chart-tabs">' + tabHtml + '</div></div><div class="ss-bars">' + barsHtml + '</div><div class="ss-chart-summary"><span>' + sumLeft + '</span><span>' + sumRight + '</span></div>';
+}
+
 function renderSignalStack_(data) {
   var d = data || SIGNALSTACK_FALLBACK;
+  ssLastData_ = d;
   var metaEl = document.getElementById("ssMeta");
   if (metaEl) {
-    metaEl.textContent = (d.strategy || "Growth-First") + " · Updated " + (d.updated_at || "--") + " · " + (d.sync_interval || "Auto-sync 4h");
+    metaEl.textContent = (d.strategy || "Growth-First") + " · Updated " + (d.updated_at || "--") + " · " + (d.sync_interval || "Cloud Auto-sync 3h");
   }
   var t = d.totals || {};
   var kpiEl = document.getElementById("ssKpiRow");
@@ -4357,6 +4453,7 @@ function renderSignalStack_(data) {
       return '<div class="ss-kpi"><div class="ss-kpi-lbl">' + escapeSsHtml_(k.lbl) + '</div><div class="ss-kpi-val">' + escapeSsHtml_(k.val) + '</div><div class="ss-kpi-sub">' + escapeSsHtml_(k.sub) + '</div></div>';
     }).join("");
   }
+  renderSsDailyChart_(d);
   var gridEl = document.getElementById("ssGrid");
   if (gridEl && Array.isArray(d.channels)) {
     gridEl.innerHTML = d.channels.map(function (c) {
