@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-26 15:47 BJT",
+  "updated_at": "2026-12-26 15:56 BJT",
   "sync_interval": "Auto-sync 4h",
   "strategy": "Growth-First (TikTok 60% / X 30% / Shorts 10%)",
   "totals": {
@@ -124,7 +124,7 @@
       "title": "🌐 Netlify 免费工具站 & GA4",
       "tag": "✅ Live · 6 Pages",
       "tag_class": "ok",
-      "desc": "FlowCost Studio 全部 6 个路由（含 3 个免费计算器 + 定价 + 聚合页）均已在线实测 HTTP 200；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自然社媒会话 0）。",
+      "desc": "定位：工具本身没有技术护城河 · 零成本的 SEO 长期彩票（仅作社媒承接门面，不额外砸工时）。6 路由均在线 HTTP 200；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自然社媒会话 0）。",
       "links": [
         {
           "label": "FlowCost 主站",
