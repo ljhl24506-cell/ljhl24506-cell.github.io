@@ -1338,7 +1338,7 @@
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (9) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (51) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('cinema')">Flow Cinema (9) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('cinema')">Flow Cinema (10) →</button>
     </div>
   </div>
 
@@ -1466,12 +1466,12 @@
 
     <section id="cinemaSection" class="card hidden">
       <div class="cinema-head">
-        <h2>🎬 Flow Cinema · Ambient Loops &amp; Reels <span id="cinemaMeta">9 Bespoke Google Flow (Omni 1.2 Flash) Productions · Click any reel to watch with audio</span></h2>
+        <h2>🎬 Flow Cinema · Ambient Loops &amp; Reels <span id="cinemaMeta">10 Bespoke Google Flow (Omni 1.2 Flash) Productions · Click any reel to watch with audio</span></h2>
         <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
-          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (9)</button>
+          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (10)</button>
           <button class="seg-btn" type="button" data-ccat="zen" onclick="setCinemaCat_('zen')">Zen &amp; Ambient (4)</button>
           <button class="seg-btn" type="button" data-ccat="brand" onclick="setCinemaCat_('brand')">Brand &amp; Studio (1)</button>
-          <button class="seg-btn" type="button" data-ccat="shorts" onclick="setCinemaCat_('shorts')">Short-Form Lab (4)</button>
+          <button class="seg-btn" type="button" data-ccat="shorts" onclick="setCinemaCat_('shorts')">Series &amp; Shorts (5)</button>
         </div>
       </div>
       <div id="cinemaStage" class="cinema-stage"></div>
@@ -3094,7 +3094,7 @@ function applyAppMode_() {
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
     if (gt) gt.textContent = isCin ? "Flow Cinema · Ambient Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
-    if (gp) gp.textContent = isCin ? "9 FLOW REELS · 16:9 + 9:16" : (isSS ? "AUTO-SYNC · 4H" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES"));
+    if (gp) gp.textContent = isCin ? "10 FLOW REELS · SERIES + 16:9" : (isSS ? "AUTO-SYNC · 4H" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES"));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -4874,6 +4874,17 @@ var CINEMA_ITEMS = [
     file: "signalstack_brand_film_web.mp4",
     poster: "signalstack_hero_poster.jpg",
     canBackdrop: true
+  },
+  {
+    id: "the_last_signal_ep01",
+    cat: "shorts",
+    aspect: "9:16",
+    dur: "2m 34s",
+    title: "THE LAST SIGNAL · Ep 01 Dust Horizon",
+    desc: "22-shot serialized sci-fi drama: Aris & K-7 unearth the buried Pioneer ship and wake the orbital ring.",
+    file: "the_last_signal_ep01_web.mp4",
+    poster: "the_last_signal_ep01_web.jpg",
+    canBackdrop: false
   },
   {
     id: "scifi_01_preview",
