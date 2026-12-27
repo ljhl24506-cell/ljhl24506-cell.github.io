@@ -165,6 +165,10 @@
   .kpi.kpi-takeover::before { background: linear-gradient(90deg, #a78bfa, #38bdf8, #ff4d6d); }
   .kpi.kpi-pnl::before { background: linear-gradient(90deg, #ff4d6d, #f59e0b); }
   .kpi.kpi-mv::before { background: linear-gradient(90deg, #38bdf8, #10b981); }
+  .kpi.kpi-alpha::before { background: linear-gradient(90deg, #38bdf8, #a78bfa); }
+  .grid3.grid3-inner { margin-bottom: 12px; gap: 10px; }
+  .kpi.kpi-inner { background: rgba(6, 9, 19, 0.52); box-shadow: none; padding: 12px 14px; border-radius: 12px; }
+  .kpi.kpi-inner .kpi-val { font-size: 22px; }
   .kpi-label {
     font-size: 11.5px;
     font-weight: 600;
@@ -1494,6 +1498,7 @@
       <div class="tabs" id="ltTabs">
         <button class="tab active" data-range="reboot" onclick="setLtRange('reboot')">Antigravity Takeover (Since 12/18)</button>
       </div>
+      <div class="grid3 grid3-inner" id="takeoverKpiGrid"></div>
       <div class="legend" id="ltLegend"></div>
       <div class="chart-tip">
         <div id="ltChart"></div>
@@ -1847,11 +1852,31 @@ function renderLongTerm(d) {
   const hCls = last.h > 0 ? "up" : (last.h < 0 ? "down" : "");
   const rb = computeRebootStats_(d);
   const rbCls = rb.pnl > 0 ? "up" : (rb.pnl < 0 ? "down" : "");
+  const rbPctCls = rb.pct > 0 ? "up" : (rb.pct < 0 ? "down" : "");
+  const rbAlphaCls = rb.alpha > 0 ? "up" : (rb.alpha < 0 ? "down" : "");
+  const takeoverEl = document.getElementById("takeoverKpiGrid");
+  if (takeoverEl) {
+    takeoverEl.innerHTML =
+      '<div class="kpi kpi-takeover kpi-inner">' +
+        '<div class="kpi-label">Takeover Return (Since 12/18)</div>' +
+        '<div class="kpi-val ' + rbPctCls + '">' + fmtSignedPct(rb.pct) + '</div>' +
+        '<div class="kpi-foot">CSI 300 ' + fmtSignedPct(rb.hsPct) + ' | ' + esc(rb.startDate || series[0].date) + ' → ' + esc(rb.endDate || last.date) + '</div>' +
+      '</div>' +
+      '<div class="kpi kpi-pnl kpi-inner">' +
+        '<div class="kpi-label">Takeover Cum. PnL (CNY)</div>' +
+        '<div class="kpi-val ' + rbCls + '">' + fmtSignedMoney(rb.pnl) + '</div>' +
+        '<div class="kpi-foot">Cumulative Net PnL since 2026-12-18</div>' +
+      '</div>' +
+      '<div class="kpi kpi-mv kpi-inner">' +
+        '<div class="kpi-label">Takeover Alpha vs CSI 300</div>' +
+        '<div class="kpi-val ' + rbAlphaCls + '">' + fmtSignedPct(rb.alpha) + '</div>' +
+        '<div class="kpi-foot">Portfolio ' + fmtSignedPct(rb.pct) + ' vs CSI 300 ' + fmtSignedPct(rb.hsPct) + '</div>' +
+      '</div>';
+  }
   legEl.innerHTML =
     '<span class="badge ' + (alpha >= 0 ? "b-bad" : "b-ok") + '">Alpha vs CSI 300 ' + fmtSignedPct(alpha) + '</span>' +
     '<span><i class="lg-dot" style="background:#ff4d6d;color:#ff4d6d"></i>Portfolio <b class="' + pCls + '">' + fmtSignedPct(last.p) + '</b></span>' +
     '<span><i class="lg-dot" style="background:#38bdf8;color:#38bdf8"></i>CSI 300 <b class="' + hCls + '">' + fmtSignedPct(last.h) + '</b></span>' +
-    '<span>Takeover PnL <b class="' + rbCls + '">' + fmtSignedMoney(rb.pnl) + ' CNY</b></span>' +
     '<span class="sub">' + esc(series[0].date) + ' → ' + esc(last.date) + '</span>';
 
   const labels = series.map(s => s.date.slice(5));
@@ -1908,19 +1933,24 @@ function computeRebootStats_(d) {
   const pnl = rebootBasePnl + liveRebootPnl;
   const rIdx = raw.findIndex(r => r && String(r[0]) >= "26-12-18");
   let pct = 0;
+  let hsPct = 0;
   let alpha = 0;
+  let startDate = "";
+  let endDate = "";
   if (rIdx >= 0 && raw.length > rIdx) {
+    startDate = "20" + raw[rIdx][0];
+    endDate = "20" + raw[raw.length - 1][0];
     const p0 = Number(raw[rIdx][1]) || 0;
     const pLast = Number(raw[raw.length - 1][1]) || 0;
     const h0 = Number(raw[rIdx][2]) || 0;
     const hLast = Number(raw[raw.length - 1][2]) || 0;
     if (p0 > 0) pct = Math.round(((pLast / p0) - 1) * 10000) / 100;
     if (p0 > 0 && h0 > 0) {
-      const hPct = Math.round(((hLast / h0) - 1) * 10000) / 100;
-      alpha = Math.round((pct - hPct) * 100) / 100;
+      hsPct = Math.round(((hLast / h0) - 1) * 10000) / 100;
+      alpha = Math.round((pct - hsPct) * 100) / 100;
     }
   }
-  return { pnl: Math.round(pnl), pct: pct, alpha: alpha };
+  return { pnl: Math.round(pnl), pct: pct, hsPct: hsPct, alpha: alpha, startDate: startDate, endDate: endDate };
 }
 
 function render(d) {
@@ -1961,34 +1991,48 @@ function render(d) {
   }
 
   const L = d.live;
-  const pnlCls = L ? (L.totalDayPnl > 0 ? "up" : (L.totalDayPnl < 0 ? "down" : "")) : "";
-  const alphaCls = L && L.alphaDailyPct > 0 ? "up" : (L && L.alphaDailyPct < 0 ? "down" : "");
-  const rbTop = computeRebootStats_(d);
-  const rbTopCls = rbTop.pnl > 0 ? "up" : (rbTop.pnl < 0 ? "down" : "");
-  const rbAlphaCls = rbTop.alpha > 0 ? "up" : (rbTop.alpha < 0 ? "down" : "");
+  const histCh = Array.isArray(d.historyChrono) ? d.historyChrono : [];
+  const latestDay = histCh.length > 0 ? String(histCh[histCh.length - 1].t || "").slice(0, 5) : "";
+  const todayCh = latestDay ? histCh.filter(r => String(r.t || "").slice(0, 5) === latestDay) : histCh;
+
+  const isFreshToday = !!(L && Number(L.freshCount || 0) > 0);
+  const lastHistTick = todayCh.length > 0 ? todayCh[todayCh.length - 1] : null;
+  const dayDateTag = isFreshToday ? String(d.nowBj || "").slice(5, 10) : (latestDay || String(d.snapshotDate || "").slice(5, 10));
+  const dayStatusTag = isFreshToday ? (L.isTrading ? "Live Intraday" : "Today Close") : ("Last Session " + dayDateTag);
+  const dayPnl = isFreshToday ? L.totalDayPnl : (lastHistTick && lastHistTick.pnl !== undefined ? Number(lastHistTick.pnl) : (L ? L.totalDayPnl : null));
+  const dayPortPct = isFreshToday ? L.portDailyPct : (lastHistTick && lastHistTick.p !== undefined ? Number(lastHistTick.p) : (L ? L.portDailyPct : null));
+  const dayHsPct = isFreshToday ? L.hsDailyPct : (lastHistTick && lastHistTick.h !== undefined ? Number(lastHistTick.h) : (L ? L.hsDailyPct : null));
+  const dayAlphaPct = (dayPortPct !== null && dayHsPct !== null) ? Math.round((dayPortPct - dayHsPct) * 100) / 100 : (L ? L.alphaDailyPct : null);
+
+  const hasExactHoldings = Array.isArray(d.holdings) && d.holdings.length > 0 && d.holdings.every(h => h.price !== null && Number(h.shares) > 0);
+  const exactStockVal = hasExactHoldings
+    ? d.holdings.reduce((acc, h) => acc + Number(h.price) * Number(h.shares), 0)
+    : (L ? Number(L.totalStockVal || 0) : 0);
+  const exactCash = L ? Number(L.cash || 0) : 0;
+  const exactTotalAssets = exactStockVal + exactCash;
+
+  const pnlCls = dayPnl > 0 ? "up" : (dayPnl < 0 ? "down" : "");
+  const alphaCls = dayAlphaPct > 0 ? "up" : (dayAlphaPct < 0 ? "down" : "");
 
   document.getElementById("kpiGrid").innerHTML =
-    '<div class="kpi kpi-takeover">' +
-      '<div class="kpi-label">Antigravity Takeover (Since 12/18)</div>' +
-      '<div class="kpi-val ' + rbTopCls + '">' + fmtSignedPct(rbTop.pct) + '</div>' +
-      '<div class="kpi-foot">Cum. PnL <b class="' + rbTopCls + '">' + fmtSignedMoney(rbTop.pnl) + ' CNY</b> | Alpha <b class="' + rbAlphaCls + '">' + fmtSignedPct(rbTop.alpha) + '</b></div>' +
-    '</div>' +
     '<div class="kpi kpi-pnl">' +
-      '<div class="kpi-label">Est. Daily PnL vs CSI 300</div>' +
-      '<div class="kpi-val ' + pnlCls + '">' + (L ? fmtSignedMoney(L.totalDayPnl) : "--") + ' <span style="font-size:14px">' + (L ? fmtSignedPct(L.portDailyPct) : "") + '</span></div>' +
-      '<div class="kpi-foot">CSI 300 ' + (L ? fmtSignedPct(L.hsDailyPct) : "--") + ' | Daily Alpha <b class="' + alphaCls + '">' + (L ? fmtSignedPct(L.alphaDailyPct) : "--") + '</b></div>' +
+      '<div class="kpi-label">' + (isFreshToday ? "Today's PnL" : "Last Session PnL") + (dayDateTag ? " (" + esc(dayDateTag) + ")" : "") + '</div>' +
+      '<div class="kpi-val ' + pnlCls + '">' + fmtSignedMoney(dayPnl) + ' <span style="font-size:14px">' + fmtSignedPct(dayPortPct) + '</span></div>' +
+      '<div class="kpi-foot">' + esc(dayStatusTag) + ' · Portfolio ' + fmtSignedPct(dayPortPct) + '</div>' +
+    '</div>' +
+    '<div class="kpi kpi-alpha">' +
+      '<div class="kpi-label">' + (isFreshToday ? "Today vs CSI 300" : "Last Session vs CSI 300") + (dayDateTag ? " (" + esc(dayDateTag) + ")" : "") + '</div>' +
+      '<div class="kpi-val ' + alphaCls + '">' + fmtSignedPct(dayAlphaPct) + '</div>' +
+      '<div class="kpi-foot">Portfolio ' + fmtSignedPct(dayPortPct) + ' | CSI 300 ' + fmtSignedPct(dayHsPct) + '</div>' +
     '</div>' +
     '<div class="kpi kpi-mv">' +
-      '<div class="kpi-label">Total Equity Value (CNY)</div>' +
-      '<div class="kpi-val">' + (L ? fmtMoney(L.totalStockVal) : "--") + '</div>' +
-      '<div class="kpi-foot">Cash ' + (L ? fmtMoney(L.cash) : "--") + ' CNY | ' + (d.holdings ? d.holdings.length : 0) + ' Active Positions</div>' +
+      '<div class="kpi-label">Total Securities Assets (CNY)</div>' +
+      '<div class="kpi-val">' + (L ? fmtMoney(exactTotalAssets) : "--") + '</div>' +
+      '<div class="kpi-foot">Equity ' + (L ? fmtMoney(exactStockVal) : "--") + ' · Cash ' + (L ? fmtMoney(exactCash) : "--") + ' | ' + (d.holdings ? d.holdings.length : 0) + ' Positions</div>' +
     '</div>';
 
   renderLongTerm(d);
 
-  const histCh = Array.isArray(d.historyChrono) ? d.historyChrono : [];
-  const latestDay = histCh.length > 0 ? String(histCh[histCh.length - 1].t || "").slice(0, 5) : "";
-  const todayCh = latestDay ? histCh.filter(r => String(r.t || "").slice(0, 5) === latestDay) : histCh;
   const intraLabels = todayCh.map(r => (r.t || "").slice(6));
   const intraP = todayCh.map(r => r.p !== undefined ? Number(r.p) : ((Number(r.v) - Number(r.pnl)) > 0 ? Math.round((Number(r.pnl) / (Number(r.v) - Number(r.pnl))) * 10000) / 100 : 0));
   const intraH = todayCh.map(r => r.h !== undefined ? Number(r.h) : (L && L.hsDailyPct !== undefined ? Number(L.hsDailyPct) : 0));
@@ -2003,7 +2047,7 @@ function render(d) {
   }
   const intraMeta = document.getElementById("intraMeta");
   if (L) {
-    intraMeta.textContent = "Portfolio " + fmtSignedPct(L.portDailyPct) + " vs CSI 300 " + fmtSignedPct(L.hsDailyPct) + " (Alpha " + fmtSignedPct(L.alphaDailyPct) + ")";
+    intraMeta.textContent = "Portfolio " + fmtSignedPct(dayPortPct) + " vs CSI 300 " + fmtSignedPct(dayHsPct) + " (Alpha " + fmtSignedPct(dayAlphaPct) + ")";
   }
   renderDualChart("pnlChart", intraLabels, intraP, intraH, null, {
     width: 920, height: 185, svgClass: "chart-lg", colorA: "#ff4d6d", colorB: "#38bdf8", minPad: 0.3,
@@ -2050,12 +2094,13 @@ function render(d) {
     const dc = h.daily > 0 ? "up" : (h.daily < 0 ? "down" : "");
     const vc = h.vsHs > 0 ? "up" : (h.vsHs < 0 ? "down" : "");
     const dots = h.pts > 0 ? "●".repeat(h.pts) : "—";
+    const hMv = (h.price !== null && Number(h.shares) > 0) ? (Number(h.price) * Number(h.shares)) : h.mv;
     return '<tr>' +
       '<td class="left"><b>' + esc(h.name) + '</b> <span class="sub">' + esc(h.code) + '</span></td>' +
-      '<td>' + (h.price !== null ? h.price.toFixed(2) : "--") + '</td>' +
-      '<td class="' + dc + '">' + (h.stale ? "Halted" : fmtSignedPct(h.daily)) + '</td>' +
+      '<td>' + (h.price !== null ? h.price.toFixed(h.code === "510300" ? 3 : 2) : "--") + '</td>' +
+      '<td class="' + dc + '">' + (h.stale ? (isFreshToday ? "Halted" : "Closed") : fmtSignedPct(h.daily)) + '</td>' +
       '<td class="' + vc + '">' + (h.vsHs !== null && h.vsHs !== undefined ? fmtSignedPct(h.vsHs) : "--") + '</td>' +
-      '<td>' + fmtMoney(h.mv) + '</td>' +
+      '<td>' + fmtMoney(hMv) + '</td>' +
       '<td>' + h.weight.toFixed(1) + '% <span class="sub">/ ' + (h.code === "510300" ? "≤" : "") + h.target.toFixed(0) + '%</span></td>' +
       '<td>' + esc(trWr_(h.wr)) + '</td>' +
       '<td class="pts">' + dots + '</td>' +
@@ -2071,7 +2116,7 @@ function render(d) {
     return '<tr>' +
       '<td class="left"><b>' + esc(w.name) + '</b> <span class="sub">' + esc(w.code) + '</span></td>' +
       '<td>' + (w.price !== null ? w.price.toFixed(w.code === "510300" ? 3 : 2) : "--") + '</td>' +
-      '<td class="' + dc + '">' + (w.stale ? "Halted" : fmtSignedPct(w.daily)) + '</td>' +
+      '<td class="' + dc + '">' + (w.stale ? (isFreshToday ? "Halted" : "Closed") : fmtSignedPct(w.daily)) + '</td>' +
       '<td>' + (w.code === "510300" ? "≤" : "") + w.target.toFixed(0) + '%</td>' +
       '<td>' + esc(trWr_(w.wr)) + '</td>' +
       '<td class="pts">' + dots + '</td>' +
