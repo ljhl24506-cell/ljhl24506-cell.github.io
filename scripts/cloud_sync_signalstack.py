@@ -41,6 +41,12 @@ TT_CATALOG: list[tuple[str, str, str]] = [
     ("7723751707573865758", "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧", "12-27 15:00"),
     ("7723751824108326157", "Track B · 猫咪拒掉周一4个废会补觉", "12-27 21:30"),
     ("7723751986771889438", "Track B · 周五 4:58 PM 猫咪四爪护键盘", "12-28 00:30"),
+    ("7723807638328413454", "Track B · 猫咪冻结超支API银行卡", "12-28 21:30"),
+    ("7723808343587867935", "Track B · 猫咪拔掉凌晨3点死循环网线", "12-29 00:30"),
+    ("7723808559259077918", "Track B · 猫咪接管Slack晨会三行摘要", "12-29 21:30"),
+    ("7723808844182293791", "Track B · 猫咪抓包旗舰模型买菜清单", "12-30 00:30"),
+    ("7723809013481098526", "Track B · 猫咪守路由器防Token烧穿", "12-30 21:30"),
+    ("7723809180125023519", "Track B · 猫咪Q4审计$340砍到$24", "12-31 00:30"),
     ("7723372052668763423", "Batch 3 BP2 · 6订阅 vs 1路由器 Meme", "12-27 00:30"),
     ("7723579246014172447", "Batch 3 BP1 · 7个免费 AI 工作流清单", "12-26 19:53"),
     ("7723310948689186078", "Batch 2 BP1 · Notion 清单 (裸文件名)", "12-26 02:31"),
@@ -139,7 +145,7 @@ def fetch_tiktok_profile() -> dict[str, int] | None:
 
 
 def fetch_tiktok_video(vid: str) -> dict[str, Any] | None:
-    html = curl_fetch(f"https://www.tiktok.com/@{TIKTOK_HANDLE}/video/{vid}", timeout=8)
+    html = curl_fetch(f"https://www.tiktok.com/@{TIKTOK_HANDLE}/video/{vid}", timeout=5)
     m = re.search(
         r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', html
     )
@@ -353,7 +359,7 @@ def main() -> int:
     new_tt_videos: list[dict[str, Any]] = []
     tt_ok_hits = 0
     fetched_tt: dict[str, dict[str, Any] | None] = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         fut_map = {ex.submit(fetch_tiktok_video, vid): vid for vid in catalog_map}
         for fut in concurrent.futures.as_completed(fut_map):
             vid = fut_map[fut]
@@ -577,9 +583,9 @@ def main() -> int:
         key=lambda v: (1 if v.get("status_class") == "wait" else 0, -(int(v.get("views") or 0))),
     )
     base["pipeline"] = [
-        {"group": "Google Flow · Ep 1–3", "label": "3 集广播级动态猫咪办公室喜剧（零 AI 硬广）", "status": "✅ 1公开+2排期", "status_class": "ok", "window": "12-27 07:00 / 10:30 / 15:00", "note": "Ep 1 已公开，Ep 2/3 自动发布"},
-        {"group": "TikTok · Track B 加发", "label": "猫咪拒掉周一废会 + 周五四爪护键盘（2 条）", "status": "⏰ 已排期", "status_class": "wait", "window": "12-27 21:30 / 12-28 00:30", "note": "覆盖美国早/午黄金档"},
-        {"group": "TikTok · Batch 10", "label": "剩余 8 条猫咪/职场搞笑储备片（已上线 2 条）", "status": "✅ 备货就绪", "status_class": "ok", "window": "12-28 起接续", "note": "全量围绕搞笑猫咪涨粉"},
+        {"group": "Google Flow · Ep 1–3", "label": "3 集广播级动态猫咪办公室喜剧（零 AI 硬广）", "status": "✅ 2公开+1排期", "status_class": "ok", "window": "12-27 07:00 / 10:30 / 15:00", "note": "Ep 1–2 已公开，Ep 3 待自动发布"},
+        {"group": "Google Flow · Ep 4–6", "label": "3 集新办公猫咪喜剧（PTO / Pizza / Icebreaker，本地就绪）", "status": "✅ 本地就绪", "status_class": "ok", "window": "local_only_not_uploaded", "note": "消耗 65 积分，剩余 9,925 Flow 积分"},
+        {"group": "TikTok · Batch 10 猫咪 8/8", "label": "Track B 纯搞笑猫咪喜剧全量排期（2 条跨日 + 6 条新排期）", "status": "⏰ 8/8 已排期", "status_class": "wait", "window": "12-27 21:30 – 12-31 00:30", "note": "严格 ≤2条/天、≥3h 间隔，0 AI 硬广"},
         {"group": "TikTok · Batch 4 AI", "label": "AI 审批闸门架构 + Auto-Send Meme（2 条）", "status": "⏸ 已停用", "status_class": "pause", "window": "不上传 TikTok", "note": "按 12-27 策略转向暂停"},
         {"group": "Shorts · 爆款搬运", "label": "同步 TikTok 最高播 2 条喜剧（Zoom 猫 + 5分钟需求）", "status": "✅ 已公开 2/2", "status_class": "ok", "window": "12-27 已上线", "note": "频道共 8 条公开 Shorts"},
     ]

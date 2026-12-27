@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27 07:18 BJT",
+  "updated_at": "2026-12-27 11:10 BJT",
   "sync_interval": "Cloud Auto-sync 3h (GitHub Actions)",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 1647,
-    "views_label": "1647+",
-    "views_sub": "TikTok 1546 · Shorts 55 · X 38+ · Web 8",
-    "likes_total": 19,
-    "likes_label": "19",
-    "likes_sub": "TikTok 18 · X 1",
+    "views_total": 1809,
+    "views_label": "1809+",
+    "views_sub": "TikTok 1688 · Shorts 75 · X 38+ · Web 8",
+    "likes_total": 21,
+    "likes_label": "21",
+    "likes_sub": "TikTok 20 · X 1",
     "followers_total": 14,
     "followers_label": "14",
     "followers_sub": "TikTok 11 · X 3",
-    "published_total": 20,
-    "published_label": "20 公开",
-    "published_sub": "TikTok 12+4排期 · Shorts 8",
+    "published_total": 21,
+    "published_label": "21 公开",
+    "published_sub": "TikTok 13+9排期 · Shorts 8",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -26,25 +26,25 @@
     "tiktok": {
       "followers": 11,
       "following": 67,
-      "profile_likes": 18,
-      "views_sum": 1546,
-      "published_count": 12,
-      "scheduled_count": 4,
-      "updated_at": "2026-12-27 07:18 BJT"
+      "profile_likes": 20,
+      "views_sum": 1688,
+      "published_count": 13,
+      "scheduled_count": 9,
+      "updated_at": "2026-12-27 11:10 BJT"
     },
     "youtube": {
-      "views_sum": 55,
+      "views_sum": 75,
       "published_count": 8,
       "comments_sum": 3,
-      "updated_at": "2026-12-27 07:18 BJT"
+      "updated_at": "2026-12-27 11:10 BJT"
     },
     "x": {
-      "posts": 65,
-      "following": 71,
+      "posts": 69,
+      "following": 76,
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-27 07:10 BJT"
+      "updated_at": "2026-12-27 11:09 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -53,16 +53,16 @@
       "key_events_7d": 0,
       "verify_sessions": 5,
       "organic_sessions": 0,
-      "updated_at": "2026-12-27 07:10 BJT"
+      "updated_at": "2026-12-27 11:09 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
       "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
-      "tag": "✅ 12公开 + 4排期",
+      "tag": "✅ 13公开 + 9排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 1546 播 / 18 赞 / 11 粉 / 67 关注；7 条破百（最高 258 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 1688 播 / 20 赞 / 11 粉 / 67 关注；7 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -74,8 +74,8 @@
           "url": "https://www.tiktok.com/@danxiaogu888"
         },
         {
-          "label": "Top 1 · 258播",
-          "url": "https://www.tiktok.com/@danxiaogu888/video/7723296014609829150"
+          "label": "Top 1 · 282播",
+          "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
         }
       ]
     },
@@ -84,7 +84,7 @@
       "title": "▶ YouTube Shorts (爆款搬运)",
       "tag": "✅ 8条已公开",
       "tag_class": "ok",
-      "desc": "@ljh ljh · 累计 55 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
+      "desc": "@ljh ljh · 累计 75 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -100,9 +100,9 @@
     {
       "id": "x",
       "title": "𝕏 X（Twitter）(轻维护)",
-      "tag": "✅ 65帖 · 3粉",
+      "tag": "✅ 69帖 · 3粉",
       "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 65 帖 / 71 关注 / 3 粉（随本机同步更新）。",
+      "desc": "@Dkansjxj3hf · 69 帖 / 76 关注 / 3 粉（随本机同步更新）。",
       "links": [
         {
           "label": "@Dkansjxj3hf 主页",
@@ -155,6 +155,18 @@
   "videos": [
     {
       "platform": "TikTok",
+      "id": "7723372052668763423",
+      "label": "Batch 3 BP2 · 6订阅 vs 1路由器 Meme",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 282,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 00:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723296014609829150",
       "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
       "status": "已公开",
@@ -203,18 +215,6 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723372052668763423",
-      "label": "Batch 3 BP2 · 6订阅 vs 1路由器 Meme",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 221,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 00:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
-    },
-    {
-      "platform": "TikTok",
       "id": "7723252184116137246",
       "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
       "status": "已公开",
@@ -238,6 +238,18 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
     },
     {
+      "platform": "TikTok",
+      "id": "7723751363598994719",
+      "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 79,
+      "likes": 2,
+      "comments": 0,
+      "date": "12-27 07:00",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751363598994719"
+    },
+    {
       "platform": "Shorts",
       "id": "gWd1HO_ZeAU",
       "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
@@ -248,6 +260,18 @@
       "comments": 1,
       "date": "12-25",
       "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
+    },
+    {
+      "platform": "Shorts",
+      "id": "yqKq_ZfS7_E",
+      "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 20,
+      "likes": null,
+      "comments": 0,
+      "date": "12-27",
+      "url": "https://www.youtube.com/shorts/yqKq_ZfS7_E"
     },
     {
       "platform": "Shorts",
@@ -263,15 +287,15 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723751363598994719",
-      "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
+      "id": "7723751543782100254",
+      "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 8,
+      "views": 10,
       "likes": 0,
       "comments": 0,
-      "date": "12-27 07:00",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751363598994719"
+      "date": "12-27 10:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751543782100254"
     },
     {
       "platform": "Shorts",
@@ -382,30 +406,6 @@
       "url": "https://www.youtube.com/shorts/JWNHxOxEcMg"
     },
     {
-      "platform": "Shorts",
-      "id": "yqKq_ZfS7_E",
-      "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": null,
-      "comments": 0,
-      "date": "12-27",
-      "url": "https://www.youtube.com/shorts/yqKq_ZfS7_E"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723751543782100254",
-      "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
-      "status": "⏰ 已排期",
-      "status_class": "wait",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 10:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751543782100254"
-    },
-    {
       "platform": "TikTok",
       "id": "7723751707573865758",
       "label": "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧",
@@ -440,32 +440,104 @@
       "comments": 0,
       "date": "12-28 00:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723751986771889438"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723807638328413454",
+      "label": "Track B · 猫咪冻结超支API银行卡",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-28 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723807638328413454"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723808343587867935",
+      "label": "Track B · 猫咪拔掉凌晨3点死循环网线",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-29 00:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723808343587867935"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723808559259077918",
+      "label": "Track B · 猫咪接管Slack晨会三行摘要",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-29 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723808559259077918"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723808844182293791",
+      "label": "Track B · 猫咪抓包旗舰模型买菜清单",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-30 00:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723808844182293791"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723809013481098526",
+      "label": "Track B · 猫咪守路由器防Token烧穿",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-30 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723809013481098526"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723809180125023519",
+      "label": "Track B · 猫咪Q4审计$340砍到$24",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-31 00:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723809180125023519"
     }
   ],
   "pipeline": [
     {
       "group": "Google Flow · Ep 1–3",
       "label": "3 集广播级动态猫咪办公室喜剧（零 AI 硬广）",
-      "status": "✅ 1公开+2排期",
+      "status": "✅ 2公开+1排期",
       "status_class": "ok",
       "window": "12-27 07:00 / 10:30 / 15:00",
-      "note": "Ep 1 已公开，Ep 2/3 自动发布"
+      "note": "Ep 1–2 已公开，Ep 3 待自动发布"
     },
     {
-      "group": "TikTok · Track B 加发",
-      "label": "猫咪拒掉周一废会 + 周五四爪护键盘（2 条）",
-      "status": "⏰ 已排期",
-      "status_class": "wait",
-      "window": "12-27 21:30 / 12-28 00:30",
-      "note": "覆盖美国早/午黄金档"
-    },
-    {
-      "group": "TikTok · Batch 10",
-      "label": "剩余 8 条猫咪/职场搞笑储备片（已上线 2 条）",
-      "status": "✅ 备货就绪",
+      "group": "Google Flow · Ep 4–6",
+      "label": "3 集新办公猫咪喜剧（PTO / Pizza / Icebreaker，本地就绪）",
+      "status": "✅ 本地就绪",
       "status_class": "ok",
-      "window": "12-28 起接续",
-      "note": "全量围绕搞笑猫咪涨粉"
+      "window": "local_only_not_uploaded",
+      "note": "消耗 65 积分，剩余 9,925 Flow 积分"
+    },
+    {
+      "group": "TikTok · Batch 10 猫咪 8/8",
+      "label": "Track B 纯搞笑猫咪喜剧全量排期（2 条跨日 + 6 条新排期）",
+      "status": "⏰ 8/8 已排期",
+      "status_class": "wait",
+      "window": "12-27 21:30 – 12-31 00:30",
+      "note": "严格 ≤2条/天、≥3h 间隔，0 AI 硬广"
     },
     {
       "group": "TikTok · Batch 4 AI",
@@ -484,7 +556,7 @@
       "note": "频道共 8 条公开 Shorts"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=11,lk=18); tt_vids=10/16; yt=OK(n=8,views=55)",
+  "cloud_sync_notes": "tt_prof=OK(fl=11,lk=20); tt_vids=11/22; yt=OK(n=8,views=75)",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -512,14 +584,14 @@
     },
     {
       "date": "2026-12-27",
-      "cum_views": 1647,
-      "cum_likes": 19,
+      "cum_views": 1809,
+      "cum_likes": 21,
       "cum_followers": 14,
-      "tt_views": 1546,
-      "yt_views": 55,
-      "tt_likes": 18,
-      "delta_views": 315,
-      "delta_likes": 0,
+      "tt_views": 1688,
+      "yt_views": 75,
+      "tt_likes": 20,
+      "delta_views": 477,
+      "delta_likes": 2,
       "delta_followers": 0
     }
   ]
