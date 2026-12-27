@@ -1146,9 +1146,8 @@
       </div>
       <div class="banner-actions">
         <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
-          <button class="seg-btn active" type="button" data-mode="all" onclick="setAppMode('all')">All</button>
+          <button class="seg-btn active" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
           <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
-          <button class="seg-btn" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
         </div>
@@ -1159,7 +1158,7 @@
 
     <div id="atlasBackdrop" class="atlas-backdrop hidden" onclick="toggleAtlasExpand(false)"></div>
 
-    <section id="skillMatrixSection" class="card">
+    <section id="skillMatrixSection" class="card hidden">
       <div class="skill-head">
         <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 51 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
@@ -1243,6 +1242,11 @@
     <div class="grid3" id="kpiGrid"></div>
 
     <div class="card">
+      <h2><span id="intraTitle">Intraday 5-Min Comparison: Portfolio vs CSI 300</span> <span id="intraMeta">% | Red=Portfolio Blue=CSI 300</span></h2>
+      <div id="pnlChart"></div>
+    </div>
+
+    <div class="card">
       <h2>Cumulative Return: Live Portfolio vs CSI 300 <span id="ltMeta">--</span></h2>
       <div class="tabs" id="ltTabs">
         <button class="tab active" data-range="reboot" onclick="setLtRange('reboot')">Antigravity Takeover (Since 12/18)</button>
@@ -1252,11 +1256,6 @@
         <div id="ltChart"></div>
         <div id="ltTip" class="tip-box">Hover or drag along the curve to inspect daily Portfolio, CSI 300, and Alpha</div>
       </div>
-    </div>
-
-    <div class="card">
-      <h2><span id="intraTitle">Intraday 5-Min Comparison: Portfolio vs CSI 300</span> <span id="intraMeta">% | Red=Portfolio Blue=CSI 300</span></h2>
-      <div id="pnlChart"></div>
     </div>
 
     <div class="card">
@@ -2548,7 +2547,7 @@ var PRINCIPLES_DATA = [
   }
 ];
 
-var currentAppMode = "all";
+var currentAppMode = "sentinel";
 var currentSkillCat = "all";
 var selectedSkillId = "hub-invest";
 var guestSkillsMode = false;
@@ -2842,10 +2841,10 @@ function applyAppMode_() {
       else gBtns[j].classList.remove("active");
     }
   } else {
-    if (sm) sm.classList.toggle("hidden", currentAppMode === "sentinel" || currentAppMode === "principles" || currentAppMode === "signalstack");
+    if (sm) sm.classList.toggle("hidden", currentAppMode !== "skills");
     if (pm) pm.classList.toggle("hidden", currentAppMode !== "principles");
     if (ssm) ssm.classList.toggle("hidden", currentAppMode !== "signalstack");
-    if (ss) ss.classList.toggle("hidden", currentAppMode === "skills" || currentAppMode === "principles" || currentAppMode === "signalstack");
+    if (ss) ss.classList.toggle("hidden", currentAppMode !== "sentinel");
   }
   if (sm && !sm.classList.contains("hidden") && typeof skillResizeFn === "function") {
     setTimeout(skillResizeFn, 30);
@@ -2856,7 +2855,7 @@ function applyAppMode_() {
 }
 
 function setAppMode(mode) {
-  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack") ? mode : "all";
+  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack") ? mode : "sentinel";
   try {
     var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : "");
     var nextUrl = location.pathname + hashPart;
