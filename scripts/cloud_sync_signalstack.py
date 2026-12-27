@@ -33,21 +33,29 @@ UA = (
 TIKTOK_HANDLE = "danxiaogu888"
 YT_CHANNEL_ID = "UCVrGHkP_RNYTNLCTyFy29Dw"
 
-DELETED_TT_IDS = {"7723371211891199263"}
+DELETED_TT_IDS = {
+    "7723371211891199263",
+    "7723751824108326157",
+    "7723751986771889438",
+    "7723807638328413454",
+    "7723808343587867935",
+    "7723808559259077918",
+    "7723808844182293791",
+    "7723809013481098526",
+    "7723809180125023519",
+}
 
 # (video_id, display_label, published_or_scheduled_bjt_short)
 TT_CATALOG: list[tuple[str, str, str]] = [
     ("7723751363598994719", "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧", "12-27 07:00"),
     ("7723751543782100254", "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧", "12-27 10:30"),
     ("7723751707573865758", "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧", "12-27 15:00"),
-    ("7723751824108326157", "Track B · 猫咪拒掉周一4个废会补觉", "12-27 21:30"),
-    ("7723751986771889438", "Track B · 周五 4:58 PM 猫咪四爪护键盘", "12-28 00:30"),
-    ("7723807638328413454", "Track B · 猫咪冻结超支API银行卡", "12-28 21:30"),
-    ("7723808343587867935", "Track B · 猫咪拔掉凌晨3点死循环网线", "12-29 00:30"),
-    ("7723808559259077918", "Track B · 猫咪接管Slack晨会三行摘要", "12-29 21:30"),
-    ("7723808844182293791", "Track B · 猫咪抓包旗舰模型买菜清单", "12-30 00:30"),
-    ("7723809013481098526", "Track B · 猫咪守路由器防Token烧穿", "12-30 21:30"),
-    ("7723809180125023519", "Track B · 猫咪Q4审计$340砍到$24", "12-31 00:30"),
+    ("7723954275323350303", "Flow Ep 4 · 无限PTO猫咪喜剧", "12-27 21:30"),
+    ("7723954246902713630", "Flow Ep 5 · 士气披萨猫咪喜剧", "12-28 01:30"),
+    ("7723954394667978014", "Flow Ep 6 · 强制破冰猫咪喜剧", "12-28 06:30"),
+    ("7723954510997032223", "Flow Ep 7 · Let's Circle Back 猫咪喜剧", "12-28 21:30"),
+    ("7723954484547767582", "Flow Ep 8 · 开摄像头企业文化猫咪喜剧", "12-29 01:30"),
+    ("7723954691251457311", "Flow Ep 9 · 5分钟Sync拖到天黑猫咪喜剧", "12-29 06:30"),
     ("7723372052668763423", "Batch 3 BP2 · 6订阅 vs 1路由器 Meme", "12-27 00:30"),
     ("7723579246014172447", "Batch 3 BP1 · 7个免费 AI 工作流清单", "12-26 19:53"),
     ("7723310948689186078", "Batch 2 BP1 · Notion 清单 (裸文件名)", "12-26 02:31"),
@@ -78,15 +86,13 @@ FLOW_EP13_IDS = {
     "7723751707573865758",
 }
 
-BATCH10_IDS = {
-    "7723751824108326157",
-    "7723751986771889438",
-    "7723807638328413454",
-    "7723808343587867935",
-    "7723808559259077918",
-    "7723808844182293791",
-    "7723809013481098526",
-    "7723809180125023519",
+FLOW_EP49_IDS = {
+    "7723954275323350303",
+    "7723954246902713630",
+    "7723954394667978014",
+    "7723954510997032223",
+    "7723954484547767582",
+    "7723954691251457311",
 }
 
 # Verified historical baselines to seed the rolling 14-day bar chart
@@ -368,22 +374,22 @@ def build_pipeline(
         flow_status = f"✅ {flow_pub}公开+{3 - flow_pub}排期"
         flow_note = f"已公开 {flow_pub}/3，累计 {flow_views} 播"
 
-    b10_rows = [v for v in new_tt_videos if str(v.get("id") or "") in BATCH10_IDS]
-    b10_pub = sum(1 for v in b10_rows if v.get("status_class") == "ok")
-    b10_wait = max(0, len(BATCH10_IDS) - b10_pub)
-    b10_views = sum(int(v.get("views") or 0) for v in b10_rows)
-    if b10_pub == 8:
-        b10_status = "✅ 8/8 全部公开"
-        b10_cls = "ok"
-        b10_note = f"8 条已全部上线，累计 {b10_views} 播"
-    elif b10_pub > 0:
-        b10_status = f"✅ {b10_pub}公开+{b10_wait}排期"
-        b10_cls = "ok"
-        b10_note = f"已公开 {b10_pub}/8（累计 {b10_views} 播），剩余按 2条/天自动发布"
+    f49_rows = [v for v in new_tt_videos if str(v.get("id") or "") in FLOW_EP49_IDS]
+    f49_pub = sum(1 for v in f49_rows if v.get("status_class") == "ok")
+    f49_wait = max(0, len(FLOW_EP49_IDS) - f49_pub)
+    f49_views = sum(int(v.get("views") or 0) for v in f49_rows)
+    if f49_pub == 6:
+        f49_status = "✅ 6/6 全部公开"
+        f49_cls = "ok"
+        f49_note = f"6 集升级配音版已全部上线，累计 {f49_views} 播"
+    elif f49_pub > 0:
+        f49_status = f"✅ {f49_pub}公开+{f49_wait}排期"
+        f49_cls = "ok"
+        f49_note = f"已公开 {f49_pub}/6（累计 {f49_views} 播），按 3条/天（≥4h）自动发布"
     else:
-        b10_status = f"⏰ {b10_wait}/8 已排期"
-        b10_cls = "wait"
-        b10_note = "严格 ≤2条/天、≥3h 间隔，0 AI 硬广"
+        f49_status = "⏰ 6/6 已排期"
+        f49_cls = "wait"
+        f49_note = "全量升级配音 · 按 3条/天（≥4h）接替旧排期"
 
     return [
         {
@@ -395,35 +401,35 @@ def build_pipeline(
             "note": flow_note,
         },
         {
-            "group": "Google Flow · Ep 4–6",
-            "label": "3 集新办公猫咪喜剧（PTO / Pizza / Icebreaker，本地就绪）",
-            "status": "✅ 本地就绪",
-            "status_class": "ok",
-            "window": "local_only_not_uploaded",
-            "note": "消耗 65 积分，剩余 9,925 Flow 积分",
+            "group": "Google Flow · Ep 4–9",
+            "label": "6 集升级配音猫咪喜剧（已置换旧配音 Batch 10）",
+            "status": f49_status,
+            "status_class": f49_cls,
+            "window": "12-27 21:30 – 12-29 06:30 · 3条/天",
+            "note": f49_note,
         },
         {
             "group": "TikTok · Batch 10 猫咪 8/8",
-            "label": "Track B 纯搞笑猫咪喜剧全量排期（2 条跨日 + 6 条新排期）",
-            "status": b10_status,
-            "status_class": b10_cls,
-            "window": "12-27 21:30 – 12-31 00:30",
-            "note": b10_note,
+            "label": "Track B 纯搞笑猫咪喜剧（升级配音版，待接力排期）",
+            "status": "✅ 升级配音就绪",
+            "status_class": "ok",
+            "window": "12-29 21:30 起接力排期",
+            "note": "已全量重制神经网络配音，等待 Ep 4–9 后接力",
         },
         {
-            "group": "TikTok · Batch 4 AI",
-            "label": "AI 审批闸门架构 + Auto-Send Meme（2 条）",
-            "status": "⏸ 已停用",
-            "status_class": "pause",
-            "window": "不上传 TikTok",
-            "note": "按 12-27 策略转向暂停",
+            "group": "TikTok · 新片标准（Ep 10+）",
+            "label": "硬底线 ≥30s · 强制神经网络配音 · 5步 QA 闸门",
+            "status": "📏 规则已锁死",
+            "status_class": "ok",
+            "window": "release_qa.py 硬校验",
+            "note": "主力 30–45s / 激励 65–95s / 科幻 90–180s",
         },
         {
             "group": "Shorts · 爆款搬运",
             "label": "同步 TikTok 最高播 2 条喜剧（Zoom 猫 + 5分钟需求）",
             "status": "✅ 已公开 2/2",
             "status_class": "ok",
-            "window": "12-27 已上线",
+            "window": "日更 2–3 条放量中",
             "note": f"频道共 {yt_pub} 条公开 Shorts（累计 {yt_views} 播）",
         },
     ]
