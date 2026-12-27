@@ -1155,7 +1155,8 @@
   .cinema-stage video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: #040711;
     display: block;
   }
   .cinema-stage-overlay {
@@ -1195,6 +1196,8 @@
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   }
   .cinema-card.is-backdrop { border-color: rgba(52, 211, 153, 0.52); }
+  .cinema-card.rev-ok { border-color: rgba(52, 211, 153, 0.58); }
+  .cinema-card.rev-fix { border-color: rgba(251, 191, 36, 0.65); }
   .cinema-thumb {
     position: relative;
     width: 100%;
@@ -1203,6 +1206,7 @@
     overflow: hidden;
     cursor: pointer;
   }
+  .cinema-thumb.is-vert { aspect-ratio: 9 / 12; }
   .cinema-thumb.is-vert video,
   .cinema-thumb.is-vert img {
     object-fit: cover;
@@ -1235,6 +1239,11 @@
     background: rgba(4, 7, 17, 0.78);
     border: 1px solid rgba(148, 163, 184, 0.28);
     backdrop-filter: blur(6px);
+  }
+  .cinema-pill-warn {
+    background: rgba(245, 158, 11, 0.92);
+    color: #111827;
+    border-color: rgba(251, 191, 36, 0.8);
   }
   .cinema-pill-dur {
     position: absolute;
@@ -1276,6 +1285,16 @@
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(99, 102, 241, 0.9));
     border-color: rgba(125, 211, 252, 0.45);
     color: #ffffff;
+  }
+  .cinema-btn.rev-ok-active {
+    background: rgba(16, 185, 129, 0.28);
+    border-color: rgba(52, 211, 153, 0.6);
+    color: #a7f3d0;
+  }
+  .cinema-btn.rev-fix-active {
+    background: rgba(245, 158, 11, 0.26);
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fde68a;
   }
   .cinema-btn.active-bg {
     border-color: rgba(52, 211, 153, 0.55);
@@ -1380,7 +1399,7 @@
           <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
-          <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 Cinema</button>
+          <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 待发审核</button>
         </div>
         <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
@@ -1465,22 +1484,22 @@
       <div id="ssGrid" class="ss-grid"></div>
       <div id="ssVideoPanel" class="ss-table-wrap"></div>
       <div id="ssPipelinePanel" class="ss-table-wrap"></div>
-      <div class="foot-note" id="ssFoot">Public growth telemetry hub · Cloud auto-synced every 3h via GitHub Actions (24/7) + local Studio sync · No secrets embedded</div>
+      <div class="foot-note" id="ssFoot">Public growth telemetry hub · Cloud auto-synced every 1h via GitHub Actions (24/7) + local Studio sync · No secrets embedded</div>
     </section>
 
     <section id="cinemaSection" class="card hidden">
       <div class="cinema-head">
-        <h2>🎬 Flow Cinema · Ambient Loops &amp; Reels <span id="cinemaMeta">10 Bespoke Google Flow (Omni 1.2 Flash) Productions · Click any reel to watch with audio</span></h2>
-        <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
-          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (10)</button>
-          <button class="seg-btn" type="button" data-ccat="zen" onclick="setCinemaCat_('zen')">Zen &amp; Ambient (4)</button>
-          <button class="seg-btn" type="button" data-ccat="brand" onclick="setCinemaCat_('brand')">Brand &amp; Studio (1)</button>
-          <button class="seg-btn" type="button" data-ccat="shorts" onclick="setCinemaCat_('shorts')">Series &amp; Shorts (5)</button>
+        <h2>🎬 待发视频审核队列 · Upcoming Releases <span id="cinemaMeta">15 支待发布成片 · 点击带声音播放审核（仅展示未来待发内容）</span></h2>
+        <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Upcoming release category">
+          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (15)</button>
+          <button class="seg-btn" type="button" data-ccat="flow_cat" onclick="setCinemaCat_('flow_cat')">Flow 猫咪 · 升级配音 (6)</button>
+          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">剧集 · 升级配音 (1)</button>
+          <button class="seg-btn" type="button" data-ccat="scheduled" onclick="setCinemaCat_('scheduled')">TikTok 已排期 · 旧配音 (8)</button>
         </div>
       </div>
       <div id="cinemaStage" class="cinema-stage"></div>
       <div id="cinemaGrid" class="cinema-grid"></div>
-      <div class="foot-note">Personal showcase · Tap any 16:9 reel to set as live dashboard backdrop · Preference saved in browser</div>
+      <div class="foot-note">待发审核队列 · 仅展示未来待发布内容（环境背景片与旧展示片已隐藏）· 点击「✓ 通过 / ⚠ 需改」可本地标记审核结果</div>
     </section>
 
     <div id="sentinelSections">
@@ -4864,123 +4883,247 @@ function fetchSignalStackMetrics_(isManual) {
 }
 
 var VIDEO_BASE = (location.hostname && location.hostname.indexOf("github.io") >= 0) ? "./videos/" : "https://ljhl24506-cell.github.io/videos/";
+var AMBIENT_BG_FILE = "ambient_constellation_horizon.mp4";
 var CINEMA_ITEMS = [
   {
-    id: "ambient_constellation_horizon",
-    cat: "zen",
-    aspect: "16:9",
-    dur: "8s Loop",
-    title: "Obsidian Constellation Horizon",
-    desc: "Bioluminescent cyan & violet aurora over mirror-still twilight ocean with slow golden motes.",
-    file: "ambient_constellation_horizon.mp4",
-    poster: "ambient_constellation_horizon.jpg",
-    canBackdrop: true
+    id: "flow_cat_ep4",
+    cat: "flow_cat",
+    aspect: "9:16",
+    dur: "13.5s",
+    badge: "✨ 升级配音 · 待排期",
+    warn: false,
+    slot: "待排期",
+    title: "Office Cat Ep 4 · Unlimited PTO",
+    desc: "Unlimited PTO Means Zero — Barnaby requests PTO; Mochi smiles with corporate menace.",
+    file: "flow_cat_ep4_web.mp4",
+    poster: "flow_cat_ep4_web.jpg",
+    canBackdrop: false
   },
   {
-    id: "cinema_01_alpine_sunrise_zen",
-    cat: "zen",
-    aspect: "16:9",
-    dur: "8s Reel",
-    title: "Alpine Sunrise Ridge",
-    desc: "Mist-free evergreen pine ridge and glassy lake sliced by warm golden dawn sunbeams.",
-    file: "cinema_01_alpine_sunrise_zen.mp4",
-    poster: "cinema_01_alpine_sunrise_zen.jpg",
-    canBackdrop: true
+    id: "flow_cat_ep5",
+    cat: "flow_cat",
+    aspect: "9:16",
+    dur: "14.0s",
+    badge: "✨ 升级配音 · 待排期",
+    warn: false,
+    slot: "待排期",
+    title: "Office Cat Ep 5 · Morale Pizza",
+    desc: "The Morale Pizza Box — Team burnout meets one lukewarm pizza box and Skipper's optimism.",
+    file: "flow_cat_ep5_web.mp4",
+    poster: "flow_cat_ep5_web.jpg",
+    canBackdrop: false
   },
   {
-    id: "cinema_02_forge_molten_gold",
-    cat: "zen",
-    aspect: "16:9",
-    dur: "8s Reel",
-    title: "Molten Gold Crucible",
-    desc: "Luminous laminar molten gold pouring into matte dark graphite with drifting warm sparks.",
-    file: "cinema_02_forge_molten_gold.mp4",
-    poster: "cinema_02_forge_molten_gold.jpg",
-    canBackdrop: true
+    id: "flow_cat_ep6",
+    cat: "flow_cat",
+    aspect: "9:16",
+    dur: "14.5s",
+    badge: "✨ 升级配音 · 待排期",
+    warn: false,
+    slot: "待排期",
+    title: "Office Cat Ep 6 · Fun Icebreaker",
+    desc: "Mandatory Fun Icebreaker — Skipper shares a fun fact; Barnaby drops deadpan dental news.",
+    file: "flow_cat_ep6_web.mp4",
+    poster: "flow_cat_ep6_web.jpg",
+    canBackdrop: false
   },
   {
-    id: "cinema_03_cosmos_orbital_flow",
-    cat: "zen",
-    aspect: "16:9",
-    dur: "8s Loop",
-    title: "Dual-Spiral Orbital Nebula",
-    desc: "Deep sapphire & violet cosmic starlight filaments echoing the Life OS Atlas constellation.",
-    file: "cinema_03_cosmos_orbital_flow.mp4",
-    poster: "cinema_03_cosmos_orbital_flow.jpg",
-    canBackdrop: true
+    id: "cat_ep7_preview",
+    cat: "flow_cat",
+    aspect: "9:16",
+    dur: "13.5s",
+    badge: "✨ 升级配音 · 待排期",
+    warn: false,
+    slot: "待排期",
+    title: "Office Cat Ep 7 · Circle Back",
+    desc: "Let's Circle Back — Barnaby asks for yes/no; Mochi reschedules it to Q3.",
+    file: "cat_ep7_preview_web.mp4",
+    poster: "cat_ep7_preview_web.jpg",
+    canBackdrop: false
   },
   {
-    id: "signalstack_brand_film",
-    cat: "brand",
-    aspect: "16:9",
-    dur: "16s Film",
-    title: "SignalStack Concept Film",
-    desc: "From tangled untracked spend through a sapphire routing prism to sunrise lean leverage.",
-    file: "signalstack_brand_film_web.mp4",
-    poster: "signalstack_hero_poster.jpg",
-    canBackdrop: true
+    id: "flow_cat_ep8",
+    cat: "flow_cat",
+    aspect: "9:16",
+    dur: "14.0s",
+    badge: "✨ 升级配音 · 待排期",
+    warn: false,
+    slot: "待排期",
+    title: "Office Cat Ep 8 · Camera On",
+    desc: "Camera On For Culture — Mochi enforces cameras on; Barnaby joins wrapped in a blanket.",
+    file: "flow_cat_ep8_web.mp4",
+    poster: "flow_cat_ep8_web.jpg",
+    canBackdrop: false
+  },
+  {
+    id: "flow_cat_ep9",
+    cat: "flow_cat",
+    aspect: "9:16",
+    dur: "14.5s",
+    badge: "✨ 升级配音 · 待排期",
+    warn: false,
+    slot: "待排期",
+    title: "Office Cat Ep 9 · 5-Min Sync",
+    desc: "Quick 5-Min Sync — Skipper's quick sync drains Barnaby's mug from morning to dusk.",
+    file: "flow_cat_ep9_web.mp4",
+    poster: "flow_cat_ep9_web.jpg",
+    canBackdrop: false
   },
   {
     id: "the_last_signal_ep01",
-    cat: "shorts",
+    cat: "series",
     aspect: "9:16",
     dur: "2m 34s",
+    badge: "✨ 升级配音 · Shorts 剧集",
+    warn: false,
+    slot: "Shorts 待排期",
     title: "THE LAST SIGNAL · Ep 01 Dust Horizon",
-    desc: "22-shot serialized sci-fi drama: Aris & K-7 unearth the buried Pioneer ship and wake the orbital ring.",
+    desc: "22-shot serialized sci-fi drama (9:16, fits YouTube Shorts ≤3m limit): Aris & K-7 wake the orbital ring.",
     file: "the_last_signal_ep01_web.mp4",
     poster: "the_last_signal_ep01_web.jpg",
     canBackdrop: false
   },
   {
-    id: "scifi_01_preview",
-    cat: "shorts",
+    id: "b10_07",
+    cat: "scheduled",
     aspect: "9:16",
-    dur: "13.5s",
-    title: "Sci-Fi · Year 2094 Dust Horizon",
-    desc: "Buried monolithic colony ship, golden desert dust storm, and glowing sapphire star-map cube.",
-    file: "scifi_01_preview_web.mp4",
-    poster: "scifi_01_preview_web.jpg",
+    dur: "17.2s",
+    badge: "⚠ 旧配音 · ⏰ 12-27 21:30",
+    warn: true,
+    slot: "12-27 21:30 BJT",
+    title: "Batch 10 · 猫咪拒掉周一4个废会补觉",
+    desc: "旧配音（升级前渲染）· 已排期 12-27 21:30 BJT，可带声音审听并决定是否取消或替换为 Flow Ep 4–9。",
+    file: "b10_07_web.mp4",
+    poster: "b10_07_web.jpg",
     canBackdrop: false
   },
   {
-    id: "asmr_01_obsidian_glass_forge",
-    cat: "shorts",
+    id: "b10_06",
+    cat: "scheduled",
     aspect: "9:16",
-    dur: "13.5s",
-    title: "ASMR · Obsidian Glass Forge",
-    desc: "Zero-text molten amber glass cooling on volcanic black obsidian with crisp acoustic resonance.",
-    file: "asmr_01_obsidian_glass_forge_web.mp4",
-    poster: "asmr_01_obsidian_glass_forge_web.jpg",
+    dur: "17.5s",
+    badge: "⚠ 旧配音 · ⏰ 12-28 00:30",
+    warn: true,
+    slot: "12-28 00:30 BJT",
+    title: "Batch 10 · 周五4:58PM四爪护键盘",
+    desc: "旧配音（升级前渲染）· 已排期 12-28 00:30 BJT，可带声音审听并决定是否保留或替换。",
+    file: "b10_06_web.mp4",
+    poster: "b10_06_web.jpg",
     canBackdrop: false
   },
   {
-    id: "asmr_02_precision_kinetic_brass",
-    cat: "shorts",
+    id: "b10_01",
+    cat: "scheduled",
     aspect: "9:16",
-    dur: "13.5s",
-    title: "ASMR · Kinetic Brass & Sapphire",
-    desc: "Machined brass & sapphire spheres gliding along spiral rails into magnetic sockets.",
-    file: "asmr_02_precision_kinetic_brass_web.mp4",
-    poster: "asmr_02_precision_kinetic_brass_web.jpg",
+    dur: "18.5s",
+    badge: "⚠ 旧配音 · ⏰ 12-28 21:30",
+    warn: true,
+    slot: "12-28 21:30 BJT",
+    title: "Batch 10 · 猫咪冻结超支API银行卡",
+    desc: "旧配音（升级前渲染）· 已排期 12-28 21:30 BJT，可带声音审听并决定是否保留或替换。",
+    file: "b10_01_web.mp4",
+    poster: "b10_01_web.jpg",
     canBackdrop: false
   },
   {
-    id: "cat_ep7_preview",
-    cat: "shorts",
+    id: "b10_02",
+    cat: "scheduled",
     aspect: "9:16",
-    dur: "13.5s",
-    title: "Office Cat Ep 7 · Circle Back",
-    desc: "Nine Lives, Zero Context — Barnaby asks for yes/no, Mochi reschedules to Q3.",
-    file: "cat_ep7_preview_web.mp4",
-    poster: "cat_ep7_preview_web.jpg",
+    dur: "17.4s",
+    badge: "⚠ 旧配音 · ⏰ 12-29 00:30",
+    warn: true,
+    slot: "12-29 00:30 BJT",
+    title: "Batch 10 · 猫咪拔掉凌晨3点死循环网线",
+    desc: "旧配音（升级前渲染）· 已排期 12-29 00:30 BJT，可带声音审听并决定是否保留或替换。",
+    file: "b10_02_web.mp4",
+    poster: "b10_02_web.jpg",
+    canBackdrop: false
+  },
+  {
+    id: "b10_03",
+    cat: "scheduled",
+    aspect: "9:16",
+    dur: "17.6s",
+    badge: "⚠ 旧配音 · ⏰ 12-29 21:30",
+    warn: true,
+    slot: "12-29 21:30 BJT",
+    title: "Batch 10 · 猫咪接管Slack晨会三行摘要",
+    desc: "旧配音（升级前渲染）· 已排期 12-29 21:30 BJT，可带声音审听并决定是否保留或替换。",
+    file: "b10_03_web.mp4",
+    poster: "b10_03_web.jpg",
+    canBackdrop: false
+  },
+  {
+    id: "b10_05",
+    cat: "scheduled",
+    aspect: "9:16",
+    dur: "17.4s",
+    badge: "⚠ 旧配音 · ⏰ 12-30 00:30",
+    warn: true,
+    slot: "12-30 00:30 BJT",
+    title: "Batch 10 · 猫咪抓包旗舰模型买菜清单",
+    desc: "旧配音（升级前渲染）· 已排期 12-30 00:30 BJT，可带声音审听并决定是否保留或替换。",
+    file: "b10_05_web.mp4",
+    poster: "b10_05_web.jpg",
+    canBackdrop: false
+  },
+  {
+    id: "b10_09",
+    cat: "scheduled",
+    aspect: "9:16",
+    dur: "16.2s",
+    badge: "⚠ 旧配音 · ⏰ 12-30 21:30",
+    warn: true,
+    slot: "12-30 21:30 BJT",
+    title: "Batch 10 · 猫咪守路由器防Token烧穿",
+    desc: "旧配音（升级前渲染）· 已排期 12-30 21:30 BJT，可带声音审听并决定是否保留或替换。",
+    file: "b10_09_web.mp4",
+    poster: "b10_09_web.jpg",
+    canBackdrop: false
+  },
+  {
+    id: "b10_10",
+    cat: "scheduled",
+    aspect: "9:16",
+    dur: "17.6s",
+    badge: "⚠ 旧配音 · ⏰ 12-31 00:30",
+    warn: true,
+    slot: "12-31 00:30 BJT",
+    title: "Batch 10 · 猫咪Q4审计$340砍到$24",
+    desc: "旧配音（升级前渲染）· 已排期 12-31 00:30 BJT，可带声音审听并决定是否保留或替换。",
+    file: "b10_10_web.mp4",
+    poster: "b10_10_web.jpg",
     canBackdrop: false
   }
 ];
 var cinemaCat_ = "all";
-var cinemaFeaturedId_ = "cinema_01_alpine_sunrise_zen";
+var cinemaFeaturedId_ = "flow_cat_ep4";
 var cinemaLightboxId_ = "";
 var ambientMotionOn_ = true;
-var ambientBackdropId_ = "ambient_constellation_horizon";
+var cinemaReviews_ = {};
+var CINEMA_REV_KEY = "sentinel_cinema_reviews_v1";
+
+function loadCinemaReviews_() {
+  try {
+    var raw = localStorage.getItem(CINEMA_REV_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") cinemaReviews_ = parsed;
+    }
+  } catch (e) {}
+}
+
+function setCinemaReview_(id, state) {
+  if (!id) return;
+  if (cinemaReviews_[id] === state) {
+    delete cinemaReviews_[id];
+  } else {
+    cinemaReviews_[id] = state;
+  }
+  try { localStorage.setItem(CINEMA_REV_KEY, JSON.stringify(cinemaReviews_)); } catch (e) {}
+  renderCinema_();
+  showCopyToast_(cinemaReviews_[id] === "ok" ? "已标记：通过" : (cinemaReviews_[id] === "fix" ? "已标记：需改" : "已清除审核标记"));
+}
 
 function findCinemaItem_(id) {
   for (var i = 0; i < CINEMA_ITEMS.length; i++) {
@@ -4994,12 +5137,8 @@ function loadAmbientPrefs_() {
     var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var m = localStorage.getItem("sentinel_ambient_motion");
     ambientMotionOn_ = m === null ? !rm : (m === "1");
-    var b = localStorage.getItem("sentinel_ambient_backdrop");
-    if (b) {
-      var found = findCinemaItem_(b);
-      if (found && found.canBackdrop) ambientBackdropId_ = found.id;
-    }
   } catch (e) {}
+  loadCinemaReviews_();
 }
 
 function syncAmbientBackdrop_() {
@@ -5012,8 +5151,7 @@ function syncAmbientBackdrop_() {
   }
   if (!wrap || !vid) return;
   wrap.classList.toggle("paused", !ambientMotionOn_);
-  var item = findCinemaItem_(ambientBackdropId_);
-  var targetSrc = VIDEO_BASE + item.file;
+  var targetSrc = VIDEO_BASE + AMBIENT_BG_FILE;
   if (ambientMotionOn_) {
     if (vid.getAttribute("data-src") !== targetSrc) {
       vid.setAttribute("data-src", targetSrc);
@@ -5034,22 +5172,12 @@ function toggleAmbientMotion_() {
   showCopyToast_(ambientMotionOn_ ? "Ambient motion enabled" : "Ambient motion paused");
 }
 
-function setAmbientBackdrop_(id) {
-  var item = findCinemaItem_(id);
-  if (!item || !item.canBackdrop) return;
-  ambientBackdropId_ = item.id;
-  ambientMotionOn_ = true;
-  try {
-    localStorage.setItem("sentinel_ambient_backdrop", item.id);
-    localStorage.setItem("sentinel_ambient_motion", "1");
-  } catch (e) {}
+function setAmbientBackdrop_() {
   syncAmbientBackdrop_();
-  renderCinema_();
-  showCopyToast_("Backdrop set: " + item.title);
 }
 
 function setCinemaCat_(cat) {
-  cinemaCat_ = (cat === "zen" || cat === "brand" || cat === "shorts") ? cat : "all";
+  cinemaCat_ = (cat === "flow_cat" || cat === "series" || cat === "scheduled") ? cat : "all";
   var btns = document.querySelectorAll("#cinemaCatSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
     btns[i].classList.toggle("active", btns[i].getAttribute("data-ccat") === cinemaCat_);
@@ -5073,7 +5201,6 @@ function openCinemaLightbox_(id) {
   if (t) t.textContent = item.title + " · " + item.aspect + " · " + item.dur;
   if (bgBtn) {
     bgBtn.classList.toggle("hidden", !item.canBackdrop);
-    bgBtn.textContent = item.id === ambientBackdropId_ ? "✓ Active Backdrop" : "🌌 Set as Backdrop";
   }
   var av = document.getElementById("ambientVideo");
   if (av) { try { av.pause(); } catch (e) {} }
@@ -5096,49 +5223,62 @@ function closeCinemaLightbox_() {
 }
 
 function setBackdropFromLightbox_() {
-  if (!cinemaLightboxId_) return;
-  setAmbientBackdrop_(cinemaLightboxId_);
-  var bgBtn = document.getElementById("cinemaLbBackdropBtn");
-  if (bgBtn) bgBtn.textContent = "✓ Active Backdrop";
+  return;
 }
 
 function renderCinema_() {
   var stage = document.getElementById("cinemaStage");
   var grid = document.getElementById("cinemaGrid");
+  var meta = document.getElementById("cinemaMeta");
   if (!stage || !grid) return;
+
+  var okCnt = 0, fixCnt = 0;
+  for (var i = 0; i < CINEMA_ITEMS.length; i++) {
+    var st = cinemaReviews_[CINEMA_ITEMS[i].id];
+    if (st === "ok") okCnt++;
+    else if (st === "fix") fixCnt++;
+  }
+  if (meta) {
+    meta.textContent = CINEMA_ITEMS.length + " 支待发布成片 · 已通过 " + okCnt + " · 需改 " + fixCnt + " · 点击带声音播放审核（仅展示未来待发内容）";
+  }
+
   var feat = findCinemaItem_(cinemaFeaturedId_);
-  var isFeatBg = feat.id === ambientBackdropId_;
+  var featRev = cinemaReviews_[feat.id] || "";
   stage.innerHTML =
     '<video autoplay muted loop playsinline preload="metadata" poster="' + escapeSsHtml_(VIDEO_BASE + feat.poster) + '" src="' + escapeSsHtml_(VIDEO_BASE + feat.file) + '"></video>' +
     '<div class="cinema-stage-overlay">' +
       '<div>' +
         '<div class="cinema-stage-title">' + escapeSsHtml_(feat.title) + '</div>' +
-        '<div class="cinema-stage-sub">' + escapeSsHtml_(feat.desc) + '</div>' +
+        '<div class="cinema-stage-sub">' + escapeSsHtml_(feat.badge + " · " + feat.desc) + '</div>' +
       '</div>' +
       '<div class="cinema-stage-actions">' +
-        '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(feat.id) + '\')">▶ Watch (Sound)</button>' +
-        (feat.canBackdrop ? '<button type="button" class="cinema-btn' + (isFeatBg ? ' active-bg' : '') + '" onclick="setAmbientBackdrop_(\'' + escapeSsHtml_(feat.id) + '\')">' + (isFeatBg ? '✓ Active Backdrop' : '🌌 Set as Backdrop') + '</button>' : '') +
+        '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(feat.id) + '\')">▶ 带声音播放</button>' +
+        '<button type="button" class="cinema-btn' + (featRev === "ok" ? ' rev-ok-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(feat.id) + '\',\'ok\')">✓ 通过</button>' +
+        '<button type="button" class="cinema-btn' + (featRev === "fix" ? ' rev-fix-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(feat.id) + '\',\'fix\')">⚠ 需改</button>' +
       '</div>' +
     '</div>';
 
   var list = CINEMA_ITEMS.filter(function (x) { return cinemaCat_ === "all" || x.cat === cinemaCat_; });
   grid.innerHTML = list.map(function (item) {
-    var isBg = item.id === ambientBackdropId_;
+    var rev = cinemaReviews_[item.id] || "";
+    var revCls = rev === "ok" ? " rev-ok" : (rev === "fix" ? " rev-fix" : "");
     var vertCls = item.aspect === "9:16" ? " is-vert" : "";
-    return '<article class="cinema-card' + (isBg ? ' is-backdrop' : '') + '">' +
+    var pillCls = "cinema-pill-top" + (item.warn ? " cinema-pill-warn" : "");
+    return '<article class="cinema-card' + revCls + '">' +
       '<div class="cinema-thumb' + vertCls + '" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')" onmouseenter="var v=this.querySelector(\'video\');if(v&&!v.src){v.src=v.getAttribute(\'data-src\');v.oncanplay=function(){v.classList.add(\'ready\');};}if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}" onmouseleave="var v=this.querySelector(\'video\');if(v){try{v.pause();}catch(e){}}">' +
         '<img loading="lazy" alt="' + escapeSsHtml_(item.title) + '" src="' + escapeSsHtml_(VIDEO_BASE + item.poster) + '">' +
         '<video muted loop playsinline preload="none" data-src="' + escapeSsHtml_(VIDEO_BASE + item.file) + '"></video>' +
-        '<span class="cinema-pill-top">' + escapeSsHtml_(item.aspect) + (isBg ? ' · BG' : '') + '</span>' +
+        '<span class="' + pillCls + '">' + escapeSsHtml_(item.badge) + '</span>' +
         '<span class="cinema-pill-dur">' + escapeSsHtml_(item.dur) + '</span>' +
       '</div>' +
       '<div class="cinema-body">' +
         '<div class="cinema-title">' + escapeSsHtml_(item.title) + '</div>' +
         '<div class="cinema-desc">' + escapeSsHtml_(item.desc) + '</div>' +
         '<div class="cinema-actions">' +
-          '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')">▶ Watch</button>' +
-          '<button type="button" class="cinema-btn" onclick="selectCinemaFeatured_(\'' + escapeSsHtml_(item.id) + '\')">Preview</button>' +
-          (item.canBackdrop ? '<button type="button" class="cinema-btn' + (isBg ? ' active-bg' : '') + '" onclick="setAmbientBackdrop_(\'' + escapeSsHtml_(item.id) + '\')">' + (isBg ? '✓ BG' : '🌌 BG') + '</button>' : '') +
+          '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')">▶ 播放</button>' +
+          '<button type="button" class="cinema-btn" onclick="selectCinemaFeatured_(\'' + escapeSsHtml_(item.id) + '\')">置顶</button>' +
+          '<button type="button" class="cinema-btn' + (rev === "ok" ? ' rev-ok-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'ok\')">✓ 通过</button>' +
+          '<button type="button" class="cinema-btn' + (rev === "fix" ? ' rev-fix-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'fix\')">⚠ 需改</button>' +
         '</div>' +
       '</div>' +
     '</article>';
