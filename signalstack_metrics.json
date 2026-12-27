@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27 11:10 BJT",
-  "sync_interval": "Cloud Auto-sync 3h (GitHub Actions)",
+  "updated_at": "2026-12-27 11:51 BJT",
+  "sync_interval": "Cloud 3h + Local 4h",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 1809,
-    "views_label": "1809+",
-    "views_sub": "TikTok 1688 · Shorts 75 · X 38+ · Web 8",
-    "likes_total": 21,
-    "likes_label": "21",
-    "likes_sub": "TikTok 20 · X 1",
+    "views_total": 1832,
+    "views_label": "1832+",
+    "views_sub": "TikTok 1710 · Shorts 76 · X 38+ · Web 8",
+    "likes_total": 22,
+    "likes_label": "22",
+    "likes_sub": "TikTok 21 · X 1",
     "followers_total": 14,
     "followers_label": "14",
     "followers_sub": "TikTok 11 · X 3",
@@ -26,17 +26,17 @@
     "tiktok": {
       "followers": 11,
       "following": 67,
-      "profile_likes": 20,
-      "views_sum": 1688,
+      "profile_likes": 21,
+      "views_sum": 1710,
       "published_count": 13,
       "scheduled_count": 9,
-      "updated_at": "2026-12-27 11:10 BJT"
+      "updated_at": "2026-12-27 11:51 BJT"
     },
     "youtube": {
-      "views_sum": 75,
+      "views_sum": 76,
       "published_count": 8,
       "comments_sum": 3,
-      "updated_at": "2026-12-27 11:10 BJT"
+      "updated_at": "2026-12-27 11:51 BJT"
     },
     "x": {
       "posts": 69,
@@ -44,7 +44,7 @@
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-27 11:09 BJT"
+      "updated_at": "2026-12-27 11:51 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -53,16 +53,16 @@
       "key_events_7d": 0,
       "verify_sessions": 5,
       "organic_sessions": 0,
-      "updated_at": "2026-12-27 11:09 BJT"
+      "updated_at": "2026-12-27 11:51 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
-      "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
+      "title": "♪ TikTok 短视频 (60%)",
       "tag": "✅ 13公开 + 9排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 1688 播 / 20 赞 / 11 粉 / 67 关注；7 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 1710 播 / 21 赞 / 11 粉 / 67 关注；7 条破百（最高 282 播、单条 13 赞）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -80,11 +80,33 @@
       ]
     },
     {
+      "id": "x",
+      "title": "𝕏 X（Twitter）(30%)",
+      "tag": "✅ 69帖 · 3粉",
+      "tag_class": "ok",
+      "desc": "@Dkansjxj3hf · 69 帖 / 76 关注 / 3 粉；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
+      "links": [
+        {
+          "label": "@Dkansjxj3hf 主页",
+          "url": "https://x.com/Dkansjxj3hf",
+          "primary": true
+        },
+        {
+          "label": "Day 1 置顶帖 (Number)",
+          "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"
+        },
+        {
+          "label": "Day 2 第 1 帖 (Caching)",
+          "url": "https://x.com/Dkansjxj3hf/status/2136522933186986334"
+        }
+      ]
+    },
+    {
       "id": "youtube",
-      "title": "▶ YouTube Shorts (爆款搬运)",
+      "title": "▶ YouTube Shorts (10%)",
       "tag": "✅ 8条已公开",
       "tag_class": "ok",
-      "desc": "@ljh ljh · 累计 75 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
+      "desc": "@ljh ljh · 累计 76 播 / 3 条评论（8 条公开测试中）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -98,34 +120,20 @@
       ]
     },
     {
-      "id": "x",
-      "title": "𝕏 X（Twitter）(轻维护)",
-      "tag": "✅ 69帖 · 3粉",
-      "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 69 帖 / 76 关注 / 3 粉（随本机同步更新）。",
-      "links": [
-        {
-          "label": "@Dkansjxj3hf 主页",
-          "url": "https://x.com/Dkansjxj3hf",
-          "primary": true
-        },
-        {
-          "label": "Day 1 置顶帖",
-          "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"
-        }
-      ]
-    },
-    {
       "id": "web",
       "title": "🌐 Netlify 免费工具站 & GA4",
-      "tag": "✅ Live · 静置留存",
+      "tag": "✅ Live · 6 Pages",
       "tag_class": "ok",
-      "desc": "零成本 SEO 长期门面，不额外砸工时；GA4 近 7 天 8 Views / 1 活跃（随本机同步更新）。",
+      "desc": "定位：工具本身没有技术护城河 · 零成本的 SEO 长期彩票（仅作社媒承接门面，不额外砸工时）。6 路由均在线 HTTP 200；GA4 近 7 天 8 Views / 1 活跃 / 21 事件（自然社媒会话 0）。",
       "links": [
         {
           "label": "FlowCost 主站",
           "url": "https://signalstack-studio.netlify.app/",
           "primary": true
+        },
+        {
+          "label": "Bio-Link (/links)",
+          "url": "https://signalstack-studio.netlify.app/links"
         },
         {
           "label": "GA4 数据后台",
@@ -136,9 +144,9 @@
     {
       "id": "gumroad",
       "title": "💳 Gumroad ($29 商品)",
-      "tag": "⏸ 暂缓变现",
+      "tag": "⏸ 增长优先 · 降权",
       "tag_class": "pause",
-      "desc": "现阶段聚焦纯搞笑涨粉与播放破池，暂不向短视频植入付费转化话术。",
+      "desc": "Solo Operator AI Automation Vault 已 Live（优惠码 SIGNAL20 8折）。当前阶段聚焦涨粉与触达，暂不强推转化。",
       "links": [
         {
           "label": "Gumroad 后台",
@@ -146,7 +154,7 @@
           "primary": true
         },
         {
-          "label": "商品页",
+          "label": "商品页 (SIGNAL20)",
           "url": "https://5026056601902.gumroad.com/l/ttrlcr"
         }
       ]
@@ -243,8 +251,8 @@
       "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 79,
-      "likes": 2,
+      "views": 84,
+      "likes": 3,
       "comments": 0,
       "date": "12-27 07:00",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723751363598994719"
@@ -262,12 +270,24 @@
       "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
     },
     {
+      "platform": "TikTok",
+      "id": "7723751543782100254",
+      "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 27,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 10:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751543782100254"
+    },
+    {
       "platform": "Shorts",
       "id": "yqKq_ZfS7_E",
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
       "status": "已公开",
       "status_class": "ok",
-      "views": 20,
+      "views": 21,
       "likes": null,
       "comments": 0,
       "date": "12-27",
@@ -284,18 +304,6 @@
       "comments": 0,
       "date": "12-26",
       "url": "https://www.youtube.com/shorts/Z2wKAACQgRA"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723751543782100254",
-      "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 10,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 10:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751543782100254"
     },
     {
       "platform": "Shorts",
@@ -359,8 +367,20 @@
     },
     {
       "platform": "Shorts",
+      "id": "JWNHxOxEcMg",
+      "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": null,
+      "comments": 0,
+      "date": "12-27",
+      "url": "https://www.youtube.com/shorts/JWNHxOxEcMg"
+    },
+    {
+      "platform": "Shorts",
       "id": "RlfIJ8czboI",
-      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图 (重传)",
+      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
       "status": "已公开",
       "status_class": "ok",
       "views": 0,
@@ -392,18 +412,6 @@
       "comments": 1,
       "date": "12-25",
       "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
-    },
-    {
-      "platform": "Shorts",
-      "id": "JWNHxOxEcMg",
-      "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": null,
-      "comments": 0,
-      "date": "12-27",
-      "url": "https://www.youtube.com/shorts/JWNHxOxEcMg"
     },
     {
       "platform": "TikTok",
@@ -584,14 +592,14 @@
     },
     {
       "date": "2026-12-27",
-      "cum_views": 1809,
-      "cum_likes": 21,
+      "cum_views": 1832,
+      "cum_likes": 22,
       "cum_followers": 14,
-      "tt_views": 1688,
-      "yt_views": 75,
-      "tt_likes": 20,
-      "delta_views": 477,
-      "delta_likes": 2,
+      "tt_views": 1710,
+      "yt_views": 76,
+      "tt_likes": 21,
+      "delta_views": 500,
+      "delta_likes": 3,
       "delta_followers": 0
     }
   ]
