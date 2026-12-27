@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27 20:11 BJT",
+  "updated_at": "2026-12-27 20:48 BJT",
   "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 2302,
-    "views_label": "2302+",
-    "views_sub": "TikTok 2161 · Shorts 95 · X 38+ · Web 8",
-    "likes_total": 24,
-    "likes_label": "24",
-    "likes_sub": "TikTok 23 · X 1",
+    "views_total": 2348,
+    "views_label": "2348+",
+    "views_sub": "TikTok 2207 · Shorts 95 · X 38+ · Web 8",
+    "likes_total": 25,
+    "likes_label": "25",
+    "likes_sub": "TikTok 24 · X 1",
     "followers_total": 15,
     "followers_label": "15",
     "followers_sub": "TikTok 12 · X 3",
-    "published_total": 22,
-    "published_label": "22 公开",
-    "published_sub": "TikTok 14+6排期 · Shorts 8",
+    "published_total": 23,
+    "published_label": "23 公开",
+    "published_sub": "TikTok 15+6排期 · Shorts 8",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -26,17 +26,17 @@
     "tiktok": {
       "followers": 12,
       "following": 67,
-      "profile_likes": 23,
-      "views_sum": 2161,
-      "published_count": 14,
+      "profile_likes": 24,
+      "views_sum": 2207,
+      "published_count": 15,
       "scheduled_count": 6,
-      "updated_at": "2026-12-27 20:11 BJT"
+      "updated_at": "2026-12-27 20:48 BJT"
     },
     "youtube": {
       "views_sum": 95,
       "published_count": 8,
       "comments_sum": 3,
-      "updated_at": "2026-12-27 20:11 BJT"
+      "updated_at": "2026-12-27 20:48 BJT"
     },
     "x": {
       "posts": 69,
@@ -60,9 +60,9 @@
     {
       "id": "tiktok",
       "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
-      "tag": "✅ 14公开 + 6排期",
+      "tag": "✅ 15公开 + 6排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 2161 播 / 23 赞 / 12 粉 / 67 关注；10 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 2207 播 / 24 赞 / 12 粉 / 67 关注；10 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -191,6 +191,18 @@
     },
     {
       "platform": "TikTok",
+      "id": "7723751543782100254",
+      "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 249,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 10:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751543782100254"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723252305415392526",
       "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
       "status": "已公开",
@@ -215,15 +227,15 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723751543782100254",
-      "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
+      "id": "7723751707573865758",
+      "label": "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
       "views": 226,
       "likes": 0,
       "comments": 0,
-      "date": "12-27 10:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751543782100254"
+      "date": "12-27 15:00",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751707573865758"
     },
     {
       "platform": "TikTok",
@@ -239,24 +251,12 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723751707573865758",
-      "label": "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 207,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 15:00",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751707573865758"
-    },
-    {
-      "platform": "TikTok",
       "id": "7723751363598994719",
       "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 129,
-      "likes": 5,
+      "views": 133,
+      "likes": 6,
       "comments": 0,
       "date": "12-27 07:00",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723751363598994719"
@@ -344,6 +344,18 @@
       "comments": 0,
       "date": "12-26 02:31",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723311030104755487"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723964249541840159",
+      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 20:47",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159"
     },
     {
       "platform": "TikTok",
@@ -497,7 +509,7 @@
       "status": "✅ 3/3 全部公开",
       "status_class": "ok",
       "window": "12-27 07:00 / 10:30 / 15:00",
-      "note": "3 集全部已公开，累计 562 播"
+      "note": "3 集全部已公开，累计 608 播"
     },
     {
       "group": "Google Flow · Ep 4–9",
@@ -532,7 +544,7 @@
       "note": "频道共 8 条公开 Shorts（累计 95 播）"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=23); tt_vids=12/14(total=20); yt=OK(n=8,views=95)",
+  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=24); tt_vids=13/15(total=21); yt=OK(n=8,views=95)",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -560,14 +572,14 @@
     },
     {
       "date": "2026-12-27",
-      "cum_views": 2302,
-      "cum_likes": 24,
+      "cum_views": 2348,
+      "cum_likes": 25,
       "cum_followers": 15,
-      "tt_views": 2161,
+      "tt_views": 2207,
       "yt_views": 95,
-      "tt_likes": 23,
-      "delta_views": 970,
-      "delta_likes": 5,
+      "tt_likes": 24,
+      "delta_views": 1016,
+      "delta_likes": 6,
       "delta_followers": 1
     }
   ]
