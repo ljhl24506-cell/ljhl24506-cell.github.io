@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-27 21:59 BJT",
-  "sync_interval": "Cloud 1h (24/7) + Local 4h",
+  "updated_at": "2026-12-28 02:12 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 2416,
-    "views_label": "2416+",
-    "views_sub": "TikTok 2270 · Shorts 100 · X 38+ · Web 8",
-    "likes_total": 25,
-    "likes_label": "25",
-    "likes_sub": "TikTok 24 · X 1",
+    "views_total": 2716,
+    "views_label": "2716+",
+    "views_sub": "TikTok 2553 · Shorts 117 · X 38+ · Web 8",
+    "likes_total": 30,
+    "likes_label": "30",
+    "likes_sub": "TikTok 29 · X 1",
     "followers_total": 15,
     "followers_label": "15",
     "followers_sub": "TikTok 12 · X 3",
-    "published_total": 24,
-    "published_label": "24 公开",
-    "published_sub": "TikTok 16+5排期 · Shorts 8",
+    "published_total": 25,
+    "published_label": "25 公开",
+    "published_sub": "TikTok 17+4排期 · Shorts 8",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -26,17 +26,17 @@
     "tiktok": {
       "followers": 12,
       "following": 67,
-      "profile_likes": 24,
-      "views_sum": 2270,
-      "published_count": 16,
-      "scheduled_count": 5,
-      "updated_at": "2026-12-27 21:59 BJT"
+      "profile_likes": 29,
+      "views_sum": 2553,
+      "published_count": 17,
+      "scheduled_count": 4,
+      "updated_at": "2026-12-28 02:12 BJT"
     },
     "youtube": {
-      "views_sum": 100,
+      "views_sum": 117,
       "published_count": 8,
       "comments_sum": 3,
-      "updated_at": "2026-12-27 21:59 BJT"
+      "updated_at": "2026-12-28 02:12 BJT"
     },
     "x": {
       "posts": 70,
@@ -60,9 +60,9 @@
     {
       "id": "tiktok",
       "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
-      "tag": "✅ 16公开 + 5排期",
+      "tag": "✅ 17公开 + 4排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 2270 播 / 24 赞 / 12 粉 / 67 关注；10 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 2553 播 / 29 赞 / 12 粉 / 67 关注；11 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -84,7 +84,7 @@
       "title": "▶ YouTube Shorts (爆款搬运)",
       "tag": "✅ 8条已公开",
       "tag_class": "ok",
-      "desc": "@ljh ljh · 累计 100 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
+      "desc": "@ljh ljh · 累计 117 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -92,7 +92,7 @@
           "primary": true
         },
         {
-          "label": "Top 1 · 40播",
+          "label": "Top 1 · 56播",
           "url": "https://www.youtube.com/shorts/yqKq_ZfS7_E"
         }
       ]
@@ -171,7 +171,7 @@
       "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 267,
+      "views": 268,
       "likes": 0,
       "comments": 0,
       "date": "12-27 10:30",
@@ -239,6 +239,18 @@
     },
     {
       "platform": "TikTok",
+      "id": "7723751363598994719",
+      "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 221,
+      "likes": 10,
+      "comments": 0,
+      "date": "12-27 07:00",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751363598994719"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723252184116137246",
       "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
       "status": "已公开",
@@ -251,15 +263,15 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723751363598994719",
-      "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
+      "id": "7723954275323350303",
+      "label": "Flow Ep 4 · 无限PTO猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 150,
-      "likes": 6,
+      "views": 144,
+      "likes": 0,
       "comments": 0,
-      "date": "12-27 07:00",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751363598994719"
+      "date": "12-27 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954275323350303"
     },
     {
       "platform": "TikTok",
@@ -274,12 +286,24 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
     },
     {
+      "platform": "TikTok",
+      "id": "7723964249541840159",
+      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 78,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 20:47",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159"
+    },
+    {
       "platform": "Shorts",
       "id": "yqKq_ZfS7_E",
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
       "status": "已公开",
       "status_class": "ok",
-      "views": 40,
+      "views": 56,
       "likes": null,
       "comments": 0,
       "date": "12-27",
@@ -291,7 +315,7 @@
       "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
       "status": "已公开",
       "status_class": "ok",
-      "views": 35,
+      "views": 36,
       "likes": null,
       "comments": 1,
       "date": "12-25",
@@ -311,27 +335,15 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723954275323350303",
-      "label": "Flow Ep 4 · 无限PTO猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 11,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 21:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954275323350303"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723964249541840159",
-      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+      "id": "7723954246902713630",
+      "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
       "views": 7,
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
-      "date": "12-27 20:47",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159"
+      "date": "12-28 01:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954246902713630"
     },
     {
       "platform": "Shorts",
@@ -443,18 +455,6 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723954246902713630",
-      "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
-      "status": "⏰ 已排期",
-      "status_class": "wait",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-28 01:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954246902713630"
-    },
-    {
-      "platform": "TikTok",
       "id": "7723954394667978014",
       "label": "Flow Ep 6 · 强制破冰猫咪喜剧",
       "status": "⏰ 已排期",
@@ -509,15 +509,15 @@
       "status": "✅ 3/3 全部公开",
       "status_class": "ok",
       "window": "12-27 07:00 / 10:30 / 15:00",
-      "note": "3 集全部已公开，累计 653 播"
+      "note": "3 集全部已公开，累计 725 播"
     },
     {
       "group": "Google Flow · Ep 4–9",
       "label": "6 集升级配音猫咪喜剧（已置换旧配音 Batch 10）",
-      "status": "✅ 1公开+5排期",
+      "status": "✅ 2公开+4排期",
       "status_class": "ok",
       "window": "12-27 21:30 – 12-29 06:30 · 3条/天",
-      "note": "已公开 1/6（累计 11 播），按 3条/天（≥4h）自动发布"
+      "note": "已公开 2/6（累计 151 播），按 3条/天（≥4h）自动发布"
     },
     {
       "group": "TikTok · Batch 10 猫咪 8/8",
@@ -541,10 +541,10 @@
       "status": "✅ 已公开 2/2",
       "status_class": "ok",
       "window": "日更 2–3 条放量中",
-      "note": "频道共 8 条公开 Shorts（累计 100 播）"
+      "note": "频道共 8 条公开 Shorts（累计 117 播）"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=24); tt_vids=13/15(total=21); yt=OK(n=8,views=95)",
+  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=29); tt_vids=17/17(total=21); yt=OK(n=8,views=117)",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -581,6 +581,18 @@
       "delta_views": 1084,
       "delta_likes": 6,
       "delta_followers": 1
+    },
+    {
+      "date": "2026-12-28",
+      "cum_views": 2716,
+      "cum_likes": 30,
+      "cum_followers": 15,
+      "tt_views": 2553,
+      "yt_views": 117,
+      "tt_likes": 29,
+      "delta_views": 300,
+      "delta_likes": 5,
+      "delta_followers": 0
     }
   ]
 }
