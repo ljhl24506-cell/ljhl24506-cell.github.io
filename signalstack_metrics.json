@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
   "updated_at": "2026-12-27 19:49 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "sync_interval": "Cloud 1h (24/7) + Local 4h",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 2279,
-    "views_label": "2279+",
-    "views_sub": "TikTok 2138 · Shorts 95 · X 38+ · Web 8",
+    "views_total": 2280,
+    "views_label": "2280+",
+    "views_sub": "TikTok 2139 · Shorts 95 · X 38+ · Web 8",
     "likes_total": 24,
     "likes_label": "24",
     "likes_sub": "TikTok 23 · X 1",
@@ -27,7 +27,7 @@
       "followers": 12,
       "following": 67,
       "profile_likes": 23,
-      "views_sum": 2138,
+      "views_sum": 2139,
       "published_count": 14,
       "scheduled_count": 8,
       "updated_at": "2026-12-27 19:49 BJT"
@@ -44,7 +44,7 @@
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-27 16:45 BJT"
+      "updated_at": "2026-12-27 19:49 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -53,7 +53,7 @@
       "key_events_7d": 0,
       "verify_sessions": 5,
       "organic_sessions": 0,
-      "updated_at": "2026-12-27 16:45 BJT"
+      "updated_at": "2026-12-27 19:49 BJT"
     }
   },
   "channels": [
@@ -62,7 +62,7 @@
       "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
       "tag": "✅ 14公开 + 8排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 2138 播 / 23 赞 / 12 粉 / 67 关注；10 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 2139 播 / 23 赞 / 12 粉 / 67 关注；10 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -93,7 +93,7 @@
         },
         {
           "label": "Top 1 · 35播",
-          "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
+          "url": "https://www.youtube.com/shorts/yqKq_ZfS7_E"
         }
       ]
     },
@@ -243,7 +243,7 @@
       "label": "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 196,
+      "views": 197,
       "likes": 0,
       "comments": 0,
       "date": "12-27 15:00",
@@ -275,18 +275,6 @@
     },
     {
       "platform": "Shorts",
-      "id": "gWd1HO_ZeAU",
-      "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 35,
-      "likes": null,
-      "comments": 1,
-      "date": "12-25",
-      "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
-    },
-    {
-      "platform": "Shorts",
       "id": "yqKq_ZfS7_E",
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
       "status": "已公开",
@@ -296,6 +284,18 @@
       "comments": 0,
       "date": "12-27",
       "url": "https://www.youtube.com/shorts/yqKq_ZfS7_E"
+    },
+    {
+      "platform": "Shorts",
+      "id": "gWd1HO_ZeAU",
+      "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 35,
+      "likes": null,
+      "comments": 1,
+      "date": "12-25",
+      "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
     },
     {
       "platform": "Shorts",
@@ -521,7 +521,7 @@
       "status": "✅ 3/3 全部公开",
       "status_class": "ok",
       "window": "12-27 07:00 / 10:30 / 15:00",
-      "note": "3 集全部已公开，累计 539 播"
+      "note": "3 集全部已公开，累计 540 播"
     },
     {
       "group": "Google Flow · Ep 4–6",
@@ -584,13 +584,13 @@
     },
     {
       "date": "2026-12-27",
-      "cum_views": 2279,
+      "cum_views": 2280,
       "cum_likes": 24,
       "cum_followers": 15,
-      "tt_views": 2138,
+      "tt_views": 2139,
       "yt_views": 95,
       "tt_likes": 23,
-      "delta_views": 947,
+      "delta_views": 948,
       "delta_likes": 5,
       "delta_followers": 1
     }
