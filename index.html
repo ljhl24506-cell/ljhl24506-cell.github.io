@@ -1095,13 +1095,236 @@
   .ss-bar-date { font-size: 10.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ss-chart-summary { margin-top: 8px; font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
   .ss-chart-summary strong { color: var(--ink); }
+  .ambient-video-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: #060913;
+  }
+  .ambient-video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.28;
+    filter: saturate(1.12) contrast(1.04);
+    transition: opacity 420ms ease;
+    display: block;
+  }
+  .ambient-video-wrap.paused video { opacity: 0; }
+  .ambient-video-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 45%, rgba(6, 9, 19, 0.34), rgba(6, 9, 19, 0.84) 85%),
+      linear-gradient(180deg, rgba(6, 9, 19, 0.56) 0%, rgba(6, 9, 19, 0.38) 50%, rgba(6, 9, 19, 0.72) 100%);
+  }
+  .motion-toggle-btn {
+    white-space: nowrap;
+  }
+  .motion-toggle-btn.off {
+    color: var(--muted);
+    border-color: rgba(148, 163, 184, 0.22);
+  }
+  .cinema-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cinema-head h2 { margin: 0; font-size: 15.5px; letter-spacing: -0.01em; }
+  .cinema-stage {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    max-height: 440px;
+    width: 100%;
+    background: #040711;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.6);
+    margin-bottom: 16px;
+  }
+  .cinema-stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cinema-stage-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(180deg, transparent 0%, rgba(4, 7, 17, 0.76) 45%, rgba(4, 7, 17, 0.94) 100%);
+  }
+  .cinema-stage-title { font-size: 18px; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em; }
+  .cinema-stage-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; max-width: 560px; }
+  .cinema-stage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cinema-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 1024px) { .cinema-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .cinema-grid { grid-template-columns: 1fr; } }
+  .cinema-card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.66);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    flex-direction: column;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .cinema-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.48);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+  .cinema-card.is-backdrop { border-color: rgba(52, 211, 153, 0.52); }
+  .cinema-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #040711;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .cinema-thumb.is-vert video,
+  .cinema-thumb.is-vert img {
+    object-fit: cover;
+    object-position: center 24%;
+  }
+  .cinema-thumb video,
+  .cinema-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cinema-thumb video { opacity: 0; transition: opacity 220ms ease; }
+  .cinema-card:hover .cinema-thumb video.ready { opacity: 1; }
+  .cinema-pill-top {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #f8fafc;
+    background: rgba(4, 7, 17, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    backdrop-filter: blur(6px);
+  }
+  .cinema-pill-dur {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    background: rgba(4, 7, 17, 0.82);
+    font-variant-numeric: tabular-nums;
+  }
+  .cinema-body {
+    padding: 11px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;
+  }
+  .cinema-title { font-size: 13.5px; font-weight: 700; color: #f8fafc; line-height: 1.3; }
+  .cinema-desc { font-size: 11.5px; color: var(--muted); line-height: 1.42; flex: 1 1 auto; }
+  .cinema-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .cinema-btn {
+    appearance: none;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(30, 41, 59, 0.78);
+    color: #f1f5f9;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 5px 9px;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .cinema-btn:hover { border-color: var(--blue); background: rgba(56, 189, 248, 0.18); }
+  .cinema-btn.primary {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(99, 102, 241, 0.9));
+    border-color: rgba(125, 211, 252, 0.45);
+    color: #ffffff;
+  }
+  .cinema-btn.active-bg {
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(16, 185, 129, 0.22);
+    color: #a7f3d0;
+  }
+  .cinema-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(2, 6, 23, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .cinema-lightbox-inner {
+    width: 100%;
+    max-width: 960px;
+    background: #0b1120;
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+  }
+  .cinema-lightbox-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .cinema-lightbox video {
+    width: 100%;
+    max-height: 76vh;
+    background: #000000;
+    display: block;
+  }
   @media (prefers-reduced-motion: reduce) {
+    .ambient-video-wrap video { display: none; }
     .dot.ok, .dot.idle, .brand-pill { animation: none; }
     .seg-btn, .skill-card, .trig-btn, .sk-trig-mini, .copy-toast, .lock-alt, .guest-back, .prin-hero, .prin-btn, .prin-callout.cue, .prin-card, .prin-chk, .prin-cue, .stage-tool-btn, .insp-link-pill, .cards-toggle-btn, .atlas-search, .insp-jump-btn, .sk-explore-btn, .breath-dot { transition: none; }
   }
 </style>
 </head>
 <body>
+<div id="ambientVideoWrap" class="ambient-video-wrap" aria-hidden="true">
+  <video id="ambientVideo" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="ambient-video-scrim"></div>
+</div>
 <canvas id="ambientMesh" aria-hidden="true"></canvas>
 <div class="wrap">
   <div id="lockView" class="card lock hidden">
@@ -1115,6 +1338,7 @@
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (9) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (51) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('cinema')">Flow Cinema (9) →</button>
     </div>
   </div>
 
@@ -1129,7 +1353,9 @@
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
           <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
+          <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
         </div>
+        <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
     </div>
@@ -1150,7 +1376,9 @@
           <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
+          <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 Cinema</button>
         </div>
+        <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
         <button id="refreshBtn" class="btn" onclick="manualRefresh()">🔄 Refresh</button>
       </div>
@@ -1234,6 +1462,21 @@
       <div id="ssVideoPanel" class="ss-table-wrap"></div>
       <div id="ssPipelinePanel" class="ss-table-wrap"></div>
       <div class="foot-note" id="ssFoot">Public growth telemetry hub · Cloud auto-synced every 3h via GitHub Actions (24/7) + local Studio sync · No secrets embedded</div>
+    </section>
+
+    <section id="cinemaSection" class="card hidden">
+      <div class="cinema-head">
+        <h2>🎬 Flow Cinema · Ambient Loops &amp; Reels <span id="cinemaMeta">9 Bespoke Google Flow (Omni 1.2 Flash) Productions · Click any reel to watch with audio</span></h2>
+        <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
+          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (9)</button>
+          <button class="seg-btn" type="button" data-ccat="zen" onclick="setCinemaCat_('zen')">Zen &amp; Ambient (4)</button>
+          <button class="seg-btn" type="button" data-ccat="brand" onclick="setCinemaCat_('brand')">Brand &amp; Studio (1)</button>
+          <button class="seg-btn" type="button" data-ccat="shorts" onclick="setCinemaCat_('shorts')">Short-Form Lab (4)</button>
+        </div>
+      </div>
+      <div id="cinemaStage" class="cinema-stage"></div>
+      <div id="cinemaGrid" class="cinema-grid"></div>
+      <div class="foot-note">Personal showcase · Tap any 16:9 reel to set as live dashboard backdrop · Preference saved in browser</div>
     </section>
 
     <div id="sentinelSections">
@@ -1325,6 +1568,18 @@
 
     <div class="foot-note">Zero-noise read-only dashboard · Antigravity Takeover · 5-min cloud patrol &amp; AI signal monitoring during trading hours</div>
     </div>
+  </div>
+</div>
+<div id="cinemaLightbox" class="cinema-lightbox hidden" onclick="if(event.target===this)closeCinemaLightbox_()">
+  <div class="cinema-lightbox-inner">
+    <div class="cinema-lightbox-top">
+      <strong id="cinemaLbTitle" style="font-size:14px;color:#f8fafc">Flow Reel</strong>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="cinemaLbBackdropBtn" type="button" class="cinema-btn hidden" onclick="setBackdropFromLightbox_()">🌌 Set as Backdrop</button>
+        <button type="button" class="cinema-btn" onclick="closeCinemaLightbox_()">✕ Close</button>
+      </div>
+    </div>
+    <video id="cinemaLbVideo" controls playsinline preload="auto"></video>
   </div>
 </div>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
@@ -2747,18 +3002,21 @@ function getRequestedPage_() {
     var h = (location.hash || "").toLowerCase();
     if (h === "#principles" || h === "#rules") return "principles";
     if (h === "#signalstack" || h === "#ss") return "signalstack";
+    if (h === "#cinema" || h === "#videos" || h === "#flow") return "cinema";
     if (h === "#skills" || h === "#atlas" || h === "#graph") return "skills";
     if (h.length > 1) {
       var hp = new URLSearchParams(location.hash.slice(1));
       var hPage = (hp.get("page") || "").toLowerCase();
       if (hPage === "principles") return "principles";
       if (hPage === "signalstack" || hPage === "ss") return "signalstack";
+      if (hPage === "cinema" || hPage === "videos" || hPage === "flow") return "cinema";
       if (hPage === "skills" || hPage === "atlas" || hPage === "graph") return "skills";
     }
     if (location.search && location.search.length > 1) {
       var sp = new URLSearchParams(location.search.slice(1));
       var sPage = (sp.get("page") || "").toLowerCase();
       if (sPage === "principles") return "principles";
+      if (sPage === "cinema" || sPage === "videos" || sPage === "flow") return "cinema";
       if (sPage === "skills" || sPage === "atlas" || sPage === "graph") return "skills";
     }
   } catch (e) {}
@@ -2816,6 +3074,7 @@ function applyAppMode_() {
   var sm = document.getElementById("skillMatrixSection");
   var pm = document.getElementById("principlesSection");
   var ssm = document.getElementById("signalStackSection");
+  var cm = document.getElementById("cinemaSection");
   var ss = document.getElementById("sentinelSections");
   var btns = document.querySelectorAll("#modeSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
@@ -2826,14 +3085,16 @@ function applyAppMode_() {
   if (guestSkillsMode) {
     var isPrin = guestViewType === "principles";
     var isSS = guestViewType === "signalstack";
-    if (sm) sm.classList.toggle("hidden", isPrin || isSS);
+    var isCin = guestViewType === "cinema";
+    if (sm) sm.classList.toggle("hidden", isPrin || isSS || isCin);
     if (pm) pm.classList.toggle("hidden", !isPrin);
     if (ssm) ssm.classList.toggle("hidden", !isSS);
+    if (cm) cm.classList.toggle("hidden", !isCin);
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation");
-    if (gp) gp.textContent = isSS ? "AUTO-SYNC · 4H" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES");
+    if (gt) gt.textContent = isCin ? "Flow Cinema · Ambient Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
+    if (gp) gp.textContent = isCin ? "9 FLOW REELS · 16:9 + 9:16" : (isSS ? "AUTO-SYNC · 4H" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES"));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -2844,6 +3105,7 @@ function applyAppMode_() {
     if (sm) sm.classList.toggle("hidden", currentAppMode !== "skills");
     if (pm) pm.classList.toggle("hidden", currentAppMode !== "principles");
     if (ssm) ssm.classList.toggle("hidden", currentAppMode !== "signalstack");
+    if (cm) cm.classList.toggle("hidden", currentAppMode !== "cinema");
     if (ss) ss.classList.toggle("hidden", currentAppMode !== "sentinel");
   }
   if (sm && !sm.classList.contains("hidden") && typeof skillResizeFn === "function") {
@@ -2852,12 +3114,15 @@ function applyAppMode_() {
   if (ssm && !ssm.classList.contains("hidden") && typeof fetchSignalStackMetrics_ === "function") {
     if (!signalStackLoadedOnce_) fetchSignalStackMetrics_(false);
   }
+  if (cm && !cm.classList.contains("hidden") && typeof renderCinema_ === "function") {
+    renderCinema_();
+  }
 }
 
 function setAppMode(mode) {
-  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack") ? mode : "sentinel";
+  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack" || mode === "cinema") ? mode : "sentinel";
   try {
-    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : "");
+    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "cinema" ? "#cinema" : ""));
     var nextUrl = location.pathname + hashPart;
     if ((location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -2868,7 +3133,7 @@ function setAppMode(mode) {
 
 function openGuestView(view) {
   guestSkillsMode = true;
-  guestViewType = (view === "principles" || view === "signalstack") ? view : "skills";
+  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema") ? view : "skills";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
@@ -2876,7 +3141,7 @@ function openGuestView(view) {
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
   try {
-    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : "");
+    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : ""));
     var nextUrl = location.pathname + hashPart;
     if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -2894,7 +3159,7 @@ function closeGuestSkills() {
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("lockView").classList.remove("hidden");
   try {
-    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack") {
+    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack" || location.hash === "#cinema") {
       history.replaceState(null, "", location.pathname);
     }
   } catch (e) {}
@@ -4553,6 +4818,277 @@ function fetchSignalStackMetrics_(isManual) {
     });
 }
 
+var VIDEO_BASE = (location.hostname && location.hostname.indexOf("github.io") >= 0) ? "./videos/" : "https://ljhl24506-cell.github.io/videos/";
+var CINEMA_ITEMS = [
+  {
+    id: "ambient_constellation_horizon",
+    cat: "zen",
+    aspect: "16:9",
+    dur: "8s Loop",
+    title: "Obsidian Constellation Horizon",
+    desc: "Bioluminescent cyan & violet aurora over mirror-still twilight ocean with slow golden motes.",
+    file: "ambient_constellation_horizon.mp4",
+    poster: "ambient_constellation_horizon.jpg",
+    canBackdrop: true
+  },
+  {
+    id: "cinema_01_alpine_sunrise_zen",
+    cat: "zen",
+    aspect: "16:9",
+    dur: "8s Reel",
+    title: "Alpine Sunrise Ridge",
+    desc: "Mist-free evergreen pine ridge and glassy lake sliced by warm golden dawn sunbeams.",
+    file: "cinema_01_alpine_sunrise_zen.mp4",
+    poster: "cinema_01_alpine_sunrise_zen.jpg",
+    canBackdrop: true
+  },
+  {
+    id: "cinema_02_forge_molten_gold",
+    cat: "zen",
+    aspect: "16:9",
+    dur: "8s Reel",
+    title: "Molten Gold Crucible",
+    desc: "Luminous laminar molten gold pouring into matte dark graphite with drifting warm sparks.",
+    file: "cinema_02_forge_molten_gold.mp4",
+    poster: "cinema_02_forge_molten_gold.jpg",
+    canBackdrop: true
+  },
+  {
+    id: "cinema_03_cosmos_orbital_flow",
+    cat: "zen",
+    aspect: "16:9",
+    dur: "8s Loop",
+    title: "Dual-Spiral Orbital Nebula",
+    desc: "Deep sapphire & violet cosmic starlight filaments echoing the Life OS Atlas constellation.",
+    file: "cinema_03_cosmos_orbital_flow.mp4",
+    poster: "cinema_03_cosmos_orbital_flow.jpg",
+    canBackdrop: true
+  },
+  {
+    id: "signalstack_brand_film",
+    cat: "brand",
+    aspect: "16:9",
+    dur: "16s Film",
+    title: "SignalStack Concept Film",
+    desc: "From tangled untracked spend through a sapphire routing prism to sunrise lean leverage.",
+    file: "signalstack_brand_film_web.mp4",
+    poster: "signalstack_hero_poster.jpg",
+    canBackdrop: true
+  },
+  {
+    id: "scifi_01_preview",
+    cat: "shorts",
+    aspect: "9:16",
+    dur: "13.5s",
+    title: "Sci-Fi · Year 2094 Dust Horizon",
+    desc: "Buried monolithic colony ship, golden desert dust storm, and glowing sapphire star-map cube.",
+    file: "scifi_01_preview_web.mp4",
+    poster: "scifi_01_preview_web.jpg",
+    canBackdrop: false
+  },
+  {
+    id: "asmr_01_obsidian_glass_forge",
+    cat: "shorts",
+    aspect: "9:16",
+    dur: "13.5s",
+    title: "ASMR · Obsidian Glass Forge",
+    desc: "Zero-text molten amber glass cooling on volcanic black obsidian with crisp acoustic resonance.",
+    file: "asmr_01_obsidian_glass_forge_web.mp4",
+    poster: "asmr_01_obsidian_glass_forge_web.jpg",
+    canBackdrop: false
+  },
+  {
+    id: "asmr_02_precision_kinetic_brass",
+    cat: "shorts",
+    aspect: "9:16",
+    dur: "13.5s",
+    title: "ASMR · Kinetic Brass & Sapphire",
+    desc: "Machined brass & sapphire spheres gliding along spiral rails into magnetic sockets.",
+    file: "asmr_02_precision_kinetic_brass_web.mp4",
+    poster: "asmr_02_precision_kinetic_brass_web.jpg",
+    canBackdrop: false
+  },
+  {
+    id: "cat_ep7_preview",
+    cat: "shorts",
+    aspect: "9:16",
+    dur: "13.5s",
+    title: "Office Cat Ep 7 · Circle Back",
+    desc: "Nine Lives, Zero Context — Barnaby asks for yes/no, Mochi reschedules to Q3.",
+    file: "cat_ep7_preview_web.mp4",
+    poster: "cat_ep7_preview_web.jpg",
+    canBackdrop: false
+  }
+];
+var cinemaCat_ = "all";
+var cinemaFeaturedId_ = "cinema_01_alpine_sunrise_zen";
+var cinemaLightboxId_ = "";
+var ambientMotionOn_ = true;
+var ambientBackdropId_ = "ambient_constellation_horizon";
+
+function findCinemaItem_(id) {
+  for (var i = 0; i < CINEMA_ITEMS.length; i++) {
+    if (CINEMA_ITEMS[i].id === id) return CINEMA_ITEMS[i];
+  }
+  return CINEMA_ITEMS[0];
+}
+
+function loadAmbientPrefs_() {
+  try {
+    var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var m = localStorage.getItem("sentinel_ambient_motion");
+    ambientMotionOn_ = m === null ? !rm : (m === "1");
+    var b = localStorage.getItem("sentinel_ambient_backdrop");
+    if (b) {
+      var found = findCinemaItem_(b);
+      if (found && found.canBackdrop) ambientBackdropId_ = found.id;
+    }
+  } catch (e) {}
+}
+
+function syncAmbientBackdrop_() {
+  var wrap = document.getElementById("ambientVideoWrap");
+  var vid = document.getElementById("ambientVideo");
+  var btns = document.querySelectorAll(".motion-toggle-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].textContent = ambientMotionOn_ ? "🎬 Motion: On" : "🎬 Motion: Off";
+    btns[i].classList.toggle("off", !ambientMotionOn_);
+  }
+  if (!wrap || !vid) return;
+  wrap.classList.toggle("paused", !ambientMotionOn_);
+  var item = findCinemaItem_(ambientBackdropId_);
+  var targetSrc = VIDEO_BASE + item.file;
+  if (ambientMotionOn_) {
+    if (vid.getAttribute("data-src") !== targetSrc) {
+      vid.setAttribute("data-src", targetSrc);
+      vid.src = targetSrc;
+      vid.load();
+    }
+    var pr = vid.play();
+    if (pr && typeof pr.catch === "function") pr.catch(function () {});
+  } else {
+    try { vid.pause(); } catch (e) {}
+  }
+}
+
+function toggleAmbientMotion_() {
+  ambientMotionOn_ = !ambientMotionOn_;
+  try { localStorage.setItem("sentinel_ambient_motion", ambientMotionOn_ ? "1" : "0"); } catch (e) {}
+  syncAmbientBackdrop_();
+  showCopyToast_(ambientMotionOn_ ? "Ambient motion enabled" : "Ambient motion paused");
+}
+
+function setAmbientBackdrop_(id) {
+  var item = findCinemaItem_(id);
+  if (!item || !item.canBackdrop) return;
+  ambientBackdropId_ = item.id;
+  ambientMotionOn_ = true;
+  try {
+    localStorage.setItem("sentinel_ambient_backdrop", item.id);
+    localStorage.setItem("sentinel_ambient_motion", "1");
+  } catch (e) {}
+  syncAmbientBackdrop_();
+  renderCinema_();
+  showCopyToast_("Backdrop set: " + item.title);
+}
+
+function setCinemaCat_(cat) {
+  cinemaCat_ = (cat === "zen" || cat === "brand" || cat === "shorts") ? cat : "all";
+  var btns = document.querySelectorAll("#cinemaCatSwitch .seg-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("active", btns[i].getAttribute("data-ccat") === cinemaCat_);
+  }
+  renderCinema_();
+}
+
+function selectCinemaFeatured_(id) {
+  cinemaFeaturedId_ = id;
+  renderCinema_();
+}
+
+function openCinemaLightbox_(id) {
+  var item = findCinemaItem_(id);
+  cinemaLightboxId_ = item.id;
+  var lb = document.getElementById("cinemaLightbox");
+  var t = document.getElementById("cinemaLbTitle");
+  var v = document.getElementById("cinemaLbVideo");
+  var bgBtn = document.getElementById("cinemaLbBackdropBtn");
+  if (!lb || !v) return;
+  if (t) t.textContent = item.title + " · " + item.aspect + " · " + item.dur;
+  if (bgBtn) {
+    bgBtn.classList.toggle("hidden", !item.canBackdrop);
+    bgBtn.textContent = item.id === ambientBackdropId_ ? "✓ Active Backdrop" : "🌌 Set as Backdrop";
+  }
+  var av = document.getElementById("ambientVideo");
+  if (av) { try { av.pause(); } catch (e) {} }
+  v.src = VIDEO_BASE + item.file;
+  v.poster = VIDEO_BASE + item.poster;
+  v.muted = false;
+  v.currentTime = 0;
+  lb.classList.remove("hidden");
+  var pr = v.play();
+  if (pr && typeof pr.catch === "function") pr.catch(function () {});
+}
+
+function closeCinemaLightbox_() {
+  var lb = document.getElementById("cinemaLightbox");
+  var v = document.getElementById("cinemaLbVideo");
+  if (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} }
+  if (lb) lb.classList.add("hidden");
+  cinemaLightboxId_ = "";
+  if (ambientMotionOn_) syncAmbientBackdrop_();
+}
+
+function setBackdropFromLightbox_() {
+  if (!cinemaLightboxId_) return;
+  setAmbientBackdrop_(cinemaLightboxId_);
+  var bgBtn = document.getElementById("cinemaLbBackdropBtn");
+  if (bgBtn) bgBtn.textContent = "✓ Active Backdrop";
+}
+
+function renderCinema_() {
+  var stage = document.getElementById("cinemaStage");
+  var grid = document.getElementById("cinemaGrid");
+  if (!stage || !grid) return;
+  var feat = findCinemaItem_(cinemaFeaturedId_);
+  var isFeatBg = feat.id === ambientBackdropId_;
+  stage.innerHTML =
+    '<video autoplay muted loop playsinline preload="metadata" poster="' + escapeSsHtml_(VIDEO_BASE + feat.poster) + '" src="' + escapeSsHtml_(VIDEO_BASE + feat.file) + '"></video>' +
+    '<div class="cinema-stage-overlay">' +
+      '<div>' +
+        '<div class="cinema-stage-title">' + escapeSsHtml_(feat.title) + '</div>' +
+        '<div class="cinema-stage-sub">' + escapeSsHtml_(feat.desc) + '</div>' +
+      '</div>' +
+      '<div class="cinema-stage-actions">' +
+        '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(feat.id) + '\')">▶ Watch (Sound)</button>' +
+        (feat.canBackdrop ? '<button type="button" class="cinema-btn' + (isFeatBg ? ' active-bg' : '') + '" onclick="setAmbientBackdrop_(\'' + escapeSsHtml_(feat.id) + '\')">' + (isFeatBg ? '✓ Active Backdrop' : '🌌 Set as Backdrop') + '</button>' : '') +
+      '</div>' +
+    '</div>';
+
+  var list = CINEMA_ITEMS.filter(function (x) { return cinemaCat_ === "all" || x.cat === cinemaCat_; });
+  grid.innerHTML = list.map(function (item) {
+    var isBg = item.id === ambientBackdropId_;
+    var vertCls = item.aspect === "9:16" ? " is-vert" : "";
+    return '<article class="cinema-card' + (isBg ? ' is-backdrop' : '') + '">' +
+      '<div class="cinema-thumb' + vertCls + '" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')" onmouseenter="var v=this.querySelector(\'video\');if(v&&!v.src){v.src=v.getAttribute(\'data-src\');v.oncanplay=function(){v.classList.add(\'ready\');};}if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}" onmouseleave="var v=this.querySelector(\'video\');if(v){try{v.pause();}catch(e){}}">' +
+        '<img loading="lazy" alt="' + escapeSsHtml_(item.title) + '" src="' + escapeSsHtml_(VIDEO_BASE + item.poster) + '">' +
+        '<video muted loop playsinline preload="none" data-src="' + escapeSsHtml_(VIDEO_BASE + item.file) + '"></video>' +
+        '<span class="cinema-pill-top">' + escapeSsHtml_(item.aspect) + (isBg ? ' · BG' : '') + '</span>' +
+        '<span class="cinema-pill-dur">' + escapeSsHtml_(item.dur) + '</span>' +
+      '</div>' +
+      '<div class="cinema-body">' +
+        '<div class="cinema-title">' + escapeSsHtml_(item.title) + '</div>' +
+        '<div class="cinema-desc">' + escapeSsHtml_(item.desc) + '</div>' +
+        '<div class="cinema-actions">' +
+          '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')">▶ Watch</button>' +
+          '<button type="button" class="cinema-btn" onclick="selectCinemaFeatured_(\'' + escapeSsHtml_(item.id) + '\')">Preview</button>' +
+          (item.canBackdrop ? '<button type="button" class="cinema-btn' + (isBg ? ' active-bg' : '') + '" onclick="setAmbientBackdrop_(\'' + escapeSsHtml_(item.id) + '\')">' + (isBg ? '✓ BG' : '🌌 BG') + '</button>' : '') +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("");
+}
+
 (function initSkillMatrix() {
   var reduced = false;
   try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -4564,14 +5100,18 @@ function fetchSignalStackMetrics_(isManual) {
     });
   }
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && cinemaLightboxId_) { closeCinemaLightbox_(); return; }
     if (e.key === "Escape" && atlasExpanded) toggleAtlasExpand(false);
   });
+  loadAmbientPrefs_();
+  syncAmbientBackdrop_();
   renderSkillInspector_();
   renderSkillCards_();
   renderPrincipleSpotlight_();
   renderPrincipleCards_();
   renderSignalStack_(SIGNALSTACK_FALLBACK);
   fetchSignalStackMetrics_(false);
+  renderCinema_();
   updateCaptureHud_();
   initAmbientMesh_(reduced);
   initSkillWeb_(reduced);
@@ -4589,7 +5129,7 @@ function fetchSignalStackMetrics_(isManual) {
 
 (function init() {
   var reqPage = getRequestedPage_();
-  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack") currentAppMode = reqPage;
+  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") currentAppMode = reqPage;
   let urlKey = "";
   try {
     if (location.hash && location.hash.length > 1) {
@@ -4602,7 +5142,7 @@ function fetchSignalStackMetrics_(isManual) {
     }
     if (urlKey) {
       try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
-      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : ""))); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : (reqPage === "cinema" ? "#cinema" : "")))); } catch (e) {}
     }
   } catch (e) {}
 
@@ -4613,9 +5153,9 @@ function fetchSignalStackMetrics_(isManual) {
 
   if (saved) {
     activeKey = saved;
-    if (reqPage === "principles" || reqPage === "signalstack") openGuestView(reqPage);
+    if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "cinema") openGuestView(reqPage);
     fetchData(saved, false);
-  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack") {
+  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") {
     openGuestView(reqPage);
   } else {
     showLock("");
