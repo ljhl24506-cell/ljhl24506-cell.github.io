@@ -17,6 +17,7 @@ import datetime as dt
 import json
 import re
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -71,6 +72,23 @@ YT_KNOWN_LABELS: dict[str, str] = {
     "RlfIJ8czboI": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图 (重传)",
 }
 
+FLOW_EP13_IDS = {
+    "7723751363598994719",
+    "7723751543782100254",
+    "7723751707573865758",
+}
+
+BATCH10_IDS = {
+    "7723751824108326157",
+    "7723751986771889438",
+    "7723807638328413454",
+    "7723808343587867935",
+    "7723808559259077918",
+    "7723808844182293791",
+    "7723809013481098526",
+    "7723809180125023519",
+}
+
 # Verified historical baselines to seed the rolling 14-day bar chart
 HISTORY_SEEDS: list[dict[str, Any]] = [
     {
@@ -94,16 +112,27 @@ HISTORY_SEEDS: list[dict[str, Any]] = [
 ]
 
 
-def curl_fetch(url: str, extra_headers: list[str] | None = None, timeout: int = 10) -> str:
+def curl_fetch(
+    url: str,
+    extra_headers: list[str] | None = None,
+    timeout: int = 10,
+    retries: int = 2,
+) -> str:
     cmd = ["curl", "-sL", "--max-time", str(timeout), "-A", UA]
     for h in extra_headers or []:
         cmd.extend(["-H", h])
     cmd.append(url)
-    try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 3)
-        return res.stdout if res.returncode == 0 else ""
-    except Exception:
-        return ""
+    attempts = max(1, retries)
+    for attempt in range(attempts):
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 3)
+            if res.returncode == 0 and res.stdout:
+                return res.stdout
+        except Exception:
+            pass
+        if attempt + 1 < attempts:
+            time.sleep(1.0)
+    return ""
 
 
 def parse_compact_int(raw: str) -> int | None:
@@ -119,33 +148,43 @@ def parse_compact_int(raw: str) -> int | None:
 
 
 def fetch_tiktok_profile() -> dict[str, int] | None:
-    html = curl_fetch(f"https://www.tiktok.com/@{TIKTOK_HANDLE}", timeout=10)
+    html = curl_fetch(f"https://www.tiktok.com/@{TIKTOK_HANDLE}", timeout=10, retries=2)
+    if not html:
+        return None
     m = re.search(
         r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', html
     )
-    if not m:
-        return None
-    try:
-        data = json.loads(m.group(1))
-        stats = (
-            data.get("__DEFAULT_SCOPE__", {})
-            .get("webapp.user-detail", {})
-            .get("userInfo", {})
-            .get("stats", {})
-        )
-        if not stats or "followerCount" not in stats:
-            return None
+    if m:
+        try:
+            data = json.loads(m.group(1))
+            stats = (
+                data.get("__DEFAULT_SCOPE__", {})
+                .get("webapp.user-detail", {})
+                .get("userInfo", {})
+                .get("stats", {})
+            )
+            if stats and "followerCount" in stats:
+                return {
+                    "followers": int(stats.get("followerCount") or 0),
+                    "following": int(stats.get("followingCount") or 0),
+                    "profile_likes": int(stats.get("heartCount") or stats.get("heart") or 0),
+                }
+        except Exception:
+            pass
+    m_fl = re.search(r'"followerCount":(\d+)', html)
+    m_fg = re.search(r'"followingCount":(\d+)', html)
+    m_lk = re.search(r'"heart(?:Count)?":(\d+)', html)
+    if m_fl and m_fg and m_lk:
         return {
-            "followers": int(stats.get("followerCount") or 0),
-            "following": int(stats.get("followingCount") or 0),
-            "profile_likes": int(stats.get("heartCount") or stats.get("heart") or 0),
+            "followers": int(m_fl.group(1)),
+            "following": int(m_fg.group(1)),
+            "profile_likes": int(m_lk.group(1)),
         }
-    except Exception:
-        return None
+    return None
 
 
 def fetch_tiktok_video(vid: str) -> dict[str, Any] | None:
-    html = curl_fetch(f"https://www.tiktok.com/@{TIKTOK_HANDLE}/video/{vid}", timeout=5)
+    html = curl_fetch(f"https://www.tiktok.com/@{TIKTOK_HANDLE}/video/{vid}", timeout=8, retries=2)
     m = re.search(
         r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', html
     )
@@ -314,6 +353,82 @@ def update_daily_history(
     return ordered[-14:]
 
 
+def build_pipeline(
+    new_tt_videos: list[dict[str, Any]],
+    yt_pub: int,
+    yt_views: int,
+) -> list[dict[str, Any]]:
+    flow_rows = [v for v in new_tt_videos if str(v.get("id") or "") in FLOW_EP13_IDS]
+    flow_pub = sum(1 for v in flow_rows if v.get("status_class") == "ok")
+    flow_views = sum(int(v.get("views") or 0) for v in flow_rows)
+    if flow_pub == 3:
+        flow_status = "✅ 3/3 全部公开"
+        flow_note = f"3 集全部已公开，累计 {flow_views} 播"
+    else:
+        flow_status = f"✅ {flow_pub}公开+{3 - flow_pub}排期"
+        flow_note = f"已公开 {flow_pub}/3，累计 {flow_views} 播"
+
+    b10_rows = [v for v in new_tt_videos if str(v.get("id") or "") in BATCH10_IDS]
+    b10_pub = sum(1 for v in b10_rows if v.get("status_class") == "ok")
+    b10_wait = max(0, len(BATCH10_IDS) - b10_pub)
+    b10_views = sum(int(v.get("views") or 0) for v in b10_rows)
+    if b10_pub == 8:
+        b10_status = "✅ 8/8 全部公开"
+        b10_cls = "ok"
+        b10_note = f"8 条已全部上线，累计 {b10_views} 播"
+    elif b10_pub > 0:
+        b10_status = f"✅ {b10_pub}公开+{b10_wait}排期"
+        b10_cls = "ok"
+        b10_note = f"已公开 {b10_pub}/8（累计 {b10_views} 播），剩余按 2条/天自动发布"
+    else:
+        b10_status = f"⏰ {b10_wait}/8 已排期"
+        b10_cls = "wait"
+        b10_note = "严格 ≤2条/天、≥3h 间隔，0 AI 硬广"
+
+    return [
+        {
+            "group": "Google Flow · Ep 1–3",
+            "label": "3 集广播级动态猫咪办公室喜剧（零 AI 硬广）",
+            "status": flow_status,
+            "status_class": "ok",
+            "window": "12-27 07:00 / 10:30 / 15:00",
+            "note": flow_note,
+        },
+        {
+            "group": "Google Flow · Ep 4–6",
+            "label": "3 集新办公猫咪喜剧（PTO / Pizza / Icebreaker，本地就绪）",
+            "status": "✅ 本地就绪",
+            "status_class": "ok",
+            "window": "local_only_not_uploaded",
+            "note": "消耗 65 积分，剩余 9,925 Flow 积分",
+        },
+        {
+            "group": "TikTok · Batch 10 猫咪 8/8",
+            "label": "Track B 纯搞笑猫咪喜剧全量排期（2 条跨日 + 6 条新排期）",
+            "status": b10_status,
+            "status_class": b10_cls,
+            "window": "12-27 21:30 – 12-31 00:30",
+            "note": b10_note,
+        },
+        {
+            "group": "TikTok · Batch 4 AI",
+            "label": "AI 审批闸门架构 + Auto-Send Meme（2 条）",
+            "status": "⏸ 已停用",
+            "status_class": "pause",
+            "window": "不上传 TikTok",
+            "note": "按 12-27 策略转向暂停",
+        },
+        {
+            "group": "Shorts · 爆款搬运",
+            "label": "同步 TikTok 最高播 2 条喜剧（Zoom 猫 + 5分钟需求）",
+            "status": "✅ 已公开 2/2",
+            "status_class": "ok",
+            "window": "12-27 已上线",
+            "note": f"频道共 {yt_pub} 条公开 Shorts（累计 {yt_views} 播）",
+        },
+    ]
+
+
 def main() -> int:
     now_bjt = dt.datetime.now(BJT)
     now_str = now_bjt.strftime("%Y-%m-%d %H:%M BJT")
@@ -339,12 +454,13 @@ def main() -> int:
     tt_raw = raw.setdefault("tiktok", {})
     tt_prof = fetch_tiktok_profile()
     if tt_prof:
-        tt_raw["followers"] = tt_prof["followers"]
+        if tt_prof["followers"] > 0 or int(tt_raw.get("followers") or 0) == 0:
+            tt_raw["followers"] = tt_prof["followers"]
         tt_raw["following"] = tt_prof["following"]
         if tt_prof["profile_likes"] >= int(tt_raw.get("profile_likes") or 0):
             tt_raw["profile_likes"] = tt_prof["profile_likes"]
         tt_raw["updated_at"] = now_str
-        notes.append(f"tt_prof=OK(fl={tt_prof['followers']},lk={tt_prof['profile_likes']})")
+        notes.append(f"tt_prof=OK(fl={tt_raw['followers']},lk={tt_raw['profile_likes']})")
     else:
         notes.append("tt_prof=KEPT")
 
@@ -358,9 +474,13 @@ def main() -> int:
 
     new_tt_videos: list[dict[str, Any]] = []
     tt_ok_hits = 0
+    fetch_ids = [
+        vid for vid, (_, sched_date) in catalog_map.items()
+        if not is_future_bjt_short(sched_date, now_bjt)
+    ]
     fetched_tt: dict[str, dict[str, Any] | None] = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
-        fut_map = {ex.submit(fetch_tiktok_video, vid): vid for vid in catalog_map}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        fut_map = {ex.submit(fetch_tiktok_video, vid): vid for vid in fetch_ids}
         for fut in concurrent.futures.as_completed(fut_map):
             vid = fut_map[fut]
             try:
@@ -408,7 +528,7 @@ def main() -> int:
                 }
             )
 
-    notes.append(f"tt_vids={tt_ok_hits}/{len(catalog_map)}")
+    notes.append(f"tt_vids={tt_ok_hits}/{len(fetch_ids)}(total={len(catalog_map)})")
     tt_raw["views_sum"] = sum(int(v.get("views") or 0) for v in new_tt_videos)
     row_likes_sum = sum(int(v.get("likes") or 0) for v in new_tt_videos)
     tt_raw["profile_likes"] = max(int(tt_raw.get("profile_likes") or 0), row_likes_sum)
@@ -504,7 +624,7 @@ def main() -> int:
         yt_links.append({"label": f"Top 1 · {yt_top['views']}播", "url": yt_top["url"]})
 
     base["updated_at"] = now_str
-    base["sync_interval"] = "Cloud Auto-sync 3h (GitHub Actions)"
+    base["sync_interval"] = "Cloud Auto-sync 1h (GitHub Actions)"
     base["strategy"] = "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运"
     base["cloud_sync_notes"] = "; ".join(notes)
     base["totals"] = {
@@ -582,13 +702,7 @@ def main() -> int:
         new_tt_videos + new_yt_videos,
         key=lambda v: (1 if v.get("status_class") == "wait" else 0, -(int(v.get("views") or 0))),
     )
-    base["pipeline"] = [
-        {"group": "Google Flow · Ep 1–3", "label": "3 集广播级动态猫咪办公室喜剧（零 AI 硬广）", "status": "✅ 2公开+1排期", "status_class": "ok", "window": "12-27 07:00 / 10:30 / 15:00", "note": "Ep 1–2 已公开，Ep 3 待自动发布"},
-        {"group": "Google Flow · Ep 4–6", "label": "3 集新办公猫咪喜剧（PTO / Pizza / Icebreaker，本地就绪）", "status": "✅ 本地就绪", "status_class": "ok", "window": "local_only_not_uploaded", "note": "消耗 65 积分，剩余 9,925 Flow 积分"},
-        {"group": "TikTok · Batch 10 猫咪 8/8", "label": "Track B 纯搞笑猫咪喜剧全量排期（2 条跨日 + 6 条新排期）", "status": "⏰ 8/8 已排期", "status_class": "wait", "window": "12-27 21:30 – 12-31 00:30", "note": "严格 ≤2条/天、≥3h 间隔，0 AI 硬广"},
-        {"group": "TikTok · Batch 4 AI", "label": "AI 审批闸门架构 + Auto-Send Meme（2 条）", "status": "⏸ 已停用", "status_class": "pause", "window": "不上传 TikTok", "note": "按 12-27 策略转向暂停"},
-        {"group": "Shorts · 爆款搬运", "label": "同步 TikTok 最高播 2 条喜剧（Zoom 猫 + 5分钟需求）", "status": "✅ 已公开 2/2", "status_class": "ok", "window": "12-27 已上线", "note": "频道共 8 条公开 Shorts"},
-    ]
+    base["pipeline"] = build_pipeline(new_tt_videos, yt_pub, yt_views)
 
     METRICS_PATH.write_text(json.dumps(base, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"CLOUD_SYNC_OK {now_str} totals={base['totals']['views_label']}/{base['totals']['likes_label']}L/{base['totals']['followers_label']}F {'; '.join(notes)}")

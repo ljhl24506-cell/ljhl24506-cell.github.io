@@ -1,8 +1,8 @@
-name: Sync SignalStack Metrics (Cloud 3h)
+name: Sync SignalStack Metrics (Cloud 1h)
 
 on:
   schedule:
-    - cron: "15 */3 * * *"
+    - cron: "37 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,4 +30,13 @@ jobs:
           fi
           git add signalstack_metrics.json
           git commit -m "chore(signalstack): cloud auto-sync $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git push origin main
+          if ! git push origin main; then
+            git fetch origin main
+            git reset --hard origin/main
+            python3 scripts/cloud_sync_signalstack.py
+            if ! git diff --quiet signalstack_metrics.json; then
+              git add signalstack_metrics.json
+              git commit -m "chore(signalstack): cloud auto-sync $(date -u +'%Y-%m-%d %H:%M UTC')"
+              git push origin main
+            fi
+          fi
