@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>SignalStack · Life OS Dashboard</title>
+<title>Antigravity Sentinel · Live Dashboard</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="SignalStack">
+<meta name="apple-mobile-web-app-title" content="Antigravity Sentinel">
 <meta name="theme-color" content="#0f172a">
 <style>
   :root {
@@ -1366,33 +1366,43 @@
   </div>
 
   <div id="appView" class="hidden">
-    <div id="guestBar" class="card guest-bar">
+    <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
-        <span id="guestTitle" class="title" style="font-size:16px">SignalStack · Overseas AI Growth</span>
-        <span id="guestPill" class="brand-pill">CLOUD AUTO-SYNC · 1H</span>
+        <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 51 NODES</span>
       </div>
       <div class="guest-right">
-        <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Dashboard views">
-          <button class="seg-btn active" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
-          <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 待发审核</button>
-          <button class="seg-btn" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
+        <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
+          <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
+          <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
         </div>
         <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
+        <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
     </div>
 
-    <div id="sentinelBanner" class="card banner hidden">
+    <div id="sentinelBanner" class="card banner">
       <div>
         <div class="status-line">
           <span id="healthDot" class="dot ok"></span>
-          <span id="healthTitle" class="title">SignalStack</span>
-          <span id="phaseBadge" class="badge b-ok hidden">Hidden</span>
+          <span id="healthTitle" class="title">Antigravity Sentinel</span>
+          <span class="brand-pill">ANTIGRAVITY TAKEOVER</span>
+          <span id="phaseBadge" class="badge b-ok">Loading</span>
         </div>
         <div id="healthSub" class="sub" style="margin-top:6px">--</div>
       </div>
       <div class="banner-actions">
-        <span id="refreshMeta" class="sub hidden">--</span>
+        <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
+          <button class="seg-btn active" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
+          <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
+          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
+          <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
+          <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 待发审核</button>
+        </div>
+        <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
+        <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
       </div>
     </div>
 
@@ -1453,7 +1463,7 @@
       <div class="foot-note">Personal operating manual · Revisit daily to catch blind spots early and act cleanly</div>
     </section>
 
-    <section id="signalStackSection" class="card">
+    <section id="signalStackSection" class="card hidden">
       <div class="ss-head">
         <h2>SignalStack · Overseas AI Growth <span id="ssMeta">100% All-in《THE LAST SIGNAL》硬核科幻剧集 · Updated 2026-12-28 20:43 BJT · Cloud Auto-sync 1h (GitHub Actions)</span></h2>
         <button id="ssRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSignalStackMetrics_(true)">↻ Sync Metrics</button>
@@ -3163,6 +3173,8 @@ function applyAppMode_() {
     if (cm) cm.classList.toggle("hidden", currentAppMode !== "cinema");
     if (ss) ss.classList.toggle("hidden", currentAppMode !== "sentinel");
   }
+  var rm = document.getElementById("refreshMeta");
+  if (rm) rm.classList.toggle("hidden", guestSkillsMode || currentAppMode !== "sentinel");
   if (sm && !sm.classList.contains("hidden") && typeof skillResizeFn === "function") {
     setTimeout(skillResizeFn, 30);
   }
@@ -3188,7 +3200,7 @@ function setAppMode(mode) {
 
 function openGuestView(view) {
   guestSkillsMode = true;
-  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema" || view === "skills") ? view : "signalstack";
+  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema") ? view : "skills";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
@@ -3196,7 +3208,7 @@ function openGuestView(view) {
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
   try {
-    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : "#skills"));
+    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : ""));
     var nextUrl = location.pathname + hashPart;
     if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3381,6 +3393,8 @@ function renderSkillInspector_() {
   var jumpHtml = "";
   if (sk.cat === "principles") {
     jumpHtml = '<button type="button" class="insp-jump-btn" onclick="jumpToMode_(\'principles\')">Open Full Principles View →</button>';
+  } else if (sk.id === "inv-sentinel" && !guestSkillsMode) {
+    jumpHtml = '<button type="button" class="insp-jump-btn" onclick="setAppMode(\'sentinel\')">Open Live Sentinel →</button>';
   } else if (sk.tier === 1) {
     jumpHtml = '<button type="button" class="insp-jump-btn" onclick="setSkillCat(\'' + esc(sk.cat) + '\')">Focus ' + esc(dm.short) + ' Cluster →</button>';
   }
@@ -5117,14 +5131,53 @@ function renderCinema_() {
   initAmbientMesh_(reduced);
   initSkillWeb_(reduced);
   window.addEventListener("hashchange", function () {
-    var rp = getRequestedPage_() || "signalstack";
-    openGuestView(rp);
+    var rp = getRequestedPage_();
+    if (!rp) return;
+    if (lastData && lastData.ok) {
+      currentAppMode = rp;
+      applyAppMode_();
+    } else {
+      openGuestView(rp);
+    }
   });
 })();
 
 (function init() {
-  var reqPage = getRequestedPage_() || "signalstack";
-  openGuestView(reqPage);
+  var reqPage = getRequestedPage_();
+  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") currentAppMode = reqPage;
+  let urlKey = "";
+  try {
+    if (location.hash && location.hash.length > 1) {
+      const hp = new URLSearchParams(location.hash.slice(1));
+      urlKey = (hp.get("k") || "").trim();
+    }
+    if (!urlKey && location.search && location.search.length > 1) {
+      const sp = new URLSearchParams(location.search.slice(1));
+      urlKey = (sp.get("k") || "").trim();
+    }
+    if (urlKey) {
+      try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : (reqPage === "cinema" ? "#cinema" : "")))); } catch (e) {}
+    }
+  } catch (e) {}
+
+  let saved = urlKey;
+  if (!saved) {
+    try { saved = (localStorage.getItem("sentinel_view_key") || "").trim(); } catch (e) {}
+  }
+
+  if (saved) {
+    activeKey = saved;
+    if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "cinema") openGuestView(reqPage);
+    fetchData(saved, false);
+  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") {
+    openGuestView(reqPage);
+  } else {
+    showLock("");
+  }
+  setInterval(function () {
+    if (activeKey && document.visibilityState === "visible") fetchData(activeKey, false);
+  }, 60000);
 })();
 </script>
 </body>
