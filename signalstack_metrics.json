@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28 14:04 BJT",
-  "sync_interval": "Cloud 1h (24/7) + Local 4h",
+  "updated_at": "2026-12-28 18:13 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 3492,
-    "views_label": "3492+",
-    "views_sub": "TikTok 2904 · Shorts 542 · X 38+ · Web 8",
-    "likes_total": 36,
-    "likes_label": "36",
-    "likes_sub": "TikTok 35 · X 1",
+    "views_total": 3652,
+    "views_label": "3652+",
+    "views_sub": "TikTok 2914 · Shorts 692 · X 38+ · Web 8",
+    "likes_total": 37,
+    "likes_label": "37",
+    "likes_sub": "TikTok 36 · X 1",
     "followers_total": 15,
     "followers_label": "15",
     "followers_sub": "TikTok 12 · X 3",
-    "published_total": 27,
-    "published_label": "27 公开",
-    "published_sub": "TikTok 18+4排期 · Shorts 9",
+    "published_total": 28,
+    "published_label": "28 公开",
+    "published_sub": "TikTok 18+3排期 · Shorts 10",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -26,17 +26,17 @@
     "tiktok": {
       "followers": 12,
       "following": 67,
-      "profile_likes": 35,
-      "views_sum": 2904,
+      "profile_likes": 36,
+      "views_sum": 2914,
       "published_count": 18,
-      "scheduled_count": 4,
-      "updated_at": "2026-12-28 14:04 BJT"
+      "scheduled_count": 3,
+      "updated_at": "2026-12-28 18:13 BJT"
     },
     "youtube": {
-      "views_sum": 542,
-      "published_count": 9,
+      "views_sum": 692,
+      "published_count": 10,
       "comments_sum": 3,
-      "updated_at": "2026-12-28 14:04 BJT"
+      "updated_at": "2026-12-28 18:13 BJT"
     },
     "x": {
       "posts": 74,
@@ -60,9 +60,9 @@
     {
       "id": "tiktok",
       "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
-      "tag": "✅ 18公开 + 4排期",
+      "tag": "✅ 18公开 + 3排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 2904 播 / 35 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 2914 播 / 36 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -82,9 +82,9 @@
     {
       "id": "youtube",
       "title": "▶ YouTube Shorts (爆款搬运)",
-      "tag": "✅ 9条已公开",
+      "tag": "✅ 10条已公开",
       "tag_class": "ok",
-      "desc": "@ljh ljh · 累计 542 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
+      "desc": "@ljh ljh · 累计 692 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -92,7 +92,7 @@
           "primary": true
         },
         {
-          "label": "Top 1 · 401播",
+          "label": "Top 1 · 549播",
           "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
         }
       ]
@@ -159,7 +159,7 @@
       "label": "THE LAST SIGNAL — Ep 01: Dust Horizon …",
       "status": "已公开",
       "status_class": "ok",
-      "views": 401,
+      "views": 549,
       "likes": null,
       "comments": 0,
       "date": "12-28",
@@ -219,7 +219,7 @@
       "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 253,
+      "views": 254,
       "likes": 10,
       "comments": 0,
       "date": "12-27 07:00",
@@ -291,8 +291,8 @@
       "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 161,
-      "likes": 7,
+      "views": 170,
+      "likes": 8,
       "comments": 0,
       "date": "12-28 01:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723954246902713630"
@@ -327,7 +327,7 @@
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
       "status": "已公开",
       "status_class": "ok",
-      "views": 78,
+      "views": 80,
       "likes": null,
       "comments": 0,
       "date": "12-27",
@@ -478,6 +478,18 @@
       "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
     },
     {
+      "platform": "Shorts",
+      "id": "C4LKWwMhSeM",
+      "label": "THE LAST SIGNAL — Ep 02: Above The Clouds (Hard Sci-Fi Short) #shorts",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": null,
+      "comments": 0,
+      "date": "12-28",
+      "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
+    },
+    {
       "platform": "TikTok",
       "id": "7723954510997032223",
       "label": "Flow Ep 7 · Let's Circle Back 猫咪喜剧",
@@ -512,18 +524,6 @@
       "comments": 0,
       "date": "12-29 06:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723954691251457311"
-    },
-    {
-      "platform": "TikTok",
-      "id": "tt-455pmonafridaygo",
-      "label": "4:55 PM on a Friday: \"Got time for a…",
-      "status": "⏰ 已排期",
-      "status_class": "wait",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-29 21:30",
-      "url": "https://www.tiktok.com/tiktokstudio/content"
     }
   ],
   "pipeline": [
@@ -533,7 +533,7 @@
       "status": "✅ 3/3 全部公开",
       "status_class": "ok",
       "window": "12-27 07:00 / 10:30 / 15:00",
-      "note": "3 集全部已公开，累计 757 播"
+      "note": "3 集全部已公开，累计 758 播"
     },
     {
       "group": "Google Flow · Ep 4–9",
@@ -541,7 +541,7 @@
       "status": "✅ 3公开+3排期",
       "status_class": "ok",
       "window": "12-27 21:30 – 12-29 06:30 · 3条/天",
-      "note": "已公开 3/6（累计 428 播），按 3条/天（≥4h）自动发布"
+      "note": "已公开 3/6（累计 437 播），按 3条/天（≥4h）自动发布"
     },
     {
       "group": "TikTok · Batch 10 猫咪 8/8",
@@ -565,10 +565,10 @@
       "status": "✅ 已公开 2/2",
       "status_class": "ok",
       "window": "日更 2–3 条放量中",
-      "note": "频道共 9 条公开 Shorts（累计 542 播）"
+      "note": "频道共 10 条公开 Shorts（累计 692 播）"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=34); tt_vids=18/18(total=21); yt=OK(n=9,views=196)",
+  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=36); tt_vids=18/18(total=21); yt=OK(n=10,views=692)",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -608,14 +608,14 @@
     },
     {
       "date": "2026-12-28",
-      "cum_views": 3492,
-      "cum_likes": 36,
+      "cum_views": 3652,
+      "cum_likes": 37,
       "cum_followers": 15,
-      "tt_views": 2904,
-      "yt_views": 542,
-      "tt_likes": 35,
-      "delta_views": 1076,
-      "delta_likes": 11,
+      "tt_views": 2914,
+      "yt_views": 692,
+      "tt_likes": 36,
+      "delta_views": 1236,
+      "delta_likes": 12,
       "delta_followers": 0
     }
   ]
