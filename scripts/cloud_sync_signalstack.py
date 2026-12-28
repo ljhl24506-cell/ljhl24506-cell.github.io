@@ -4,7 +4,7 @@
 
 Zero third-party dependencies (stdlib + system curl).
 - Scrapes public TikTok profile & per-video SSR stats (@danxiaogu888).
-- Scrapes public YouTube channel Shorts page (UCVrGHkP_RNYTNLCTyFy29Dw).
+- Scrapes public YouTube channel Shorts page (UCVrGHkP_RNYTNLCTyFy29Dw), including subscribers & per-video likes.
 - Preserves X & GA4 metrics captured during local authenticated syncs.
 - Maintains a rolling 14-day `daily_history` array for the dashboard bar chart.
 - Monotone guards prevent transient network/parse issues from zeroing stats.
@@ -127,6 +127,7 @@ def curl_fetch(
     extra_headers: list[str] | None = None,
     timeout: int = 10,
     retries: int = 2,
+    allow_partial: bool = False,
 ) -> str:
     cmd = ["curl", "-sL", "--max-time", str(timeout), "-A", UA]
     for h in extra_headers or []:
@@ -137,6 +138,8 @@ def curl_fetch(
         try:
             res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 3)
             if res.returncode == 0 and res.stdout:
+                return res.stdout
+            if allow_partial and res.returncode == 28 and len(res.stdout or "") > 50000:
                 return res.stdout
         except Exception:
             pass
@@ -235,17 +238,68 @@ def parse_yt_view_text(text: str) -> int | None:
     return None
 
 
-def fetch_youtube_shorts() -> list[dict[str, Any]]:
+YT_HEADERS = [
+    "Accept-Language: en-US,en;q=0.9",
+    "Cookie: CONSENT=YES+cb.20210328-17-p0.en+FX+471",
+]
+
+
+def parse_yt_subscribers(html: str) -> int | None:
+    if not html:
+        return None
+    for pat in (
+        r'"accessibilityLabel"\s*:\s*"([\d,.]+\s*[KMB]?)\s*subscribers?',
+        r'"(?:content|simpleText)"\s*:\s*"([\d,.]+\s*[KMB]?)\s*subscribers?"',
+        r'([\d,.]+\s*[KMB]?)\s*subscribers?',
+    ):
+        m = re.search(pat, html, re.I)
+        if m:
+            val = parse_compact_int(m.group(1))
+            if val is not None:
+                return val
+    if re.search(r'"(?:content|simpleText|accessibilityLabel)"\s*:\s*"No subscribers', html, re.I):
+        return 0
+    return None
+
+
+def fetch_youtube_video_likes(vid: str) -> int | None:
+    html = curl_fetch(
+        f"https://www.youtube.com/shorts/{vid}?hl=en",
+        extra_headers=YT_HEADERS,
+        timeout=6,
+        retries=1,
+        allow_partial=True,
+    )
+    if not html:
+        return None
+    m = re.search(r'"likeCount"\s*:\s*"?(\d+)"?', html)
+    if m:
+        return int(m.group(1))
+    m2 = re.search(r'like this video along with ([\d,]+) other', html, re.I)
+    if m2:
+        return int(m2.group(1).replace(",", ""))
+    return None
+
+
+def fetch_youtube_shorts() -> tuple[list[dict[str, Any]], int | None]:
     html = curl_fetch(
         f"https://www.youtube.com/channel/{YT_CHANNEL_ID}/shorts?hl=en",
-        extra_headers=[
-            "Accept-Language: en-US,en;q=0.9",
-            "Cookie: CONSENT=YES+cb.20210328-17-p0.en+FX+471",
-        ],
+        extra_headers=YT_HEADERS,
         timeout=12,
+        allow_partial=True,
     )
+    yt_subs = parse_yt_subscribers(html)
+    if yt_subs is None:
+        ch_html = curl_fetch(
+            f"https://www.youtube.com/channel/{YT_CHANNEL_ID}?hl=en",
+            extra_headers=YT_HEADERS,
+            timeout=8,
+            retries=1,
+            allow_partial=True,
+        )
+        yt_subs = parse_yt_subscribers(ch_html)
     if not html or "videoId" not in html:
-        return []
+        return [], yt_subs
     ids = list(dict.fromkeys(re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', html)))
     out: list[dict[str, Any]] = []
     for vid in ids[:30]:
@@ -287,7 +341,7 @@ def fetch_youtube_shorts() -> list[dict[str, Any]]:
                 "url": f"https://www.youtube.com/shorts/{vid}",
             }
         )
-    return out
+    return out, yt_subs
 
 
 def is_future_bjt_short(short_date: str, now_bjt: dt.datetime) -> bool:
@@ -319,6 +373,8 @@ def update_daily_history(
     tt_views: int,
     yt_views: int,
     tt_likes: int,
+    yt_subs: int = 0,
+    yt_likes: int = 0,
 ) -> list[dict[str, Any]]:
     by_date: dict[str, dict[str, Any]] = {}
     for row in HISTORY_SEEDS:
@@ -327,7 +383,7 @@ def update_daily_history(
         dkey = str(row.get("date") or "").strip()
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", dkey):
             continue
-        by_date[dkey] = {
+        entry = {
             "date": dkey,
             "cum_views": int(row.get("cum_views") or 0),
             "cum_likes": int(row.get("cum_likes") or 0),
@@ -336,6 +392,11 @@ def update_daily_history(
             "yt_views": int(row.get("yt_views") or 0),
             "tt_likes": int(row.get("tt_likes") or 0),
         }
+        if "yt_subs" in row:
+            entry["yt_subs"] = int(row.get("yt_subs") or 0)
+        if "yt_likes" in row:
+            entry["yt_likes"] = int(row.get("yt_likes") or 0)
+        by_date[dkey] = entry
 
     prev_today = by_date.get(today_str, {})
     by_date[today_str] = {
@@ -346,6 +407,8 @@ def update_daily_history(
         "tt_views": max(int(prev_today.get("tt_views") or 0), tt_views),
         "yt_views": max(int(prev_today.get("yt_views") or 0), yt_views),
         "tt_likes": max(int(prev_today.get("tt_likes") or 0), tt_likes),
+        "yt_subs": max(int(prev_today.get("yt_subs") or 0), yt_subs),
+        "yt_likes": max(int(prev_today.get("yt_likes") or 0), yt_likes),
     }
 
     ordered = [by_date[k] for k in sorted(by_date.keys())]
@@ -529,11 +592,24 @@ def main() -> int:
     if tt_ok_hits > 0:
         tt_raw["updated_at"] = now_str
 
-    # 3. YouTube Shorts
+    # 3. YouTube Shorts (views + subscribers + per-video likes)
     yt_raw = raw.setdefault("youtube", {})
-    yt_fetched = fetch_youtube_shorts()
+    yt_fetched, yt_subs = fetch_youtube_shorts()
+    if yt_subs is not None:
+        yt_raw["subscribers"] = yt_subs
+    yt_likes_hits = 0
     if yt_fetched:
         merged_yt: dict[str, dict[str, Any]] = dict(old_yt_map)
+        yt_ids = [item["id"] for item in yt_fetched if item.get("id")]
+        fetched_yt_likes: dict[str, int | None] = {}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+            fut_map = {ex.submit(fetch_youtube_video_likes, vid): vid for vid in yt_ids}
+            for fut in concurrent.futures.as_completed(fut_map):
+                vid = fut_map[fut]
+                try:
+                    fetched_yt_likes[vid] = fut.result()
+                except Exception:
+                    fetched_yt_likes[vid] = None
         for item in yt_fetched:
             vid = item["id"]
             prev = old_yt_map.get(vid, {})
@@ -543,6 +619,12 @@ def main() -> int:
                 if parsed_views is not None
                 else int(prev.get("views") or 0)
             )
+            parsed_likes = fetched_yt_likes.get(vid)
+            if parsed_likes is not None:
+                yt_likes_hits += 1
+                final_likes: int | None = max(int(prev.get("likes") or 0), int(parsed_likes))
+            else:
+                final_likes = int(prev.get("likes") or 0) if prev.get("likes") is not None else 0
             merged_yt[vid] = {
                 "platform": "Shorts",
                 "id": vid,
@@ -550,19 +632,26 @@ def main() -> int:
                 "status": "已公开",
                 "status_class": "ok",
                 "views": final_views,
-                "likes": None,
+                "likes": final_likes,
                 "comments": int(prev.get("comments") or 0),
                 "date": str(prev.get("date") or item["date"]),
                 "url": f"https://www.youtube.com/shorts/{vid}",
             }
         new_yt_videos = list(merged_yt.values())
         yt_raw["views_sum"] = sum(int(v.get("views") or 0) for v in new_yt_videos)
+        yt_likes_sum = sum(int(v.get("likes") or 0) for v in new_yt_videos)
+        if yt_likes_hits > 0:
+            yt_raw["likes_sum"] = max(int(yt_raw.get("likes_sum") or 0), yt_likes_sum)
+        else:
+            yt_raw["likes_sum"] = int(yt_raw.get("likes_sum") or yt_likes_sum)
         yt_raw["published_count"] = sum(1 for v in new_yt_videos if v["status_class"] == "ok")
         yt_raw["updated_at"] = now_str
-        notes.append(f"yt=OK(n={len(new_yt_videos)},views={yt_raw['views_sum']})")
+        notes.append(
+            f"yt=OK(n={len(new_yt_videos)},views={yt_raw['views_sum']},subs={yt_raw.get('subscribers', 0)},likes={yt_raw.get('likes_sum', 0)}[{yt_likes_hits}/{len(yt_ids)}])"
+        )
     else:
         new_yt_videos = list(old_yt_map.values())
-        notes.append("yt=KEPT")
+        notes.append(f"yt=KEPT(subs={yt_raw.get('subscribers', 0)})")
 
     # 4. Preserve X & GA4 from local authenticated captures
     x_raw = raw.setdefault("x", {})
@@ -575,12 +664,14 @@ def main() -> int:
     views_total = tt_views + yt_views + x_views + ga_views
 
     tt_likes = int(tt_raw.get("profile_likes") or 0)
+    yt_likes = int(yt_raw.get("likes_sum") or 0)
     x_likes = int(x_raw.get("known_likes") or 1)
-    likes_total = tt_likes + x_likes
+    likes_total = tt_likes + yt_likes + x_likes
 
     tt_fl = int(tt_raw.get("followers") or 0)
+    yt_fl = int(yt_raw.get("subscribers") or 0)
     x_fl = int(x_raw.get("followers") or 0)
-    fl_total = tt_fl + x_fl
+    fl_total = tt_fl + yt_fl + x_fl
 
     tt_pub = int(tt_raw.get("published_count") or 0)
     tt_sch = int(tt_raw.get("scheduled_count") or 0)
@@ -595,6 +686,8 @@ def main() -> int:
         tt_views=tt_views,
         yt_views=yt_views,
         tt_likes=tt_likes,
+        yt_subs=yt_fl,
+        yt_likes=yt_likes,
     )
 
     tt_top = max(new_tt_videos, key=lambda v: v.get("views", 0), default=None)
@@ -611,6 +704,7 @@ def main() -> int:
 
     yt_links = [
         {"label": "YouTube Studio 后台", "url": f"https://studio.youtube.com/channel/{YT_CHANNEL_ID}/videos/short", "primary": True},
+        {"label": "@ljhljh-i4n 频道", "url": "https://www.youtube.com/@ljhljh-i4n"},
     ]
     if yt_top:
         yt_links.append({"label": f"Top 1 · {yt_top['views']}播", "url": yt_top["url"]})
@@ -622,13 +716,13 @@ def main() -> int:
     base["totals"] = {
         "views_total": views_total,
         "views_label": f"{views_total}+",
-        "views_sub": f"TikTok {tt_views} · Shorts {yt_views} · X {x_views}+ · Web {ga_views}",
+        "views_sub": f"TikTok {tt_views} · YouTube {yt_views} · X {x_views}+ · Web {ga_views}",
         "likes_total": likes_total,
         "likes_label": str(likes_total),
-        "likes_sub": f"TikTok {tt_likes} · X {x_likes}",
+        "likes_sub": f"TikTok {tt_likes} · YouTube {yt_likes} · X {x_likes}",
         "followers_total": fl_total,
         "followers_label": str(fl_total),
-        "followers_sub": f"TikTok {tt_fl} · X {x_fl}",
+        "followers_sub": f"TikTok {tt_fl} · YouTube {yt_fl} · X {x_fl}",
         "published_total": tt_pub + yt_pub,
         "published_label": f"{tt_pub + yt_pub} 公开",
         "published_sub": f"TikTok {tt_pub}+{tt_sch}排期 · Shorts {yt_pub}",
@@ -641,18 +735,18 @@ def main() -> int:
     base["channels"] = [
         {
             "id": "tiktok",
-            "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
+            "title": "♪ TikTok · 硬核科幻导演版 (主阵地)",
             "tag": f"✅ {tt_pub}公开 + {tt_sch}排期" if tt_sch else f"✅ {tt_pub}条已公开",
             "tag_class": "ok",
-            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条 {tt_max_likes} 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条 {tt_max_likes} 赞）。已清空旧猫咪排期，专注《THE LAST SIGNAL》3m30s+ 导演版。",
             "links": tt_links,
         },
         {
             "id": "youtube",
-            "title": "▶ YouTube Shorts (爆款搬运)",
-            "tag": f"✅ {yt_pub}条已公开",
+            "title": "▶ YouTube Shorts · SignalStack Cinema (核心主战场)",
+            "tag": f"✅ {yt_pub}公开 · {yt_fl}粉",
             "tag_class": "ok",
-            "desc": f"@ljh ljh · 累计 {yt_views} 播 / {yt_raw.get('comments_sum', 0)} 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
+            "desc": f"SignalStack Cinema (@ljhljh-i4n) · 累计 {yt_views} 播 / {yt_likes} 赞 / {yt_fl} 粉 / {yt_raw.get('comments_sum', 0)} 条评论（100% All-in《THE LAST SIGNAL》日更 ≤2m56s 紧凑版）。",
             "links": yt_links,
         },
         {
@@ -682,7 +776,7 @@ def main() -> int:
             "title": "💳 Gumroad ($29 商品)",
             "tag": "⏸ 暂缓变现",
             "tag_class": "pause",
-            "desc": "现阶段聚焦纯搞笑涨粉与播放破池，暂不向短视频植入付费转化话术。",
+            "desc": "现阶段聚焦《THE LAST SIGNAL》硬核科幻剧集涨粉与 Shorts 流量池，暂不植入付费转化话术。",
             "links": [
                 {"label": "Gumroad 后台", "url": "https://gumroad.com/dashboard", "primary": True},
                 {"label": "商品页", "url": "https://5026056601902.gumroad.com/l/ttrlcr"},

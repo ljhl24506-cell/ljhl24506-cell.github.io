@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Antigravity Sentinel · Live Dashboard</title>
+<title>SignalStack · Life OS Dashboard</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Antigravity Sentinel">
+<meta name="apple-mobile-web-app-title" content="SignalStack">
 <meta name="theme-color" content="#0f172a">
 <style>
   :root {
@@ -1366,44 +1366,33 @@
   </div>
 
   <div id="appView" class="hidden">
-    <div id="guestBar" class="card guest-bar hidden">
+    <div id="guestBar" class="card guest-bar">
       <div class="status-line">
-        <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
-        <span id="guestPill" class="brand-pill">6 DOMAINS · 48 NODES</span>
+        <span id="guestTitle" class="title" style="font-size:16px">SignalStack · Overseas AI Growth</span>
+        <span id="guestPill" class="brand-pill">CLOUD AUTO-SYNC · 1H</span>
       </div>
       <div class="guest-right">
-        <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
+        <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Dashboard views">
+          <button class="seg-btn active" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
+          <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 待发审核</button>
+          <button class="seg-btn" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
-          <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
-          <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
         </div>
         <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
-        <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
     </div>
 
-    <div id="sentinelBanner" class="card banner">
+    <div id="sentinelBanner" class="card banner hidden">
       <div>
         <div class="status-line">
           <span id="healthDot" class="dot ok"></span>
-          <span id="healthTitle" class="title">Antigravity Sentinel</span>
-          <span class="brand-pill">ANTIGRAVITY TAKEOVER</span>
-          <span id="phaseBadge" class="badge b-ok">Loading</span>
+          <span id="healthTitle" class="title">SignalStack</span>
+          <span id="phaseBadge" class="badge b-ok hidden">Hidden</span>
         </div>
         <div id="healthSub" class="sub" style="margin-top:6px">--</div>
       </div>
       <div class="banner-actions">
-        <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
-          <button class="seg-btn active" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
-          <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
-          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
-          <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
-          <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 待发审核</button>
-        </div>
-        <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
-        <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
-        <button id="refreshBtn" class="btn" onclick="manualRefresh()">🔄 Refresh</button>
+        <span id="refreshMeta" class="sub hidden">--</span>
       </div>
     </div>
 
@@ -1464,9 +1453,9 @@
       <div class="foot-note">Personal operating manual · Revisit daily to catch blind spots early and act cleanly</div>
     </section>
 
-    <section id="signalStackSection" class="card hidden">
+    <section id="signalStackSection" class="card">
       <div class="ss-head">
-        <h2>SignalStack · Overseas AI Growth <span id="ssMeta">Growth-First (TikTok 60% / X 30% / Shorts 10%) · Updated 2026-12-26 08:36 BJT · Auto-sync 4h</span></h2>
+        <h2>SignalStack · Overseas AI Growth <span id="ssMeta">100% All-in《THE LAST SIGNAL》硬核科幻剧集 · Updated 2026-12-28 20:43 BJT · Cloud Auto-sync 1h (GitHub Actions)</span></h2>
         <button id="ssRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSignalStackMetrics_(true)">↻ Sync Metrics</button>
       </div>
       <div class="ss-quickbar">
@@ -3159,8 +3148,8 @@ function applyAppMode_() {
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isCin ? "Flow Cinema · Ambient Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
-    if (gp) gp.textContent = isCin ? "10 FLOW REELS · SERIES + 16:9" : (isSS ? "AUTO-SYNC · 4H" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES"));
+    if (gt) gt.textContent = isCin ? "🎬 《THE LAST SIGNAL》剧集影院" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
+    if (gp) gp.textContent = isCin ? "THE LAST SIGNAL S1 · 3 REELS" : (isSS ? "CLOUD AUTO-SYNC · 1H" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES"));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3199,7 +3188,7 @@ function setAppMode(mode) {
 
 function openGuestView(view) {
   guestSkillsMode = true;
-  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema") ? view : "skills";
+  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema" || view === "skills") ? view : "signalstack";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
@@ -3207,7 +3196,7 @@ function openGuestView(view) {
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
   try {
-    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : ""));
+    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : "#skills"));
     var nextUrl = location.pathname + hashPart;
     if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3392,8 +3381,6 @@ function renderSkillInspector_() {
   var jumpHtml = "";
   if (sk.cat === "principles") {
     jumpHtml = '<button type="button" class="insp-jump-btn" onclick="jumpToMode_(\'principles\')">Open Full Principles View →</button>';
-  } else if (sk.id === "inv-sentinel" && !guestSkillsMode) {
-    jumpHtml = '<button type="button" class="insp-jump-btn" onclick="setAppMode(\'sentinel\')">Open Live Sentinel →</button>';
   } else if (sk.tier === 1) {
     jumpHtml = '<button type="button" class="insp-jump-btn" onclick="setSkillCat(\'' + esc(sk.cat) + '\')">Focus ' + esc(dm.short) + ' Cluster →</button>';
   }
@@ -4587,111 +4574,95 @@ var ssChartMetric_ = "likes";
 var ssSelectedDate_ = "";
 var ssLastData_ = null;
 var SIGNALSTACK_FALLBACK = {
-  updated_at: "2026-12-27 07:03 BJT",
-  sync_interval: "Cloud Auto-sync 3h (GitHub Actions)",
-  strategy: "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
+  updated_at: "2026-12-28 20:43 BJT",
+  sync_interval: "Cloud Auto-sync 1h (GitHub Actions)",
+  strategy: "100% All-in《THE LAST SIGNAL》硬核科幻剧集（Shorts ≤2m56s + TikTok 导演版 3m30s+）",
   totals: {
-    views_label: "1633+",
-    views_sub: "TikTok 1532 · Shorts 55 · X 38+ · Web 8",
-    likes_label: "19",
-    likes_sub: "TikTok 18 · X 1",
-    followers_label: "14",
-    followers_sub: "TikTok 11 · X 3",
-    published_label: "17 公开",
-    published_sub: "TikTok 10+4排期 · Shorts 6",
+    views_label: "3700+",
+    views_sub: "TikTok 2951 · YouTube 703 · X 38+ · Web 8",
+    likes_label: "54",
+    likes_sub: "TikTok 36 · YouTube 17 · X 1",
+    followers_label: "23",
+    followers_sub: "TikTok 12 · YouTube 8 · X 3",
+    published_label: "29 公开",
+    published_sub: "TikTok 19+0排期 · Shorts 10",
     ga4_views_7d: 8,
     ga4_organic_sessions: 0
   },
   daily_history: [
     { date: "2026-12-25", cum_views: 387, cum_likes: 6, cum_followers: 13, delta_views: 387, delta_likes: 6, delta_followers: 13 },
     { date: "2026-12-26", cum_views: 1332, cum_likes: 19, cum_followers: 14, delta_views: 945, delta_likes: 13, delta_followers: 1 },
-    { date: "2026-12-27", cum_views: 1633, cum_likes: 19, cum_followers: 14, delta_views: 301, delta_likes: 0, delta_followers: 0 }
+    { date: "2026-12-27", cum_views: 2416, cum_likes: 25, cum_followers: 15, delta_views: 1084, delta_likes: 6, delta_followers: 1 },
+    { date: "2026-12-28", cum_views: 3700, cum_likes: 54, cum_followers: 23, yt_subs: 8, yt_likes: 17, delta_views: 1284, delta_likes: 29, delta_followers: 8 }
   ],
   channels: [
     {
       id: "tiktok",
-      title: "♪ TikTok 短视频 (60%)",
-      tag: "✅ 9公开 + 2排期",
+      title: "♪ TikTok · 硬核科幻导演版 (主阵地)",
+      tag: "✅ 19条已公开",
       tag_class: "ok",
-      desc: "@danxiaogu888 · 813 播 / 12 赞 / 11 粉 / 67 关注；5 条破百（最高 196 播、单条 9 赞）。Batch 3 已排期今晚 21:30 与明早 00:30 BJT。",
+      desc: "@danxiaogu888 · 2951 播 / 36 赞 / 12 粉 / 67 关注。已清空旧猫咪排期，专注《THE LAST SIGNAL》3m30s+ 导演版。",
       links: [
         { label: "TikTok Studio 后台", url: "https://www.tiktok.com/tiktokstudio/content", primary: true },
-        { label: "@danxiaogu888 主页", url: "https://www.tiktok.com/@danxiaogu888" },
-        { label: "Top 1 · 猫咪 Zoom (196播)", url: "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238" }
-      ]
-    },
-    {
-      id: "x",
-      title: "𝕏 X（Twitter）(30%)",
-      tag: "✅ 48帖 · 3粉",
-      tag_class: "ok",
-      desc: "@Dkansjxj3hf · 48 帖 / 51 关注 / 3 粉；获 @braunprinz 点赞与追问；算法 v2 主帖 0 外链 + Reply #2 挂 UTM。",
-      links: [
-        { label: "@Dkansjxj3hf 主页", url: "https://x.com/Dkansjxj3hf", primary: true },
-        { label: "Day 1 置顶帖 (Number)", url: "https://x.com/Dkansjxj3hf/status/2136424540129685563" },
-        { label: "Day 2 第 1 帖 (Caching)", url: "https://x.com/Dkansjxj3hf/status/2136522933186986334" }
+        { label: "@danxiaogu888 主页", url: "https://www.tiktok.com/@danxiaogu888" }
       ]
     },
     {
       id: "youtube",
-      title: "▶ YouTube Shorts (10%)",
-      tag: "✅ 4条已公开",
+      title: "▶ YouTube Shorts · SignalStack Cinema (核心主战场)",
+      tag: "✅ 10公开 · 8粉",
       tag_class: "ok",
-      desc: "@ljh ljh · 累计 39 播 / 3 条导流评（Track B 21 播、Track C 15 播、Track A 3 播、Batch 2 BP2 0 播冷启动）。",
+      desc: "SignalStack Cinema (@ljhljh-i4n) · 累计 703 播 / 17 赞 / 8 粉 / 3 条评论（100% All-in《THE LAST SIGNAL》日更 ≤2m56s 紧凑版）。",
       links: [
         { label: "YouTube Studio 后台", url: "https://studio.youtube.com/channel/UCVrGHkP_RNYTNLCTyFy29Dw/videos/short", primary: true },
-        { label: "Top 1 · 猫咪账单 (21播)", url: "https://www.youtube.com/shorts/gWd1HO_ZeAU" }
+        { label: "@ljhljh-i4n 频道", url: "https://www.youtube.com/@ljhljh-i4n" },
+        { label: "Top 1 · 554播", url: "https://www.youtube.com/shorts/sAwWAU5bDso" }
+      ]
+    },
+    {
+      id: "x",
+      title: "𝕏 X（Twitter）(轻维护)",
+      tag: "✅ 74帖 · 3粉",
+      tag_class: "ok",
+      desc: "@Dkansjxj3hf · 74 帖 / 76 关注 / 3 粉（随本机同步更新）。",
+      links: [
+        { label: "@Dkansjxj3hf 主页", url: "https://x.com/Dkansjxj3hf", primary: true },
+        { label: "Day 1 置顶帖", url: "https://x.com/Dkansjxj3hf/status/2136424540129685563" }
       ]
     },
     {
       id: "web",
       title: "🌐 Netlify 免费工具站 & GA4",
-      tag: "✅ Live · 6 Pages",
+      tag: "✅ Live · 静置留存",
       tag_class: "ok",
-      desc: "定位：工具本身没有技术护城河 · 零成本的 SEO 长期彩票（仅作社媒承接门面，不额外砸工时）。6 路由均在线 HTTP 200；GA4 近 7 天 4 Views / 1 活跃 / 12 事件（自然社媒会话 0）。",
+      desc: "零成本 SEO 长期门面，不额外砸工时；GA4 近 7 天 8 Views / 1 活跃（随本机同步更新）。",
       links: [
         { label: "FlowCost 主站", url: "https://signalstack-studio.netlify.app/", primary: true },
-        { label: "Bio-Link (/links)", url: "https://signalstack-studio.netlify.app/links" },
         { label: "GA4 数据后台", url: "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" }
       ]
     },
     {
       id: "gumroad",
       title: "💳 Gumroad ($29 商品)",
-      tag: "⏸ 增长优先 · 降权",
+      tag: "⏸ 暂缓变现",
       tag_class: "pause",
-      desc: "Solo Operator AI Automation Vault 已 Live（优惠码 SIGNAL20 8折）。当前阶段聚焦涨粉与触达，暂不强推转化。",
+      desc: "现阶段聚焦《THE LAST SIGNAL》硬核科幻剧集涨粉与 Shorts 流量池，暂不植入付费转化话术。",
       links: [
         { label: "Gumroad 后台", url: "https://gumroad.com/dashboard", primary: true },
-        { label: "商品页 (SIGNAL20)", url: "https://5026056601902.gumroad.com/l/ttrlcr" }
+        { label: "商品页", url: "https://5026056601902.gumroad.com/l/ttrlcr" }
       ]
     }
   ],
   videos: [
-    { platform: "TikTok", label: "Track B Ep 2 · 猫咪打断 Zoom 会议", status: "已公开", status_class: "ok", views: 196, likes: 1, date: "12-25 22:53", url: "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238" },
-    { platform: "TikTok", label: "Track A Ep 2 · 5分钟小改动变凌晨2点重构", status: "已公开", status_class: "ok", views: 179, likes: 0, date: "12-25 22:53", url: "https://www.tiktok.com/@danxiaogu888/video/7723254676090604831" },
-    { platform: "TikTok", label: "Track B Ep 1 · 猫咪发现 AI 订阅账单", status: "已公开", status_class: "ok", views: 135, likes: 9, date: "12-25 22:43", url: "https://www.tiktok.com/@danxiaogu888/video/7723252305415392526" },
-    { platform: "TikTok", label: "Batch 1 BP1 · 1人 AI 团队 $24/月架构图", status: "已公开", status_class: "ok", views: 102, likes: 1, date: "12-26 01:33", url: "https://www.tiktok.com/@danxiaogu888/video/7723296014609829150" },
-    { platform: "TikTok", label: "Track C · 30秒内容复用 ROI 算账", status: "已公开", status_class: "ok", views: 101, likes: 0, date: "12-25 21:38", url: "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007" },
-    { platform: "TikTok", label: "Track A Ep 1 · 周五 4:59 PM 改错别字", status: "已公开", status_class: "ok", views: 98, likes: 1, date: "12-25 22:43", url: "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246" },
-    { platform: "TikTok", label: "Batch 2 BP1 · Notion 清单 (裸文件名)", status: "已公开", status_class: "ok", views: 1, likes: 0, date: "12-26 02:31", url: "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078" },
-    { platform: "TikTok", label: "Batch 2 BP2 · 双栏分流 Meme (裸文件名)", status: "已公开", status_class: "ok", views: 1, likes: 0, date: "12-26 02:31", url: "https://www.tiktok.com/@danxiaogu888/video/7723311030104755487" },
-    { platform: "TikTok", label: "Batch 1 BP2 · Claude 限流双栏 Meme", status: "已公开", status_class: "ok", views: 0, likes: 0, date: "12-26 01:33", url: "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359" },
-    { platform: "TikTok", label: "Batch 3 BP1 · 7个免费 AI 工作流清单", status: "⏰ 已排期", status_class: "wait", views: 0, likes: 0, date: "12-26 21:30", url: "https://www.tiktok.com/@danxiaogu888/video/7723371211891199263" },
-    { platform: "TikTok", label: "Batch 3 BP2 · 6订阅 vs 1路由器 Meme", status: "⏰ 已排期", status_class: "wait", views: 0, likes: 0, date: "12-27 00:30", url: "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423" },
-    { platform: "Shorts", label: "Track B Ep 1 · 猫咪发现 AI 订阅账单", status: "已公开", status_class: "ok", views: 21, likes: null, date: "12-25", url: "https://www.youtube.com/shorts/gWd1HO_ZeAU" },
-    { platform: "Shorts", label: "Track C · 30秒内容复用 ROI 算账", status: "已公开", status_class: "ok", views: 15, likes: null, date: "12-25", url: "https://www.youtube.com/shorts/AyyRuXEh4Ms" },
-    { platform: "Shorts", label: "Track A Ep 1 · 周五 4:59 PM 改错别字", status: "已公开", status_class: "ok", views: 3, likes: null, date: "12-25", url: "https://www.youtube.com/shorts/_VzpdXV_0As" },
-    { platform: "Shorts", label: "Batch 2 BP2 · $15/M Cron vs Mini 路由", status: "已公开", status_class: "ok", views: 0, likes: null, date: "12-26", url: "https://www.youtube.com/shorts/XbIFM6_ylAE" }
+    { platform: "Shorts", label: "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)", status: "已公开", status_class: "ok", views: 554, likes: 11, date: "12-28", url: "https://www.youtube.com/shorts/sAwWAU5bDso" },
+    { platform: "TikTok", label: "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)", status: "已公开", status_class: "ok", views: 123, likes: 0, date: "12-27 20:47", url: "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159" },
+    { platform: "Shorts", label: "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)", status: "已公开", status_class: "ok", views: 6, likes: 0, date: "12-28", url: "https://www.youtube.com/shorts/C4LKWwMhSeM" },
+    { platform: "TikTok", label: "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)", status: "已公开", status_class: "ok", views: 2, likes: 0, date: "12-28 17:46", url: "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782" }
   ],
   pipeline: [
-    { group: "Google Flow · Ep 1", label: "Deleting \"Hope You're Well\"（13.50s 广播级成片 + 6宫格 QA）", status: "✅ 成品待发", status_class: "ok", window: "12-28 21:30", note: "Option A 槽1（置换 Batch 10）" },
-    { group: "Google Flow · Ep 2", label: "Works on My Laptop（14.00s 广播级成片 + 6宫格 QA）", status: "✅ 成品待发", status_class: "ok", window: "12-29 00:30", note: "Option A 槽2（红光眼镜+推鼠标）" },
-    { group: "Google Flow · Ep 3", label: "4:58 PM \"Quick Question\"（14.50s 广播级成片 + 6宫格 QA）", status: "✅ 成品待发", status_class: "ok", window: "12-29 21:30", note: "Option A 槽3（全3集齐·余 9,990 积分）" },
-    { group: "TikTok · Batch 4", label: "Human-Gate 白纸架构 + Auto-Send 双栏 Meme（2条离线验毕）", status: "✅ 成品待排", status_class: "ok", window: "12-27 21:30 / 12-28 00:30", note: "明日冷启动 2/2 名额" },
-    { group: "TikTok · Batch 10", label: "爆款放量 10 连发（8 猫咪 + 2 职场，10/10 视觉 QA 通过）", status: "✅ 10条备齐", status_class: "ok", window: "12-30 起顺延", note: "前 3 槽已让位 Flow A/B 测试" },
-    { group: "X · Day 2–4 队列", label: "Day 2 #5（今晚 21:30）+ Day 3（5/5 已排期）+ Day 4 离线包", status: "✅ 队列就绪", status_class: "ok", window: "12-26 21:30 起", note: "主帖 0 外链 + Reply #2 导流" },
-    { group: "B站 · 中长视频实验", label: "16:9 原创样本 EP.01（159.7s 暖白蓝图风 + 6章节字幕配音）", status: "✅ 样本就绪", status_class: "ok", window: "待你审片拍板", note: "非盈利导向·沉淀深度粉丝" }
+    { group: "THE LAST SIGNAL · Ep 01", label: "Dust Horizon（2m34s · 22 镜硬核科幻开篇）", status: "✅ 双平台已公开", status_class: "ok", window: "12-27 / 12-28 上线", note: "双平台合计 677 播（Shorts 554 · TikTok 123）" },
+    { group: "THE LAST SIGNAL · Ep 02", label: "Above The Clouds（32 镜双声线导演版 + Shorts 紧凑版）", status: "✅ 双平台已公开", status_class: "ok", window: "12-28 17:46 BJT 上线", note: "Shorts C4LKWwMhSeM + TikTok 7724288586673130782" },
+    { group: "THE LAST SIGNAL · Ep 03", label: "The Silent Relay（32 镜强剧情：180s 失压 + K-7 牺牲 + 双反转）", status: "✅ 双母版就绪（12-29 日更）", status_class: "ok", window: "12-29 日更发布", note: "Director 3m34s / Shorts 2m51s (40.37 MB) 双过 release_qa" }
   ]
 };
 
@@ -4920,7 +4891,7 @@ var CINEMA_ITEMS = [
     cat: "series",
     aspect: "9:16",
     dur: "2m 34s",
-    badge: "🔥 已上线 · Shorts 401播 · TikTok 120播",
+    badge: "🔥 已上线 · Shorts + TikTok 双平台",
     warn: false,
     slot: "双平台已公开",
     title: "THE LAST SIGNAL · Ep 01 Dust Horizon",
@@ -5146,53 +5117,14 @@ function renderCinema_() {
   initAmbientMesh_(reduced);
   initSkillWeb_(reduced);
   window.addEventListener("hashchange", function () {
-    var rp = getRequestedPage_();
-    if (!rp) return;
-    if (lastData && lastData.ok) {
-      currentAppMode = rp;
-      applyAppMode_();
-    } else {
-      openGuestView(rp);
-    }
+    var rp = getRequestedPage_() || "signalstack";
+    openGuestView(rp);
   });
 })();
 
 (function init() {
-  var reqPage = getRequestedPage_();
-  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") currentAppMode = reqPage;
-  let urlKey = "";
-  try {
-    if (location.hash && location.hash.length > 1) {
-      const hp = new URLSearchParams(location.hash.slice(1));
-      urlKey = (hp.get("k") || "").trim();
-    }
-    if (!urlKey && location.search && location.search.length > 1) {
-      const sp = new URLSearchParams(location.search.slice(1));
-      urlKey = (sp.get("k") || "").trim();
-    }
-    if (urlKey) {
-      try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
-      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : (reqPage === "cinema" ? "#cinema" : "")))); } catch (e) {}
-    }
-  } catch (e) {}
-
-  let saved = urlKey;
-  if (!saved) {
-    try { saved = (localStorage.getItem("sentinel_view_key") || "").trim(); } catch (e) {}
-  }
-
-  if (saved) {
-    activeKey = saved;
-    if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "cinema") openGuestView(reqPage);
-    fetchData(saved, false);
-  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") {
-    openGuestView(reqPage);
-  } else {
-    showLock("");
-  }
-  setInterval(function () {
-    if (activeKey && document.visibilityState === "visible") fetchData(activeKey, false);
-  }, 60000);
+  var reqPage = getRequestedPage_() || "signalstack";
+  openGuestView(reqPage);
 })();
 </script>
 </body>
