@@ -1489,17 +1489,15 @@
 
     <section id="cinemaSection" class="card hidden">
       <div class="cinema-head">
-        <h2>🎬 待发视频审核队列 · Upcoming Releases <span id="cinemaMeta">15 支待发布成片 · 点击带声音播放审核（仅展示未来待发内容）</span></h2>
-        <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Upcoming release category">
-          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (15)</button>
-          <button class="seg-btn" type="button" data-ccat="flow_cat" onclick="setCinemaCat_('flow_cat')">Flow 猫咪 · 已排期 (6)</button>
-          <button class="seg-btn" type="button" data-ccat="scheduled" onclick="setCinemaCat_('scheduled')">Batch 10 · 升级配音待排 (8)</button>
-          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">剧集 · 升级配音 (1)</button>
+        <h2>🎬 《THE LAST SIGNAL》剧集影院 · Cinema <span id="cinemaMeta">2 支已上线成片 · 点击带声音播放</span></h2>
+        <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
+          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (2)</button>
+          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (2)</button>
         </div>
       </div>
       <div id="cinemaStage" class="cinema-stage"></div>
       <div id="cinemaGrid" class="cinema-grid"></div>
-      <div class="foot-note">待发审核队列 · 仅展示未来待发布内容（环境背景片与旧展示片已隐藏）· 点击「✓ 通过 / ⚠ 需改」可本地标记审核结果</div>
+      <div class="foot-note">《THE LAST SIGNAL》硬核科幻剧集影院与待发审核队列 · 已清理停产猫咪/Batch 10 旧片 · 点击「✓ 通过 / ⚠ 需改」可本地标记审核结果</div>
     </section>
 
     <div id="sentinelSections">
@@ -4894,97 +4892,13 @@ var CINEMA_ITEMS = [
     cat: "series",
     aspect: "9:16",
     dur: "3m 33s",
-    badge: "🆕 待发审核 · 双声线导演版",
+    badge: "🔥 已上线 · Shorts + TikTok 双平台",
     warn: false,
-    slot: "Shorts 2m49s + TikTok 3m33s",
+    slot: "Shorts C4LKWwMhSeM + TikTok 7724288586673130782",
     title: "THE LAST SIGNAL · Ep 02 Above The Clouds",
-    desc: "32-shot upgraded sci-fi cinema (dual neural voices Aris+AI, 5-track mix, Teal & Amber grade). Shorts 2m49s & TikTok 3m33s ready.",
+    desc: "32-shot upgraded sci-fi cinema (dual neural voices Aris+AI, 5-track mix, Teal & Amber grade). Shorts 2m49s & TikTok 3m33s live.",
     file: "the_last_signal_ep02_web.mp4",
     poster: "the_last_signal_ep02_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "flow_cat_ep4",
-    cat: "flow_cat",
-    aspect: "9:16",
-    dur: "13.5s",
-    badge: "✨ 升级配音 · ⏰ 12-27 21:30",
-    warn: false,
-    slot: "12-27 21:30 BJT",
-    title: "Office Cat Ep 4 · Unlimited PTO",
-    desc: "Unlimited PTO Means Zero — Barnaby requests PTO; Mochi smiles with corporate menace.",
-    file: "flow_cat_ep4_web.mp4",
-    poster: "flow_cat_ep4_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "flow_cat_ep5",
-    cat: "flow_cat",
-    aspect: "9:16",
-    dur: "14.0s",
-    badge: "✨ 升级配音 · ⏰ 12-28 01:30",
-    warn: false,
-    slot: "12-28 01:30 BJT",
-    title: "Office Cat Ep 5 · Morale Pizza",
-    desc: "The Morale Pizza Box — Team burnout meets one lukewarm pizza box and Skipper's optimism.",
-    file: "flow_cat_ep5_web.mp4",
-    poster: "flow_cat_ep5_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "flow_cat_ep6",
-    cat: "flow_cat",
-    aspect: "9:16",
-    dur: "14.5s",
-    badge: "✨ 升级配音 · ⏰ 12-28 06:30",
-    warn: false,
-    slot: "12-28 06:30 BJT",
-    title: "Office Cat Ep 6 · Fun Icebreaker",
-    desc: "Mandatory Fun Icebreaker — Skipper shares a fun fact; Barnaby drops deadpan dental news.",
-    file: "flow_cat_ep6_web.mp4",
-    poster: "flow_cat_ep6_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "cat_ep7_preview",
-    cat: "flow_cat",
-    aspect: "9:16",
-    dur: "13.5s",
-    badge: "✨ 升级配音 · ⏰ 12-28 21:30",
-    warn: false,
-    slot: "12-28 21:30 BJT",
-    title: "Office Cat Ep 7 · Circle Back",
-    desc: "Let's Circle Back — Barnaby asks for yes/no; Mochi reschedules it to Q3.",
-    file: "cat_ep7_preview_web.mp4",
-    poster: "cat_ep7_preview_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "flow_cat_ep8",
-    cat: "flow_cat",
-    aspect: "9:16",
-    dur: "14.0s",
-    badge: "✨ 升级配音 · ⏰ 12-29 01:30",
-    warn: false,
-    slot: "12-29 01:30 BJT",
-    title: "Office Cat Ep 8 · Camera On",
-    desc: "Camera On For Culture — Mochi enforces cameras on; Barnaby joins wrapped in a blanket.",
-    file: "flow_cat_ep8_web.mp4",
-    poster: "flow_cat_ep8_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "flow_cat_ep9",
-    cat: "flow_cat",
-    aspect: "9:16",
-    dur: "14.5s",
-    badge: "✨ 升级配音 · ⏰ 12-29 06:30",
-    warn: false,
-    slot: "12-29 06:30 BJT",
-    title: "Office Cat Ep 9 · 5-Min Sync",
-    desc: "Quick 5-Min Sync — Skipper's quick sync drains Barnaby's mug from morning to dusk.",
-    file: "flow_cat_ep9_web.mp4",
-    poster: "flow_cat_ep9_web.jpg",
     canBackdrop: false
   },
   {
@@ -4992,7 +4906,7 @@ var CINEMA_ITEMS = [
     cat: "series",
     aspect: "9:16",
     dur: "2m 34s",
-    badge: "🔥 已上线 · Shorts 401播",
+    badge: "🔥 已上线 · Shorts 401播 · TikTok 120播",
     warn: false,
     slot: "双平台已公开",
     title: "THE LAST SIGNAL · Ep 01 Dust Horizon",
@@ -5000,122 +4914,10 @@ var CINEMA_ITEMS = [
     file: "the_last_signal_ep01_web.mp4",
     poster: "the_last_signal_ep01_web.jpg",
     canBackdrop: false
-  },
-  {
-    id: "b10_07",
-    cat: "scheduled",
-    aspect: "9:16",
-    dur: "17.0s",
-    badge: "✨ 升级配音 · 待排期 (12-29起)",
-    warn: false,
-    slot: "12-29 起接力",
-    title: "Batch 10 · 猫咪拒掉周一4个废会补觉",
-    desc: "已重制神经网络配音（en-GB-OliverNeural）· 存量过渡就绪，待 Flow Ep 4–9 后接力排期。",
-    file: "b10_07_web.mp4",
-    poster: "b10_07_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "b10_06",
-    cat: "scheduled",
-    aspect: "9:16",
-    dur: "17.3s",
-    badge: "✨ 升级配音 · 待排期 (12-29起)",
-    warn: false,
-    slot: "12-29 起接力",
-    title: "Batch 10 · 周五4:58PM四爪护键盘",
-    desc: "已重制神经网络配音（en-GB-OliverNeural）· 存量过渡就绪，待 Flow Ep 4–9 后接力排期。",
-    file: "b10_06_web.mp4",
-    poster: "b10_06_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "b10_01",
-    cat: "scheduled",
-    aspect: "9:16",
-    dur: "18.2s",
-    badge: "✨ 升级配音 · 待排期 (12-29起)",
-    warn: false,
-    slot: "12-29 起接力",
-    title: "Batch 10 · 猫咪冻结超支API银行卡",
-    desc: "已重制神经网络配音（en-GB-OliverNeural）· 存量过渡就绪，待 Flow Ep 4–9 后接力排期。",
-    file: "b10_01_web.mp4",
-    poster: "b10_01_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "b10_02",
-    cat: "scheduled",
-    aspect: "9:16",
-    dur: "17.3s",
-    badge: "✨ 升级配音 · 待排期 (12-29起)",
-    warn: false,
-    slot: "12-29 起接力",
-    title: "Batch 10 · 猫咪拔掉凌晨3点死循环网线",
-    desc: "已重制神经网络配音（en-GB-OliverNeural）· 存量过渡就绪，待 Flow Ep 4–9 后接力排期。",
-    file: "b10_02_web.mp4",
-    poster: "b10_02_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "b10_03",
-    cat: "scheduled",
-    aspect: "9:16",
-    dur: "17.5s",
-    badge: "✨ 升级配音 · 待排期 (12-29起)",
-    warn: false,
-    slot: "12-29 起接力",
-    title: "Batch 10 · 猫咪接管Slack晨会三行摘要",
-    desc: "已重制神经网络配音（en-GB-OliverNeural）· 存量过渡就绪，待 Flow Ep 4–9 后接力排期。",
-    file: "b10_03_web.mp4",
-    poster: "b10_03_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "b10_05",
-    cat: "scheduled",
-    aspect: "9:16",
-    dur: "16.2s",
-    badge: "✨ 升级配音 · 待排期 (12-29起)",
-    warn: false,
-    slot: "12-29 起接力",
-    title: "Batch 10 · 猫咪抓包旗舰模型买菜清单",
-    desc: "已重制神经网络配音（en-GB-OliverNeural）· 存量过渡就绪，待 Flow Ep 4–9 后接力排期。",
-    file: "b10_05_web.mp4",
-    poster: "b10_05_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "b10_09",
-    cat: "scheduled",
-    aspect: "9:16",
-    dur: "16.7s",
-    badge: "✨ 升级配音 · 待排期 (12-29起)",
-    warn: false,
-    slot: "12-29 起接力",
-    title: "Batch 10 · 猫咪守路由器防Token烧穿",
-    desc: "已重制神经网络配音（en-GB-OliverNeural）· 存量过渡就绪，待 Flow Ep 4–9 后接力排期。",
-    file: "b10_09_web.mp4",
-    poster: "b10_09_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "b10_10",
-    cat: "scheduled",
-    aspect: "9:16",
-    dur: "16.9s",
-    badge: "✨ 升级配音 · 待排期 (12-29起)",
-    warn: false,
-    slot: "12-29 起接力",
-    title: "Batch 10 · 猫咪Q4审计$340砍到$24",
-    desc: "已重制神经网络配音（en-GB-OliverNeural）· 存量过渡就绪，待 Flow Ep 4–9 后接力排期。",
-    file: "b10_10_web.mp4",
-    poster: "b10_10_web.jpg",
-    canBackdrop: false
   }
 ];
 var cinemaCat_ = "all";
-var cinemaFeaturedId_ = "flow_cat_ep4";
+var cinemaFeaturedId_ = "the_last_signal_ep02";
 var cinemaLightboxId_ = "";
 var ambientMotionOn_ = true;
 var cinemaReviews_ = {};
@@ -5195,7 +4997,7 @@ function setAmbientBackdrop_() {
 }
 
 function setCinemaCat_(cat) {
-  cinemaCat_ = (cat === "flow_cat" || cat === "series" || cat === "scheduled") ? cat : "all";
+  cinemaCat_ = (cat === "series") ? cat : "all";
   var btns = document.querySelectorAll("#cinemaCatSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
     btns[i].classList.toggle("active", btns[i].getAttribute("data-ccat") === cinemaCat_);
@@ -5257,7 +5059,7 @@ function renderCinema_() {
     else if (st === "fix") fixCnt++;
   }
   if (meta) {
-    meta.textContent = CINEMA_ITEMS.length + " 支待发布成片 · 已通过 " + okCnt + " · 需改 " + fixCnt + " · 点击带声音播放审核（仅展示未来待发内容）";
+    meta.textContent = CINEMA_ITEMS.length + " 支科幻正片 · 已通过 " + okCnt + " · 需改 " + fixCnt + " · 点击带声音播放";
   }
 
   var feat = findCinemaItem_(cinemaFeaturedId_);
