@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28 18:55 BJT",
+  "updated_at": "2026-12-28 19:20 BJT",
   "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "100% All-in《THE LAST SIGNAL》硬核科幻剧集（Shorts ≤2m56s + TikTok 导演版 3m30s+）",
   "totals": {
-    "views_total": 3667,
-    "views_label": "3667+",
-    "views_sub": "TikTok 2922 · Shorts 699 · X 38+ · Web 8",
+    "views_total": 3674,
+    "views_label": "3674+",
+    "views_sub": "TikTok 2929 · Shorts 699 · X 38+ · Web 8",
     "likes_total": 37,
     "likes_label": "37",
     "likes_sub": "TikTok 36 · X 1",
@@ -27,16 +27,16 @@
       "followers": 12,
       "following": 67,
       "profile_likes": 36,
-      "views_sum": 2922,
+      "views_sum": 2929,
       "published_count": 19,
       "scheduled_count": 0,
-      "updated_at": "2026-12-28 18:55 BJT"
+      "updated_at": "2026-12-28 19:20 BJT"
     },
     "youtube": {
       "views_sum": 699,
       "published_count": 10,
       "comments_sum": 3,
-      "updated_at": "2026-12-28 18:55 BJT"
+      "updated_at": "2026-12-28 19:20 BJT"
     },
     "x": {
       "posts": 74,
@@ -62,7 +62,7 @@
       "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
       "tag": "✅ 19条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 2922 播 / 36 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 2929 播 / 36 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -291,7 +291,7 @@
       "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 176,
+      "views": 179,
       "likes": 8,
       "comments": 0,
       "date": "12-28 01:30",
@@ -303,7 +303,7 @@
       "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 120,
+      "views": 123,
       "likes": 0,
       "comments": 0,
       "date": "12-27 20:47",
@@ -382,6 +382,18 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
+      "platform": "TikTok",
+      "id": "7723310948689186078",
+      "label": "Batch 2 BP1 · Notion 清单 (裸文件名)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 02:31",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078"
+    },
+    {
       "platform": "Shorts",
       "id": "RlfIJ8czboI",
       "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图 (重传)",
@@ -404,18 +416,6 @@
       "comments": 0,
       "date": "12-28",
       "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723310948689186078",
-      "label": "Batch 2 BP1 · Notion 清单 (裸文件名)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26 02:31",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078"
     },
     {
       "platform": "TikTok",
@@ -509,7 +509,7 @@
       "status": "✅ 双平台已公开",
       "status_class": "ok",
       "window": "12-27 / 12-28 上线",
-      "note": "双平台合计 674 播（Shorts 554 · TikTok 120）"
+      "note": "双平台合计 677 播（Shorts 554 · TikTok 123）"
     },
     {
       "group": "THE LAST SIGNAL · Ep 02",
@@ -522,17 +522,17 @@
     {
       "group": "THE LAST SIGNAL · Ep 03",
       "label": "The Silent Relay（32 镜强剧情：180s 失压 + K-7 牺牲 + 双反转）",
-      "status": "🎬 Flow 出片中",
-      "status_class": "wait",
-      "window": "12-28 生产中",
-      "note": "Omni 1.2 Flash 竖屏 9:16 分批生成中（双母版输出）"
+      "status": "✅ 双母版就绪（12-29 日更）",
+      "status_class": "ok",
+      "window": "12-29 日更发布",
+      "note": "Director 3m34s / Shorts 2m51s (40.37 MB) 双过 release_qa；Flow 余额 7,383"
     },
     {
       "group": "THE LAST SIGNAL · Ep 04–06 + S1 合集",
-      "label": "Ice Corridor → Greenhouse → Signal Reborn → 18–24m 大电影",
-      "status": "📅 每 2 天 1 集",
+      "label": "Ice Corridor → Greenhouse → Signal Reborn → 20m+ 大电影",
+      "status": "📅 每天 1 集",
       "status_class": "wait",
-      "window": "每周 3 集节奏",
+      "window": "12-30 ~ 01-01 元旦收官",
       "note": "频道共 10 条公开 Shorts（累计 699 播）；S1 完结投长视频"
     },
     {
@@ -584,13 +584,13 @@
     },
     {
       "date": "2026-12-28",
-      "cum_views": 3667,
+      "cum_views": 3674,
       "cum_likes": 37,
       "cum_followers": 15,
-      "tt_views": 2922,
+      "tt_views": 2929,
       "yt_views": 699,
       "tt_likes": 36,
-      "delta_views": 1251,
+      "delta_views": 1258,
       "delta_likes": 12,
       "delta_followers": 0
     }

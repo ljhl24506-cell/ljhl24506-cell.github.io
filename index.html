@@ -1489,10 +1489,10 @@
 
     <section id="cinemaSection" class="card hidden">
       <div class="cinema-head">
-        <h2>🎬 《THE LAST SIGNAL》剧集影院 · Cinema <span id="cinemaMeta">2 支已上线成片 · 点击带声音播放</span></h2>
+        <h2>🎬 《THE LAST SIGNAL》剧集影院 · Cinema <span id="cinemaMeta">3 支科幻正片 · 点击带声音播放</span></h2>
         <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
-          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (2)</button>
-          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (2)</button>
+          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (3)</button>
+          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (3)</button>
         </div>
       </div>
       <div id="cinemaStage" class="cinema-stage"></div>
@@ -4888,6 +4888,20 @@ var VIDEO_BASE = (location.hostname && location.hostname.indexOf("github.io") >=
 var AMBIENT_BG_FILE = "ambient_constellation_horizon.mp4";
 var CINEMA_ITEMS = [
   {
+    id: "the_last_signal_ep03",
+    cat: "series",
+    aspect: "9:16",
+    dur: "3m 34s",
+    badge: "🆕 12-29 日更待发 · 双声线强剧情",
+    warn: false,
+    slot: "12-29 日更 · Shorts 2m51s + TikTok 3m34s",
+    title: "THE LAST SIGNAL · Ep 03 The Silent Relay",
+    desc: "32-shot strong-plot sci-fi thriller: 180s depressurization lock, AEGIS-0 hunter drones, K-7 sacrifice & dual plot twists.",
+    file: "the_last_signal_ep03_web.mp4",
+    poster: "the_last_signal_ep03_web.jpg",
+    canBackdrop: false
+  },
+  {
     id: "the_last_signal_ep02",
     cat: "series",
     aspect: "9:16",
@@ -4917,7 +4931,7 @@ var CINEMA_ITEMS = [
   }
 ];
 var cinemaCat_ = "all";
-var cinemaFeaturedId_ = "the_last_signal_ep02";
+var cinemaFeaturedId_ = "the_last_signal_ep03";
 var cinemaLightboxId_ = "";
 var ambientMotionOn_ = true;
 var cinemaReviews_ = {};
