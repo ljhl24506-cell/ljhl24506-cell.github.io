@@ -1358,10 +1358,8 @@
     <button class="btn" style="width:100%" onclick="unlock()">Unlock Dashboard</button>
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
-      <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (9) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('principles')">每日原则 (9) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (51) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('cinema')">Flow Cinema (10) →</button>
     </div>
   </div>
 
@@ -1373,12 +1371,9 @@
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
-          <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Principles (9)</button>
+          <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">每日原则 (9)</button>
           <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
-          <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
-          <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
         </div>
-        <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
     </div>
@@ -1397,11 +1392,8 @@
         <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
           <button class="seg-btn active" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
           <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
-          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Principles (9)</button>
-          <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
-          <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 待发审核</button>
+          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">每日原则 (9)</button>
         </div>
-        <button class="stage-tool-btn motion-toggle-btn" type="button" onclick="toggleAmbientMotion_()" title="Toggle ambient background video">🎬 Motion: On</button>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
       </div>
     </div>
@@ -1450,53 +1442,17 @@
 
     <section id="principlesSection" class="card hidden">
       <div class="prin-head">
-        <h2>Daily Operating Principles <span id="prinMeta">9 Core Rules · Weak-Spot Guardrails &amp; Self-Reminders</span></h2>
-        <div class="seg-ctrl" id="prinCatSwitch" role="tablist" aria-label="Principle category">
-          <button class="seg-btn active" type="button" data-pcat="all" onclick="setPrinCat('all')">All (9)</button>
-          <button class="seg-btn" type="button" data-pcat="mindset" onclick="setPrinCat('mindset')">Mindset (3)</button>
-          <button class="seg-btn" type="button" data-pcat="execution" onclick="setPrinCat('execution')">Execution (3)</button>
-          <button class="seg-btn" type="button" data-pcat="discipline" onclick="setPrinCat('discipline')">Discipline (3)</button>
+        <h2>每日运行原则 <span id="prinMeta">9 条核心铁律 · 弱点防呆与自我提醒</span></h2>
+        <div class="seg-ctrl" id="prinCatSwitch" role="tablist" aria-label="原则分类">
+          <button class="seg-btn active" type="button" data-pcat="all" onclick="setPrinCat('all')">全部 (9)</button>
+          <button class="seg-btn" type="button" data-pcat="mindset" onclick="setPrinCat('mindset')">心态 (3)</button>
+          <button class="seg-btn" type="button" data-pcat="execution" onclick="setPrinCat('execution')">执行 (3)</button>
+          <button class="seg-btn" type="button" data-pcat="discipline" onclick="setPrinCat('discipline')">纪律 (3)</button>
         </div>
       </div>
       <div id="principleSpotlight" class="prin-hero"></div>
       <div id="principlesGrid" class="prin-grid"></div>
-      <div class="foot-note">Personal operating manual · Revisit daily to catch blind spots early and act cleanly</div>
-    </section>
-
-    <section id="signalStackSection" class="card hidden">
-      <div class="ss-head">
-        <h2>SignalStack · Overseas AI Growth <span id="ssMeta">100% All-in《THE LAST SIGNAL》硬核科幻剧集 · Updated 2026-12-28 20:43 BJT · Cloud Auto-sync 1h (GitHub Actions)</span></h2>
-        <button id="ssRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSignalStackMetrics_(true)">↻ Sync Metrics</button>
-      </div>
-      <div class="ss-quickbar">
-        <a class="ss-qbtn primary" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer">🧮 FlowCost 主站 ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/llm-api-cost" target="_blank" rel="noopener noreferrer">LLM API 成本 ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/automation-roi" target="_blank" rel="noopener noreferrer">自动化 ROI ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/saas-audit" target="_blank" rel="noopener noreferrer">SaaS 审计 ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer">聚合 /links ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/pricing" target="_blank" rel="noopener noreferrer">定价 /pricing ↗</a>
-        <a class="ss-qbtn" href="https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" target="_blank" rel="noopener noreferrer">GA4 后台 ↗</a>
-        <span class="ss-qnote">定位备注：工具本身没有技术护城河 · 零成本的 SEO 长期彩票（仅作社媒免费承接门面，不额外砸工时）</span>
-      </div>
-      <div id="ssKpiRow" class="ss-kpi-row"></div>
-      <div id="ssDailyChartPanel" class="ss-table-wrap"></div>
-      <div id="ssGrid" class="ss-grid"></div>
-      <div id="ssVideoPanel" class="ss-table-wrap"></div>
-      <div id="ssPipelinePanel" class="ss-table-wrap"></div>
-      <div class="foot-note" id="ssFoot">Public growth telemetry hub · Cloud auto-synced every 1h via GitHub Actions (24/7) + local Studio sync · No secrets embedded</div>
-    </section>
-
-    <section id="cinemaSection" class="card hidden">
-      <div class="cinema-head">
-        <h2>🎬 《THE LAST SIGNAL》剧集影院 · Cinema <span id="cinemaMeta">3 支科幻正片 · 点击带声音播放</span></h2>
-        <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
-          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (3)</button>
-          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (3)</button>
-        </div>
-      </div>
-      <div id="cinemaStage" class="cinema-stage"></div>
-      <div id="cinemaGrid" class="cinema-grid"></div>
-      <div class="foot-note">《THE LAST SIGNAL》硬核科幻剧集影院与待发审核队列 · 已清理停产猫咪/Batch 10 旧片 · 点击「✓ 通过 / ⚠ 需改」可本地标记审核结果</div>
+      <div class="foot-note">个人运行手册 · 每日复盘查漏，早发现盲点、干脆行动</div>
     </section>
 
     <div id="sentinelSections">
@@ -1589,18 +1545,6 @@
 
     <div class="foot-note">Zero-noise read-only dashboard · Antigravity Takeover · 5-min cloud patrol &amp; AI signal monitoring during trading hours</div>
     </div>
-  </div>
-</div>
-<div id="cinemaLightbox" class="cinema-lightbox hidden" onclick="if(event.target===this)closeCinemaLightbox_()">
-  <div class="cinema-lightbox-inner">
-    <div class="cinema-lightbox-top">
-      <strong id="cinemaLbTitle" style="font-size:14px;color:#f8fafc">Flow Reel</strong>
-      <div style="display:flex;gap:8px;align-items:center">
-        <button id="cinemaLbBackdropBtn" type="button" class="cinema-btn hidden" onclick="setBackdropFromLightbox_()">🌌 Set as Backdrop</button>
-        <button type="button" class="cinema-btn" onclick="closeCinemaLightbox_()">✕ Close</button>
-      </div>
-    </div>
-    <video id="cinemaLbVideo" controls playsinline preload="auto"></video>
   </div>
 </div>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
@@ -2194,12 +2138,7 @@ function unlock() {
 }
 
 function manualRefresh() {
-  var ssm = document.getElementById("signalStackSection");
-  if (ssm && !ssm.classList.contains("hidden") && typeof fetchSignalStackMetrics_ === "function") {
-    fetchSignalStackMetrics_(true);
-  }
   if (!activeKey) {
-    if (guestSkillsMode && guestViewType === "signalstack") return;
     showLock("");
     return;
   }
@@ -2761,109 +2700,109 @@ var PRINCIPLES_DATA = [
     id: "move-on",
     num: "01",
     cat: "mindset",
-    tag: "Anti-Rumination",
+    tag: "反内耗",
     color: "#38bdf8",
-    title: "Move On to the Next Thing",
-    mantra: "Once it is someone else's turn to decide, stop paying with your own time.",
-    body: "The fastest cure for mental exhaustion is immediately starting the next controllable action. Confessed? Go lift. Finished an interview? Apply to the next company. Published a piece? Write the next one. Never sit around waiting for the world to grade work you already submitted.",
-    trap: "Refreshing for replies, watching outcomes tick, or mentally replaying things no longer in your hands.",
-    cue: "My part is done - close the tab and start the next task."
+    title: "立刻翻篇，去做下一件可控的事",
+    mantra: "轮到别人做决定之后，就别再拿自己的时间反复买单。",
+    body: "治内耗最快的方法，是立刻启动下一件自己可控的事。表白完就去健身，面试完就投下一家，发完内容就做下一条。永远别坐着干等世界给已经交卷的事打分。",
+    trap: "反复刷新等回复、盯结果跳动，或在脑子里回放早已不在你掌控内的事。",
+    cue: "我的部分做完了，关掉页面，去做下一件事。"
   },
   {
     id: "ship-60",
     num: "02",
     cat: "execution",
-    tag: "Anti-Perfectionism",
+    tag: "反完美主义",
     color: "#fbbf24",
-    title: "60 Beats 100 (Ship Ugly, Iterate Fast)",
-    mantra: "Build a rough version first, then iterate relentlessly.",
-    body: "Perfectionism is procrastination in disguise. Shipping a 60-point rough draft today starts real feedback and fast compounding; an imagined 100-point masterpiece that never leaves your head stays at zero forever.",
-    trap: "Over-polishing, over-planning, or delaying step one because it does not feel ready yet.",
-    cue: "Make an ugly v0.1 in 15 minutes - improve v0.2 after it exists."
+    title: "60 分胜过 100 分（先做出糙版再快迭代）",
+    mantra: "先做出一个能跑的粗糙版，再毫不留情地迭代。",
+    body: "完美主义本质上是披着外衣的拖延。今天交出一份 60 分初稿，就会立刻启动真实反馈和复利；留在脑海里的 100 分杰作，永远等于零。",
+    trap: "过度打磨、过度规划，或者因为“还没准备好”一直拖着迈不出第一步。",
+    cue: "15 分钟先捏出个丑版 v0.1，有了它再改 v0.2。"
   },
   {
     id: "gratitude",
     num: "03",
     cat: "mindset",
-    tag: "Grounded Abundance",
+    tag: "立足丰盛",
     color: "#34d399",
-    title: "Practice Daily Gratitude",
-    mantra: "Anchor on what is already working before chasing what comes next.",
-    body: "Gratitude is not complacency - it is emotional armor against comparison, envy, and chronic restlessness. Starting from abundance turns ambition from anxious scrambling into calm, durable compounding.",
-    trap: "Fixating on what is missing, comparing upward, or taking everyday stability for granted.",
-    cue: "Name three concrete things already working in my favor today."
+    title: "每日感恩，先看见已经拥有的",
+    mantra: "在追逐下一个目标之前，先锚定当下已经在运转的好事。",
+    body: "感恩不是躺平，而是抵御攀比、嫉妒和长期焦躁的情绪护甲。站在丰盛的心态上出发，野心才会从焦虑抢跑变成沉着耐久的复利。",
+    trap: "只盯着缺失的东西、只往上看盲目攀比，把眼前的安稳当作理所当然。",
+    cue: "说出今天已经在帮我运转的 3 件具体好事。"
   },
   {
     id: "life-baseline",
     num: "04",
     cat: "mindset",
-    tag: "Life Main Quest",
+    tag: "人生主线",
     color: "#2dd4bf",
-    title: "Protect Life's True Baseline",
-    mantra: "Live lightly, stay calm, guard your health, sleep deeply, and eat well.",
-    body: "In a few years, the loud milestones everyone brags about fade away. Anything that brings only crushing pressure without helping you pursue what you truly want is harmful. You only feel how good easy breathing is when sick, or easy walking after a fracture. What life already gave you is enough - protecting your health and peace is the real main quest.",
-    trap: "Trading sleep, mood, and physical health for overload stress or external scoreboards.",
-    cue: "Check the cost: does this protect my sleep, health, and peace?"
+    title: "守住生命的真正底盘",
+    mantra: "活得轻盈、内心平静、护住健康、睡得深、吃得好。",
+    body: "过几年再看，人人吹嘘的喧嚣里程碑大多会褪色。任何只带来碾压式压力、却帮不到你追求真正想要的东西的事，都是有害的。生过病才懂轻松呼吸多好，伤过腿才懂稳稳走路多好。生活给的已经够用，守住健康与平静才是真正的主线。",
+    trap: "为了过载压力或外界记分牌，去透支睡眠、情绪和身体健康。",
+    cue: "先算代价：这件事是在保护还是消耗我的睡眠、健康与平静？"
   },
   {
     id: "system-focus",
     num: "05",
     cat: "execution",
-    tag: "Attention Shield",
+    tag: "注意力护盾",
     color: "#818cf8",
-    title: "System Over Willpower",
-    mantra: "Don't wrestle cheap dopamine with willpower - cut the feed.",
-    body: "Frequent checking creates the illusion of control while silently draining focus and inviting impulsive moves. Add friction to distractions, batch checks into fixed windows, and spend 95% of your day on deep craft, movement, and real life.",
-    trap: "Compulsively refreshing screens, feeds, or metrics during tiny fluctuations.",
-    cue: "Step away from the feed and wait for the scheduled window."
+    title: "用系统而不是靠意志力",
+    mantra: "别用意志力去硬刚廉价多巴胺，直接切断信息流。",
+    body: "高频查看会制造“一切尽在掌控”的错觉，实际却在悄悄抽干专注力并诱发冲动操作。给干扰加阻力，把查看集中到固定窗口，把 95% 的时间花在深耕手艺、运动和真实生活上。",
+    trap: "一有微小波动就忍不住刷屏、看信息流或反复盯指标。",
+    cue: "离开屏幕信息流，等到固定窗口再看。"
   },
   {
     id: "quiet-compound",
     num: "06",
     cat: "execution",
-    tag: "Long-Term Craft",
+    tag: "长期手艺",
     color: "#c084fc",
-    title: "Quiet Daily Compounding",
-    mantra: "Stay humble outside, accumulate deeply inside, grow inch by inch.",
-    body: "Lasting breakthroughs come from quiet daily bricks, not loud sprints or showing your cards early. Guard one uninterrupted block each day for high-compounding skills - strength, language, tools, and reflection - and let results speak when the right window opens.",
-    trap: "Showing half-built work too early or letting saved time leak into mindless scrolling.",
-    cue: "Finish one quiet compounding block before chasing anything loud."
+    title: "安静沉淀，日日复利",
+    mantra: "外显谦卑，内里深蓄，一寸一寸往前长。",
+    body: "持久的突破来自安静的日拱一卒，而不是吵闹的冲刺或过早掀底牌。每天守住一段不被打断的时间，投入高复利技能——体魄、语言、工具与反思，等到合适窗口再让结果自己说话。",
+    trap: "东西做了一半就急着拿出来炫耀，或者把省下的时间漏进无脑刷手机。",
+    cue: "先完成今天的安静复利时间块，再去碰热闹的事。"
   },
   {
     id: "zero-sunk-cost",
     num: "07",
     cat: "discipline",
-    tag: "Clear Judgment",
+    tag: "清醒决策",
     color: "#fb7185",
-    title: "Zero Sunk Cost in Decisions",
-    mantra: "Judge strictly by today's reality and future odds - never past cost.",
-    body: "Past time, money, and emotional effort are already spent. On every hard decision, ask one cold question: knowing what I know today, would I choose this from scratch? If not, let go cleanly without anchoring to ego or old entry points.",
-    trap: "Clinging to a poor choice just to break even or prove your earlier self right.",
-    cue: "Reset to zero: would I choose this fresh today?"
+    title: "决策不计沉没成本",
+    mantra: "只按当下现实和未来赔率判断，绝不锚定历史成本。",
+    body: "过去投入的时间、钱和情绪都已花掉。遇到每个艰难决定，只问一个冷静的问题：带着今天我知道的一切，如果从零开始，我还会选它吗？不会，就干脆放手，别为了面子或老成本硬扛。",
+    trap: "为了“回本”或证明当初的自己没错，死抱着已经变差的选择。",
+    cue: "清零重来：如果今天空手站在面前，我还会选它吗？"
   },
   {
     id: "clean-boundaries",
     num: "08",
     cat: "discipline",
-    tag: "Clear Boundaries",
+    tag: "清晰边界",
     color: "#60a5fa",
-    title: "Keep Clean Personal Boundaries",
-    mantra: "Help cleanly within limits; never carry someone else's karma.",
-    body: "Kindness and personal boundaries must never blur. Support people in clear, finite ways, but never absorb decisions, risks, or responsibilities that belong to someone else - and never let external noise distort your own rhythm.",
-    trap: "Saying yes out of guilt or obligation and absorbing stress that is not yours.",
-    cue: "Separate kindness from ownership; stay calmly in my own lane."
+    title: "守住清爽的个人边界",
+    mantra: "在力所能及处干脆帮忙，绝不背负别人的因果。",
+    body: "善良和边界感绝不能混淆。可以用清晰、有限的方式支持别人，但绝不把本属于他人的决定、风险和责任揽到自己身上，也别让外界噪音扭曲自己的节奏。",
+    trap: "因为内疚或所谓“应该”勉强答应，替别人承受不属于自己的压力。",
+    cue: "把善良和替人兜底分开，安稳待在自己的车道里。"
   },
   {
     id: "verify-floor",
     num: "09",
     cat: "discipline",
-    tag: "First-Principles Rigor",
+    tag: "第一性严谨",
     color: "#f59e0b",
-    title: "Verify Against the Floor",
-    mantra: "Never mistake surface green lights for verified truth.",
-    body: "Assumptions fail quietly. Before calling any task, plan, or thesis done, check the worst-case floor first, sanity-check the core facts against common sense, and verify the actual end-to-end outcome.",
-    trap: "Rushing past the final check, trusting rosy narratives, or skipping downside math.",
-    cue: "Check the floor first, then verify the actual output."
+    title: "贴着底线做核验",
+    mantra: "永远别把表面的绿灯误当成核实过的真相。",
+    body: "未经核实的假设会静悄悄地出错。把任何任务、计划或判断标为完成前，先看最坏情况的底线，用常识校验核心数据，并亲眼核验端到端的实际结果。",
+    trap: "跳过最后一步检查、轻信好听的故事，或忽略下行风险算账。",
+    cue: "先核底线，再亲眼验证真实输出。"
   }
 ];
 
@@ -2892,10 +2831,10 @@ var atlasPulseFn = null;
 var atlasExpanded = false;
 
 function prinCatLabel_(cat) {
-  if (cat === "mindset") return "Mindset";
-  if (cat === "execution") return "Execution";
-  if (cat === "discipline") return "Discipline";
-  return "Principle";
+  if (cat === "mindset") return "心态";
+  if (cat === "execution") return "执行";
+  if (cat === "discipline") return "纪律";
+  return "原则";
 }
 
 function getTodayPrinKey_() {
@@ -2988,21 +2927,21 @@ function renderPrincipleSpotlight_() {
   el.innerHTML =
     '<div class="prin-hero-top">' +
       '<div class="prin-hero-badges">' +
-        '<span class="prin-eyebrow">DAILY FOCUS · #' + esc(p.num) + '</span>' +
+        '<span class="prin-eyebrow">今日聚焦 · #' + esc(p.num) + '</span>' +
         '<span class="prin-cat-pill">' + esc(prinCatLabel_(p.cat)) + ' · ' + esc(p.tag) + '</span>' +
-        '<span class="prin-progress-pill">' + "Today's Review: " + doneCnt + ' / ' + PRINCIPLES_DATA.length + '</span>' +
+        '<span class="prin-progress-pill">' + "今日已复盘：" + doneCnt + ' / ' + PRINCIPLES_DATA.length + '</span>' +
       '</div>' +
       '<div class="prin-hero-actions">' +
-        '<button type="button" class="prin-btn" onclick="cyclePrincipleSpotlight()">🎲 Next</button>' +
-        '<button type="button" class="prin-btn' + (isDone ? ' done' : '') + '" id="prinHeroChkBtn">' + (isDone ? '✓ Reviewed Today' : '✓ Mark Reviewed') + '</button>' +
+        '<button type="button" class="prin-btn" onclick="cyclePrincipleSpotlight()">🎲 换一条</button>' +
+        '<button type="button" class="prin-btn' + (isDone ? ' done' : '') + '" id="prinHeroChkBtn">' + (isDone ? '✓ 今日已复盘' : '✓ 标记已复盘') + '</button>' +
       '</div>' +
     '</div>' +
     '<div class="prin-hero-title">' + esc(p.title) + '</div>' +
-    '<div class="prin-hero-mantra">"' + esc(p.mantra) + '"</div>' +
+    '<div class="prin-hero-mantra">“' + esc(p.mantra) + '”</div>' +
     '<p class="prin-hero-body">' + esc(p.body) + '</p>' +
     '<div class="prin-callouts">' +
-      '<div class="prin-callout trap"><span class="prin-callout-label">Weak-Spot Trap</span>' + esc(p.trap) + '</div>' +
-      '<button type="button" class="prin-callout cue" id="prinHeroCueBtn"><span class="prin-callout-label">Instant Reset Cue · Tap to Copy ⧉</span>"' + esc(p.cue) + '"</button>' +
+      '<div class="prin-callout trap"><span class="prin-callout-label">常见弱点陷阱</span>' + esc(p.trap) + '</div>' +
+      '<button type="button" class="prin-callout cue" id="prinHeroCueBtn"><span class="prin-callout-label">一键拉回口令 · 点击复制 ⧉</span>“' + esc(p.cue) + '”</button>' +
     '</div>';
   var heroChkBtn = document.getElementById("prinHeroChkBtn");
   if (heroChkBtn) {
@@ -3029,14 +2968,14 @@ function renderPrincipleCards_() {
           '<span class="prin-num">' + esc(p.num) + '</span>' +
           '<span class="prin-cat">' + esc(prinCatLabel_(p.cat)) + '</span>' +
         '</div>' +
-        '<button type="button" class="prin-chk' + (isDone ? ' done' : '') + '" data-pchk="' + esc(p.id) + '" aria-label="Toggle reviewed">' + (isDone ? '✓' : '○') + '</button>' +
+        '<button type="button" class="prin-chk' + (isDone ? ' done' : '') + '" data-pchk="' + esc(p.id) + '" aria-label="切换复盘状态">' + (isDone ? '✓' : '○') + '</button>' +
       '</div>' +
       '<div class="prin-title">' + esc(p.title) + '</div>' +
       '<div class="prin-tag">' + esc(p.tag) + '</div>' +
-      '<div class="prin-mantra">"' + esc(p.mantra) + '"</div>' +
+      '<div class="prin-mantra">“' + esc(p.mantra) + '”</div>' +
       '<div class="prin-body">' + esc(p.body) + '</div>' +
-      '<div class="prin-trap"><b>Trap:</b> ' + esc(p.trap) + '</div>' +
-      '<button type="button" class="prin-cue" data-pcue="' + esc(p.id) + '"><b>Cue:</b> ' + esc(p.cue) + ' ⧉</button>' +
+      '<div class="prin-trap"><b>陷阱：</b>' + esc(p.trap) + '</div>' +
+      '<button type="button" class="prin-cue" data-pcue="' + esc(p.id) + '"><b>口令：</b>' + esc(p.cue) + ' ⧉</button>' +
     '</article>';
   }).join("");
 
@@ -3066,22 +3005,17 @@ function getRequestedPage_() {
   try {
     var h = (location.hash || "").toLowerCase();
     if (h === "#principles" || h === "#rules") return "principles";
-    if (h === "#signalstack" || h === "#ss") return "signalstack";
-    if (h === "#cinema" || h === "#videos" || h === "#flow") return "cinema";
     if (h === "#skills" || h === "#atlas" || h === "#graph") return "skills";
     if (h.length > 1) {
       var hp = new URLSearchParams(location.hash.slice(1));
       var hPage = (hp.get("page") || "").toLowerCase();
       if (hPage === "principles") return "principles";
-      if (hPage === "signalstack" || hPage === "ss") return "signalstack";
-      if (hPage === "cinema" || hPage === "videos" || hPage === "flow") return "cinema";
       if (hPage === "skills" || hPage === "atlas" || hPage === "graph") return "skills";
     }
     if (location.search && location.search.length > 1) {
       var sp = new URLSearchParams(location.search.slice(1));
       var sPage = (sp.get("page") || "").toLowerCase();
       if (sPage === "principles") return "principles";
-      if (sPage === "cinema" || sPage === "videos" || sPage === "flow") return "cinema";
       if (sPage === "skills" || sPage === "atlas" || sPage === "graph") return "skills";
     }
   } catch (e) {}
@@ -3138,8 +3072,6 @@ function syncUnlockedView_() {
 function applyAppMode_() {
   var sm = document.getElementById("skillMatrixSection");
   var pm = document.getElementById("principlesSection");
-  var ssm = document.getElementById("signalStackSection");
-  var cm = document.getElementById("cinemaSection");
   var ss = document.getElementById("sentinelSections");
   var btns = document.querySelectorAll("#modeSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
@@ -3149,17 +3081,13 @@ function applyAppMode_() {
   }
   if (guestSkillsMode) {
     var isPrin = guestViewType === "principles";
-    var isSS = guestViewType === "signalstack";
-    var isCin = guestViewType === "cinema";
-    if (sm) sm.classList.toggle("hidden", isPrin || isSS || isCin);
+    if (sm) sm.classList.toggle("hidden", isPrin);
     if (pm) pm.classList.toggle("hidden", !isPrin);
-    if (ssm) ssm.classList.toggle("hidden", !isSS);
-    if (cm) cm.classList.toggle("hidden", !isCin);
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isCin ? "🎬 《THE LAST SIGNAL》剧集影院" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
-    if (gp) gp.textContent = isCin ? "THE LAST SIGNAL S1 · 3 REELS" : (isSS ? "CLOUD AUTO-SYNC · 1H" : (isPrin ? "9 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES"));
+    if (gt) gt.textContent = isPrin ? "每日运行原则" : "Life OS · Knowledge Constellation";
+    if (gp) gp.textContent = isPrin ? "9 条核心原则" : "6 DOMAINS · 51 NODES";
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3169,8 +3097,6 @@ function applyAppMode_() {
   } else {
     if (sm) sm.classList.toggle("hidden", currentAppMode !== "skills");
     if (pm) pm.classList.toggle("hidden", currentAppMode !== "principles");
-    if (ssm) ssm.classList.toggle("hidden", currentAppMode !== "signalstack");
-    if (cm) cm.classList.toggle("hidden", currentAppMode !== "cinema");
     if (ss) ss.classList.toggle("hidden", currentAppMode !== "sentinel");
   }
   var rm = document.getElementById("refreshMeta");
@@ -3178,18 +3104,12 @@ function applyAppMode_() {
   if (sm && !sm.classList.contains("hidden") && typeof skillResizeFn === "function") {
     setTimeout(skillResizeFn, 30);
   }
-  if (ssm && !ssm.classList.contains("hidden") && typeof fetchSignalStackMetrics_ === "function") {
-    if (!signalStackLoadedOnce_) fetchSignalStackMetrics_(false);
-  }
-  if (cm && !cm.classList.contains("hidden") && typeof renderCinema_ === "function") {
-    renderCinema_();
-  }
 }
 
 function setAppMode(mode) {
-  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack" || mode === "cinema") ? mode : "sentinel";
+  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles") ? mode : "sentinel";
   try {
-    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "cinema" ? "#cinema" : ""));
+    var hashPart = currentAppMode === "principles" ? "#principles" : "";
     var nextUrl = location.pathname + hashPart;
     if ((location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3200,7 +3120,7 @@ function setAppMode(mode) {
 
 function openGuestView(view) {
   guestSkillsMode = true;
-  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema") ? view : "skills";
+  guestViewType = (view === "principles") ? view : "skills";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
@@ -3208,7 +3128,7 @@ function openGuestView(view) {
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
   try {
-    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : ""));
+    var hashPart = guestViewType === "principles" ? "#principles" : "";
     var nextUrl = location.pathname + hashPart;
     if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3226,7 +3146,7 @@ function closeGuestSkills() {
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("lockView").classList.remove("hidden");
   try {
-    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack" || location.hash === "#cinema") {
+    if (location.hash === "#principles" || location.hash === "#skills") {
       history.replaceState(null, "", location.pathname);
     }
   } catch (e) {}
@@ -4583,391 +4503,20 @@ function initSkillWeb_(reducedMotion) {
   requestAnimationFrame(frame);
 }
 
-var signalStackLoadedOnce_ = false;
-var ssChartMetric_ = "likes";
-var ssSelectedDate_ = "";
-var ssLastData_ = null;
-var SIGNALSTACK_FALLBACK = {
-  updated_at: "2026-12-28 20:43 BJT",
-  sync_interval: "Cloud Auto-sync 1h (GitHub Actions)",
-  strategy: "100% All-in《THE LAST SIGNAL》硬核科幻剧集（Shorts ≤2m56s + TikTok 导演版 3m30s+）",
-  totals: {
-    views_label: "3700+",
-    views_sub: "TikTok 2951 · YouTube 703 · X 38+ · Web 8",
-    likes_label: "54",
-    likes_sub: "TikTok 36 · YouTube 17 · X 1",
-    followers_label: "23",
-    followers_sub: "TikTok 12 · YouTube 8 · X 3",
-    published_label: "29 公开",
-    published_sub: "TikTok 19+0排期 · Shorts 10",
-    ga4_views_7d: 8,
-    ga4_organic_sessions: 0
-  },
-  daily_history: [
-    { date: "2026-12-25", cum_views: 387, cum_likes: 6, cum_followers: 13, delta_views: 387, delta_likes: 6, delta_followers: 13 },
-    { date: "2026-12-26", cum_views: 1332, cum_likes: 19, cum_followers: 14, delta_views: 945, delta_likes: 13, delta_followers: 1 },
-    { date: "2026-12-27", cum_views: 2416, cum_likes: 25, cum_followers: 15, delta_views: 1084, delta_likes: 6, delta_followers: 1 },
-    { date: "2026-12-28", cum_views: 3700, cum_likes: 54, cum_followers: 23, yt_subs: 8, yt_likes: 17, delta_views: 1284, delta_likes: 29, delta_followers: 8 }
-  ],
-  channels: [
-    {
-      id: "tiktok",
-      title: "♪ TikTok · 硬核科幻导演版 (主阵地)",
-      tag: "✅ 19条已公开",
-      tag_class: "ok",
-      desc: "@danxiaogu888 · 2951 播 / 36 赞 / 12 粉 / 67 关注。已清空旧猫咪排期，专注《THE LAST SIGNAL》3m30s+ 导演版。",
-      links: [
-        { label: "TikTok Studio 后台", url: "https://www.tiktok.com/tiktokstudio/content", primary: true },
-        { label: "@danxiaogu888 主页", url: "https://www.tiktok.com/@danxiaogu888" }
-      ]
-    },
-    {
-      id: "youtube",
-      title: "▶ YouTube Shorts · SignalStack Cinema (核心主战场)",
-      tag: "✅ 10公开 · 8粉",
-      tag_class: "ok",
-      desc: "SignalStack Cinema (@ljhljh-i4n) · 累计 703 播 / 17 赞 / 8 粉 / 3 条评论（100% All-in《THE LAST SIGNAL》日更 ≤2m56s 紧凑版）。",
-      links: [
-        { label: "YouTube Studio 后台", url: "https://studio.youtube.com/channel/UCVrGHkP_RNYTNLCTyFy29Dw/videos/short", primary: true },
-        { label: "@ljhljh-i4n 频道", url: "https://www.youtube.com/@ljhljh-i4n" },
-        { label: "Top 1 · 554播", url: "https://www.youtube.com/shorts/sAwWAU5bDso" }
-      ]
-    },
-    {
-      id: "x",
-      title: "𝕏 X（Twitter）(轻维护)",
-      tag: "✅ 74帖 · 3粉",
-      tag_class: "ok",
-      desc: "@Dkansjxj3hf · 74 帖 / 76 关注 / 3 粉（随本机同步更新）。",
-      links: [
-        { label: "@Dkansjxj3hf 主页", url: "https://x.com/Dkansjxj3hf", primary: true },
-        { label: "Day 1 置顶帖", url: "https://x.com/Dkansjxj3hf/status/2136424540129685563" }
-      ]
-    },
-    {
-      id: "web",
-      title: "🌐 Netlify 免费工具站 & GA4",
-      tag: "✅ Live · 静置留存",
-      tag_class: "ok",
-      desc: "零成本 SEO 长期门面，不额外砸工时；GA4 近 7 天 8 Views / 1 活跃（随本机同步更新）。",
-      links: [
-        { label: "FlowCost 主站", url: "https://signalstack-studio.netlify.app/", primary: true },
-        { label: "GA4 数据后台", url: "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" }
-      ]
-    },
-    {
-      id: "gumroad",
-      title: "💳 Gumroad ($29 商品)",
-      tag: "⏸ 暂缓变现",
-      tag_class: "pause",
-      desc: "现阶段聚焦《THE LAST SIGNAL》硬核科幻剧集涨粉与 Shorts 流量池，暂不植入付费转化话术。",
-      links: [
-        { label: "Gumroad 后台", url: "https://gumroad.com/dashboard", primary: true },
-        { label: "商品页", url: "https://5026056601902.gumroad.com/l/ttrlcr" }
-      ]
-    }
-  ],
-  videos: [
-    { platform: "Shorts", label: "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)", status: "已公开", status_class: "ok", views: 554, likes: 11, date: "12-28", url: "https://www.youtube.com/shorts/sAwWAU5bDso" },
-    { platform: "TikTok", label: "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)", status: "已公开", status_class: "ok", views: 123, likes: 0, date: "12-27 20:47", url: "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159" },
-    { platform: "Shorts", label: "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)", status: "已公开", status_class: "ok", views: 6, likes: 0, date: "12-28", url: "https://www.youtube.com/shorts/C4LKWwMhSeM" },
-    { platform: "TikTok", label: "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)", status: "已公开", status_class: "ok", views: 2, likes: 0, date: "12-28 17:46", url: "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782" }
-  ],
-  pipeline: [
-    { group: "THE LAST SIGNAL · Ep 01", label: "Dust Horizon（2m34s · 22 镜硬核科幻开篇）", status: "✅ 双平台已公开", status_class: "ok", window: "12-27 / 12-28 上线", note: "双平台合计 677 播（Shorts 554 · TikTok 123）" },
-    { group: "THE LAST SIGNAL · Ep 02", label: "Above The Clouds（32 镜双声线导演版 + Shorts 紧凑版）", status: "✅ 双平台已公开", status_class: "ok", window: "12-28 17:46 BJT 上线", note: "Shorts C4LKWwMhSeM + TikTok 7724288586673130782" },
-    { group: "THE LAST SIGNAL · Ep 03", label: "The Silent Relay（32 镜强剧情：180s 失压 + K-7 牺牲 + 双反转）", status: "✅ 双母版就绪（12-29 日更）", status_class: "ok", window: "12-29 日更发布", note: "Director 3m34s / Shorts 2m51s (40.37 MB) 双过 release_qa" }
-  ]
-};
-
-function escapeSsHtml_(s) {
-  return String(s == null ? "" : s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function setSsChartMetric_(metric) {
-  if (metric !== "likes" && metric !== "views" && metric !== "followers") return;
-  ssChartMetric_ = metric;
-  renderSsDailyChart_(ssLastData_ || SIGNALSTACK_FALLBACK);
-}
-
-function selectSsChartDay_(dateStr) {
-  ssSelectedDate_ = String(dateStr || "");
-  renderSsDailyChart_(ssLastData_ || SIGNALSTACK_FALLBACK);
-}
-
-function renderSsDailyChart_(data) {
-  var el = document.getElementById("ssDailyChartPanel");
-  if (!el) return;
-  var d = data || SIGNALSTACK_FALLBACK;
-  var hist = Array.isArray(d.daily_history) ? d.daily_history.slice(-14) : [];
-  if (!hist.length) {
-    el.innerHTML = '<div class="ss-chart-head"><span class="ss-chart-title">每日增长变化（近 14 天）</span></div><div class="ss-chart-summary">暂无历史日记录，等待云端首次自动同步生成。</div>';
-    return;
-  }
-  var metricCfg = {
-    likes: { label: "每日新增点赞", deltaKey: "delta_likes", cumKey: "cum_likes", cls: "likes", unit: "赞" },
-    views: { label: "每日新增播放", deltaKey: "delta_views", cumKey: "cum_views", cls: "views", unit: "播" },
-    followers: { label: "每日新增粉丝", deltaKey: "delta_followers", cumKey: "cum_followers", cls: "followers", unit: "粉" }
-  };
-  var cfg = metricCfg[ssChartMetric_] || metricCfg.likes;
-  var maxVal = 1;
-  var i;
-  for (i = 0; i < hist.length; i++) {
-    var v = Number(hist[i][cfg.deltaKey] || 0);
-    if (v > maxVal) maxVal = v;
-  }
-  var selected = hist[hist.length - 1];
-  if (ssSelectedDate_) {
-    for (i = 0; i < hist.length; i++) {
-      if (hist[i].date === ssSelectedDate_) { selected = hist[i]; break; }
-    }
-  }
-  var barsHtml = hist.map(function (row) {
-    var dv = Number(row[cfg.deltaKey] || 0);
-    var cv = Number(row[cfg.cumKey] || 0);
-    var hPx = dv > 0 ? Math.max(10, Math.round((dv / maxVal) * 108)) : 4;
-    var valTxt = dv > 0 ? ("+" + dv) : (dv < 0 ? String(dv) : "0");
-    var zeroCls = dv === 0 ? " zero" : "";
-    var selCls = row.date === selected.date ? " selected" : "";
-    var shortDate = String(row.date || "").slice(5);
-    var tip = row.date + "：新增点赞 +" + (row.delta_likes || 0) + "（累计 " + (row.cum_likes || 0) + "）· 新增播放 +" + (row.delta_views || 0) + "（累计 " + (row.cum_views || 0) + "）· 新增粉丝 " + ((row.delta_followers || 0) >= 0 ? "+" : "") + (row.delta_followers || 0) + "（累计 " + (row.cum_followers || 0) + "）";
-    return '<div class="ss-bar-col' + selCls + '" data-date="' + escapeSsHtml_(row.date) + '" title="' + escapeSsHtml_(tip) + '" onclick="selectSsChartDay_(this.getAttribute(\'data-date\'))">' +
-      '<div class="ss-bar-val' + zeroCls + '">' + escapeSsHtml_(valTxt) + '</div>' +
-      '<div class="ss-bar-track"><div class="ss-bar-fill ' + cfg.cls + zeroCls + '" style="height:' + hPx + 'px"></div></div>' +
-      '<div class="ss-bar-date">' + escapeSsHtml_(shortDate) + '</div>' +
-      '</div>';
-  }).join("");
-  var tabHtml = [
-    { k: "likes", t: "👍 每日点赞" },
-    { k: "views", t: "▶ 每日播放" },
-    { k: "followers", t: "👥 每日粉丝" }
-  ].map(function (tb) {
-    return '<button type="button" class="ss-chart-tab' + (ssChartMetric_ === tb.k ? " active" : "") + '" onclick="setSsChartMetric_(\'' + tb.k + '\')">' + tb.t + '</button>';
-  }).join("");
-  var sumLeft = "<strong>" + escapeSsHtml_(selected.date) + "</strong>：" + cfg.label + " <strong>" + ((Number(selected[cfg.deltaKey] || 0) > 0 ? "+" : "") + Number(selected[cfg.deltaKey] || 0)) + " " + cfg.unit + "</strong>（累计 " + Number(selected[cfg.cumKey] || 0) + " " + cfg.unit + "）";
-  var sumRight = "点赞 +" + Number(selected.delta_likes || 0) + " · 播放 +" + Number(selected.delta_views || 0) + " · 粉丝 " + (Number(selected.delta_followers || 0) >= 0 ? "+" : "") + Number(selected.delta_followers || 0);
-  el.innerHTML = '<div class="ss-chart-head"><div><span class="ss-chart-title">📊 每日增长柱状图</span><span class="ss-chart-sub">滚动近 ' + hist.length + ' 天 · 点击柱子看当天详情</span></div><div class="ss-chart-tabs">' + tabHtml + '</div></div><div class="ss-bars">' + barsHtml + '</div><div class="ss-chart-summary"><span>' + sumLeft + '</span><span>' + sumRight + '</span></div>';
-}
-
-function renderSignalStack_(data) {
-  var d = data || SIGNALSTACK_FALLBACK;
-  ssLastData_ = d;
-  var metaEl = document.getElementById("ssMeta");
-  if (metaEl) {
-    metaEl.textContent = (d.strategy || "Growth-First") + " · Updated " + (d.updated_at || "--") + " · " + (d.sync_interval || "Cloud Auto-sync 3h");
-  }
-  var t = d.totals || {};
-  var kpiEl = document.getElementById("ssKpiRow");
-  if (kpiEl) {
-    var kpis = [
-      { lbl: "跨平台总播放 / 浏览", val: t.views_label || "--", sub: t.views_sub || "" },
-      { lbl: "累计点赞", val: t.likes_label != null ? String(t.likes_label) : "--", sub: t.likes_sub || "" },
-      { lbl: "跨平台粉丝", val: t.followers_label != null ? String(t.followers_label) : "--", sub: t.followers_sub || "" },
-      { lbl: "已发布内容", val: t.published_label || "--", sub: t.published_sub || "" },
-      { lbl: "微工具站 7日自然会话", val: t.ga4_organic_sessions != null ? String(t.ga4_organic_sessions) : "0", sub: "GA4 7日总浏览 " + (t.ga4_views_7d != null ? t.ga4_views_7d : 0) + " (多为自测)" }
-    ];
-    kpiEl.innerHTML = kpis.map(function (k) {
-      return '<div class="ss-kpi"><div class="ss-kpi-lbl">' + escapeSsHtml_(k.lbl) + '</div><div class="ss-kpi-val">' + escapeSsHtml_(k.val) + '</div><div class="ss-kpi-sub">' + escapeSsHtml_(k.sub) + '</div></div>';
-    }).join("");
-  }
-  renderSsDailyChart_(d);
-  var gridEl = document.getElementById("ssGrid");
-  if (gridEl && Array.isArray(d.channels)) {
-    gridEl.innerHTML = d.channels.map(function (c) {
-      var tagCls = c.tag_class === "wait" ? "wait" : (c.tag_class === "pause" ? "pause" : "ok");
-      var linksHtml = (c.links || []).map(function (lk) {
-        var cls = lk.primary ? "ss-link primary" : "ss-link";
-        return '<a class="' + cls + '" href="' + escapeSsHtml_(lk.url) + '" target="_blank" rel="noopener noreferrer"><span>' + escapeSsHtml_(lk.label) + '</span><span>↗</span></a>';
-      }).join("");
-      return '<div class="ss-card"><div class="ss-card-top"><span class="ss-card-title">' + escapeSsHtml_(c.title) + '</span><span class="ss-tag ' + tagCls + '">' + escapeSsHtml_(c.tag) + '</span></div><p class="ss-desc">' + escapeSsHtml_(c.desc) + '</p><div class="ss-links">' + linksHtml + '</div></div>';
-    }).join("");
-  }
-  var vpEl = document.getElementById("ssVideoPanel");
-  if (vpEl && Array.isArray(d.videos)) {
-    renderSsVideoPanel_(d);
-  }
-  var ppEl = document.getElementById("ssPipelinePanel");
-  var pipeList = Array.isArray(d.pipeline) ? d.pipeline : (SIGNALSTACK_FALLBACK.pipeline || []);
-  if (ppEl && pipeList.length) {
-    var pRows = pipeList.map(function (p) {
-      var tCls = p.status_class === "wait" ? "ss-tag wait" : (p.status_class === "pause" ? "ss-tag pause" : "ss-tag ok");
-      var gCls = String(p.group || "").indexOf("Flow") >= 0 ? "ss-plat yt" : (String(p.group || "").indexOf("B站") >= 0 ? "ss-plat" : "ss-plat tt");
-      return '<tr><td><span class="' + gCls + '">' + escapeSsHtml_(p.group) + '</span></td><td class="title-cell">' + escapeSsHtml_(p.label) + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(p.status) + '</span></td><td>' + escapeSsHtml_(p.window || "") + '</td><td>' + escapeSsHtml_(p.note || "") + '</td></tr>';
-    }).join("");
-    ppEl.innerHTML = '<div class="ss-table-head"><span>排期队列与备货（精简滚动视图）</span><span>共 ' + pipeList.length + ' 项</span></div><div class="ss-table-scroll" style="max-height:220px"><table class="ss-table"><thead><tr><th>批次 / 频道</th><th>内容与资产</th><th>状态</th><th>目标窗口 (BJT)</th><th>备注</th></tr></thead><tbody>' + pRows + '</tbody></table></div>';
-  }
-}
-
-var ssVideoFilter_ = "top8";
-
-function setSsVideoFilter_(mode) {
-  if (mode !== "top8" && mode !== "tiktok" && mode !== "shorts" && mode !== "all") return;
-  ssVideoFilter_ = mode;
-  renderSsVideoPanel_(ssLastData_ || SIGNALSTACK_FALLBACK);
-}
-
-function renderSsVideoPanel_(d) {
-  var vpEl = document.getElementById("ssVideoPanel");
-  if (!vpEl || !d || !Array.isArray(d.videos)) return;
-  var sorted = d.videos.slice().sort(function (a, b) {
-    var as = a.status_class === "wait" ? 1 : 0;
-    var bs = b.status_class === "wait" ? 1 : 0;
-    if (as !== bs) return as - bs;
-    return (Number(b.views) || 0) - (Number(a.views) || 0);
-  });
-  var filtered = sorted;
-  if (ssVideoFilter_ === "top8") {
-    filtered = sorted.slice(0, 8);
-  } else if (ssVideoFilter_ === "tiktok") {
-    filtered = sorted.filter(function (v) { return v.platform === "TikTok"; });
-  } else if (ssVideoFilter_ === "shorts") {
-    filtered = sorted.filter(function (v) { return v.platform === "Shorts"; });
-  }
-  var rows = filtered.map(function (v) {
-    var pCls = v.platform === "TikTok" ? "ss-plat tt" : "ss-plat yt";
-    var tCls = v.status_class === "wait" ? "ss-tag wait" : "ss-tag ok";
-    var likesTxt = v.likes === null || v.likes === undefined ? "—" : String(v.likes);
-    var titleInner = v.url ? ('<a class="ss-vlink" href="' + escapeSsHtml_(v.url) + '" target="_blank" rel="noopener noreferrer">' + escapeSsHtml_(v.label) + ' ↗</a>') : escapeSsHtml_(v.label);
-    return '<tr><td><span class="' + pCls + '">' + escapeSsHtml_(v.platform) + '</span></td><td class="title-cell">' + titleInner + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(v.status) + '</span></td><td class="num">' + escapeSsHtml_(String(v.views == null ? 0 : v.views)) + '</td><td class="num">' + escapeSsHtml_(likesTxt) + '</td><td>' + escapeSsHtml_(v.date || "") + '</td></tr>';
-  }).join("");
-  var tabs = [
-    { k: "top8", t: "Top 8" },
-    { k: "tiktok", t: "TikTok" },
-    { k: "shorts", t: "Shorts" },
-    { k: "all", t: "全部 (" + sorted.length + ")" }
-  ].map(function (tb) {
-    return '<button type="button" class="ss-chart-tab' + (ssVideoFilter_ === tb.k ? " active" : "") + '" onclick="setSsVideoFilter_(\'' + tb.k + '\')">' + tb.t + '</button>';
-  }).join("");
-  vpEl.innerHTML = '<div class="ss-table-head"><div>单条视频实时表现明细 <span>显示 ' + filtered.length + '/' + sorted.length + ' 条 · 框内可滚动</span></div><div class="ss-chart-tabs">' + tabs + '</div></div><div class="ss-table-scroll"><table class="ss-table"><thead><tr><th>平台</th><th>内容</th><th>状态</th><th class="num">播放</th><th class="num">点赞</th><th>时间 (BJT)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-}
-
-function fetchSignalStackMetrics_(isManual) {
-  if (location.protocol !== "https:" && location.protocol !== "http:") {
-    renderSignalStack_(SIGNALSTACK_FALLBACK);
-    return;
-  }
-  var btn = document.getElementById("ssRefreshBtn");
-  if (isManual && btn) { btn.disabled = true; btn.textContent = "Syncing..."; }
-  signalStackLoadedOnce_ = true;
-  fetch("./signalstack_metrics.json?t=" + Date.now(), { cache: "no-store" })
-    .then(function (resp) {
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
-      return resp.json();
-    })
-    .then(function (json) {
-      if (json && json.totals && Array.isArray(json.channels)) {
-        renderSignalStack_(json);
-      }
-      if (btn) { btn.disabled = false; btn.textContent = "↻ Sync Metrics"; }
-    })
-    .catch(function () {
-      if (btn) { btn.disabled = false; btn.textContent = "↻ Sync Metrics"; }
-    });
-}
-
 var VIDEO_BASE = (location.hostname && location.hostname.indexOf("github.io") >= 0) ? "./videos/" : "https://ljhl24506-cell.github.io/videos/";
 var AMBIENT_BG_FILE = "ambient_constellation_horizon.mp4";
-var CINEMA_ITEMS = [
-  {
-    id: "the_last_signal_ep03",
-    cat: "series",
-    aspect: "9:16",
-    dur: "3m 34s",
-    badge: "🆕 12-29 日更待发 · 双声线强剧情",
-    warn: false,
-    slot: "12-29 日更 · Shorts 2m51s + TikTok 3m34s",
-    title: "THE LAST SIGNAL · Ep 03 The Silent Relay",
-    desc: "32-shot strong-plot sci-fi thriller: 180s depressurization lock, AEGIS-0 hunter drones, K-7 sacrifice & dual plot twists.",
-    file: "the_last_signal_ep03_web.mp4",
-    poster: "the_last_signal_ep03_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_ep02",
-    cat: "series",
-    aspect: "9:16",
-    dur: "3m 33s",
-    badge: "🔥 已上线 · Shorts + TikTok 双平台",
-    warn: false,
-    slot: "Shorts C4LKWwMhSeM + TikTok 7724288586673130782",
-    title: "THE LAST SIGNAL · Ep 02 Above The Clouds",
-    desc: "32-shot upgraded sci-fi cinema (dual neural voices Aris+AI, 5-track mix, Teal & Amber grade). Shorts 2m49s & TikTok 3m33s live.",
-    file: "the_last_signal_ep02_web.mp4",
-    poster: "the_last_signal_ep02_web.jpg",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_ep01",
-    cat: "series",
-    aspect: "9:16",
-    dur: "2m 34s",
-    badge: "🔥 已上线 · Shorts + TikTok 双平台",
-    warn: false,
-    slot: "双平台已公开",
-    title: "THE LAST SIGNAL · Ep 01 Dust Horizon",
-    desc: "22-shot serialized sci-fi drama (9:16, fits YouTube Shorts ≤3m limit): Aris & K-7 wake the orbital ring.",
-    file: "the_last_signal_ep01_web.mp4",
-    poster: "the_last_signal_ep01_web.jpg",
-    canBackdrop: false
-  }
-];
-var cinemaCat_ = "all";
-var cinemaFeaturedId_ = "the_last_signal_ep03";
-var cinemaLightboxId_ = "";
 var ambientMotionOn_ = true;
-var cinemaReviews_ = {};
-var CINEMA_REV_KEY = "sentinel_cinema_reviews_v1";
-
-function loadCinemaReviews_() {
-  try {
-    var raw = localStorage.getItem(CINEMA_REV_KEY);
-    if (raw) {
-      var parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") cinemaReviews_ = parsed;
-    }
-  } catch (e) {}
-}
-
-function setCinemaReview_(id, state) {
-  if (!id) return;
-  if (cinemaReviews_[id] === state) {
-    delete cinemaReviews_[id];
-  } else {
-    cinemaReviews_[id] = state;
-  }
-  try { localStorage.setItem(CINEMA_REV_KEY, JSON.stringify(cinemaReviews_)); } catch (e) {}
-  renderCinema_();
-  showCopyToast_(cinemaReviews_[id] === "ok" ? "已标记：通过" : (cinemaReviews_[id] === "fix" ? "已标记：需改" : "已清除审核标记"));
-}
-
-function findCinemaItem_(id) {
-  for (var i = 0; i < CINEMA_ITEMS.length; i++) {
-    if (CINEMA_ITEMS[i].id === id) return CINEMA_ITEMS[i];
-  }
-  return CINEMA_ITEMS[0];
-}
 
 function loadAmbientPrefs_() {
   try {
     var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var m = localStorage.getItem("sentinel_ambient_motion");
-    ambientMotionOn_ = m === null ? !rm : (m === "1");
+    ambientMotionOn_ = !rm;
   } catch (e) {}
-  loadCinemaReviews_();
 }
 
 function syncAmbientBackdrop_() {
   var wrap = document.getElementById("ambientVideoWrap");
   var vid = document.getElementById("ambientVideo");
-  var btns = document.querySelectorAll(".motion-toggle-btn");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].textContent = ambientMotionOn_ ? "🎬 Motion: On" : "🎬 Motion: Off";
-    btns[i].classList.toggle("off", !ambientMotionOn_);
-  }
   if (!wrap || !vid) return;
   wrap.classList.toggle("paused", !ambientMotionOn_);
   var targetSrc = VIDEO_BASE + AMBIENT_BG_FILE;
@@ -4984,126 +4533,6 @@ function syncAmbientBackdrop_() {
   }
 }
 
-function toggleAmbientMotion_() {
-  ambientMotionOn_ = !ambientMotionOn_;
-  try { localStorage.setItem("sentinel_ambient_motion", ambientMotionOn_ ? "1" : "0"); } catch (e) {}
-  syncAmbientBackdrop_();
-  showCopyToast_(ambientMotionOn_ ? "Ambient motion enabled" : "Ambient motion paused");
-}
-
-function setAmbientBackdrop_() {
-  syncAmbientBackdrop_();
-}
-
-function setCinemaCat_(cat) {
-  cinemaCat_ = (cat === "series") ? cat : "all";
-  var btns = document.querySelectorAll("#cinemaCatSwitch .seg-btn");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.toggle("active", btns[i].getAttribute("data-ccat") === cinemaCat_);
-  }
-  renderCinema_();
-}
-
-function selectCinemaFeatured_(id) {
-  cinemaFeaturedId_ = id;
-  renderCinema_();
-}
-
-function openCinemaLightbox_(id) {
-  var item = findCinemaItem_(id);
-  cinemaLightboxId_ = item.id;
-  var lb = document.getElementById("cinemaLightbox");
-  var t = document.getElementById("cinemaLbTitle");
-  var v = document.getElementById("cinemaLbVideo");
-  var bgBtn = document.getElementById("cinemaLbBackdropBtn");
-  if (!lb || !v) return;
-  if (t) t.textContent = item.title + " · " + item.aspect + " · " + item.dur;
-  if (bgBtn) {
-    bgBtn.classList.toggle("hidden", !item.canBackdrop);
-  }
-  var av = document.getElementById("ambientVideo");
-  if (av) { try { av.pause(); } catch (e) {} }
-  v.src = VIDEO_BASE + item.file;
-  v.poster = VIDEO_BASE + item.poster;
-  v.muted = false;
-  v.currentTime = 0;
-  lb.classList.remove("hidden");
-  var pr = v.play();
-  if (pr && typeof pr.catch === "function") pr.catch(function () {});
-}
-
-function closeCinemaLightbox_() {
-  var lb = document.getElementById("cinemaLightbox");
-  var v = document.getElementById("cinemaLbVideo");
-  if (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} }
-  if (lb) lb.classList.add("hidden");
-  cinemaLightboxId_ = "";
-  if (ambientMotionOn_) syncAmbientBackdrop_();
-}
-
-function setBackdropFromLightbox_() {
-  return;
-}
-
-function renderCinema_() {
-  var stage = document.getElementById("cinemaStage");
-  var grid = document.getElementById("cinemaGrid");
-  var meta = document.getElementById("cinemaMeta");
-  if (!stage || !grid) return;
-
-  var okCnt = 0, fixCnt = 0;
-  for (var i = 0; i < CINEMA_ITEMS.length; i++) {
-    var st = cinemaReviews_[CINEMA_ITEMS[i].id];
-    if (st === "ok") okCnt++;
-    else if (st === "fix") fixCnt++;
-  }
-  if (meta) {
-    meta.textContent = CINEMA_ITEMS.length + " 支科幻正片 · 已通过 " + okCnt + " · 需改 " + fixCnt + " · 点击带声音播放";
-  }
-
-  var feat = findCinemaItem_(cinemaFeaturedId_);
-  var featRev = cinemaReviews_[feat.id] || "";
-  stage.innerHTML =
-    '<video autoplay muted loop playsinline preload="metadata" poster="' + escapeSsHtml_(VIDEO_BASE + feat.poster) + '" src="' + escapeSsHtml_(VIDEO_BASE + feat.file) + '"></video>' +
-    '<div class="cinema-stage-overlay">' +
-      '<div>' +
-        '<div class="cinema-stage-title">' + escapeSsHtml_(feat.title) + '</div>' +
-        '<div class="cinema-stage-sub">' + escapeSsHtml_(feat.badge + " · " + feat.desc) + '</div>' +
-      '</div>' +
-      '<div class="cinema-stage-actions">' +
-        '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(feat.id) + '\')">▶ 带声音播放</button>' +
-        '<button type="button" class="cinema-btn' + (featRev === "ok" ? ' rev-ok-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(feat.id) + '\',\'ok\')">✓ 通过</button>' +
-        '<button type="button" class="cinema-btn' + (featRev === "fix" ? ' rev-fix-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(feat.id) + '\',\'fix\')">⚠ 需改</button>' +
-      '</div>' +
-    '</div>';
-
-  var list = CINEMA_ITEMS.filter(function (x) { return cinemaCat_ === "all" || x.cat === cinemaCat_; });
-  grid.innerHTML = list.map(function (item) {
-    var rev = cinemaReviews_[item.id] || "";
-    var revCls = rev === "ok" ? " rev-ok" : (rev === "fix" ? " rev-fix" : "");
-    var vertCls = item.aspect === "9:16" ? " is-vert" : "";
-    var pillCls = "cinema-pill-top" + (item.warn ? " cinema-pill-warn" : "");
-    return '<article class="cinema-card' + revCls + '">' +
-      '<div class="cinema-thumb' + vertCls + '" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')" onmouseenter="var v=this.querySelector(\'video\');if(v&&!v.src){v.src=v.getAttribute(\'data-src\');v.oncanplay=function(){v.classList.add(\'ready\');};}if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}" onmouseleave="var v=this.querySelector(\'video\');if(v){try{v.pause();}catch(e){}}">' +
-        '<img loading="lazy" alt="' + escapeSsHtml_(item.title) + '" src="' + escapeSsHtml_(VIDEO_BASE + item.poster) + '">' +
-        '<video muted loop playsinline preload="none" data-src="' + escapeSsHtml_(VIDEO_BASE + item.file) + '"></video>' +
-        '<span class="' + pillCls + '">' + escapeSsHtml_(item.badge) + '</span>' +
-        '<span class="cinema-pill-dur">' + escapeSsHtml_(item.dur) + '</span>' +
-      '</div>' +
-      '<div class="cinema-body">' +
-        '<div class="cinema-title">' + escapeSsHtml_(item.title) + '</div>' +
-        '<div class="cinema-desc">' + escapeSsHtml_(item.desc) + '</div>' +
-        '<div class="cinema-actions">' +
-          '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')">▶ 播放</button>' +
-          '<button type="button" class="cinema-btn" onclick="selectCinemaFeatured_(\'' + escapeSsHtml_(item.id) + '\')">置顶</button>' +
-          '<button type="button" class="cinema-btn' + (rev === "ok" ? ' rev-ok-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'ok\')">✓ 通过</button>' +
-          '<button type="button" class="cinema-btn' + (rev === "fix" ? ' rev-fix-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'fix\')">⚠ 需改</button>' +
-        '</div>' +
-      '</div>' +
-    '</article>';
-  }).join("");
-}
-
 (function initSkillMatrix() {
   var reduced = false;
   try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -5115,7 +4544,6 @@ function renderCinema_() {
     });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && cinemaLightboxId_) { closeCinemaLightbox_(); return; }
     if (e.key === "Escape" && atlasExpanded) toggleAtlasExpand(false);
   });
   loadAmbientPrefs_();
@@ -5124,9 +4552,6 @@ function renderCinema_() {
   renderSkillCards_();
   renderPrincipleSpotlight_();
   renderPrincipleCards_();
-  renderSignalStack_(SIGNALSTACK_FALLBACK);
-  fetchSignalStackMetrics_(false);
-  renderCinema_();
   updateCaptureHud_();
   initAmbientMesh_(reduced);
   initSkillWeb_(reduced);
@@ -5144,7 +4569,7 @@ function renderCinema_() {
 
 (function init() {
   var reqPage = getRequestedPage_();
-  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") currentAppMode = reqPage;
+  if (reqPage === "principles" || reqPage === "skills") currentAppMode = reqPage;
   let urlKey = "";
   try {
     if (location.hash && location.hash.length > 1) {
@@ -5157,7 +4582,7 @@ function renderCinema_() {
     }
     if (urlKey) {
       try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
-      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : (reqPage === "cinema" ? "#cinema" : "")))); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : "")); } catch (e) {}
     }
   } catch (e) {}
 
@@ -5168,9 +4593,9 @@ function renderCinema_() {
 
   if (saved) {
     activeKey = saved;
-    if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "cinema") openGuestView(reqPage);
+    if (reqPage === "principles") openGuestView(reqPage);
     fetchData(saved, false);
-  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") {
+  } else if (reqPage === "principles" || reqPage === "skills") {
     openGuestView(reqPage);
   } else {
     showLock("");
