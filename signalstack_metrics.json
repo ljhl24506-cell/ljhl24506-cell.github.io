@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28 06:36 BJT",
+  "updated_at": "2026-12-28 10:21 BJT",
   "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 2978,
-    "views_label": "2978+",
-    "views_sub": "TikTok 2809 · Shorts 123 · X 38+ · Web 8",
-    "likes_total": 31,
-    "likes_label": "31",
-    "likes_sub": "TikTok 30 · X 1",
+    "views_total": 3129,
+    "views_label": "3129+",
+    "views_sub": "TikTok 2887 · Shorts 196 · X 38+ · Web 8",
+    "likes_total": 35,
+    "likes_label": "35",
+    "likes_sub": "TikTok 34 · X 1",
     "followers_total": 15,
     "followers_label": "15",
     "followers_sub": "TikTok 12 · X 3",
-    "published_total": 26,
-    "published_label": "26 公开",
-    "published_sub": "TikTok 18+3排期 · Shorts 8",
+    "published_total": 27,
+    "published_label": "27 公开",
+    "published_sub": "TikTok 18+3排期 · Shorts 9",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -26,17 +26,17 @@
     "tiktok": {
       "followers": 12,
       "following": 67,
-      "profile_likes": 30,
-      "views_sum": 2809,
+      "profile_likes": 34,
+      "views_sum": 2887,
       "published_count": 18,
       "scheduled_count": 3,
-      "updated_at": "2026-12-28 06:36 BJT"
+      "updated_at": "2026-12-28 10:21 BJT"
     },
     "youtube": {
-      "views_sum": 123,
-      "published_count": 8,
+      "views_sum": 196,
+      "published_count": 9,
       "comments_sum": 3,
-      "updated_at": "2026-12-28 06:36 BJT"
+      "updated_at": "2026-12-28 10:21 BJT"
     },
     "x": {
       "posts": 70,
@@ -62,7 +62,7 @@
       "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
       "tag": "✅ 18公开 + 3排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 2809 播 / 30 赞 / 12 粉 / 67 关注；11 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 2887 播 / 34 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -82,9 +82,9 @@
     {
       "id": "youtube",
       "title": "▶ YouTube Shorts (爆款搬运)",
-      "tag": "✅ 8条已公开",
+      "tag": "✅ 9条已公开",
       "tag_class": "ok",
-      "desc": "@ljh ljh · 累计 123 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
+      "desc": "@ljh ljh · 累计 196 播 / 3 条评论（策略：哪条在 TikTok 火了就搬运哪条）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -92,8 +92,8 @@
           "primary": true
         },
         {
-          "label": "Top 1 · 62播",
-          "url": "https://www.youtube.com/shorts/yqKq_ZfS7_E"
+          "label": "Top 1 · 70播",
+          "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
         }
       ]
     },
@@ -275,6 +275,30 @@
     },
     {
       "platform": "TikTok",
+      "id": "7723954246902713630",
+      "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 147,
+      "likes": 6,
+      "comments": 0,
+      "date": "12-28 01:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954246902713630"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723964249541840159",
+      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 117,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 20:47",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723235285533855007",
       "label": "Track C · 30秒内容复用 ROI 算账",
       "status": "已公开",
@@ -286,28 +310,16 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
     },
     {
-      "platform": "TikTok",
-      "id": "7723964249541840159",
-      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+      "platform": "Shorts",
+      "id": "sAwWAU5bDso",
+      "label": "THE LAST SIGNAL — Ep 01: Dust Horizon | AI Sci-Fi Short Film #shorts #scifi",
       "status": "已公开",
       "status_class": "ok",
-      "views": 98,
-      "likes": 0,
+      "views": 70,
+      "likes": null,
       "comments": 0,
-      "date": "12-27 20:47",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723954246902713630",
-      "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 88,
-      "likes": 2,
-      "comments": 0,
-      "date": "12-28 01:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954246902713630"
+      "date": "12-28",
+      "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
     },
     {
       "platform": "Shorts",
@@ -315,7 +327,7 @@
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
       "status": "已公开",
       "status_class": "ok",
-      "views": 62,
+      "views": 65,
       "likes": null,
       "comments": 0,
       "date": "12-27",
@@ -517,7 +529,7 @@
       "status": "✅ 3公开+3排期",
       "status_class": "ok",
       "window": "12-27 21:30 – 12-29 06:30 · 3条/天",
-      "note": "已公开 3/6（累计 355 播），按 3条/天（≥4h）自动发布"
+      "note": "已公开 3/6（累计 414 播），按 3条/天（≥4h）自动发布"
     },
     {
       "group": "TikTok · Batch 10 猫咪 8/8",
@@ -541,10 +553,10 @@
       "status": "✅ 已公开 2/2",
       "status_class": "ok",
       "window": "日更 2–3 条放量中",
-      "note": "频道共 8 条公开 Shorts（累计 123 播）"
+      "note": "频道共 9 条公开 Shorts（累计 196 播）"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=30); tt_vids=18/18(total=21); yt=OK(n=8,views=123)",
+  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=34); tt_vids=18/18(total=21); yt=OK(n=9,views=196)",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -584,14 +596,14 @@
     },
     {
       "date": "2026-12-28",
-      "cum_views": 2978,
-      "cum_likes": 31,
+      "cum_views": 3129,
+      "cum_likes": 35,
       "cum_followers": 15,
-      "tt_views": 2809,
-      "yt_views": 123,
-      "tt_likes": 30,
-      "delta_views": 562,
-      "delta_likes": 6,
+      "tt_views": 2887,
+      "yt_views": 196,
+      "tt_likes": 34,
+      "delta_views": 713,
+      "delta_likes": 10,
       "delta_followers": 0
     }
   ]
