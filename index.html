@@ -1560,7 +1560,7 @@
               <th>Actual / Target</th>
               <th>Wtd Return</th>
               <th>Rating</th>
-              <th class="left">Retail / Main Flow</th>
+              <th class="left">单日小单 / 5日小单</th>
               <th class="left">Sector</th>
             </tr>
           </thead>
@@ -1581,7 +1581,7 @@
               <th>Target</th>
               <th>Wtd Return</th>
               <th>Rating</th>
-              <th class="left">Retail / Main Flow</th>
+              <th class="left">单日小单 / 5日小单</th>
               <th class="left">Sector</th>
             </tr>
           </thead>
@@ -2096,16 +2096,18 @@ function render(d) {
       }).join("");
 
   const fmtFlowCell = (row) => {
-    if (row.smallPct === null || row.smallPct === undefined) return '<span class="sub">--</span>';
-    const s = Number(row.smallPct);
-    const m = (row.mainPct !== null && row.mainPct !== undefined) ? Number(row.mainPct) : null;
-    const sStr = (s > 0 ? "+" : "") + s.toFixed(1) + "%";
-    const mStr = m !== null ? ((m > 0 ? "+" : "") + m.toFixed(1) + "%") : "--";
+    const has1d = row.smallPct !== null && row.smallPct !== undefined;
+    const has5d = row.r5 !== null && row.r5 !== undefined;
+    if (!has1d && !has5d) return '<span class="sub">--</span>';
+    const s1 = has1d ? Number(row.smallPct) : null;
+    const s5 = has5d ? Number(row.r5) : null;
+    const s1Str = s1 !== null ? ((s1 > 0 ? "+" : "") + s1.toFixed(1) + "%") : "--";
+    const s5Str = s5 !== null ? ((s5 > 0 ? "+" : "") + s5.toFixed(1) + "%") : "--";
     let tag = "";
     if (row.capSignal === "🟣跌卖吸筹") tag = ' <span class="badge b-purple">🟣 Dip Accum</span>';
     else if (row.capSignal === "🟣微跌吸筹") tag = ' <span class="badge b-purple">Mild Accum</span>';
     else if (row.capSignal === "散户接盘") tag = ' <span class="badge b-warn">Retail Buy</span>';
-    return '<span class="sub">Ret ' + sStr + ' / Main ' + mStr + '</span>' + tag;
+    return '<span class="sub">单日 ' + s1Str + ' / 5日 ' + s5Str + '</span>' + tag;
   };
 
   document.getElementById("holdMeta").textContent = L ? ("Quoted " + L.fetchedAt + " | " + d.holdings.length + " positions | CSI 300 " + fmtSignedPct(L.hsDailyPct)) : "";
