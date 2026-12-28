@@ -1526,27 +1526,6 @@
     </div>
 
     <div class="card">
-      <h2>5-Min Cloud Patrol Log <span id="histMeta">--</span></h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="left">Time</th>
-              <th>Portfolio</th>
-              <th>CSI 300</th>
-              <th>Daily Alpha</th>
-              <th>Day PnL</th>
-              <th>Equity Value</th>
-              <th class="left">Top Mover</th>
-              <th class="left">Action</th>
-            </tr>
-          </thead>
-          <tbody id="histBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
       <h2>Live Holdings <span id="holdMeta">--</span></h2>
       <div class="table-wrap">
         <table>
@@ -1586,6 +1565,27 @@
             </tr>
           </thead>
           <tbody id="watchBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5-Min Cloud Patrol Log <span id="histMeta">--</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Time</th>
+              <th>Portfolio</th>
+              <th>CSI 300</th>
+              <th>Daily Alpha</th>
+              <th>Day PnL</th>
+              <th>Equity Value</th>
+              <th class="left">Top Mover</th>
+              <th class="left">Action</th>
+            </tr>
+          </thead>
+          <tbody id="histBody"></tbody>
         </table>
       </div>
     </div>
@@ -1665,11 +1665,13 @@ function trAct_(a) {
   s = s.replace("静默正常", "Silent · Normal")
        .replace("11:00快报", "11:00 Brief")
        .replace(/跌破.*红线/g, "Risk Alert")
-       .replace(/.*预警/g, "Risk Warning")
        .replace("已发邮件", "Email Sent")
        .replace("邮件", "Email")
        .replace("触发", "Triggered")
        .replace("忽略", "Ignored");
+  if (s === "风控预警" || s === "预警") {
+    s = "Risk Warning";
+  }
   return s;
 }
 function trSector_(s) {
