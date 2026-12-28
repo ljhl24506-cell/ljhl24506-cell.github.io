@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28 18:13 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "updated_at": "2026-12-28 18:29 BJT",
+  "sync_interval": "Cloud 1h (24/7) + Local 4h",
   "strategy": "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运",
   "totals": {
-    "views_total": 3652,
-    "views_label": "3652+",
-    "views_sub": "TikTok 2914 · Shorts 692 · X 38+ · Web 8",
+    "views_total": 3656,
+    "views_label": "3656+",
+    "views_sub": "TikTok 2918 · Shorts 692 · X 38+ · Web 8",
     "likes_total": 37,
     "likes_label": "37",
     "likes_sub": "TikTok 36 · X 1",
     "followers_total": 15,
     "followers_label": "15",
     "followers_sub": "TikTok 12 · X 3",
-    "published_total": 28,
-    "published_label": "28 公开",
-    "published_sub": "TikTok 18+3排期 · Shorts 10",
+    "published_total": 29,
+    "published_label": "29 公开",
+    "published_sub": "TikTok 19+3排期 · Shorts 10",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -27,16 +27,16 @@
       "followers": 12,
       "following": 67,
       "profile_likes": 36,
-      "views_sum": 2914,
-      "published_count": 18,
+      "views_sum": 2918,
+      "published_count": 19,
       "scheduled_count": 3,
-      "updated_at": "2026-12-28 18:13 BJT"
+      "updated_at": "2026-12-28 18:29 BJT"
     },
     "youtube": {
       "views_sum": 692,
       "published_count": 10,
       "comments_sum": 3,
-      "updated_at": "2026-12-28 18:13 BJT"
+      "updated_at": "2026-12-28 18:29 BJT"
     },
     "x": {
       "posts": 74,
@@ -44,7 +44,7 @@
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-28 14:04 BJT"
+      "updated_at": "2026-12-28 18:29 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -53,16 +53,16 @@
       "key_events_7d": 0,
       "verify_sessions": 5,
       "organic_sessions": 0,
-      "updated_at": "2026-12-28 14:04 BJT"
+      "updated_at": "2026-12-28 18:29 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
       "title": "♪ TikTok 纯搞笑猫咪 (主战场)",
-      "tag": "✅ 18公开 + 3排期",
+      "tag": "✅ 19公开 + 3排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 2914 播 / 36 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
+      "desc": "@danxiaogu888 · 2918 播 / 36 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已全面停发 AI 干货，聚焦搞笑猫咪涨粉。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -291,7 +291,7 @@
       "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 170,
+      "views": 172,
       "likes": 8,
       "comments": 0,
       "date": "12-28 01:30",
@@ -370,6 +370,18 @@
       "url": "https://www.youtube.com/shorts/AyyRuXEh4Ms"
     },
     {
+      "platform": "TikTok",
+      "id": "tt-year2140theorbitalp",
+      "label": "Year 2140. The orbital pulse from Ep…",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-28 17:45",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
+    },
+    {
       "platform": "Shorts",
       "id": "RlfIJ8czboI",
       "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图 (重传)",
@@ -443,6 +455,18 @@
     },
     {
       "platform": "Shorts",
+      "id": "C4LKWwMhSeM",
+      "label": "THE LAST SIGNAL — Ep 02: Above The Clo…",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": null,
+      "comments": 0,
+      "date": "12-28",
+      "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
+    },
+    {
+      "platform": "Shorts",
       "id": "JWNHxOxEcMg",
       "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
       "status": "已公开",
@@ -476,18 +500,6 @@
       "comments": 1,
       "date": "12-25",
       "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
-    },
-    {
-      "platform": "Shorts",
-      "id": "C4LKWwMhSeM",
-      "label": "THE LAST SIGNAL — Ep 02: Above The Clouds (Hard Sci-Fi Short) #shorts",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": null,
-      "comments": 0,
-      "date": "12-28",
-      "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
     },
     {
       "platform": "TikTok",
@@ -541,7 +553,7 @@
       "status": "✅ 3公开+3排期",
       "status_class": "ok",
       "window": "12-27 21:30 – 12-29 06:30 · 3条/天",
-      "note": "已公开 3/6（累计 437 播），按 3条/天（≥4h）自动发布"
+      "note": "已公开 3/6（累计 439 播），按 3条/天（≥4h）自动发布"
     },
     {
       "group": "TikTok · Batch 10 猫咪 8/8",
@@ -608,13 +620,13 @@
     },
     {
       "date": "2026-12-28",
-      "cum_views": 3652,
+      "cum_views": 3656,
       "cum_likes": 37,
       "cum_followers": 15,
-      "tt_views": 2914,
+      "tt_views": 2918,
       "yt_views": 692,
       "tt_likes": 36,
-      "delta_views": 1236,
+      "delta_views": 1240,
       "delta_likes": 12,
       "delta_followers": 0
     }
