@@ -43,10 +43,14 @@ DELETED_TT_IDS = {
     "7723808844182293791",
     "7723809013481098526",
     "7723809180125023519",
+    "7723954510997032223",
+    "7723954484547767582",
+    "7723954691251457311",
 }
 
 # (video_id, display_label, published_or_scheduled_bjt_short)
 TT_CATALOG: list[tuple[str, str, str]] = [
+    ("7724288586673130782", "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)", "12-28 17:46"),
     ("7723964249541840159", "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)", "12-27 20:47"),
     ("7723751363598994719", "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧", "12-27 07:00"),
     ("7723751543782100254", "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧", "12-27 10:30"),
@@ -54,9 +58,6 @@ TT_CATALOG: list[tuple[str, str, str]] = [
     ("7723954275323350303", "Flow Ep 4 · 无限PTO猫咪喜剧", "12-27 21:30"),
     ("7723954246902713630", "Flow Ep 5 · 士气披萨猫咪喜剧", "12-28 01:30"),
     ("7723954394667978014", "Flow Ep 6 · 强制破冰猫咪喜剧", "12-28 06:30"),
-    ("7723954510997032223", "Flow Ep 7 · Let's Circle Back 猫咪喜剧", "12-28 21:30"),
-    ("7723954484547767582", "Flow Ep 8 · 开摄像头企业文化猫咪喜剧", "12-29 01:30"),
-    ("7723954691251457311", "Flow Ep 9 · 5分钟Sync拖到天黑猫咪喜剧", "12-29 06:30"),
     ("7723372052668763423", "Batch 3 BP2 · 6订阅 vs 1路由器 Meme", "12-27 00:30"),
     ("7723579246014172447", "Batch 3 BP1 · 7个免费 AI 工作流清单", "12-26 19:53"),
     ("7723310948689186078", "Batch 2 BP1 · Notion 清单 (裸文件名)", "12-26 02:31"),
@@ -71,6 +72,8 @@ TT_CATALOG: list[tuple[str, str, str]] = [
 ]
 
 YT_KNOWN_LABELS: dict[str, str] = {
+    "sAwWAU5bDso": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+    "C4LKWwMhSeM": "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)",
     "yqKq_ZfS7_E": "Track B Ep 2 · 猫咪打断 Zoom 会议",
     "JWNHxOxEcMg": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
     "gWd1HO_ZeAU": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
@@ -362,76 +365,58 @@ def update_daily_history(
 
 def build_pipeline(
     new_tt_videos: list[dict[str, Any]],
+    new_yt_videos: list[dict[str, Any]],
     yt_pub: int,
     yt_views: int,
 ) -> list[dict[str, Any]]:
-    flow_rows = [v for v in new_tt_videos if str(v.get("id") or "") in FLOW_EP13_IDS]
-    flow_pub = sum(1 for v in flow_rows if v.get("status_class") == "ok")
-    flow_views = sum(int(v.get("views") or 0) for v in flow_rows)
-    if flow_pub == 3:
-        flow_status = "✅ 3/3 全部公开"
-        flow_note = f"3 集全部已公开，累计 {flow_views} 播"
-    else:
-        flow_status = f"✅ {flow_pub}公开+{3 - flow_pub}排期"
-        flow_note = f"已公开 {flow_pub}/3，累计 {flow_views} 播"
+    def _views_for(platform_list: list[dict[str, Any]], vid: str) -> int:
+        return sum(int(v.get("views") or 0) for v in platform_list if str(v.get("id") or "") == vid)
 
-    f49_rows = [v for v in new_tt_videos if str(v.get("id") or "") in FLOW_EP49_IDS]
-    f49_pub = sum(1 for v in f49_rows if v.get("status_class") == "ok")
-    f49_wait = max(0, len(FLOW_EP49_IDS) - f49_pub)
-    f49_views = sum(int(v.get("views") or 0) for v in f49_rows)
-    if f49_pub == 6:
-        f49_status = "✅ 6/6 全部公开"
-        f49_cls = "ok"
-        f49_note = f"6 集升级配音版已全部上线，累计 {f49_views} 播"
-    elif f49_pub > 0:
-        f49_status = f"✅ {f49_pub}公开+{f49_wait}排期"
-        f49_cls = "ok"
-        f49_note = f"已公开 {f49_pub}/6（累计 {f49_views} 播），按 3条/天（≥4h）自动发布"
-    else:
-        f49_status = "⏰ 6/6 已排期"
-        f49_cls = "wait"
-        f49_note = "全量升级配音 · 按 3条/天（≥4h）接替旧排期"
+    ep01_tt = _views_for(new_tt_videos, "7723964249541840159")
+    ep01_yt = _views_for(new_yt_videos, "sAwWAU5bDso")
+    ep02_tt = _views_for(new_tt_videos, "7724288586673130782")
+    ep02_yt = _views_for(new_yt_videos, "C4LKWwMhSeM")
 
     return [
         {
-            "group": "Google Flow · Ep 1–3",
-            "label": "3 集广播级动态猫咪办公室喜剧（零 AI 硬广）",
-            "status": flow_status,
+            "group": "THE LAST SIGNAL · Ep 01",
+            "label": "Dust Horizon（2m34s · 22 镜硬核科幻开篇）",
+            "status": "✅ 双平台已公开",
             "status_class": "ok",
-            "window": "12-27 07:00 / 10:30 / 15:00",
-            "note": flow_note,
+            "window": "12-27 / 12-28 上线",
+            "note": f"双平台合计 {ep01_tt + ep01_yt} 播（Shorts {ep01_yt} · TikTok {ep01_tt}）",
         },
         {
-            "group": "Google Flow · Ep 4–9",
-            "label": "6 集升级配音猫咪喜剧（已置换旧配音 Batch 10）",
-            "status": f49_status,
-            "status_class": f49_cls,
-            "window": "12-27 21:30 – 12-29 06:30 · 3条/天",
-            "note": f49_note,
+            "group": "THE LAST SIGNAL · Ep 02",
+            "label": "Above The Clouds（32 镜双声线导演版 + Shorts 紧凑版）",
+            "status": "✅ 双平台已公开",
+            "status_class": "ok",
+            "window": "12-28 17:46 BJT 上线",
+            "note": f"双平台合计 {ep02_tt + ep02_yt} 播（Shorts C4LKWwMhSeM {ep02_yt} · TikTok 7724288586673130782 {ep02_tt}）",
         },
         {
-            "group": "TikTok · Batch 10 猫咪 8/8",
-            "label": "Track B 纯搞笑猫咪喜剧（升级配音版，待接力排期）",
-            "status": "✅ 升级配音就绪",
-            "status_class": "ok",
-            "window": "12-29 21:30 起接力排期",
-            "note": "已全量重制神经网络配音，等待 Ep 4–9 后接力",
+            "group": "THE LAST SIGNAL · Ep 03",
+            "label": "The Silent Relay（32 镜强剧情：180s 失压 + K-7 牺牲 + 双反转）",
+            "status": "🎬 Flow 出片中",
+            "status_class": "wait",
+            "window": "12-28 生产中",
+            "note": "Omni 1.2 Flash 竖屏 9:16 分批生成中（双母版输出）",
         },
         {
-            "group": "TikTok · 新片标准（Ep 10+）",
-            "label": "硬底线 ≥30s · 强制神经网络配音 · 5步 QA 闸门",
-            "status": "📏 规则已锁死",
-            "status_class": "ok",
-            "window": "release_qa.py 硬校验",
-            "note": "主力 30–45s / 激励 65–95s / 科幻 90–180s",
+            "group": "THE LAST SIGNAL · Ep 04–06 + S1 合集",
+            "label": "Ice Corridor → Greenhouse → Signal Reborn → 18–24m 大电影",
+            "status": "📅 每 2 天 1 集",
+            "status_class": "wait",
+            "window": "每周 3 集节奏",
+            "note": f"频道共 {yt_pub} 条公开 Shorts（累计 {yt_views} 播）；S1 完结投长视频",
         },
         {
-            "group": "Shorts · 爆款搬运",
-            "label": "同步 TikTok 最高播 2 条喜剧（Zoom 猫 + 5分钟需求）",
-            "status": "✅ 已公开 2/2",
-            "status_class": "ok",
-            "window": "日更 2–3 条放量中",
-            "note": f"频道共 {yt_pub} 条公开 Shorts（累计 {yt_views} 播）",
+            "group": "旧产线（猫咪 / AI 清单 / Meme）",
+            "label": "已停产归档（历史已公开保留，未发排期与云端旧片已清空）",
+            "status": "⏸️ 已停产归档",
+            "status_class": "pause",
+            "window": "12-28 策略切换",
+            "note": "100% 算力聚焦《THE LAST SIGNAL》硬核科幻剧集",
         },
     ]
 
@@ -632,7 +617,7 @@ def main() -> int:
 
     base["updated_at"] = now_str
     base["sync_interval"] = "Cloud Auto-sync 1h (GitHub Actions)"
-    base["strategy"] = "TikTok 纯搞笑猫咪涨粉 · Shorts 爆款搬运"
+    base["strategy"] = "100% All-in《THE LAST SIGNAL》硬核科幻剧集（Shorts ≤2m56s + TikTok 导演版 3m30s+）"
     base["cloud_sync_notes"] = "; ".join(notes)
     base["totals"] = {
         "views_total": views_total,
@@ -709,7 +694,7 @@ def main() -> int:
         new_tt_videos + new_yt_videos,
         key=lambda v: (1 if v.get("status_class") == "wait" else 0, -(int(v.get("views") or 0))),
     )
-    base["pipeline"] = build_pipeline(new_tt_videos, yt_pub, yt_views)
+    base["pipeline"] = build_pipeline(new_tt_videos, new_yt_videos, yt_pub, yt_views)
 
     METRICS_PATH.write_text(json.dumps(base, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"CLOUD_SYNC_OK {now_str} totals={base['totals']['views_label']}/{base['totals']['likes_label']}L/{base['totals']['followers_label']}F {'; '.join(notes)}")
