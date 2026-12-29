@@ -1372,7 +1372,7 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (10) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (51) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (52) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
     </div>
@@ -1382,12 +1382,12 @@
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
         <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
-        <span id="guestPill" class="brand-pill">6 DOMAINS · 51 NODES</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 52 NODES</span>
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (10)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (52)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
         </div>
@@ -1421,14 +1421,14 @@
 
     <section id="skillMatrixSection" class="card hidden">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 51 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 52 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (51)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (52)</button>
             <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (13)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
-            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (10)</button>
+            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (11)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
             <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (7)</button>
             <button class="seg-btn" type="button" data-cat="principles" onclick="setSkillCat('principles')">Principles (6)</button>
@@ -2400,7 +2400,7 @@ var SKILLS_DATA = [
     triggers: ["Update latest weight", "Check monthly completion rate", "Celebrate active streak"]
   },
 
-  // ===== 3. WORK & AI CRAFT (10 nodes: 1 hub + 9 leaves) =====
+  // ===== 3. WORK & AI CRAFT (11 nodes: 1 hub + 10 leaves) =====
   {
     id: "hub-craft", cat: "craft", tier: 1, parent: null,
     title: "Engineering & AI Craft", short: "Work & AI", en: "Domain Hub",
@@ -2480,6 +2480,14 @@ var SKILLS_DATA = [
     color: "#f59e0b", rgb: "245, 158, 11",
     desc: "Eurasia and SE Asia cross-region technical communication playbook with English and Castilian Spanish templates, field troubleshooting checklists, and two-option timeline templates.",
     triggers: ["Draft bilingual status email", "Build field checklist", "Send two-option alignment update"]
+  },
+  {
+    id: "pstack", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "pstack Engineering", short: "pstack", en: "Rigorous Dev Skill",
+    tagline: "Architect · Prove It Works · Unslop",
+    color: "#f59e0b", rgb: "245, 158, 11",
+    desc: "Streamlined Antigravity adaptation of Cursor's pstack plugin with six non-negotiables, five playbooks, adversarial interrogation, minimal refactoring, and unslopped evidence-first prose.",
+    triggers: ["Use pstack mode to fix bug", "Run pstack interrogate review", "Unslop draft or technical doc"]
   },
 
   // ===== 4. COGNITION & LANGUAGE (7 nodes: 1 hub + 6 leaves) =====
@@ -2683,6 +2691,7 @@ var SKILL_LINKS = [
   ["hub-craft", "craft-ledger", false],
   ["hub-craft", "foundry-mech-rca", false],
   ["hub-craft", "cross-region-comms", false],
+  ["hub-craft", "pstack", false],
   // Structural Hub -> Leaf spokes (Learn: 6)
   ["hub-learn", "lrn-spanish-input", false],
   ["hub-learn", "lrn-dele-b1", false],
@@ -2725,6 +2734,7 @@ var SKILL_LINKS = [
   ["craft-cases", "craft-cad", false],
   ["foundry-mech-rca", "craft-cases", false],
   ["cross-region-comms", "craft-swarm", false],
+  ["pstack", "craft-swarm", false],
   ["craft-security", "craft-infra", false],
   ["lrn-spanish-input", "lrn-dele-b1", false],
   ["lrn-zpd", "lrn-cybernetics", false],
@@ -2743,6 +2753,7 @@ var SKILL_LINKS = [
   ["zhouyi", "his1963-invest", true],
   ["cross-region-comms", "lrn-dele-b1", true],
   ["foundry-mech-rca", "prn-verify", true],
+  ["pstack", "prn-verify", true],
   ["zhouyi", "craft-pilot", true],
   ["zhouyi", "cls-10y", true],
   ["bazi", "cls-10y", true],
@@ -3187,7 +3198,7 @@ function applyAppMode_() {
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
     if (gt) gt.textContent = isCin ? "🎬 SignalStack Cinema · 双轨视频进度" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
-    if (gp) gp.textContent = isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES"));
+    if (gp) gp.textContent = isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 52 NODES"));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3485,7 +3496,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (51)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (52)</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
@@ -4678,10 +4689,10 @@ var SIGNALSTACK_FALLBACK = {
   "channels": [
     {
       "id": "tiktok",
-      "title": "♪ TikTok · 硬核科幻导演版 (主阵地)",
+      "title": "♪ TikTok · 60s 原创搞笑合集 (轨道 B 主阵地)",
       "tag": "✅ 21条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3200 播 / 45 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已清空旧猫咪排期，专注《THE LAST SIGNAL》3m30s+ 导演版。",
+      "desc": "@danxiaogu888 · 3200 播 / 45 赞 / 12 粉 / 67 关注；轨道 B 回归 60s+ 三连反转原创搞笑重拍赛马（首包 CELLBLOCK MEOW Ep 01 已上线，48h 复盘中）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -4700,10 +4711,10 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "id": "youtube",
-      "title": "▶ YouTube Shorts · SignalStack Cinema (核心主战场)",
+      "title": "▶ YouTube Shorts · SignalStack Cinema (轨道 A 主阵地)",
       "tag": "✅ 11公开 · 8粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 810 播 / 19 赞 / 8 粉 / 4 条评论（100% All-in《THE LAST SIGNAL》日更 ≤2m56s 紧凑版）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 810 播 / 19 赞 / 8 粉 / 4 条评论（轨道 A 专注《THE LAST SIGNAL》S1 Ep 01–06 收官 + 全季大电影，Ep 04 已上线，Ep 05–06 预生产已就绪）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -4722,10 +4733,10 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "id": "x",
-      "title": "𝕏 X（Twitter）(轻维护)",
+      "title": "𝕏 X（Twitter）· Build-in-Public",
       "tag": "✅ 77帖 · 3粉",
       "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 77 帖 / 76 关注 / 3 粉（随本机同步更新）。",
+      "desc": "@Dkansjxj3hf · 77 帖 / 76 关注 / 3 粉（已切换 Build-in-Public 真实数据复盘与慢速垂直互动，Day 5 排期已入队）。",
       "links": [
         {
           "label": "@Dkansjxj3hf 主页",
