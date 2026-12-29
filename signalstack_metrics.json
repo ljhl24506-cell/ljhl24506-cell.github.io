@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-29 11:55 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "updated_at": "2026-12-29 12:33 BJT",
+  "sync_interval": "Cloud 1h (24/7) + Local 4h",
   "strategy": "100% All-in《THE LAST SIGNAL》硬核科幻剧集（Shorts ≤2m56s + TikTok 导演版 3m30s+）",
   "totals": {
-    "views_total": 3947,
-    "views_label": "3947+",
-    "views_sub": "TikTok 3093 · YouTube 808 · X 38+ · Web 8",
-    "likes_total": 62,
-    "likes_label": "62",
-    "likes_sub": "TikTok 43 · YouTube 18 · X 1",
+    "views_total": 4056,
+    "views_label": "4056+",
+    "views_sub": "TikTok 3200 · YouTube 810 · X 38+ · Web 8",
+    "likes_total": 65,
+    "likes_label": "65",
+    "likes_sub": "TikTok 45 · YouTube 19 · X 1",
     "followers_total": 23,
     "followers_label": "23",
     "followers_sub": "TikTok 12 · YouTube 8 · X 3",
-    "published_total": 30,
-    "published_label": "30 公开",
-    "published_sub": "TikTok 19+0排期 · Shorts 11",
+    "published_total": 32,
+    "published_label": "32 公开",
+    "published_sub": "TikTok 21+0排期 · Shorts 11",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -26,27 +26,27 @@
     "tiktok": {
       "followers": 12,
       "following": 67,
-      "profile_likes": 43,
-      "views_sum": 3093,
-      "published_count": 19,
+      "profile_likes": 45,
+      "views_sum": 3200,
+      "published_count": 21,
       "scheduled_count": 0,
-      "updated_at": "2026-12-29 11:55 BJT"
+      "updated_at": "2026-12-29 12:33 BJT"
     },
     "youtube": {
-      "views_sum": 808,
+      "views_sum": 810,
       "published_count": 11,
-      "comments_sum": 3,
-      "updated_at": "2026-12-29 11:55 BJT",
+      "comments_sum": 4,
+      "updated_at": "2026-12-29 12:33 BJT",
       "subscribers": 8,
-      "likes_sum": 18
+      "likes_sum": 19
     },
     "x": {
-      "posts": 74,
+      "posts": 77,
       "following": 76,
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-29 06:48 BJT"
+      "updated_at": "2026-12-29 12:33 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -55,16 +55,16 @@
       "key_events_7d": 0,
       "verify_sessions": 5,
       "organic_sessions": 0,
-      "updated_at": "2026-12-29 06:48 BJT"
+      "updated_at": "2026-12-29 12:33 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
       "title": "♪ TikTok · 硬核科幻导演版 (主阵地)",
-      "tag": "✅ 19条已公开",
+      "tag": "✅ 21条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3093 播 / 43 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已清空旧猫咪排期，专注《THE LAST SIGNAL》3m30s+ 导演版。",
+      "desc": "@danxiaogu888 · 3200 播 / 45 赞 / 12 粉 / 67 关注；13 条破百（最高 282 播、单条 13 赞）。已清空旧猫咪排期，专注《THE LAST SIGNAL》3m30s+ 导演版。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -86,7 +86,7 @@
       "title": "▶ YouTube Shorts · SignalStack Cinema (核心主战场)",
       "tag": "✅ 11公开 · 8粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 808 播 / 18 赞 / 8 粉 / 3 条评论（100% All-in《THE LAST SIGNAL》日更 ≤2m56s 紧凑版）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 810 播 / 19 赞 / 8 粉 / 4 条评论（100% All-in《THE LAST SIGNAL》日更 ≤2m56s 紧凑版）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -98,7 +98,7 @@
           "url": "https://www.youtube.com/@ljhljh-i4n"
         },
         {
-          "label": "Top 1 · 617播",
+          "label": "Top 1 · 619播",
           "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
         }
       ]
@@ -106,9 +106,9 @@
     {
       "id": "x",
       "title": "𝕏 X（Twitter）(轻维护)",
-      "tag": "✅ 74帖 · 3粉",
+      "tag": "✅ 77帖 · 3粉",
       "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 74 帖 / 76 关注 / 3 粉（随本机同步更新）。",
+      "desc": "@Dkansjxj3hf · 77 帖 / 76 关注 / 3 粉（随本机同步更新）。",
       "links": [
         {
           "label": "@Dkansjxj3hf 主页",
@@ -165,7 +165,7 @@
       "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 617,
+      "views": 619,
       "likes": 11,
       "comments": 0,
       "date": "12-28",
@@ -340,6 +340,18 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
+      "platform": "TikTok",
+      "id": "tt-year2140theorbitalp",
+      "label": "Year 2140. The orbital pulse from Ep…",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 90,
+      "likes": 2,
+      "comments": 0,
+      "date": "12-28 17:45",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
+    },
+    {
       "platform": "Shorts",
       "id": "yqKq_ZfS7_E",
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
@@ -370,7 +382,7 @@
       "status": "已公开",
       "status_class": "ok",
       "views": 35,
-      "likes": 1,
+      "likes": 2,
       "comments": 0,
       "date": "12-28",
       "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
@@ -388,14 +400,26 @@
       "url": "https://www.youtube.com/shorts/Z2wKAACQgRA"
     },
     {
+      "platform": "TikTok",
+      "id": "tt-3catcriminalswhoregr",
+      "label": "3 cat criminals who regret NOTHING. …",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 17,
+      "likes": 3,
+      "comments": 0,
+      "date": "12-29 07:16",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
+    },
+    {
       "platform": "Shorts",
       "id": "uGPKra1ylGU",
-      "label": "THE LAST SIGNAL — Ep 03: The Silent Relay (Hard Sci-Fi Short) #shorts",
+      "label": "THE LAST SIGNAL — Ep 03: The Silent Re…",
       "status": "已公开",
       "status_class": "ok",
       "views": 7,
       "likes": 0,
-      "comments": 0,
+      "comments": 1,
       "date": "12-29",
       "url": "https://www.youtube.com/shorts/uGPKra1ylGU"
     },
@@ -527,7 +551,7 @@
       "status": "✅ 双平台已公开",
       "status_class": "ok",
       "window": "12-27 / 12-28 上线",
-      "note": "双平台合计 749 播（Shorts 617 · TikTok 132）"
+      "note": "双平台合计 751 播（Shorts 619 · TikTok 132）"
     },
     {
       "group": "THE LAST SIGNAL · Ep 02",
@@ -551,7 +575,7 @@
       "status": "📅 每天 1 集",
       "status_class": "wait",
       "window": "12-30 ~ 01-01 元旦收官",
-      "note": "频道共 11 条公开 Shorts（累计 808 播）；S1 完结投长视频"
+      "note": "频道共 11 条公开 Shorts（累计 810 播）；S1 完结投长视频"
     },
     {
       "group": "旧产线（猫咪 / AI 清单 / Meme）",
@@ -616,16 +640,16 @@
     },
     {
       "date": "2026-12-29",
-      "cum_views": 3991,
-      "cum_likes": 62,
+      "cum_views": 4056,
+      "cum_likes": 65,
       "cum_followers": 23,
-      "tt_views": 3162,
-      "yt_views": 808,
-      "tt_likes": 43,
+      "tt_views": 3200,
+      "yt_views": 810,
+      "tt_likes": 45,
       "yt_subs": 8,
-      "yt_likes": 18,
-      "delta_views": 291,
-      "delta_likes": 8,
+      "yt_likes": 19,
+      "delta_views": 356,
+      "delta_likes": 11,
       "delta_followers": 0
     }
   ]
