@@ -1501,8 +1501,8 @@
       <div class="cinema-head">
         <h2>🎬 SignalStack Cinema · 双轨视频进度 <span id="cinemaMeta">4 支可播放正片 + 2 张预生产蓝图</span></h2>
         <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
-          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (6)</button>
-          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (4)</button>
+          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (9)</button>
+          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (7)</button>
           <button class="seg-btn" type="button" data-ccat="comedy" onclick="setCinemaCat_('comedy')">Comedy Track B (2)</button>
         </div>
       </div>
@@ -5598,12 +5598,12 @@ var CINEMA_ITEMS = [
     id: "cellblock_meow_ep01",
     cat: "comedy",
     aspect: "9:16",
-    dur: "1m 28s",
-    badge: "🔥 LIVE · TikTok 7724497648308210974",
+    dur: "1m 12s",
+    badge: "🔥 v2 声效重制版 · -15.1 dB (TikTok 旧版在线)",
     warn: false,
-    slot: "Track B 60s+ 原创搞笑三连反转合集",
-    title: "CELLBLOCK MEOW · Ep 01",
-    desc: "87.7s 9:16 original comedy anthology (3-case reversal structure). Live on TikTok @danxiaogu888; compressed 5.2 MB H.264 web preview.",
+    slot: "Track B 60s+ 原创搞笑三连反转合集 (v2 7情绪+22音效+原生Foley)",
+    title: "CELLBLOCK MEOW · Ep 01 (v2 Expressive)",
+    desc: "71.7s 9:16 original comedy anthology (re-rendered v2: comedy_host + JennyNeural + 7 emotions + 22 SFX + 12 native foley clips, -15.1 dB). Ready to replace live TikTok v1.",
     file: "cellblock_meow_ep01_web.mp4",
     poster: "cellblock_meow_ep01_web.jpg",
     extUrl: "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974",
@@ -5618,27 +5618,79 @@ var CINEMA_ITEMS = [
     warn: true,
     preprod: true,
     preprodIcon: "⚖️",
-    preprodStats: "11 shots · 70s runtime\n264 cr est. · 0 cr spent\nHeld until 2026-12-31 07:16 BJT",
+    preprodStats: "11 shots · 70s runtime\n7 emotions · 0 banned presets\nHeld until 2026-12-31 07:16 BJT",
     preprodTag: "48h Review Gate",
     slot: "Hold until 2026-12-31 07:16 BJT (48h review)",
     title: "HOA FELINE TRIBUNAL · Ep 01",
-    desc: "Pre-production blueprint ready: 11 shots, 70s target runtime, 264 Flow credits estimated, 0 credits spent. Held until 2026-12-31 07:16 BJT 48h review.",
+    desc: "Pre-production blueprint ready & QA-compliant: 11 shots, 7 emotions, 264 Flow credits est., 0 spent. Held until 2026-12-31 07:16 BJT.",
+    canBackdrop: false
+  },
+  {
+    id: "the_last_signal_s1_movie",
+    cat: "series",
+    aspect: "9:16",
+    dur: "20m 20s",
+    badge: "✅ 已上线 · YouTube LfrutQPdil4",
+    warn: false,
+    preprod: true,
+    preprodIcon: "🎬",
+    preprodStats: "1,219.7s · 827 MB\n6-episode S1 full movie\nYouTube Long-Form LIVE",
+    preprodTag: "S1 Finale Complete",
+    slot: "S1 全季大电影 · 含 6 集章节",
+    title: "THE LAST SIGNAL · S1 Full Movie",
+    desc: "20m 20s stitched Season 1 movie (0 extra Flow credits, -15.7 dB, 1080x1920). Live on YouTube Long-Form.",
+    extUrl: "https://www.youtube.com/watch?v=LfrutQPdil4",
+    canBackdrop: false
+  },
+  {
+    id: "the_last_signal_ep06",
+    cat: "series",
+    aspect: "9:16",
+    dur: "2m 47s",
+    badge: "✅ 已上线 · Shorts _yEp_68DmzQ",
+    warn: false,
+    preprod: true,
+    preprodIcon: "📡",
+    preprodStats: "32 shots · 768 cr\nDynamic 6-emotion VO\nYouTube Shorts LIVE",
+    preprodTag: "S1 Ep 06 Finale",
+    slot: "S1 大结局 · Shorts 2m47s",
+    title: "THE LAST SIGNAL · Ep 06 Signal Reborn",
+    desc: "32-shot Season 1 finale with 6-emotion dynamic neural VO (-14.5 dB Shorts / -14.2 dB Full). Live on YouTube Shorts.",
+    extUrl: "https://www.youtube.com/shorts/_yEp_68DmzQ",
+    canBackdrop: false
+  },
+  {
+    id: "the_last_signal_ep05",
+    cat: "series",
+    aspect: "9:16",
+    dur: "2m 47s",
+    badge: "✅ 已上线 · Shorts GsfC1lBs2iI",
+    warn: false,
+    preprod: true,
+    preprodIcon: "🌿",
+    preprodStats: "30 new + 2 reused · 720 cr\nDynamic 6-emotion VO\nYouTube Shorts LIVE",
+    preprodTag: "S1 Ep 05 Live",
+    slot: "Shorts 2m47s · 省 48 积分",
+    title: "THE LAST SIGNAL · Ep 05 The Last Greenhouse",
+    desc: "30 new + 2 reused shots with 6-emotion dynamic neural VO (-14.4 dB Shorts / -14.6 dB Full). Live on YouTube Shorts.",
+    extUrl: "https://www.youtube.com/shorts/GsfC1lBs2iI",
     canBackdrop: false
   },
   {
     id: "the_last_signal_ep04",
     cat: "series",
     aspect: "9:16",
-    dur: "TBD",
-    badge: "📝 PRE-PROD · 0 Credits Spent",
-    warn: true,
+    dur: "2m 48s",
+    badge: "✅ 已上线 · Shorts Sj1WtneE0Qg",
+    warn: false,
     preprod: true,
     preprodIcon: "❄️",
-    preprodStats: "32 shots · 50% combat\n768 cr est. · 0 cr spent",
-    preprodTag: "Pre-Prod Blueprint",
+    preprodStats: "32 shots · 768 cr\nDynamic 6-emotion VO\nYouTube Shorts LIVE",
+    preprodTag: "S1 Ep 04 Live",
     slot: "Track A · Ep 04 Ice Corridor",
     title: "THE LAST SIGNAL · Ep 04 Ice Corridor",
-    desc: "Pre-production status: 32 shots planned with 50% combat floor, 768 Flow credits estimated, 0 credits spent so far.",
+    desc: "32-shot combat-heavy episode with 6-emotion dynamic neural VO (-14.5 dB Shorts / -14.5 dB Full). Live on YouTube Shorts.",
+    extUrl: "https://www.youtube.com/shorts/Sj1WtneE0Qg",
     canBackdrop: false
   },
   {
