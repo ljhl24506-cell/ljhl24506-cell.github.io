@@ -50,6 +50,7 @@ DELETED_TT_IDS = {
 
 # (video_id, display_label, published_or_scheduled_bjt_short)
 TT_CATALOG: list[tuple[str, str, str]] = [
+    ("7724497648308210974", "CELLBLOCK MEOW · Ep 01 宠物监狱提审 (60s原创搞笑)", "12-29 07:16"),
     ("7724288586673130782", "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)", "12-28 17:46"),
     ("7723964249541840159", "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)", "12-27 20:47"),
     ("7723751363598994719", "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧", "12-27 07:00"),
@@ -74,6 +75,10 @@ TT_CATALOG: list[tuple[str, str, str]] = [
 YT_KNOWN_LABELS: dict[str, str] = {
     "sAwWAU5bDso": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
     "C4LKWwMhSeM": "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)",
+    "uGPKra1ylGU": "THE LAST SIGNAL · Ep 03 The Silent Relay (2m51s)",
+    "Sj1WtneE0Qg": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
+    "GsfC1lBs2iI": "THE LAST SIGNAL · Ep 05 The Last Greenhouse (2m47s)",
+    "_yEp_68DmzQ": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
     "yqKq_ZfS7_E": "Track B Ep 2 · 猫咪打断 Zoom 会议",
     "JWNHxOxEcMg": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
     "gWd1HO_ZeAU": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
@@ -435,51 +440,54 @@ def build_pipeline(
     def _views_for(platform_list: list[dict[str, Any]], vid: str) -> int:
         return sum(int(v.get("views") or 0) for v in platform_list if str(v.get("id") or "") == vid)
 
-    ep01_tt = _views_for(new_tt_videos, "7723964249541840159")
-    ep01_yt = _views_for(new_yt_videos, "sAwWAU5bDso")
-    ep02_tt = _views_for(new_tt_videos, "7724288586673130782")
-    ep02_yt = _views_for(new_yt_videos, "C4LKWwMhSeM")
+    def _likes_for(platform_list: list[dict[str, Any]], vid: str) -> int:
+        return sum(int(v.get("likes") or 0) for v in platform_list if str(v.get("id") or "") == vid)
+
+    cb_views = _views_for(new_tt_videos, "7724497648308210974")
+    cb_likes = _likes_for(new_tt_videos, "7724497648308210974")
+    s1_yt_ids = ("sAwWAU5bDso", "C4LKWwMhSeM", "uGPKra1ylGU", "Sj1WtneE0Qg", "GsfC1lBs2iI", "_yEp_68DmzQ")
+    s1_yt_views = sum(_views_for(new_yt_videos, vid) for vid in s1_yt_ids)
 
     return [
         {
-            "group": "THE LAST SIGNAL · Ep 01",
-            "label": "Dust Horizon（2m34s · 22 镜硬核科幻开篇）",
-            "status": "✅ 双平台已公开",
+            "group": "轨道 B · 60s 原创搞笑 (TikTok)",
+            "label": "CELLBLOCK MEOW Ep 01 在跑 · HOA FELINE TRIBUNAL Ep 01 预生产就绪",
+            "status": "🔥 48h 观察中",
             "status_class": "ok",
-            "window": "12-27 / 12-28 上线",
-            "note": f"双平台合计 {ep01_tt + ep01_yt} 播（Shorts {ep01_yt} · TikTok {ep01_tt}）",
+            "window": "12-31 07:16 BJT 复盘",
+            "note": f"CELLBLOCK MEOW Ep 01 实测 {cb_views} 播 / {cb_likes} 赞；HOA 0 积分待命（Flow 余额 4,889）",
         },
         {
-            "group": "THE LAST SIGNAL · Ep 02",
-            "label": "Above The Clouds（32 镜双声线导演版 + Shorts 紧凑版）",
-            "status": "✅ 双平台已公开",
+            "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
+            "label": "Ep 01–06 全季 6 集 Shorts 已全部公开发布（#cinema 均已可播）",
+            "status": "✅ 6/6 已收官",
             "status_class": "ok",
-            "window": "12-28 17:46 BJT 上线",
-            "note": f"双平台合计 {ep02_tt + ep02_yt} 播（Shorts C4LKWwMhSeM {ep02_yt} · TikTok 7724288586673130782 {ep02_tt}）",
+            "window": "2027-01-05 7天验收",
+            "note": f"S1 6 集 Shorts 合计 {s1_yt_views} 播（频道共 {yt_pub} 公开 / {yt_views} 播）",
         },
         {
-            "group": "THE LAST SIGNAL · Ep 03",
-            "label": "The Silent Relay（32 镜强剧情：180s 失压 + K-7 牺牲 + 双反转）",
-            "status": "✅ 双母版就绪（12-29 日更）",
-            "status_class": "ok",
-            "window": "12-29 日更发布",
-            "note": "Director 3m34s / Shorts 2m51s (40.37 MB) 双过 release_qa；Flow 余额 7,383",
-        },
-        {
-            "group": "THE LAST SIGNAL · Ep 04–06 + S1 合集",
-            "label": "Ice Corridor → Greenhouse → Signal Reborn → 20m+ 大电影",
-            "status": "📅 每天 1 集",
+            "group": "轨道 A · S1 全季大电影 (20m 20s)",
+            "label": "THE LAST SIGNAL S1 Full Movie（827 MB 本地母版完好）",
+            "status": "⚠️ 待手机验证重传",
             "status_class": "wait",
-            "window": "12-30 ~ 01-01 元旦收官",
-            "note": f"频道共 {yt_pub} 条公开 Shorts（累计 {yt_views} 播）；S1 完结投长视频",
+            "window": "验证后零积分直传",
+            "note": "原传 LfrutQPdil4 触发 YouTube 未验证频道 >15m 自动下架（或可拆两集各 ~10m 直传）",
         },
         {
-            "group": "旧产线（猫咪 / AI 清单 / Meme）",
-            "label": "已停产归档（历史已公开保留，未发排期与云端旧片已清空）",
-            "status": "⏸️ 已停产归档",
-            "status_class": "pause",
-            "window": "12-28 策略切换",
-            "note": "100% 算力聚焦《THE LAST SIGNAL》硬核科幻剧集",
+            "group": "路线 A · 35页 pSEO + $19 引流品",
+            "label": "35 页计算器矩阵 + Gumroad Quick-Fix Kit (knbckd)",
+            "status": "✅ 已上线 · 待换联盟链",
+            "status_class": "ok",
+            "window": "GSC 42 URLs 已验",
+            "note": "待 15 分钟用 wgnmthl123@gmail.com 注册首批 5 联盟替换 /go/ 占位链接",
+        },
+        {
+            "group": "路线 1 · X 引擎 v2 (Day 4–5)",
+            "label": "@Dkansjxj3hf 恢复运营（主帖 0 外链 + 自回复挂 /links UTM）",
+            "status": "✅ 10帖排期在跑",
+            "status_class": "ok",
+            "window": "12-29 21:30 ~ 12-31 07:30",
+            "note": "Day 4 (5帖) + Day 5 Build-in-Public (5帖) 均已入列",
         },
     ]
 
@@ -695,11 +703,16 @@ def main() -> int:
     tt_over100 = sum(1 for v in new_tt_videos if v.get("views", 0) >= 100)
     tt_max_likes = max((v.get("likes") or 0) for v in new_tt_videos) if new_tt_videos else 0
 
+    cb_item = next((v for v in new_tt_videos if str(v.get("id") or "") == "7724497648308210974"), None)
+    cb_views = int(cb_item.get("views") or 0) if cb_item else 0
+    cb_likes = int(cb_item.get("likes") or 0) if cb_item else 0
+
     tt_links = [
         {"label": "TikTok Studio 后台", "url": "https://www.tiktok.com/tiktokstudio/content", "primary": True},
         {"label": "@danxiaogu888 主页", "url": f"https://www.tiktok.com/@{TIKTOK_HANDLE}"},
+        {"label": f"CELLBLOCK MEOW · {cb_views}播/{cb_likes}赞", "url": f"https://www.tiktok.com/@{TIKTOK_HANDLE}/video/7724497648308210974"},
     ]
-    if tt_top:
+    if tt_top and str(tt_top.get("id") or "") != "7724497648308210974":
         tt_links.append({"label": f"Top 1 · {tt_top['views']}播", "url": tt_top["url"]})
 
     yt_links = [
@@ -711,7 +724,7 @@ def main() -> int:
 
     base["updated_at"] = now_str
     base["sync_interval"] = "Cloud Auto-sync 1h (GitHub Actions)"
-    base["strategy"] = "100% All-in《THE LAST SIGNAL》硬核科幻剧集（Shorts ≤2m56s + TikTok 导演版 3m30s+）"
+    base["strategy"] = "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2"
     base["cloud_sync_notes"] = "; ".join(notes)
     base["totals"] = {
         "views_total": views_total,
@@ -735,26 +748,26 @@ def main() -> int:
     base["channels"] = [
         {
             "id": "tiktok",
-            "title": "♪ TikTok · 硬核科幻导演版 (主阵地)",
+            "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
             "tag": f"✅ {tt_pub}公开 + {tt_sch}排期" if tt_sch else f"✅ {tt_pub}条已公开",
             "tag_class": "ok",
-            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条 {tt_max_likes} 赞）。已清空旧猫咪排期，专注《THE LAST SIGNAL》3m30s+ 导演版。",
+            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条最高 {tt_max_likes} 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 {cb_views} 播 / {cb_likes} 赞，12-31 07:16 满 48h 复盘。",
             "links": tt_links,
         },
         {
             "id": "youtube",
-            "title": "▶ YouTube Shorts · SignalStack Cinema (核心主战场)",
+            "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
             "tag": f"✅ {yt_pub}公开 · {yt_fl}粉",
             "tag_class": "ok",
-            "desc": f"SignalStack Cinema (@ljhljh-i4n) · 累计 {yt_views} 播 / {yt_likes} 赞 / {yt_fl} 粉 / {yt_raw.get('comments_sum', 0)} 条评论（100% All-in《THE LAST SIGNAL》日更 ≤2m56s 紧凑版）。",
+            "desc": f"SignalStack Cinema (@ljhljh-i4n) · 累计 {yt_views} 播 / {yt_likes} 赞 / {yt_fl} 粉 / {yt_raw.get('comments_sum', 0)} 条评论。S1 6 集 Shorts 已全部上线（7天验收点 2027-01-05）；20m20s 大电影待手机号验证 (>15m限制) 后零积分重传。",
             "links": yt_links,
         },
         {
             "id": "x",
-            "title": "𝕏 X（Twitter）(轻维护)",
+            "title": "𝕏 X（Twitter）· Day 4/5 排期恢复运营",
             "tag": f"✅ {x_raw.get('posts', 0)}帖 · {x_fl}粉",
             "tag_class": "ok",
-            "desc": f"@Dkansjxj3hf · {x_raw.get('posts', 0)} 帖 / {x_raw.get('following', 0)} 关注 / {x_fl} 粉（随本机同步更新）。",
+            "desc": f"@Dkansjxj3hf · {x_raw.get('posts', 0)} 帖 / {x_raw.get('following', 0)} 关注 / {x_fl} 粉；Day 4 (今晚21:30起) + Day 5 共 10 帖定时队列已排期自动运行。",
             "links": [
                 {"label": "@Dkansjxj3hf 主页", "url": "https://x.com/Dkansjxj3hf", "primary": True},
                 {"label": "Day 1 置顶帖", "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"},
@@ -762,24 +775,26 @@ def main() -> int:
         },
         {
             "id": "web",
-            "title": "🌐 Netlify 免费工具站 & GA4",
-            "tag": "✅ Live · 静置留存",
+            "title": "🌐 Netlify 35页pSEO矩阵 & GSC收录",
+            "tag": "✅ 42 URLs · GSC已验",
             "tag_class": "ok",
-            "desc": f"零成本 SEO 长期门面，不额外砸工时；GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃（随本机同步更新）。",
+            "desc": f"35 页交互式成本计算器已上线并提交 GSC（42 URLs Success）；待首批 5 个高佣金联盟链接替换。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
             "links": [
-                {"label": "FlowCost 主站", "url": "https://signalstack-studio.netlify.app/", "primary": True},
+                {"label": "35页计算器目录", "url": "https://signalstack-studio.netlify.app/tools/", "primary": True},
+                {"label": "FlowCost 主站", "url": "https://signalstack-studio.netlify.app/"},
                 {"label": "GA4 数据后台", "url": "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome"},
             ],
         },
         {
             "id": "gumroad",
-            "title": "💳 Gumroad ($29 商品)",
-            "tag": "⏸ 暂缓变现",
-            "tag_class": "pause",
-            "desc": "现阶段聚焦《THE LAST SIGNAL》硬核科幻剧集涨粉与 Shorts 流量池，暂不植入付费转化话术。",
+            "title": "💳 Gumroad · $19 Quick-Fix Kit (LIVE) + $29 Vault",
+            "tag": "✅ $19 已上线",
+            "tag_class": "ok",
+            "desc": "$19 引流品 AI Cost & Routing Quick-Fix Kit (knbckd) 已正式上线，并与 /pricing#quick-fix-kit 及 35 页 pSEO 动态结果 CTA 联动；主力包 $29 Vault (ttrlcr) 同步在售。",
             "links": [
-                {"label": "Gumroad 后台", "url": "https://gumroad.com/dashboard", "primary": True},
-                {"label": "商品页", "url": "https://5026056601902.gumroad.com/l/ttrlcr"},
+                {"label": "$19 引流品页", "url": "https://5026056601902.gumroad.com/l/knbckd", "primary": True},
+                {"label": "Pricing 页", "url": "https://signalstack-studio.netlify.app/pricing"},
+                {"label": "Gumroad 后台", "url": "https://gumroad.com/dashboard"},
             ],
         },
     ]

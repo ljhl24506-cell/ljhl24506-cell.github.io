@@ -1499,7 +1499,7 @@
 
     <section id="cinemaSection" class="card hidden">
       <div class="cinema-head">
-        <h2>🎬 SignalStack Cinema · 双轨视频进度 <span id="cinemaMeta">4 支可播放正片 + 2 张预生产蓝图</span></h2>
+        <h2>🎬 SignalStack Cinema · 双轨视频进度 <span id="cinemaMeta">7 支可播放正片 + 2 张待办蓝图</span></h2>
         <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
           <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (9)</button>
           <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (7)</button>
@@ -5630,16 +5630,15 @@ var CINEMA_ITEMS = [
     cat: "series",
     aspect: "9:16",
     dur: "20m 20s",
-    badge: "✅ 已上线 · YouTube LfrutQPdil4",
-    warn: false,
+    badge: "⚠️ YouTube >15m未验证自动下架 · 待验证重传",
+    warn: true,
     preprod: true,
     preprodIcon: "🎬",
-    preprodStats: "1,219.7s · 827 MB\n6-episode S1 full movie\nYouTube Long-Form LIVE",
-    preprodTag: "S1 Finale Complete",
+    preprodStats: "1,219.7s · 827 MB 本地母版完好\n原传 LfrutQPdil4 触未验证15m上限\n手机验证后零积分直传",
+    preprodTag: "Pending YT Verify",
     slot: "S1 全季大电影 · 含 6 集章节",
     title: "THE LAST SIGNAL · S1 Full Movie",
-    desc: "20m 20s stitched Season 1 movie (0 extra Flow credits, -15.7 dB, 1080x1920). Live on YouTube Long-Form.",
-    extUrl: "https://www.youtube.com/watch?v=LfrutQPdil4",
+    desc: "20m 20s stitched Season 1 movie (0 extra Flow credits, -15.7 dB, 1080x1920). Local 827 MB master intact; original upload LfrutQPdil4 was auto-removed by YouTube (>15m unverified limit).",
     canBackdrop: false
   },
   {
@@ -5649,13 +5648,11 @@ var CINEMA_ITEMS = [
     dur: "2m 47s",
     badge: "✅ 已上线 · Shorts _yEp_68DmzQ",
     warn: false,
-    preprod: true,
-    preprodIcon: "📡",
-    preprodStats: "32 shots · 768 cr\nDynamic 6-emotion VO\nYouTube Shorts LIVE",
-    preprodTag: "S1 Ep 06 Finale",
     slot: "S1 大结局 · Shorts 2m47s",
     title: "THE LAST SIGNAL · Ep 06 Signal Reborn",
     desc: "32-shot Season 1 finale with 6-emotion dynamic neural VO (-14.5 dB Shorts / -14.2 dB Full). Live on YouTube Shorts.",
+    file: "the_last_signal_ep06_web.mp4",
+    poster: "the_last_signal_ep06_web.jpg",
     extUrl: "https://www.youtube.com/shorts/_yEp_68DmzQ",
     canBackdrop: false
   },
@@ -5666,13 +5663,11 @@ var CINEMA_ITEMS = [
     dur: "2m 47s",
     badge: "✅ 已上线 · Shorts GsfC1lBs2iI",
     warn: false,
-    preprod: true,
-    preprodIcon: "🌿",
-    preprodStats: "30 new + 2 reused · 720 cr\nDynamic 6-emotion VO\nYouTube Shorts LIVE",
-    preprodTag: "S1 Ep 05 Live",
     slot: "Shorts 2m47s · 省 48 积分",
     title: "THE LAST SIGNAL · Ep 05 The Last Greenhouse",
     desc: "30 new + 2 reused shots with 6-emotion dynamic neural VO (-14.4 dB Shorts / -14.6 dB Full). Live on YouTube Shorts.",
+    file: "the_last_signal_ep05_web.mp4",
+    poster: "the_last_signal_ep05_web.jpg",
     extUrl: "https://www.youtube.com/shorts/GsfC1lBs2iI",
     canBackdrop: false
   },
@@ -5683,13 +5678,11 @@ var CINEMA_ITEMS = [
     dur: "2m 48s",
     badge: "✅ 已上线 · Shorts Sj1WtneE0Qg",
     warn: false,
-    preprod: true,
-    preprodIcon: "❄️",
-    preprodStats: "32 shots · 768 cr\nDynamic 6-emotion VO\nYouTube Shorts LIVE",
-    preprodTag: "S1 Ep 04 Live",
     slot: "Track A · Ep 04 Ice Corridor",
     title: "THE LAST SIGNAL · Ep 04 Ice Corridor",
     desc: "32-shot combat-heavy episode with 6-emotion dynamic neural VO (-14.5 dB Shorts / -14.5 dB Full). Live on YouTube Shorts.",
+    file: "the_last_signal_ep04_web.mp4",
+    poster: "the_last_signal_ep04_web.jpg",
     extUrl: "https://www.youtube.com/shorts/Sj1WtneE0Qg",
     canBackdrop: false
   },
