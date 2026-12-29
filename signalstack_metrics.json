@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-29 12:33 BJT",
+  "updated_at": "2026-12-29 17:02 BJT",
   "sync_interval": "Cloud 1h (24/7) + Local 4h",
-  "strategy": "双轨视频 + X 恢复运营：轨道 A YouTube《THE LAST SIGNAL》S1 收官（≤2m56s + 全季大电影）｜轨道 B TikTok 60s 原创搞笑三连反转合集｜X 引擎 v2",
+  "strategy": "双轨视频 + 35页pSEO联盟矩阵 + $19引流数字产品",
   "totals": {
     "views_total": 4056,
     "views_label": "4056+",
@@ -123,15 +123,19 @@
     },
     {
       "id": "web",
-      "title": "🌐 Netlify 免费工具站 & GA4",
-      "tag": "✅ Live · 静置留存",
+      "title": "🌐 35页 pSEO 计算器矩阵 & GA4",
+      "tag": "✅ 35页 · 42 URL",
       "tag_class": "ok",
-      "desc": "零成本 SEO 长期门面，不额外砸工时；GA4 近 7 天 8 Views / 1 活跃（随本机同步更新）。",
+      "desc": "Netlify 免费工具矩阵已扩容至 35 个 pSEO 计算器页面（42 个 sitemap URL），内置动态 CTA 桥接引流至 $19 Quick-Fix Kit；GA4 近 7 天 8 Views / 1 活跃。",
       "links": [
         {
-          "label": "FlowCost 主站",
-          "url": "https://signalstack-studio.netlify.app/",
+          "label": "35页 /tools/ 矩阵",
+          "url": "https://signalstack-studio.netlify.app/tools/",
           "primary": true
+        },
+        {
+          "label": "定价 #quick-fix-kit",
+          "url": "https://signalstack-studio.netlify.app/pricing#quick-fix-kit"
         },
         {
           "label": "GA4 数据后台",
@@ -141,19 +145,91 @@
     },
     {
       "id": "gumroad",
-      "title": "💳 Gumroad ($29 商品)",
-      "tag": "⏸ 暂缓变现",
-      "tag_class": "pause",
-      "desc": "现阶段聚焦《THE LAST SIGNAL》硬核科幻剧集涨粉与 Shorts 流量池，暂不植入付费转化话术。",
+      "title": "💳 Gumroad · $19 Quick-Fix Kit",
+      "tag": "✅ LIVE 上线",
+      "tag_class": "ok",
+      "desc": "$19 AI Cost & Routing Quick-Fix Kit 已在 Gumroad 正式上架（knbckd），并已接入 /pricing#quick-fix-kit 与 35 页 pSEO 动态 CTA 桥接。原 $29 产品继续保留。",
       "links": [
         {
-          "label": "Gumroad 后台",
-          "url": "https://gumroad.com/dashboard",
+          "label": "$19 Quick-Fix Kit ↗",
+          "url": "https://5026056601902.gumroad.com/l/knbckd",
           "primary": true
         },
         {
-          "label": "商品页",
-          "url": "https://5026056601902.gumroad.com/l/ttrlcr"
+          "label": "定价页锚点",
+          "url": "https://signalstack-studio.netlify.app/pricing#quick-fix-kit"
+        },
+        {
+          "label": "Gumroad 后台",
+          "url": "https://gumroad.com/dashboard"
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "pseo-35",
+      "title": "35页 pSEO 计算器矩阵",
+      "tag": "✅ LIVE · 42 Sitemap URLs",
+      "tag_class": "ok",
+      "desc": "覆盖 LLM 成本/路由/自动化 ROI 的 35 页工具站（含动态 CTA 桥接 + Top 5 新增高 ROI 计算器），长期零成本承接搜索流量。",
+      "meta": "signalstack-studio.netlify.app/tools/ · 42 sitemap URLs",
+      "links": [
+        {
+          "label": "打开 /tools/ 矩阵",
+          "url": "https://signalstack-studio.netlify.app/tools/",
+          "primary": true
+        },
+        {
+          "label": "FlowCost 主站",
+          "url": "https://signalstack-studio.netlify.app/"
+        }
+      ]
+    },
+    {
+      "id": "quick-fix-kit-19",
+      "title": "$19 AI Cost & Routing Quick-Fix Kit",
+      "tag": "✅ LIVE on Gumroad",
+      "tag_class": "ok",
+      "desc": "低门槛引流数字产品已在 Gumroad 正式上线（knbckd），并与 /pricing#quick-fix-kit 及 pSEO 动态 CTA 桥接联动。",
+      "meta": "Gumroad ID: knbckd · 定价 $19 · 已接入 pricing 页",
+      "links": [
+        {
+          "label": "Gumroad 商品页",
+          "url": "https://5026056601902.gumroad.com/l/knbckd",
+          "primary": true
+        },
+        {
+          "label": "pricing#quick-fix-kit",
+          "url": "https://signalstack-studio.netlify.app/pricing#quick-fix-kit"
+        }
+      ]
+    },
+    {
+      "id": "imitation-playbooks",
+      "title": "3 份模仿作战手册",
+      "tag": "✅ 已落盘 · 可复用",
+      "tag_class": "ok",
+      "desc": "imitation_playbooks/ 三件套：20 个零重复 pSEO 新页选题 / 5 套 TikTok 60s 三连反转剧本 / Gumroad $9–$49 定价与卖点基准。",
+      "meta": "ai_revenue_engine/docs/imitation_playbooks/",
+      "links": []
+    },
+    {
+      "id": "track-b-comedy",
+      "title": "轨道 B · 60s 原创搞笑合集",
+      "tag": "✅ 1条LIVE · 1条待审",
+      "tag_class": "ok",
+      "desc": "CELLBLOCK MEOW Ep 01 已在 TikTok 上线（7724497648308210974，可于 #cinema 预览 5.2MB 轻量片）；HOA FELINE TRIBUNAL Ep 01 预生产就绪（0 积分消耗，观察期至 2026-12-31 07:16 BJT）。",
+      "meta": "TikTok 7724497648308210974 · HOA 11镜/70s/264cr预估",
+      "links": [
+        {
+          "label": "CELLBLOCK MEOW TikTok",
+          "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974",
+          "primary": true
+        },
+        {
+          "label": "去 Cinema 预览",
+          "url": "#cinema"
         }
       ]
     }
@@ -564,26 +640,42 @@
     {
       "group": "THE LAST SIGNAL · Ep 03",
       "label": "The Silent Relay（32 镜强剧情：180s 失压 + K-7 牺牲 + 双反转）",
-      "status": "✅ 双母版就绪（12-29 日更）",
+      "status": "✅ 已上线（Shorts uGPKra1ylGU）",
       "status_class": "ok",
-      "window": "12-29 日更发布",
-      "note": "Director 3m34s / Shorts 2m51s (40.37 MB) 双过 release_qa；Flow 余额 7,383"
+      "window": "12-29 日更已发布",
+      "note": "Director 3m34s / Shorts 2m51s (40.37 MB) 双过 release_qa；Cinema 已可播放预览"
     },
     {
-      "group": "THE LAST SIGNAL · Ep 04–06 + S1 合集",
-      "label": "Ice Corridor → Greenhouse → Signal Reborn → 20m+ 大电影",
-      "status": "📅 每天 1 集",
+      "group": "THE LAST SIGNAL · Ep 04",
+      "label": "Ice Corridor（32 镜 · 50% 高燃战斗保底 · 预生产蓝图）",
+      "status": "📝 预生产就绪（0 积分消耗）",
       "status_class": "wait",
-      "window": "12-30 ~ 01-01 元旦收官",
-      "note": "频道共 11 条公开 Shorts（累计 810 播）；S1 完结投长视频"
+      "window": "12-30 目标窗口",
+      "note": "32 shots / 50% combat / 768 cr est. / 0 spent；待确认后启动 Flow 生成"
     },
     {
-      "group": "旧产线（猫咪 / AI 清单 / Meme）",
-      "label": "已停产归档（历史已公开保留，未发排期与云端旧片已清空）",
-      "status": "⏸️ 已停产归档",
-      "status_class": "pause",
-      "window": "12-28 策略切换",
-      "note": "100% 算力聚焦《THE LAST SIGNAL》硬核科幻剧集"
+      "group": "轨道 B · CELLBLOCK MEOW Ep 01",
+      "label": "60s+ 原创搞笑三连反转合集（87.7s 9:16）",
+      "status": "✅ TikTok 已上线",
+      "status_class": "ok",
+      "window": "12-29 07:16 BJT",
+      "note": "TikTok 7724497648308210974 LIVE；Cinema 已上架 5.2MB 轻量预览"
+    },
+    {
+      "group": "轨道 B · HOA FELINE TRIBUNAL Ep 01",
+      "label": "11 镜 · 70s 原创搞笑预生产蓝图（0 积分消耗）",
+      "status": "⏸ 待 48h 复盘放行",
+      "status_class": "wait",
+      "window": "2026-12-31 07:16 BJT 后",
+      "note": "11 shots / 70s / 264 cr est. / 0 spent；等待首条 48h 数据复盘后开拍"
+    },
+    {
+      "group": "35页 pSEO + $19 Quick-Fix Kit",
+      "label": "42 sitemap URLs + 动态 CTA 桥接 + Gumroad knbckd LIVE",
+      "status": "✅ 线上已打通",
+      "status_class": "ok",
+      "window": "12-29 已部署",
+      "note": "含 3 份 imitation_playbooks/（20新页 / 5剧本 / $9–$49基准）"
     }
   ],
   "cloud_sync_notes": "tt_prof=OK(fl=12,lk=43); tt_vids=19/19(total=19); yt=OK(n=11,views=808,subs=8,likes=18[11/11])",
