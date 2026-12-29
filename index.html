@@ -1358,7 +1358,7 @@
     <button class="btn" style="width:100%" onclick="unlock()">Unlock Dashboard</button>
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
-      <button class="lock-alt" type="button" onclick="openGuestView('principles')">每日原则 (9) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (10) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (51) →</button>
     </div>
   </div>
@@ -1371,7 +1371,7 @@
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
-          <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">每日原则 (9)</button>
+          <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (10)</button>
           <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (51)</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
@@ -1392,7 +1392,7 @@
         <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
           <button class="seg-btn active" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
           <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
-          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">每日原则 (9)</button>
+          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Daily Principles (10)</button>
         </div>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
       </div>
@@ -1442,17 +1442,17 @@
 
     <section id="principlesSection" class="card hidden">
       <div class="prin-head">
-        <h2>每日运行原则 <span id="prinMeta">9 条核心铁律 · 弱点防呆与自我提醒</span></h2>
-        <div class="seg-ctrl" id="prinCatSwitch" role="tablist" aria-label="原则分类">
-          <button class="seg-btn active" type="button" data-pcat="all" onclick="setPrinCat('all')">全部 (9)</button>
-          <button class="seg-btn" type="button" data-pcat="mindset" onclick="setPrinCat('mindset')">心态 (3)</button>
-          <button class="seg-btn" type="button" data-pcat="execution" onclick="setPrinCat('execution')">执行 (3)</button>
-          <button class="seg-btn" type="button" data-pcat="discipline" onclick="setPrinCat('discipline')">纪律 (3)</button>
+        <h2>Daily Operating Principles <span id="prinMeta">10 Core Rules · Weak-Spot Guardrails &amp; Daily Review</span></h2>
+        <div class="seg-ctrl" id="prinCatSwitch" role="tablist" aria-label="Principle category">
+          <button class="seg-btn active" type="button" data-pcat="all" onclick="setPrinCat('all')">All (10)</button>
+          <button class="seg-btn" type="button" data-pcat="mindset" onclick="setPrinCat('mindset')">Mindset (3)</button>
+          <button class="seg-btn" type="button" data-pcat="execution" onclick="setPrinCat('execution')">Execution (4)</button>
+          <button class="seg-btn" type="button" data-pcat="discipline" onclick="setPrinCat('discipline')">Discipline (3)</button>
         </div>
       </div>
       <div id="principleSpotlight" class="prin-hero"></div>
       <div id="principlesGrid" class="prin-grid"></div>
-      <div class="foot-note">个人运行手册 · 每日复盘查漏，早发现盲点、干脆行动</div>
+      <div class="foot-note">Personal Operating Manual · Daily review to spot blind spots early and act cleanly</div>
     </section>
 
     <div id="sentinelSections">
@@ -2529,7 +2529,7 @@ var SKILLS_DATA = [
   {
     id: "hub-principles", cat: "principles", tier: 1, parent: null,
     title: "Operating Principles", short: "Principles Hub", en: "Domain Hub",
-    tagline: "9 Core Rules · Weak-Spot Guardrails",
+    tagline: "10 Core Rules · Weak-Spot Guardrails",
     color: "#fb7185", rgb: "251, 113, 133",
     desc: "Concise daily mental operating manual designed to interrupt rumination, perfectionism, sunk-cost traps, cheap dopamine loops, and blurred boundaries early.",
     triggers: ["Open Daily Principles view", "Draw random principle", "Check today's review count"]
@@ -2553,9 +2553,9 @@ var SKILLS_DATA = [
   {
     id: "prn-focus", cat: "principles", tier: 2, parent: "hub-principles",
     title: "System > Willpower", short: "Focus Shield", en: "Quiet Compounding",
-    tagline: "Rules #05 #06 · Cut the Feed",
+    tagline: "Rules #05 #06 #10 · Focus & 2h Slack",
     color: "#fb7185", rgb: "251, 113, 133",
-    desc: "Design friction against cheap dopamine and compulsively refreshing feeds; guard one quiet daily block for deep compounding craft before chasing anything loud.",
+    desc: "Design friction against cheap dopamine and compulsively refreshing feeds; guard one quiet daily block for deep compounding craft before chasing anything loud. Protect 2 hours of daily slack (15%-25% capacity buffer) for high-leverage self-upgrade rather than trading time for grind.",
     triggers: ["Copy Focus Shield cue", "Batch check window", "Start quiet craft block"]
   },
   {
@@ -2803,6 +2803,18 @@ var PRINCIPLES_DATA = [
     body: "未经核实的假设会静悄悄地出错。把任何任务、计划或判断标为完成前，先看最坏情况的底线，用常识校验核心数据，并亲眼核验端到端的实际结果。",
     trap: "跳过最后一步检查、轻信好听的故事，或忽略下行风险算账。",
     cue: "先核底线，再亲眼验证真实输出。"
+  },
+  {
+    id: "daily-slack",
+    num: "10",
+    cat: "execution",
+    tag: "安全冗余",
+    color: "#22d3ee",
+    title: "每日必留 2 小时空白（用冗余换复利）",
+    mantra: "不赚辛苦钱：把系统开到 95% 不是高效，而是自杀。",
+    body: "《周易》讲“亢龙有悔、盈不可久”，排队论金曼公式证明当利用率逼近 100%、空闲余量 1-ρ 趋近于 0 时，等待与失控会垂直撞墙。保留 15%–25% 的安全冗余（Slack）绝非懒惰，而是真实世界里必须缴纳的系统存活保险费。工作底线从每天留 1 小时正式升级为 2 小时空白，拒绝低效满载的辛苦钱，把这段时间专项投入自我提升与底层升级，换取未来成倍的长期回报。",
+    trap: "把日程和精力排满到 95%–100%，用低价值忙碌制造勤奋幻觉，一遇突发就被打穿，挤压掉真正能拉大差距的成长时间。",
+    cue: "留出今天 2 小时空白：不赚辛苦钱，优先投入高复利自我升级。"
   }
 ];
 
@@ -2831,10 +2843,10 @@ var atlasPulseFn = null;
 var atlasExpanded = false;
 
 function prinCatLabel_(cat) {
-  if (cat === "mindset") return "心态";
-  if (cat === "execution") return "执行";
-  if (cat === "discipline") return "纪律";
-  return "原则";
+  if (cat === "mindset") return "Mindset";
+  if (cat === "execution") return "Execution";
+  if (cat === "discipline") return "Discipline";
+  return "Principle";
 }
 
 function getTodayPrinKey_() {
@@ -2927,21 +2939,21 @@ function renderPrincipleSpotlight_() {
   el.innerHTML =
     '<div class="prin-hero-top">' +
       '<div class="prin-hero-badges">' +
-        '<span class="prin-eyebrow">今日聚焦 · #' + esc(p.num) + '</span>' +
+        '<span class="prin-eyebrow">TODAY\'S FOCUS · #' + esc(p.num) + '</span>' +
         '<span class="prin-cat-pill">' + esc(prinCatLabel_(p.cat)) + ' · ' + esc(p.tag) + '</span>' +
-        '<span class="prin-progress-pill">' + "今日已复盘：" + doneCnt + ' / ' + PRINCIPLES_DATA.length + '</span>' +
+        '<span class="prin-progress-pill">' + "Reviewed Today: " + doneCnt + ' / ' + PRINCIPLES_DATA.length + '</span>' +
       '</div>' +
       '<div class="prin-hero-actions">' +
-        '<button type="button" class="prin-btn" onclick="cyclePrincipleSpotlight()">🎲 换一条</button>' +
-        '<button type="button" class="prin-btn' + (isDone ? ' done' : '') + '" id="prinHeroChkBtn">' + (isDone ? '✓ 今日已复盘' : '✓ 标记已复盘') + '</button>' +
+        '<button type="button" class="prin-btn" onclick="cyclePrincipleSpotlight()">🎲 Next</button>' +
+        '<button type="button" class="prin-btn' + (isDone ? ' done' : '') + '" id="prinHeroChkBtn">' + (isDone ? '✓ Reviewed Today' : '✓ Mark Reviewed') + '</button>' +
       '</div>' +
     '</div>' +
     '<div class="prin-hero-title">' + esc(p.title) + '</div>' +
     '<div class="prin-hero-mantra">“' + esc(p.mantra) + '”</div>' +
     '<p class="prin-hero-body">' + esc(p.body) + '</p>' +
     '<div class="prin-callouts">' +
-      '<div class="prin-callout trap"><span class="prin-callout-label">常见弱点陷阱</span>' + esc(p.trap) + '</div>' +
-      '<button type="button" class="prin-callout cue" id="prinHeroCueBtn"><span class="prin-callout-label">一键拉回口令 · 点击复制 ⧉</span>“' + esc(p.cue) + '”</button>' +
+      '<div class="prin-callout trap"><span class="prin-callout-label">COMMON TRAP</span>' + esc(p.trap) + '</div>' +
+      '<button type="button" class="prin-callout cue" id="prinHeroCueBtn"><span class="prin-callout-label">RESET CUE · CLICK TO COPY ⧉</span>“' + esc(p.cue) + '”</button>' +
     '</div>';
   var heroChkBtn = document.getElementById("prinHeroChkBtn");
   if (heroChkBtn) {
@@ -2968,14 +2980,14 @@ function renderPrincipleCards_() {
           '<span class="prin-num">' + esc(p.num) + '</span>' +
           '<span class="prin-cat">' + esc(prinCatLabel_(p.cat)) + '</span>' +
         '</div>' +
-        '<button type="button" class="prin-chk' + (isDone ? ' done' : '') + '" data-pchk="' + esc(p.id) + '" aria-label="切换复盘状态">' + (isDone ? '✓' : '○') + '</button>' +
+        '<button type="button" class="prin-chk' + (isDone ? ' done' : '') + '" data-pchk="' + esc(p.id) + '" aria-label="Toggle reviewed status">' + (isDone ? '✓' : '○') + '</button>' +
       '</div>' +
       '<div class="prin-title">' + esc(p.title) + '</div>' +
       '<div class="prin-tag">' + esc(p.tag) + '</div>' +
       '<div class="prin-mantra">“' + esc(p.mantra) + '”</div>' +
       '<div class="prin-body">' + esc(p.body) + '</div>' +
-      '<div class="prin-trap"><b>陷阱：</b>' + esc(p.trap) + '</div>' +
-      '<button type="button" class="prin-cue" data-pcue="' + esc(p.id) + '"><b>口令：</b>' + esc(p.cue) + ' ⧉</button>' +
+      '<div class="prin-trap"><b>Trap: </b>' + esc(p.trap) + '</div>' +
+      '<button type="button" class="prin-cue" data-pcue="' + esc(p.id) + '"><b>Cue: </b>' + esc(p.cue) + ' ⧉</button>' +
     '</article>';
   }).join("");
 
@@ -3086,8 +3098,8 @@ function applyAppMode_() {
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isPrin ? "每日运行原则" : "Life OS · Knowledge Constellation";
-    if (gp) gp.textContent = isPrin ? "9 条核心原则" : "6 DOMAINS · 51 NODES";
+    if (gt) gt.textContent = isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation";
+    if (gp) gp.textContent = isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 51 NODES";
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
