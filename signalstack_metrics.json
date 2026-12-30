@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-30 05:47 BJT",
-  "sync_interval": "Cloud 1h (24/7) + Local 4h",
+  "updated_at": "2026-12-30 10:06 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2",
   "totals": {
-    "views_total": 4817,
-    "views_label": "4817+",
-    "views_sub": "TikTok 3669 · YouTube 1102 · X 38+ · Web 8",
+    "views_total": 4500,
+    "views_label": "4500+",
+    "views_sub": "TikTok 3337 · YouTube 1117 · X 38+ · Web 8",
     "likes_total": 112,
     "likes_label": "112",
     "likes_sub": "TikTok 84 · YouTube 27 · X 1",
     "followers_total": 25,
     "followers_label": "25",
     "followers_sub": "TikTok 12 · YouTube 10 · X 3",
-    "published_total": 36,
-    "published_label": "36 公开",
-    "published_sub": "TikTok 22+0排期 · Shorts 14",
+    "published_total": 34,
+    "published_label": "34 公开",
+    "published_sub": "TikTok 20+0排期 · Shorts 14",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -27,16 +27,16 @@
       "followers": 12,
       "following": 67,
       "profile_likes": 84,
-      "views_sum": 3669,
-      "published_count": 22,
+      "views_sum": 3337,
+      "published_count": 20,
       "scheduled_count": 0,
-      "updated_at": "2026-12-30 05:47 BJT"
+      "updated_at": "2026-12-30 10:06 BJT"
     },
     "youtube": {
-      "views_sum": 1102,
+      "views_sum": 1117,
       "published_count": 14,
       "comments_sum": 13,
-      "updated_at": "2026-12-30 05:47 BJT",
+      "updated_at": "2026-12-30 10:06 BJT",
       "subscribers": 10,
       "likes_sum": 27
     },
@@ -62,9 +62,9 @@
     {
       "id": "tiktok",
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
-      "tag": "✅ 22条已公开",
+      "tag": "✅ 20条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3669 播 / 84 赞 / 12 粉 / 67 关注；15 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 237 播 / 21 赞，12-31 07:16 满 48h 复盘。",
+      "desc": "@danxiaogu888 · 3337 播 / 84 赞 / 12 粉 / 67 关注；14 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 237 播 / 21 赞，12-31 07:16 满 48h 复盘。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -90,7 +90,7 @@
       "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
       "tag": "✅ 14公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1102 播 / 27 赞 / 10 粉 / 13 条评论。S1 6 集 Shorts 已全部上线（7天验收点 2027-01-05）；20m20s 大电影待手机号验证 (>15m限制) 后零积分重传。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1117 播 / 27 赞 / 10 粉 / 13 条评论。S1 6 集 Shorts 已全部上线（7天验收点 2027-01-05）；20m20s 大电影待手机号验证 (>15m限制) 后零积分重传。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -102,7 +102,7 @@
           "url": "https://www.youtube.com/@ljhljh-i4n"
         },
         {
-          "label": "Top 1 · 629播",
+          "label": "Top 1 · 631播",
           "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
         }
       ]
@@ -245,7 +245,7 @@
       "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 629,
+      "views": 631,
       "likes": 11,
       "comments": 1,
       "date": "12-28",
@@ -385,18 +385,6 @@
     },
     {
       "platform": "TikTok",
-      "id": "tt-3catcriminalswhoregr",
-      "label": "3 cat criminals who regret NOTHING. …",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 237,
-      "likes": 21,
-      "comments": 0,
-      "date": "12-29 07:16",
-      "url": "https://www.tiktok.com/tiktokstudio/content"
-    },
-    {
-      "platform": "TikTok",
       "id": "7723252184116137246",
       "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
       "status": "已公开",
@@ -413,7 +401,7 @@
       "label": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 189,
+      "views": 199,
       "likes": 7,
       "comments": 2,
       "date": "12-29",
@@ -456,18 +444,6 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
-      "platform": "TikTok",
-      "id": "tt-year2140theorbitalp",
-      "label": "Year 2140. The orbital pulse from Ep…",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 95,
-      "likes": 2,
-      "comments": 0,
-      "date": "12-28 17:45",
-      "url": "https://www.tiktok.com/tiktokstudio/content"
-    },
-    {
       "platform": "Shorts",
       "id": "yqKq_ZfS7_E",
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
@@ -485,7 +461,7 @@
       "label": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 67,
+      "views": 70,
       "likes": 1,
       "comments": 2,
       "date": "12-29",
@@ -687,7 +663,7 @@
       "status": "✅ 6/6 已收官",
       "status_class": "ok",
       "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 953 播（频道共 14 公开 / 1102 播）"
+      "note": "S1 6 集 Shorts 合计 968 播（频道共 14 公开 / 1117 播）"
     },
     {
       "group": "轨道 A · S1 全季大电影 (20m 20s)",
@@ -714,7 +690,7 @@
       "note": "Day 4 (5帖) + Day 5 Build-in-Public (5帖) 均已入列"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=61); tt_vids=20/20(total=20); yt=OK(n=14,views=1085,subs=10,likes=27[14/14])",
+  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=84); tt_vids=20/20(total=20); yt=OK(n=14,views=1117,subs=10,likes=27[14/14])",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -786,7 +762,7 @@
       "cum_likes": 112,
       "cum_followers": 25,
       "tt_views": 3669,
-      "yt_views": 1102,
+      "yt_views": 1117,
       "tt_likes": 84,
       "yt_subs": 10,
       "yt_likes": 27,
