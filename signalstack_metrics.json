@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-31 06:57 BJT",
-  "sync_interval": "Cloud 1h (24/7) + Local 4h",
+  "updated_at": "2026-12-31 07:55 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2",
   "totals": {
-    "views_total": 5023,
-    "views_label": "5023+",
-    "views_sub": "TikTok 3798 · YouTube 1178 · X 38+ · Web 9",
+    "views_total": 4564,
+    "views_label": "4564+",
+    "views_sub": "TikTok 3339 · YouTube 1178 · X 38+ · Web 9",
     "likes_total": 119,
     "likes_label": "119",
     "likes_sub": "TikTok 90 · YouTube 28 · X 1",
     "followers_total": 26,
     "followers_label": "26",
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
-    "published_total": 38,
-    "published_label": "38 公开",
-    "published_sub": "TikTok 23+1排期 · Shorts 15",
+    "published_total": 35,
+    "published_label": "35 公开",
+    "published_sub": "TikTok 20+0排期 · YouTube 15",
     "ga4_views_7d": 9,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 23,
@@ -27,16 +27,16 @@
       "followers": 13,
       "following": 67,
       "profile_likes": 90,
-      "views_sum": 3798,
-      "published_count": 23,
-      "scheduled_count": 1,
-      "updated_at": "2026-12-31 06:57 BJT"
+      "views_sum": 3339,
+      "published_count": 20,
+      "scheduled_count": 0,
+      "updated_at": "2026-12-31 07:55 BJT"
     },
     "youtube": {
       "views_sum": 1178,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2026-12-31 06:57 BJT",
+      "updated_at": "2026-12-31 07:55 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -62,9 +62,9 @@
     {
       "id": "tiktok",
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
-      "tag": "✅ 23公开 + 1排期",
+      "tag": "✅ 20条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3798 播 / 90 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
+      "desc": "@danxiaogu888 · 3339 播 / 90 赞 / 13 粉 / 67 关注；14 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -401,18 +401,6 @@
     },
     {
       "platform": "TikTok",
-      "id": "tt-3catcriminalswhoregr",
-      "label": "3 cat criminals who regret NOTHING. …",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 238,
-      "likes": 21,
-      "comments": 0,
-      "date": "12-29 07:16",
-      "url": "https://www.tiktok.com/tiktokstudio/content"
-    },
-    {
-      "platform": "TikTok",
       "id": "7723252184116137246",
       "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
       "status": "已公开",
@@ -437,18 +425,6 @@
     },
     {
       "platform": "TikTok",
-      "id": "tt-a21inchdandeliona",
-      "label": "A 2.1-inch dandelion, a trash bin 14…",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 126,
-      "likes": 6,
-      "comments": 0,
-      "date": "12-30 21:30",
-      "url": "https://www.tiktok.com/tiktokstudio/content"
-    },
-    {
-      "platform": "TikTok",
       "id": "7723235285533855007",
       "label": "Track C · 30秒内容复用 ROI 算账",
       "status": "已公开",
@@ -470,18 +446,6 @@
       "comments": 0,
       "date": "12-28 17:46",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
-    },
-    {
-      "platform": "TikTok",
-      "id": "tt-year2140theorbitalp",
-      "label": "Year 2140. The orbital pulse from Ep…",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 95,
-      "likes": 2,
-      "comments": 0,
-      "date": "12-28 17:45",
-      "url": "https://www.tiktok.com/tiktokstudio/content"
     },
     {
       "platform": "Shorts",
@@ -698,18 +662,6 @@
       "comments": 1,
       "date": "12-30",
       "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
-    },
-    {
-      "platform": "TikTok",
-      "id": "tt-midnightchewedthewif",
-      "label": "Midnight chewed the Wi-Fi mid-call. …",
-      "status": "⏰ 已排期",
-      "status_class": "wait",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-31 21:30",
-      "url": "https://www.tiktok.com/tiktokstudio/content"
     }
   ],
   "pipeline": [
@@ -754,7 +706,7 @@
       "note": "Day 4 (5帖) + Day 5 Build-in-Public (5帖) 均已入列"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=84); tt_vids=20/20(total=20); yt=OK(n=15,views=1167,subs=10,likes=28[14/14]); yt_watch=1/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=90); tt_vids=20/20(total=20); yt=OK(n=15,views=1178,subs=10,likes=28[14/14]); yt_watch=1/1",
   "daily_history": [
     {
       "date": "2026-12-25",
