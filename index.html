@@ -1372,7 +1372,7 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (10) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (52) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (55) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
     </div>
@@ -1382,12 +1382,12 @@
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
         <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
-        <span id="guestPill" class="brand-pill">6 DOMAINS · 52 NODES</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 55 NODES</span>
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (10)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (52)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (55)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
         </div>
@@ -1421,14 +1421,14 @@
 
     <section id="skillMatrixSection" class="card hidden">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 52 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 55 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (52)</button>
-            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (13)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (55)</button>
+            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (14)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
-            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (11)</button>
+            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (13)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
             <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (7)</button>
             <button class="seg-btn" type="button" data-cat="principles" onclick="setSkillCat('principles')">Principles (6)</button>
@@ -1450,7 +1450,7 @@
         </div>
         <div class="stage-hud">
           <span>Drag nodes · Hover to spotlight links · Click space for slow motes · Tap node to inspect</span>
-          <span class="stage-stat" id="captureStat">Nodes: 51 · Links: 106 · Motes: 0</span>
+          <span class="stage-stat" id="captureStat">Nodes: 56 · Links: 125 · Motes: 0</span>
         </div>
       </div>
 
@@ -2228,7 +2228,7 @@ var LIFE_DOMAINS = [
 ];
 
 var SKILLS_DATA = [
-  // ===== 1. INVEST & RISK (13 nodes: 1 hub + 12 leaves) =====
+  // ===== 1. INVEST & RISK (14 nodes: 1 hub + 13 leaves) =====
   {
     id: "hub-invest", cat: "invest", tier: 1, parent: null,
     title: "Investment Engine", short: "Invest Engine", en: "Domain Hub",
@@ -2333,6 +2333,14 @@ var SKILLS_DATA = [
     desc: "Probability x Odds x Efficiency 3D framework, dividend/FCF first principles, sell-when-overvalued & dual-condition stop-loss, long-term full position, white-goods buyback-cancel & bank/aluminum cost edge, and liquidity vs. logic drop split.",
     triggers: ["Screen with Modest_ 3D", "Check sell & stop-loss rules", "Split liquidity vs. logic drop"]
   },
+  {
+    id: "invest-ops-sync", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "Invest Ops & Sync", short: "Invest Ops", en: "Automation Runbook",
+    tagline: "Xueqiu 20-Cube · Pie Charts · Sentinel",
+    color: "#38bdf8", rgb: "56, 189, 248",
+    desc: "Operational runbook for investment Excel native updates, Safari background Xueqiu 20-cube Calmar weighting and 13 A-share pie charts, intraday/close quote sync, broker screenshot-to-ledger sync, cloud sentinel & AppsScript deployment, and launchd health diagnostics.",
+    triggers: ["Sync Xueqiu 20 cubes & pies", "Update holdings from screenshot", "Audit launchd & cloud sentinel"]
+  },
 
   // ===== 2. HEALTH & VITALITY (8 nodes: 1 hub + 7 leaves) =====
   {
@@ -2400,7 +2408,7 @@ var SKILLS_DATA = [
     triggers: ["Update latest weight", "Check monthly completion rate", "Celebrate active streak"]
   },
 
-  // ===== 3. WORK & AI CRAFT (11 nodes: 1 hub + 10 leaves) =====
+  // ===== 3. WORK & AI CRAFT (13 nodes: 1 hub + 12 leaves) =====
   {
     id: "hub-craft", cat: "craft", tier: 1, parent: null,
     title: "Engineering & AI Craft", short: "Work & AI", en: "Domain Hub",
@@ -2488,6 +2496,22 @@ var SKILLS_DATA = [
     color: "#f59e0b", rgb: "245, 158, 11",
     desc: "Streamlined Antigravity adaptation of Cursor's pstack plugin with six non-negotiables, five playbooks, adversarial interrogation, minimal refactoring, and unslopped evidence-first prose.",
     triggers: ["Use pstack mode to fix bug", "Run pstack interrogate review", "Unslop draft or technical doc"]
+  },
+  {
+    id: "mac-local-ops", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "macOS Local Ops", short: "macOS Ops", en: "System Playbook",
+    tagline: "AppleScript Excel · Routing · Atlas Sync",
+    color: "#f59e0b", rgb: "245, 158, 11",
+    desc: "macOS local operations playbook covering native Microsoft Excel AppleScript updates (preserving checkboxes, charts, and conditional formatting), personal workbook quick-reference indexes and Pilot Mode isolation, Shadowrocket split-routing with cf-ray verification, and Life OS Atlas cloud sync.",
+    triggers: ["Update macOS Excel natively", "Verify Shadowrocket cf-ray", "Sync skills to Life OS Atlas"]
+  },
+  {
+    id: "signalstack-video-ops", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "SignalStack Video Ops", short: "Video Ops", en: "Dual-Track AI Media",
+    tagline: "Cinema S1 · Comedy 65-75s · X Engine v2",
+    color: "#fbbf24", rgb: "251, 191, 36",
+    desc: "Dual-track AI video production and X syndication rules: YouTube SignalStack Cinema (THE LAST SIGNAL S1), TikTok @danxiaogu888 original 65-75s comedy compilations, Google Flow Omni 1.2 Flash credit budgeting, voice_engine.py neural TTS DSP & loudness gates, release_qa audits, and X @Dkansjxj3hf engine v2 daily ops.",
+    triggers: ["Check Flow Omni 1.2 credit budget", "Run neural TTS & release_qa", "Plan @Dkansjxj3hf X daily ops"]
   },
 
   // ===== 4. COGNITION & LANGUAGE (7 nodes: 1 hub + 6 leaves) =====
@@ -2657,10 +2681,10 @@ var SKILLS_DATA = [
   }
 ];
 
-// Explicit Obsidian edge graph: 42 Hub-Leaf spokes + 24 intra-cluster links + 28 cross-domain bridges = 94 edges
-// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 100 total visible links)
+// Explicit Obsidian edge graph: 49 Hub-Leaf spokes + 33 intra-cluster links + 37 cross-domain bridges = 119 edges
+// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 125 total visible links)
 var SKILL_LINKS = [
-  // Structural Hub -> Leaf spokes (Invest: 11)
+  // Structural Hub -> Leaf spokes (Invest: 13)
   ["hub-invest", "inv-dual-helix", false],
   ["hub-invest", "inv-sentinel", false],
   ["hub-invest", "inv-state-machine", false],
@@ -2673,6 +2697,7 @@ var SKILL_LINKS = [
   ["hub-invest", "ludinggong-invest", false],
   ["hub-invest", "shanpiaoyan-invest", false],
   ["hub-invest", "modest-invest", false],
+  ["hub-invest", "invest-ops-sync", false],
   // Structural Hub -> Leaf spokes (Health: 7)
   ["hub-health", "hlth-supplements", false],
   ["hub-health", "hlth-fasting", false],
@@ -2681,7 +2706,7 @@ var SKILL_LINKS = [
   ["hub-health", "hlth-squats", false],
   ["hub-health", "hlth-sunlight", false],
   ["hub-health", "hlth-body-comp", false],
-  // Structural Hub -> Leaf spokes (Work & AI: 9)
+  // Structural Hub -> Leaf spokes (Work & AI: 12)
   ["hub-craft", "craft-pilot", false],
   ["hub-craft", "craft-swarm", false],
   ["hub-craft", "craft-cad", false],
@@ -2692,6 +2717,8 @@ var SKILL_LINKS = [
   ["hub-craft", "foundry-mech-rca", false],
   ["hub-craft", "cross-region-comms", false],
   ["hub-craft", "pstack", false],
+  ["hub-craft", "mac-local-ops", false],
+  ["hub-craft", "signalstack-video-ops", false],
   // Structural Hub -> Leaf spokes (Learn: 6)
   ["hub-learn", "lrn-spanish-input", false],
   ["hub-learn", "lrn-dele-b1", false],
@@ -2713,7 +2740,7 @@ var SKILL_LINKS = [
   ["hub-principles", "prn-sunk-cost", false],
   ["hub-principles", "prn-verify", false],
 
-  // Intra-cluster sibling & ring links (18)
+  // Intra-cluster sibling & ring links (33)
   ["buffett-invest", "zhinanbunan-invest", false],
   ["zhinanbunan-invest", "darenzhiming-invest", false],
   ["darenzhiming-invest", "his1963-invest", false],
@@ -2725,6 +2752,8 @@ var SKILL_LINKS = [
   ["inv-state-machine", "inv-sentinel", false],
   ["inv-sentinel", "inv-xueqiu", false],
   ["inv-harness", "inv-state-machine", false],
+  ["invest-ops-sync", "inv-xueqiu", false],
+  ["invest-ops-sync", "inv-sentinel", false],
   ["hlth-supplements", "hlth-fasting", false],
   ["hlth-kettlebell", "hlth-squats", false],
   ["hlth-squats", "hlth-jingang", false],
@@ -2735,6 +2764,9 @@ var SKILL_LINKS = [
   ["foundry-mech-rca", "craft-cases", false],
   ["cross-region-comms", "craft-swarm", false],
   ["pstack", "craft-swarm", false],
+  ["mac-local-ops", "craft-infra", false],
+  ["mac-local-ops", "craft-security", false],
+  ["signalstack-video-ops", "craft-swarm", false],
   ["craft-security", "craft-infra", false],
   ["lrn-spanish-input", "lrn-dele-b1", false],
   ["lrn-zpd", "lrn-cybernetics", false],
@@ -2743,12 +2775,16 @@ var SKILL_LINKS = [
   ["cls-10y", "cls-2027", false],
   ["cls-2027", "cls-ladder", false],
 
-  // Cross-domain Obsidian wikilink bridges (28)
+  // Cross-domain Obsidian wikilink bridges (37)
   ["inv-dual-helix", "lrn-cybernetics", true],
   ["inv-state-machine", "prn-sunk-cost", true],
   ["shanpiaoyan-invest", "prn-sunk-cost", true],
   ["modest-invest", "lrn-game-bayes", true],
   ["modest-invest", "prn-sunk-cost", true],
+  ["invest-ops-sync", "mac-local-ops", true],
+  ["invest-ops-sync", "prn-verify", true],
+  ["mac-local-ops", "hlth-body-comp", true],
+  ["signalstack-video-ops", "prn-verify", true],
   ["zhouyi", "ludinggong-invest", true],
   ["zhouyi", "his1963-invest", true],
   ["cross-region-comms", "lrn-dele-b1", true],
@@ -3198,7 +3234,7 @@ function applyAppMode_() {
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
     if (gt) gt.textContent = isCin ? "🎬 SignalStack Cinema · 双轨视频进度" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
-    if (gp) gp.textContent = isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 52 NODES"));
+    if (gp) gp.textContent = isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 55 NODES"));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3483,8 +3519,8 @@ function renderSkillCards_() {
       '<button type="button" class="cards-toggle-btn" onclick="clearAtlasSearch_()">Clear Search</button>';
   } else if (currentSkillCat === "all" && !showAllAtlasCards) {
     list = base.filter(function (s) { return s.tier === 1; });
-    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 48 interconnected nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 48 Nodes</button>';
+    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 55 interconnected nodes</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 55 Nodes</button>';
   } else if (currentSkillCat === "all" && showAllAtlasCards) {
     list = base.slice().sort(function (a, b) {
       if (a.tier !== b.tier) return a.tier - b.tier;
@@ -3496,7 +3532,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (52)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (55)</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
@@ -4628,22 +4664,22 @@ var ssSelectedDate_ = "";
 var ssLastData_ = null;
 var SIGNALSTACK_FALLBACK = {
   "schema_version": "1.0",
-  "updated_at": "2026-12-29 17:02 BJT",
+  "updated_at": "2026-12-30 05:47 BJT",
   "sync_interval": "Cloud 1h (24/7) + Local 4h",
-  "strategy": "双轨视频 + 35页pSEO联盟矩阵 + $19引流数字产品",
+  "strategy": "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2",
   "totals": {
-    "views_total": 4056,
-    "views_label": "4056+",
-    "views_sub": "TikTok 3200 · YouTube 810 · X 38+ · Web 8",
-    "likes_total": 65,
-    "likes_label": "65",
-    "likes_sub": "TikTok 45 · YouTube 19 · X 1",
-    "followers_total": 23,
-    "followers_label": "23",
-    "followers_sub": "TikTok 12 · YouTube 8 · X 3",
-    "published_total": 32,
-    "published_label": "32 公开",
-    "published_sub": "TikTok 21+0排期 · Shorts 11",
+    "views_total": 4817,
+    "views_label": "4817+",
+    "views_sub": "TikTok 3669 · YouTube 1102 · X 38+ · Web 8",
+    "likes_total": 112,
+    "likes_label": "112",
+    "likes_sub": "TikTok 84 · YouTube 27 · X 1",
+    "followers_total": 25,
+    "followers_label": "25",
+    "followers_sub": "TikTok 12 · YouTube 10 · X 3",
+    "published_total": 36,
+    "published_label": "36 公开",
+    "published_sub": "TikTok 22+0排期 · Shorts 14",
     "ga4_views_7d": 8,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 21,
@@ -4654,27 +4690,27 @@ var SIGNALSTACK_FALLBACK = {
     "tiktok": {
       "followers": 12,
       "following": 67,
-      "profile_likes": 45,
-      "views_sum": 3200,
-      "published_count": 21,
+      "profile_likes": 84,
+      "views_sum": 3669,
+      "published_count": 22,
       "scheduled_count": 0,
-      "updated_at": "2026-12-29 12:33 BJT"
+      "updated_at": "2026-12-30 05:47 BJT"
     },
     "youtube": {
-      "views_sum": 810,
-      "published_count": 11,
-      "comments_sum": 4,
-      "updated_at": "2026-12-29 12:33 BJT",
-      "subscribers": 8,
-      "likes_sum": 19
+      "views_sum": 1102,
+      "published_count": 14,
+      "comments_sum": 13,
+      "updated_at": "2026-12-30 05:47 BJT",
+      "subscribers": 10,
+      "likes_sum": 27
     },
     "x": {
-      "posts": 77,
+      "posts": 81,
       "following": 76,
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-29 12:33 BJT"
+      "updated_at": "2026-12-30 05:47 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -4683,16 +4719,16 @@ var SIGNALSTACK_FALLBACK = {
       "key_events_7d": 0,
       "verify_sessions": 5,
       "organic_sessions": 0,
-      "updated_at": "2026-12-29 12:33 BJT"
+      "updated_at": "2026-12-30 05:47 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
-      "title": "♪ TikTok · 60s 原创搞笑合集 (轨道 B 主阵地)",
-      "tag": "✅ 21条已公开",
+      "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
+      "tag": "✅ 22条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3200 播 / 45 赞 / 12 粉 / 67 关注；轨道 B 回归 60s+ 三连反转原创搞笑重拍赛马（首包 CELLBLOCK MEOW Ep 01 已上线，48h 复盘中）。",
+      "desc": "@danxiaogu888 · 3669 播 / 84 赞 / 12 粉 / 67 关注；15 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 237 播 / 21 赞，12-31 07:16 满 48h 复盘。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -4704,6 +4740,10 @@ var SIGNALSTACK_FALLBACK = {
           "url": "https://www.tiktok.com/@danxiaogu888"
         },
         {
+          "label": "CELLBLOCK MEOW · 237播/21赞",
+          "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974"
+        },
+        {
           "label": "Top 1 · 282播",
           "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
         }
@@ -4711,10 +4751,10 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "id": "youtube",
-      "title": "▶ YouTube Shorts · SignalStack Cinema (轨道 A 主阵地)",
-      "tag": "✅ 11公开 · 8粉",
+      "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
+      "tag": "✅ 14公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 810 播 / 19 赞 / 8 粉 / 4 条评论（轨道 A 专注《THE LAST SIGNAL》S1 Ep 01–06 收官 + 全季大电影，Ep 04 已上线，Ep 05–06 预生产已就绪）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1102 播 / 27 赞 / 10 粉 / 13 条评论。S1 6 集 Shorts 已全部上线（7天验收点 2027-01-05）；20m20s 大电影待手机号验证 (>15m限制) 后零积分重传。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -4726,17 +4766,17 @@ var SIGNALSTACK_FALLBACK = {
           "url": "https://www.youtube.com/@ljhljh-i4n"
         },
         {
-          "label": "Top 1 · 619播",
+          "label": "Top 1 · 629播",
           "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
         }
       ]
     },
     {
       "id": "x",
-      "title": "𝕏 X（Twitter）· Build-in-Public",
-      "tag": "✅ 77帖 · 3粉",
+      "title": "𝕏 X（Twitter）· Day 4/5 排期恢复运营",
+      "tag": "✅ 81帖 · 3粉",
       "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 77 帖 / 76 关注 / 3 粉（已切换 Build-in-Public 真实数据复盘与慢速垂直互动，Day 5 排期已入队）。",
+      "desc": "@Dkansjxj3hf · 81 帖 / 76 关注 / 3 粉；Day 4 (今晚21:30起) + Day 5 共 10 帖定时队列已排期自动运行。",
       "links": [
         {
           "label": "@Dkansjxj3hf 主页",
@@ -4751,19 +4791,19 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "id": "web",
-      "title": "🌐 35页 pSEO 计算器矩阵 & GA4",
-      "tag": "✅ 35页 · 42 URL",
+      "title": "🌐 Netlify 35页pSEO矩阵 & GSC收录",
+      "tag": "✅ 42 URLs · GSC已验",
       "tag_class": "ok",
-      "desc": "Netlify 免费工具矩阵已扩容至 35 个 pSEO 计算器页面（42 个 sitemap URL），内置动态 CTA 桥接引流至 $19 Quick-Fix Kit；GA4 近 7 天 8 Views / 1 活跃。",
+      "desc": "35 页交互式成本计算器已上线并提交 GSC（42 URLs Success）；待首批 5 个高佣金联盟链接替换。GA4 近 7 天 8 Views / 1 活跃。",
       "links": [
         {
-          "label": "35页 /tools/ 矩阵",
+          "label": "35页计算器目录",
           "url": "https://signalstack-studio.netlify.app/tools/",
           "primary": true
         },
         {
-          "label": "定价 #quick-fix-kit",
-          "url": "https://signalstack-studio.netlify.app/pricing#quick-fix-kit"
+          "label": "FlowCost 主站",
+          "url": "https://signalstack-studio.netlify.app/"
         },
         {
           "label": "GA4 数据后台",
@@ -4773,19 +4813,19 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "id": "gumroad",
-      "title": "💳 Gumroad · $19 Quick-Fix Kit",
-      "tag": "✅ LIVE 上线",
+      "title": "💳 Gumroad · $19 Quick-Fix Kit (LIVE) + $29 Vault",
+      "tag": "✅ $19 已上线",
       "tag_class": "ok",
-      "desc": "$19 AI Cost & Routing Quick-Fix Kit 已在 Gumroad 正式上架（knbckd），并已接入 /pricing#quick-fix-kit 与 35 页 pSEO 动态 CTA 桥接。原 $29 产品继续保留。",
+      "desc": "$19 引流品 AI Cost & Routing Quick-Fix Kit (knbckd) 已正式上线，并与 /pricing#quick-fix-kit 及 35 页 pSEO 动态结果 CTA 联动；主力包 $29 Vault (ttrlcr) 同步在售。",
       "links": [
         {
-          "label": "$19 Quick-Fix Kit ↗",
+          "label": "$19 引流品页",
           "url": "https://5026056601902.gumroad.com/l/knbckd",
           "primary": true
         },
         {
-          "label": "定价页锚点",
-          "url": "https://signalstack-studio.netlify.app/pricing#quick-fix-kit"
+          "label": "Pricing 页",
+          "url": "https://signalstack-studio.netlify.app/pricing"
         },
         {
           "label": "Gumroad 后台",
@@ -4869,9 +4909,9 @@ var SIGNALSTACK_FALLBACK = {
       "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 619,
+      "views": 629,
       "likes": 11,
-      "comments": 0,
+      "comments": 1,
       "date": "12-28",
       "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
     },
@@ -4929,7 +4969,7 @@ var SIGNALSTACK_FALLBACK = {
       "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
       "status": "已公开",
       "status_class": "ok",
-      "views": 254,
+      "views": 255,
       "likes": 10,
       "comments": 0,
       "date": "12-27 07:00",
@@ -4985,6 +5025,18 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "platform": "TikTok",
+      "id": "7724497648308210974",
+      "label": "CELLBLOCK MEOW · Ep 01 宠物监狱提审 (60s原创搞笑)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 237,
+      "likes": 21,
+      "comments": 0,
+      "date": "12-29 07:16",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723751707573865758",
       "label": "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧",
       "status": "已公开",
@@ -4997,6 +5049,18 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "platform": "TikTok",
+      "id": "tt-3catcriminalswhoregr",
+      "label": "3 cat criminals who regret NOTHING. …",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 237,
+      "likes": 21,
+      "comments": 0,
+      "date": "12-29 07:16",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723252184116137246",
       "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
       "status": "已公开",
@@ -5006,6 +5070,18 @@ var SIGNALSTACK_FALLBACK = {
       "comments": 0,
       "date": "12-25 22:43",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246"
+    },
+    {
+      "platform": "Shorts",
+      "id": "_yEp_68DmzQ",
+      "label": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 189,
+      "likes": 7,
+      "comments": 2,
+      "date": "12-29",
+      "url": "https://www.youtube.com/shorts/_yEp_68DmzQ"
     },
     {
       "platform": "TikTok",
@@ -5037,7 +5113,7 @@ var SIGNALSTACK_FALLBACK = {
       "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 90,
+      "views": 95,
       "likes": 2,
       "comments": 0,
       "date": "12-28 17:46",
@@ -5049,7 +5125,7 @@ var SIGNALSTACK_FALLBACK = {
       "label": "Year 2140. The orbital pulse from Ep…",
       "status": "已公开",
       "status_class": "ok",
-      "views": 90,
+      "views": 95,
       "likes": 2,
       "comments": 0,
       "date": "12-28 17:45",
@@ -5069,6 +5145,30 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "platform": "Shorts",
+      "id": "Sj1WtneE0Qg",
+      "label": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 67,
+      "likes": 1,
+      "comments": 2,
+      "date": "12-29",
+      "url": "https://www.youtube.com/shorts/Sj1WtneE0Qg"
+    },
+    {
+      "platform": "Shorts",
+      "id": "C4LKWwMhSeM",
+      "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 43,
+      "likes": 2,
+      "comments": 1,
+      "date": "12-28",
+      "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
+    },
+    {
+      "platform": "Shorts",
       "id": "gWd1HO_ZeAU",
       "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
       "status": "已公开",
@@ -5078,18 +5178,6 @@ var SIGNALSTACK_FALLBACK = {
       "comments": 1,
       "date": "12-25",
       "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
-    },
-    {
-      "platform": "Shorts",
-      "id": "C4LKWwMhSeM",
-      "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 35,
-      "likes": 2,
-      "comments": 0,
-      "date": "12-28",
-      "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
     },
     {
       "platform": "Shorts",
@@ -5104,26 +5192,26 @@ var SIGNALSTACK_FALLBACK = {
       "url": "https://www.youtube.com/shorts/Z2wKAACQgRA"
     },
     {
-      "platform": "TikTok",
-      "id": "tt-3catcriminalswhoregr",
-      "label": "3 cat criminals who regret NOTHING. …",
+      "platform": "Shorts",
+      "id": "GsfC1lBs2iI",
+      "label": "THE LAST SIGNAL · Ep 05 The Last Greenhouse (2m47s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 17,
-      "likes": 3,
-      "comments": 0,
-      "date": "12-29 07:16",
-      "url": "https://www.tiktok.com/tiktokstudio/content"
+      "views": 13,
+      "likes": 0,
+      "comments": 2,
+      "date": "12-29",
+      "url": "https://www.youtube.com/shorts/GsfC1lBs2iI"
     },
     {
       "platform": "Shorts",
       "id": "uGPKra1ylGU",
-      "label": "THE LAST SIGNAL — Ep 03: The Silent Re…",
+      "label": "THE LAST SIGNAL · Ep 03 The Silent Relay (2m51s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 7,
+      "views": 12,
       "likes": 0,
-      "comments": 1,
+      "comments": 2,
       "date": "12-29",
       "url": "https://www.youtube.com/shorts/uGPKra1ylGU"
     },
@@ -5177,6 +5265,18 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "platform": "TikTok",
+      "id": "7723954394667978014",
+      "label": "Flow Ep 6 · 强制破冰猫咪喜剧",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-28 06:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954394667978014"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723311030104755487",
       "label": "Batch 2 BP2 · 双栏分流 Meme (裸文件名)",
       "status": "已公开",
@@ -5198,18 +5298,6 @@ var SIGNALSTACK_FALLBACK = {
       "comments": 1,
       "date": "12-25",
       "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723954394667978014",
-      "label": "Flow Ep 6 · 强制破冰猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-28 06:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954394667978014"
     },
     {
       "platform": "TikTok",
@@ -5250,63 +5338,47 @@ var SIGNALSTACK_FALLBACK = {
   ],
   "pipeline": [
     {
-      "group": "THE LAST SIGNAL · Ep 01",
-      "label": "Dust Horizon（2m34s · 22 镜硬核科幻开篇）",
-      "status": "✅ 双平台已公开",
+      "group": "轨道 B · 60s 原创搞笑 (TikTok)",
+      "label": "CELLBLOCK MEOW Ep 01 在跑 · HOA FELINE TRIBUNAL Ep 01 预生产就绪",
+      "status": "🔥 48h 观察中",
       "status_class": "ok",
-      "window": "12-27 / 12-28 上线",
-      "note": "双平台合计 751 播（Shorts 619 · TikTok 132）"
+      "window": "12-31 07:16 BJT 复盘",
+      "note": "CELLBLOCK MEOW Ep 01 实测 237 播 / 21 赞；HOA 0 积分待命（Flow 余额 4,889）"
     },
     {
-      "group": "THE LAST SIGNAL · Ep 02",
-      "label": "Above The Clouds（32 镜双声线导演版 + Shorts 紧凑版）",
-      "status": "✅ 双平台已公开",
+      "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
+      "label": "Ep 01–06 全季 6 集 Shorts 已全部公开发布（#cinema 均已可播）",
+      "status": "✅ 6/6 已收官",
       "status_class": "ok",
-      "window": "12-28 17:46 BJT 上线",
-      "note": "双平台合计 125 播（Shorts C4LKWwMhSeM 35 · TikTok 7724288586673130782 90）"
+      "window": "2027-01-05 7天验收",
+      "note": "S1 6 集 Shorts 合计 953 播（频道共 14 公开 / 1102 播）"
     },
     {
-      "group": "THE LAST SIGNAL · Ep 03",
-      "label": "The Silent Relay（32 镜强剧情：180s 失压 + K-7 牺牲 + 双反转）",
-      "status": "✅ 已上线（Shorts uGPKra1ylGU）",
-      "status_class": "ok",
-      "window": "12-29 日更已发布",
-      "note": "Director 3m34s / Shorts 2m51s (40.37 MB) 双过 release_qa；Cinema 已可播放预览"
-    },
-    {
-      "group": "THE LAST SIGNAL · Ep 04",
-      "label": "Ice Corridor（32 镜 · 50% 高燃战斗保底 · 预生产蓝图）",
-      "status": "📝 预生产就绪（0 积分消耗）",
+      "group": "轨道 A · S1 全季大电影 (20m 20s)",
+      "label": "THE LAST SIGNAL S1 Full Movie（827 MB 本地母版完好）",
+      "status": "⚠️ 待手机验证重传",
       "status_class": "wait",
-      "window": "12-30 目标窗口",
-      "note": "32 shots / 50% combat / 768 cr est. / 0 spent；待确认后启动 Flow 生成"
+      "window": "验证后零积分直传",
+      "note": "原传 LfrutQPdil4 触发 YouTube 未验证频道 >15m 自动下架（或可拆两集各 ~10m 直传）"
     },
     {
-      "group": "轨道 B · CELLBLOCK MEOW Ep 01",
-      "label": "60s+ 原创搞笑三连反转合集（87.7s 9:16）",
-      "status": "✅ TikTok 已上线",
+      "group": "路线 A · 35页 pSEO + $19 引流品",
+      "label": "35 页计算器矩阵 + Gumroad Quick-Fix Kit (knbckd)",
+      "status": "✅ 已上线 · 待换联盟链",
       "status_class": "ok",
-      "window": "12-29 07:16 BJT",
-      "note": "TikTok 7724497648308210974 LIVE；Cinema 已上架 5.2MB 轻量预览"
+      "window": "GSC 42 URLs 已验",
+      "note": "待 15 分钟用 wgnmthl123@gmail.com 注册首批 5 联盟替换 /go/ 占位链接"
     },
     {
-      "group": "轨道 B · HOA FELINE TRIBUNAL Ep 01",
-      "label": "11 镜 · 70s 原创搞笑预生产蓝图（0 积分消耗）",
-      "status": "⏸ 待 48h 复盘放行",
-      "status_class": "wait",
-      "window": "2026-12-31 07:16 BJT 后",
-      "note": "11 shots / 70s / 264 cr est. / 0 spent；等待首条 48h 数据复盘后开拍"
-    },
-    {
-      "group": "35页 pSEO + $19 Quick-Fix Kit",
-      "label": "42 sitemap URLs + 动态 CTA 桥接 + Gumroad knbckd LIVE",
-      "status": "✅ 线上已打通",
+      "group": "路线 1 · X 引擎 v2 (Day 4–5)",
+      "label": "@Dkansjxj3hf 恢复运营（主帖 0 外链 + 自回复挂 /links UTM）",
+      "status": "✅ 10帖排期在跑",
       "status_class": "ok",
-      "window": "12-29 已部署",
-      "note": "含 3 份 imitation_playbooks/（20新页 / 5剧本 / $9–$49基准）"
+      "window": "12-29 21:30 ~ 12-31 07:30",
+      "note": "Day 4 (5帖) + Day 5 Build-in-Public (5帖) 均已入列"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=43); tt_vids=19/19(total=19); yt=OK(n=11,views=808,subs=8,likes=18[11/11])",
+  "cloud_sync_notes": "tt_prof=OK(fl=12,lk=61); tt_vids=20/20(total=20); yt=OK(n=14,views=1085,subs=10,likes=27[14/14])",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -5360,17 +5432,31 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "date": "2026-12-29",
-      "cum_views": 4056,
-      "cum_likes": 65,
-      "cum_followers": 23,
-      "tt_views": 3200,
-      "yt_views": 810,
-      "tt_likes": 45,
-      "yt_subs": 8,
-      "yt_likes": 19,
-      "delta_views": 356,
-      "delta_likes": 11,
-      "delta_followers": 0
+      "cum_views": 4240,
+      "cum_likes": 79,
+      "cum_followers": 24,
+      "tt_views": 3208,
+      "yt_views": 986,
+      "tt_likes": 55,
+      "yt_subs": 9,
+      "yt_likes": 23,
+      "delta_views": 540,
+      "delta_likes": 25,
+      "delta_followers": 1
+    },
+    {
+      "date": "2026-12-30",
+      "cum_views": 4817,
+      "cum_likes": 112,
+      "cum_followers": 25,
+      "tt_views": 3669,
+      "yt_views": 1102,
+      "tt_likes": 84,
+      "yt_subs": 10,
+      "yt_likes": 27,
+      "delta_views": 577,
+      "delta_likes": 33,
+      "delta_followers": 1
     }
   ]
 };
