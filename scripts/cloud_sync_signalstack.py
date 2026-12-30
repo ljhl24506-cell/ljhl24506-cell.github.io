@@ -79,6 +79,7 @@ YT_KNOWN_LABELS: dict[str, str] = {
     "Sj1WtneE0Qg": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
     "GsfC1lBs2iI": "THE LAST SIGNAL · Ep 05 The Last Greenhouse (2m47s)",
     "_yEp_68DmzQ": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
+    "vwL6skuHIRc": "THE LAST SIGNAL · S1 Full Movie (20m20s HD)",
     "yqKq_ZfS7_E": "Track B Ep 2 · 猫咪打断 Zoom 会议",
     "JWNHxOxEcMg": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
     "gWd1HO_ZeAU": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
@@ -88,6 +89,8 @@ YT_KNOWN_LABELS: dict[str, str] = {
     "XbIFM6_ylAE": "Batch 2 BP2 · $15/M Cron vs Mini 路由",
     "RlfIJ8czboI": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图 (重传)",
 }
+
+YT_WATCH_IDS: list[str] = ["vwL6skuHIRc"]
 
 FLOW_EP13_IDS = {
     "7723751363598994719",
@@ -286,6 +289,53 @@ def fetch_youtube_video_likes(vid: str) -> int | None:
     return None
 
 
+def fetch_youtube_watch_video(vid: str) -> dict[str, Any] | None:
+    html = curl_fetch(
+        f"https://www.youtube.com/watch?v={vid}&hl=en",
+        extra_headers=YT_HEADERS,
+        timeout=6,
+        retries=1,
+        allow_partial=True,
+    )
+    if not html:
+        return None
+    views: int | None = None
+    m_vd = re.search(
+        r'"videoDetails"\s*:\s*\{[^{}]{0,2500}?"videoId"\s*:\s*"'
+        + re.escape(vid)
+        + r'"[^{}]{0,2500}?"viewCount"\s*:\s*"(\d+)"',
+        html,
+    )
+    if m_vd:
+        views = int(m_vd.group(1))
+    else:
+        m_v = re.search(r'"viewCount"\s*:\s*"(\d+)"', html)
+        if m_v:
+            views = int(m_v.group(1))
+    likes: int | None = None
+    m_l = re.search(r'"likeCount"\s*:\s*"?(\d+)"?', html)
+    if m_l:
+        likes = int(m_l.group(1))
+    else:
+        m_l2 = re.search(r'like this video along with ([\d,]+) other', html, re.I)
+        if m_l2:
+            likes = int(m_l2.group(1).replace(",", ""))
+    if views is None and likes is None:
+        return None
+    return {
+        "platform": "YouTube",
+        "id": vid,
+        "label": YT_KNOWN_LABELS.get(vid, vid),
+        "status": "已公开",
+        "status_class": "ok",
+        "views": views,
+        "likes": likes,
+        "comments": 1,
+        "date": "12-30",
+        "url": f"https://www.youtube.com/watch?v={vid}",
+    }
+
+
 def fetch_youtube_shorts() -> tuple[list[dict[str, Any]], int | None]:
     html = curl_fetch(
         f"https://www.youtube.com/channel/{YT_CHANNEL_ID}/shorts?hl=en",
@@ -447,6 +497,8 @@ def build_pipeline(
     cb_likes = _likes_for(new_tt_videos, "7724497648308210974")
     s1_yt_ids = ("sAwWAU5bDso", "C4LKWwMhSeM", "uGPKra1ylGU", "Sj1WtneE0Qg", "GsfC1lBs2iI", "_yEp_68DmzQ")
     s1_yt_views = sum(_views_for(new_yt_videos, vid) for vid in s1_yt_ids)
+    movie_views = _views_for(new_yt_videos, "vwL6skuHIRc")
+    movie_likes = _likes_for(new_yt_videos, "vwL6skuHIRc")
 
     return [
         {
@@ -467,11 +519,11 @@ def build_pipeline(
         },
         {
             "group": "轨道 A · S1 全季大电影 (20m 20s)",
-            "label": "THE LAST SIGNAL S1 Full Movie（827 MB 本地母版完好）",
-            "status": "⚠️ 待手机验证重传",
-            "status_class": "wait",
-            "window": "验证后零积分直传",
-            "note": "原传 LfrutQPdil4 触发 YouTube 未验证频道 >15m 自动下架（或可拆两集各 ~10m 直传）",
+            "label": "THE LAST SIGNAL S1 Full Movie (HD · vwL6skuHIRc)",
+            "status": "✅ HD 已公开",
+            "status_class": "ok",
+            "window": "12-30 05:07 BJT 上线",
+            "note": f"已通过验证并公开 HD 长片（{movie_views} 播 / {movie_likes} 赞）；Ep 01–06 全部 6 集引流评论已挂载",
         },
         {
             "group": "路线 A · 35页 pSEO + $19 引流品",
@@ -508,7 +560,7 @@ def main() -> int:
         vid = str(v.get("id") or "")
         if v.get("platform") == "TikTok" and vid and vid not in DELETED_TT_IDS:
             old_tt_map[vid] = dict(v)
-        elif v.get("platform") == "Shorts" and vid:
+        elif v.get("platform") in ("Shorts", "YouTube") and vid:
             old_yt_map[vid] = dict(v)
 
     notes: list[str] = []
@@ -661,6 +713,41 @@ def main() -> int:
         new_yt_videos = list(old_yt_map.values())
         notes.append(f"yt=KEPT(subs={yt_raw.get('subscribers', 0)})")
 
+    merged_yt_by_id: dict[str, dict[str, Any]] = {str(v.get("id") or ""): dict(v) for v in new_yt_videos if v.get("id")}
+    watch_hits = 0
+    for vid in YT_WATCH_IDS:
+        prev = old_yt_map.get(vid, {})
+        fetched_w = fetch_youtube_watch_video(vid)
+        parsed_views = fetched_w.get("views") if fetched_w else None
+        parsed_likes = fetched_w.get("likes") if fetched_w else None
+        if parsed_views is not None or parsed_likes is not None:
+            watch_hits += 1
+        final_views = max(int(prev.get("views") or 0), int(parsed_views)) if parsed_views is not None else int(prev.get("views") or 0)
+        final_likes = max(int(prev.get("likes") or 0), int(parsed_likes)) if parsed_likes is not None else int(prev.get("likes") or 0)
+        merged_yt_by_id[vid] = {
+            "platform": "YouTube",
+            "id": vid,
+            "label": YT_KNOWN_LABELS.get(vid) or str(prev.get("label") or vid),
+            "status": "已公开",
+            "status_class": "ok",
+            "views": final_views,
+            "likes": final_likes,
+            "comments": max(int(prev.get("comments") or 0), 1),
+            "date": str(prev.get("date") or "12-30"),
+            "url": f"https://www.youtube.com/watch?v={vid}",
+        }
+    if YT_WATCH_IDS:
+        new_yt_videos = list(merged_yt_by_id.values())
+        yt_raw["views_sum"] = sum(int(v.get("views") or 0) for v in new_yt_videos)
+        yt_likes_sum = sum(int(v.get("likes") or 0) for v in new_yt_videos)
+        if yt_likes_hits > 0 or watch_hits > 0:
+            yt_raw["likes_sum"] = max(int(yt_raw.get("likes_sum") or 0), yt_likes_sum)
+        else:
+            yt_raw["likes_sum"] = int(yt_raw.get("likes_sum") or yt_likes_sum)
+        yt_raw["published_count"] = sum(1 for v in new_yt_videos if v["status_class"] == "ok")
+        yt_raw["comments_sum"] = max(int(yt_raw.get("comments_sum") or 0), sum(int(v.get("comments") or 0) for v in new_yt_videos))
+        notes.append(f"yt_watch={watch_hits}/{len(YT_WATCH_IDS)}")
+
     # 4. Preserve X & GA4 from local authenticated captures
     x_raw = raw.setdefault("x", {})
     ga_raw = raw.setdefault("ga4", {})
@@ -718,6 +805,7 @@ def main() -> int:
     yt_links = [
         {"label": "YouTube Studio 后台", "url": f"https://studio.youtube.com/channel/{YT_CHANNEL_ID}/videos/short", "primary": True},
         {"label": "@ljhljh-i4n 频道", "url": "https://www.youtube.com/@ljhljh-i4n"},
+        {"label": "S1 20m全季大电影 (HD)", "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"},
     ]
     if yt_top:
         yt_links.append({"label": f"Top 1 · {yt_top['views']}播", "url": yt_top["url"]})
@@ -738,7 +826,7 @@ def main() -> int:
         "followers_sub": f"TikTok {tt_fl} · YouTube {yt_fl} · X {x_fl}",
         "published_total": tt_pub + yt_pub,
         "published_label": f"{tt_pub + yt_pub} 公开",
-        "published_sub": f"TikTok {tt_pub}+{tt_sch}排期 · Shorts {yt_pub}",
+        "published_sub": f"TikTok {tt_pub}+{tt_sch}排期 · YouTube {yt_pub}",
         "ga4_views_7d": ga_views,
         "ga4_active_users_7d": int(ga_raw.get("active_users_7d") or 0),
         "ga4_events_7d": int(ga_raw.get("events_7d") or 0),
@@ -759,7 +847,7 @@ def main() -> int:
             "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
             "tag": f"✅ {yt_pub}公开 · {yt_fl}粉",
             "tag_class": "ok",
-            "desc": f"SignalStack Cinema (@ljhljh-i4n) · 累计 {yt_views} 播 / {yt_likes} 赞 / {yt_fl} 粉 / {yt_raw.get('comments_sum', 0)} 条评论。S1 6 集 Shorts 已全部上线（7天验收点 2027-01-05）；20m20s 大电影待手机号验证 (>15m限制) 后零积分重传。",
+            "desc": f"SignalStack Cinema (@ljhljh-i4n) · 累计 {yt_views} 播 / {yt_likes} 赞 / {yt_fl} 粉 / {yt_raw.get('comments_sum', 0)} 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
             "links": yt_links,
         },
         {
