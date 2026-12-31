@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-31 16:31 BJT",
+  "updated_at": "2026-12-31 21:18 BJT",
   "sync_interval": "Cloud 1h (24/7) + Local 4h",
   "strategy": "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2",
   "totals": {
-    "views_total": 5113,
-    "views_label": "5113+",
-    "views_sub": "TikTok 3848 · YouTube 1218 · X 38+ · Web 9",
-    "likes_total": 121,
-    "likes_label": "121",
-    "likes_sub": "TikTok 92 · YouTube 28 · X 1",
+    "views_total": 5153,
+    "views_label": "5153+",
+    "views_sub": "TikTok 3883 · YouTube 1223 · X 38+ · Web 9",
+    "likes_total": 123,
+    "likes_label": "123",
+    "likes_sub": "TikTok 94 · YouTube 28 · X 1",
     "followers_total": 26,
     "followers_label": "26",
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
@@ -26,17 +26,17 @@
     "tiktok": {
       "followers": 13,
       "following": 67,
-      "profile_likes": 92,
-      "views_sum": 3848,
+      "profile_likes": 94,
+      "views_sum": 3883,
       "published_count": 24,
       "scheduled_count": 1,
-      "updated_at": "2026-12-31 16:31 BJT"
+      "updated_at": "2026-12-31 21:18 BJT"
     },
     "youtube": {
-      "views_sum": 1218,
+      "views_sum": 1223,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2026-12-31 16:31 BJT",
+      "updated_at": "2026-12-31 21:18 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -46,7 +46,7 @@
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-31 16:31 BJT"
+      "updated_at": "2026-12-31 21:18 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -55,7 +55,7 @@
       "key_events_7d": 0,
       "verify_sessions": 6,
       "organic_sessions": 0,
-      "updated_at": "2026-12-31 16:31 BJT"
+      "updated_at": "2026-12-31 21:18 BJT"
     }
   },
   "channels": [
@@ -64,7 +64,7 @@
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 24公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3848 播 / 92 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
+      "desc": "@danxiaogu888 · 3883 播 / 94 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -90,7 +90,7 @@
       "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
       "tag": "✅ 15公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1218 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1223 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -273,7 +273,7 @@
       "label": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 272,
+      "views": 276,
       "likes": 7,
       "comments": 2,
       "date": "12-29",
@@ -429,8 +429,8 @@
       "label": "A 2.1-inch dandelion, a trash bin 14…",
       "status": "已公开",
       "status_class": "ok",
-      "views": 176,
-      "likes": 8,
+      "views": 211,
+      "likes": 10,
       "comments": 0,
       "date": "12-30 21:30",
       "url": "https://www.tiktok.com/tiktokstudio/content"
@@ -549,7 +549,7 @@
       "label": "THE LAST SIGNAL · Ep 05 The Last Greenhouse (2m47s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 16,
+      "views": 17,
       "likes": 0,
       "comments": 2,
       "date": "12-29",
@@ -739,7 +739,7 @@
       "status": "✅ 6/6 已收官",
       "status_class": "ok",
       "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1068 播（频道共 15 公开 / 1218 播）"
+      "note": "S1 6 集 Shorts 合计 1073 播（频道共 15 公开 / 1223 播）"
     },
     {
       "group": "轨道 A · S1 全季大电影 (20m 20s)",
@@ -848,16 +848,16 @@
     },
     {
       "date": "2026-12-31",
-      "cum_views": 5113,
-      "cum_likes": 121,
+      "cum_views": 5153,
+      "cum_likes": 123,
       "cum_followers": 26,
-      "tt_views": 3848,
-      "yt_views": 1218,
-      "tt_likes": 92,
+      "tt_views": 3883,
+      "yt_views": 1223,
+      "tt_likes": 94,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 239,
-      "delta_likes": 8,
+      "delta_views": 279,
+      "delta_likes": 10,
       "delta_followers": 1
     }
   ]
