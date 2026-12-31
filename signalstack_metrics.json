@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-31 15:07 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "updated_at": "2026-12-31 16:31 BJT",
+  "sync_interval": "Cloud 1h (24/7) + Local 4h",
   "strategy": "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2",
   "totals": {
-    "views_total": 4602,
-    "views_label": "4602+",
-    "views_sub": "TikTok 3339 · YouTube 1216 · X 38+ · Web 9",
-    "likes_total": 119,
-    "likes_label": "119",
-    "likes_sub": "TikTok 90 · YouTube 28 · X 1",
+    "views_total": 5113,
+    "views_label": "5113+",
+    "views_sub": "TikTok 3848 · YouTube 1218 · X 38+ · Web 9",
+    "likes_total": 121,
+    "likes_label": "121",
+    "likes_sub": "TikTok 92 · YouTube 28 · X 1",
     "followers_total": 26,
     "followers_label": "26",
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
-    "published_total": 35,
-    "published_label": "35 公开",
-    "published_sub": "TikTok 20+0排期 · YouTube 15",
+    "published_total": 39,
+    "published_label": "39 公开",
+    "published_sub": "TikTok 24+1排期 · Shorts 15",
     "ga4_views_7d": 9,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 23,
@@ -26,17 +26,17 @@
     "tiktok": {
       "followers": 13,
       "following": 67,
-      "profile_likes": 90,
-      "views_sum": 3339,
-      "published_count": 20,
-      "scheduled_count": 0,
-      "updated_at": "2026-12-31 15:07 BJT"
+      "profile_likes": 92,
+      "views_sum": 3848,
+      "published_count": 24,
+      "scheduled_count": 1,
+      "updated_at": "2026-12-31 16:31 BJT"
     },
     "youtube": {
-      "views_sum": 1216,
+      "views_sum": 1218,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2026-12-31 15:07 BJT",
+      "updated_at": "2026-12-31 16:31 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -46,7 +46,7 @@
       "followers": 3,
       "known_views": 38,
       "known_likes": 1,
-      "updated_at": "2026-12-31 06:57 BJT"
+      "updated_at": "2026-12-31 16:31 BJT"
     },
     "ga4": {
       "active_users_7d": 1,
@@ -55,16 +55,16 @@
       "key_events_7d": 0,
       "verify_sessions": 6,
       "organic_sessions": 0,
-      "updated_at": "2026-12-31 06:57 BJT"
+      "updated_at": "2026-12-31 16:31 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
-      "tag": "✅ 20条已公开",
+      "tag": "✅ 24公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3339 播 / 90 赞 / 13 粉 / 67 关注；14 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
+      "desc": "@danxiaogu888 · 3848 播 / 92 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -90,7 +90,7 @@
       "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
       "tag": "✅ 15公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1216 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1218 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -273,7 +273,7 @@
       "label": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 271,
+      "views": 272,
       "likes": 7,
       "comments": 2,
       "date": "12-29",
@@ -401,6 +401,18 @@
     },
     {
       "platform": "TikTok",
+      "id": "tt-3catcriminalswhoregr",
+      "label": "3 cat criminals who regret NOTHING. …",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 238,
+      "likes": 21,
+      "comments": 0,
+      "date": "12-29 07:16",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723252184116137246",
       "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
       "status": "已公开",
@@ -410,6 +422,18 @@
       "comments": 0,
       "date": "12-25 22:43",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246"
+    },
+    {
+      "platform": "TikTok",
+      "id": "tt-a21inchdandeliona",
+      "label": "A 2.1-inch dandelion, a trash bin 14…",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 176,
+      "likes": 8,
+      "comments": 0,
+      "date": "12-30 21:30",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
     },
     {
       "platform": "TikTok",
@@ -448,6 +472,18 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
+      "platform": "TikTok",
+      "id": "tt-year2140theorbitalp",
+      "label": "Year 2140. The orbital pulse from Ep…",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 95,
+      "likes": 2,
+      "comments": 0,
+      "date": "12-28 17:45",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
+    },
+    {
       "platform": "Shorts",
       "id": "yqKq_ZfS7_E",
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
@@ -465,7 +501,7 @@
       "label": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 79,
+      "views": 80,
       "likes": 1,
       "comments": 2,
       "date": "12-29",
@@ -605,18 +641,6 @@
     },
     {
       "platform": "Shorts",
-      "id": "_VzpdXV_0As",
-      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 1,
-      "likes": 0,
-      "comments": 1,
-      "date": "12-25",
-      "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
-    },
-    {
-      "platform": "Shorts",
       "id": "XbIFM6_ylAE",
       "label": "Batch 2 BP2 · $15/M Cron vs Mini 路由",
       "status": "已公开",
@@ -626,6 +650,18 @@
       "comments": 0,
       "date": "12-26",
       "url": "https://www.youtube.com/shorts/XbIFM6_ylAE"
+    },
+    {
+      "platform": "Shorts",
+      "id": "_VzpdXV_0As",
+      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "date": "12-25",
+      "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
     },
     {
       "platform": "TikTok",
@@ -652,6 +688,18 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
     },
     {
+      "platform": "TikTok",
+      "id": "tt-a50tipatselfchecko",
+      "label": "A 50% tip at self-checkout. A $12 ic…",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "Jan 1, 2027, 9:30 PM",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
+    },
+    {
       "platform": "YouTube",
       "id": "vwL6skuHIRc",
       "label": "THE LAST SIGNAL · S1 Full Movie (20m20s HD)",
@@ -662,6 +710,18 @@
       "comments": 1,
       "date": "12-30",
       "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
+    },
+    {
+      "platform": "TikTok",
+      "id": "tt-midnightchewedthewif",
+      "label": "Midnight chewed the Wi-Fi mid-call. …",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-31 21:30",
+      "url": "https://www.tiktok.com/tiktokstudio/content"
     }
   ],
   "pipeline": [
@@ -679,7 +739,7 @@
       "status": "✅ 6/6 已收官",
       "status_class": "ok",
       "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1066 播（频道共 15 公开 / 1216 播）"
+      "note": "S1 6 集 Shorts 合计 1068 播（频道共 15 公开 / 1218 播）"
     },
     {
       "group": "轨道 A · S1 全季大电影 (20m 20s)",
@@ -788,16 +848,16 @@
     },
     {
       "date": "2026-12-31",
-      "cum_views": 5023,
-      "cum_likes": 119,
+      "cum_views": 5113,
+      "cum_likes": 121,
       "cum_followers": 26,
-      "tt_views": 3798,
-      "yt_views": 1216,
-      "tt_likes": 90,
+      "tt_views": 3848,
+      "yt_views": 1218,
+      "tt_likes": 92,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 149,
-      "delta_likes": 6,
+      "delta_views": 239,
+      "delta_likes": 8,
       "delta_followers": 1
     }
   ]
