@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-31 23:38 BJT",
+  "updated_at": "2027-01-01 06:05 BJT",
   "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2",
   "totals": {
-    "views_total": 4609,
-    "views_label": "4609+",
-    "views_sub": "TikTok 3339 · YouTube 1223 · X 38+ · Web 9",
+    "views_total": 4610,
+    "views_label": "4610+",
+    "views_sub": "TikTok 3339 · YouTube 1224 · X 38+ · Web 9",
     "likes_total": 123,
     "likes_label": "123",
     "likes_sub": "TikTok 94 · YouTube 28 · X 1",
     "followers_total": 26,
     "followers_label": "26",
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
-    "published_total": 35,
-    "published_label": "35 公开",
-    "published_sub": "TikTok 20+0排期 · YouTube 15",
+    "published_total": 15,
+    "published_label": "15 公开",
+    "published_sub": "TikTok 0+20排期 · YouTube 15",
     "ga4_views_7d": 9,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 23,
@@ -28,15 +28,15 @@
       "following": 67,
       "profile_likes": 94,
       "views_sum": 3339,
-      "published_count": 20,
-      "scheduled_count": 0,
-      "updated_at": "2026-12-31 23:38 BJT"
+      "published_count": 0,
+      "scheduled_count": 20,
+      "updated_at": "2027-01-01 06:05 BJT"
     },
     "youtube": {
-      "views_sum": 1223,
+      "views_sum": 1224,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2026-12-31 23:38 BJT",
+      "updated_at": "2027-01-01 06:05 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -62,7 +62,7 @@
     {
       "id": "tiktok",
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
-      "tag": "✅ 20条已公开",
+      "tag": "✅ 0公开 + 20排期",
       "tag_class": "ok",
       "desc": "@danxiaogu888 · 3339 播 / 94 赞 / 13 粉 / 67 关注；14 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
       "links": [
@@ -90,7 +90,7 @@
       "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
       "tag": "✅ 15公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1223 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1224 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -106,7 +106,7 @@
           "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
         },
         {
-          "label": "Top 1 · 639播",
+          "label": "Top 1 · 640播",
           "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
         }
       ]
@@ -249,23 +249,11 @@
       "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 639,
+      "views": 640,
       "likes": 11,
       "comments": 1,
       "date": "12-28",
       "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723372052668763423",
-      "label": "Batch 3 BP2 · 6订阅 vs 1路由器 Meme",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 282,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 00:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
     },
     {
       "platform": "Shorts",
@@ -278,174 +266,6 @@
       "comments": 2,
       "date": "12-29",
       "url": "https://www.youtube.com/shorts/_yEp_68DmzQ"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723751543782100254",
-      "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 268,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 10:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751543782100254"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723954275323350303",
-      "label": "Flow Ep 4 · 无限PTO猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 268,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 21:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954275323350303"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723296014609829150",
-      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 258,
-      "likes": 1,
-      "comments": 0,
-      "date": "12-26 01:33",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723296014609829150"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723751363598994719",
-      "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 255,
-      "likes": 10,
-      "comments": 0,
-      "date": "12-27 07:00",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751363598994719"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723254830466174238",
-      "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 253,
-      "likes": 1,
-      "comments": 0,
-      "date": "12-25 22:53",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723252305415392526",
-      "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 248,
-      "likes": 13,
-      "comments": 0,
-      "date": "12-25 22:43",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723252305415392526"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723954246902713630",
-      "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 244,
-      "likes": 10,
-      "comments": 0,
-      "date": "12-28 01:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954246902713630"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7724497648308210974",
-      "label": "CELLBLOCK MEOW · Ep 01 宠物监狱提审 (60s原创搞笑)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 238,
-      "likes": 21,
-      "comments": 0,
-      "date": "12-29 07:16",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723751707573865758",
-      "label": "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 238,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 15:00",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751707573865758"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723254676090604831",
-      "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 238,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-25 22:53",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723254676090604831"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723252184116137246",
-      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 214,
-      "likes": 3,
-      "comments": 0,
-      "date": "12-25 22:43",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723964249541840159",
-      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 132,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27 20:47",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723235285533855007",
-      "label": "Track C · 30秒内容复用 ROI 算账",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 104,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-25 21:38",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7724288586673130782",
-      "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 95,
-      "likes": 2,
-      "comments": 0,
-      "date": "12-28 17:46",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
       "platform": "Shorts",
@@ -544,18 +364,6 @@
       "url": "https://www.youtube.com/shorts/AyyRuXEh4Ms"
     },
     {
-      "platform": "TikTok",
-      "id": "7723310948689186078",
-      "label": "Batch 2 BP1 · Notion 清单 (裸文件名)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26 02:31",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078"
-    },
-    {
       "platform": "Shorts",
       "id": "JWNHxOxEcMg",
       "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
@@ -578,30 +386,6 @@
       "comments": 0,
       "date": "12-26",
       "url": "https://www.youtube.com/shorts/RlfIJ8czboI"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723954394667978014",
-      "label": "Flow Ep 6 · 强制破冰猫咪喜剧",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-28 06:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954394667978014"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723311030104755487",
-      "label": "Batch 2 BP2 · 双栏分流 Meme (裸文件名)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26 02:31",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723311030104755487"
     },
     {
       "platform": "Shorts",
@@ -628,30 +412,6 @@
       "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
     },
     {
-      "platform": "TikTok",
-      "id": "7723579246014172447",
-      "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26 19:53",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723579246014172447"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723296142829571359",
-      "label": "Batch 1 BP2 · Claude 限流双栏 Meme",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26 01:33",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
-    },
-    {
       "platform": "YouTube",
       "id": "vwL6skuHIRc",
       "label": "THE LAST SIGNAL · S1 Full Movie (20m20s HD)",
@@ -662,6 +422,246 @@
       "comments": 1,
       "date": "12-30",
       "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723372052668763423",
+      "label": "Batch 3 BP2 · 6订阅 vs 1路由器 Meme",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 282,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 00:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723751543782100254",
+      "label": "Flow Ep 2 · \"我电脑上能跑\" 实习猫喜剧",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 268,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 10:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751543782100254"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723954275323350303",
+      "label": "Flow Ep 4 · 无限PTO猫咪喜剧",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 268,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954275323350303"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723296014609829150",
+      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 258,
+      "likes": 1,
+      "comments": 0,
+      "date": "12-26 01:33",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723296014609829150"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723751363598994719",
+      "label": "Flow Ep 1 · 删除 \"Hope you're well\" 猫咪喜剧",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 255,
+      "likes": 10,
+      "comments": 0,
+      "date": "12-27 07:00",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751363598994719"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723254830466174238",
+      "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 253,
+      "likes": 1,
+      "comments": 0,
+      "date": "12-25 22:53",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723254830466174238"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723252305415392526",
+      "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 248,
+      "likes": 13,
+      "comments": 0,
+      "date": "12-25 22:43",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723252305415392526"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723954246902713630",
+      "label": "Flow Ep 5 · 士气披萨猫咪喜剧",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 244,
+      "likes": 10,
+      "comments": 0,
+      "date": "12-28 01:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954246902713630"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7724497648308210974",
+      "label": "CELLBLOCK MEOW · Ep 01 宠物监狱提审 (60s原创搞笑)",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 238,
+      "likes": 21,
+      "comments": 0,
+      "date": "12-29 07:16",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723751707573865758",
+      "label": "Flow Ep 3 · 4:58 PM 弹窗埋伏猫咪喜剧",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 238,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 15:00",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723751707573865758"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723254676090604831",
+      "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 238,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-25 22:53",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723254676090604831"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723252184116137246",
+      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 214,
+      "likes": 3,
+      "comments": 0,
+      "date": "12-25 22:43",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723964249541840159",
+      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 132,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-27 20:47",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723964249541840159"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723235285533855007",
+      "label": "Track C · 30秒内容复用 ROI 算账",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 104,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-25 21:38",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7724288586673130782",
+      "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 95,
+      "likes": 2,
+      "comments": 0,
+      "date": "12-28 17:46",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723310948689186078",
+      "label": "Batch 2 BP1 · Notion 清单 (裸文件名)",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 02:31",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723954394667978014",
+      "label": "Flow Ep 6 · 强制破冰猫咪喜剧",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-28 06:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723954394667978014"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723311030104755487",
+      "label": "Batch 2 BP2 · 双栏分流 Meme (裸文件名)",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 02:31",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723311030104755487"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723579246014172447",
+      "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 19:53",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723579246014172447"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723296142829571359",
+      "label": "Batch 1 BP2 · Claude 限流双栏 Meme",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 01:33",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
     }
   ],
   "pipeline": [
@@ -679,7 +679,7 @@
       "status": "✅ 6/6 已收官",
       "status_class": "ok",
       "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1073 播（频道共 15 公开 / 1223 播）"
+      "note": "S1 6 集 Shorts 合计 1074 播（频道共 15 公开 / 1224 播）"
     },
     {
       "group": "轨道 A · S1 全季大电影 (20m 20s)",
@@ -706,7 +706,7 @@
       "note": "Day 4 (5帖) + Day 5 Build-in-Public (5帖) 均已入列"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=94); tt_vids=20/20(total=20); yt=OK(n=15,views=1223,subs=10,likes=28[14/14]); yt_watch=1/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=94); tt_vids=0/0(total=20); yt=OK(n=15,views=1224,subs=10,likes=28[14/14]); yt_watch=1/1",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -799,6 +799,20 @@
       "delta_views": 279,
       "delta_likes": 10,
       "delta_followers": 1
+    },
+    {
+      "date": "2027-01-01",
+      "cum_views": 4610,
+      "cum_likes": 123,
+      "cum_followers": 26,
+      "tt_views": 3339,
+      "yt_views": 1224,
+      "tt_likes": 94,
+      "yt_subs": 10,
+      "yt_likes": 28,
+      "delta_views": 0,
+      "delta_likes": 0,
+      "delta_followers": 0
     }
   ]
 }
