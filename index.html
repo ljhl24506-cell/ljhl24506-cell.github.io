@@ -253,8 +253,7 @@
   .b-warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(245, 158, 11, 0.32); }
   .b-bad { background: var(--danger-bg); color: var(--danger); border-color: rgba(255, 77, 109, 0.32); }
   .b-purple { background: rgba(192, 132, 252, 0.18); color: #D8B4FE; border-color: rgba(192, 132, 252, 0.45); }
-  .pts { color: #D8B4FE; letter-spacing: 2px; font-size: 13.5px; font-weight: 700; text-shadow: 0 0 10px rgba(192, 132, 252, 0.72); }
-  .pts-num { display: inline-block; margin-left: 5px; letter-spacing: 0; font-size: 11px; font-weight: 700; color: #F3E8FF; background: rgba(192, 132, 252, 0.22); border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 999px; padding: 0 5px; line-height: 1.45; vertical-align: middle; text-shadow: none; }
+  .pts { color: #E9D5FF; letter-spacing: 2.5px; font-size: 13.5px; font-weight: 700; text-shadow: 0 0 6px rgba(216, 180, 254, 0.95), 0 0 14px rgba(192, 132, 252, 0.85), 0 0 24px rgba(168, 85, 247, 0.65); }
   .lock { max-width: 400px; margin: 16vh auto 0; text-align: center; }
   .lock input {
     width: 100%;
@@ -2075,7 +2074,7 @@ function render(d) {
   document.getElementById("holdBody").innerHTML = d.holdings.map(h => {
     const dc = h.daily > 0 ? "up" : (h.daily < 0 ? "down" : "");
     const vc = h.vsHs > 0 ? "up" : (h.vsHs < 0 ? "down" : "");
-    const dots = h.pts > 0 ? ("●".repeat(h.pts) + '<span class="pts-num">' + h.pts + '</span>') : '<span class="sub">—</span>';
+    const dots = h.pts > 0 ? "●".repeat(h.pts) : "—";
     const hMv = (h.price !== null && Number(h.shares) > 0) ? (Number(h.price) * Number(h.shares)) : h.mv;
     return '<tr>' +
       '<td class="left"><b>' + esc(h.name) + '</b> <span class="sub">' + esc(h.code) + '</span></td>' +
@@ -2094,7 +2093,7 @@ function render(d) {
   document.getElementById("watchMeta").textContent = d.watchlist.length + " tickers";
   document.getElementById("watchBody").innerHTML = d.watchlist.map(w => {
     const dc = w.daily > 0 ? "up" : (w.daily < 0 ? "down" : "");
-    const dots = w.pts > 0 ? ("●".repeat(w.pts) + '<span class="pts-num">' + w.pts + '</span>') : '<span class="sub">—</span>';
+    const dots = w.pts > 0 ? "●".repeat(w.pts) : "—";
     return '<tr>' +
       '<td class="left"><b>' + esc(w.name) + '</b> <span class="sub">' + esc(w.code) + '</span></td>' +
       '<td>' + (w.price !== null ? w.price.toFixed(w.code === "510300" ? 3 : 2) : "--") + '</td>' +
@@ -3201,7 +3200,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270101050836");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270101051315");
   }
 }
 
