@@ -2622,6 +2622,286 @@ body.is-embed .app-main {
   }
 }
 
+/* Reality Wu Xing Quick Probe Input */
+.reality-probe-box {
+  margin-top: 14px;
+  padding: 14px 15px 15px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--divider-strong);
+  background: rgba(12, 28, 21, 0.56);
+}
+
+.reality-probe-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.reality-probe-title {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.reality-probe-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reality-probe-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.reality-probe-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.reality-probe-chip {
+  font-family: inherit;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.reality-probe-chip:hover {
+  background: var(--surface-hover);
+  border-color: var(--wood);
+  color: var(--ink);
+}
+
+.reality-probe-empty {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--divider);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.reality-probe-card {
+  margin-top: 11px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--divider);
+  border-left: 3px solid var(--metal);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.reality-probe-card.is-pos {
+  border-left-color: var(--wood);
+  background: linear-gradient(110deg, rgba(56, 196, 134, 0.10), var(--surface) 42%);
+}
+
+.reality-probe-card.is-neg {
+  border-left-color: var(--fire);
+  background: linear-gradient(110deg, rgba(232, 90, 66, 0.11), var(--surface) 42%);
+}
+
+.reality-probe-card.is-neutral {
+  border-left-color: var(--earth);
+}
+
+.reality-probe-card.is-manual {
+  border-left-color: var(--water);
+}
+
+.reality-probe-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reality-probe-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reality-probe-verdict {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--metal);
+  background: var(--metal-soft);
+  border: 1px solid rgba(240, 180, 59, 0.35);
+}
+
+.reality-probe-card.is-pos .reality-probe-verdict {
+  color: var(--wood);
+  background: var(--wood-soft);
+  border-color: rgba(56, 196, 134, 0.40);
+}
+
+.reality-probe-card.is-neg .reality-probe-verdict {
+  color: var(--fire);
+  background: var(--fire-soft);
+  border-color: rgba(232, 90, 66, 0.40);
+}
+
+.reality-probe-card.is-manual .reality-probe-verdict {
+  color: var(--water);
+  background: var(--water-soft);
+  border-color: rgba(88, 154, 208, 0.40);
+}
+
+.reality-probe-matched {
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.reality-probe-right {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.reality-probe-badge {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.reality-probe-score {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--metal);
+  font-variant-numeric: tabular-nums;
+}
+
+.reality-probe-card.is-pos .reality-probe-score {
+  color: var(--wood);
+}
+
+.reality-probe-card.is-neg .reality-probe-score {
+  color: var(--fire);
+}
+
+.reality-probe-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.probe-axis-label {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.reality-probe-bar-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(12, 28, 21, 0.72);
+  border: 1px solid var(--divider);
+  overflow: hidden;
+}
+
+.probe-zero-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: rgba(244, 247, 242, 0.78);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.probe-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.probe-seg {
+  height: 100%;
+  display: block;
+}
+
+.probe-ratio-text {
+  font-size: var(--text-xs);
+  color: #C4D8CC;
+  white-space: nowrap;
+  min-width: 82px;
+  text-align: right;
+}
+
+.reality-probe-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--text-sm);
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.reality-probe-details p {
+  margin: 0;
+}
+
+.probe-compare-note {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.reality-probe-manual-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--divider);
+}
+
+.reality-probe-manual-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 720px) {
+  .reality-probe-form {
+    flex-wrap: wrap;
+  }
+  .reality-probe-input {
+    flex-basis: 100%;
+  }
+  .reality-probe-bar-row {
+    flex-wrap: wrap;
+  }
+  .probe-ratio-text {
+    min-width: 0;
+    text-align: left;
+    flex-basis: 100%;
+  }
+}
+
 .fire-booster-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

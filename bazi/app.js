@@ -65,6 +65,9 @@
     selectedShichen: null,
     selectedRealityId: null,
     realityViewMode: "image",
+    realityProbeQuery: "",
+    realityProbeManualEl: "",
+    realityProbeResult: null,
     vaultAssets: {},
     serverOnline: false,
     vaultMode: false,
@@ -941,6 +944,22 @@
               <div class="reality-detail-text">${esc(selItem.detail || "")}</div>
             </div>
           </div>`;
+      const probeExamples = Array.isArray(fb.probeExamples) && fb.probeExamples.length
+        ? fb.probeExamples
+        : ["深圳", "哈尔滨", "东京", "绿色", "游泳", "7楼"];
+      const probeChipsHtml = probeExamples.map((ex) => `<button type="button" class="reality-probe-chip" data-probe-chip="${esc(ex)}">${esc(ex)}</button>`).join("");
+      if (state.realityProbeQuery && window.LifeAdvisor && typeof window.LifeAdvisor.evaluateRealityFactor === "function") {
+        state.realityProbeResult = window.LifeAdvisor.evaluateRealityFactor(
+          state.realityProbeQuery,
+          dayEval,
+          profile,
+          fb.items,
+          state.realityProbeManualEl
+        );
+      }
+      const probeResultHtml = state.realityProbeResult
+        ? renderRealityProbeResultHtml(state.realityProbeResult)
+        : `<div class="reality-probe-empty">输入任意地点、方位、行业、颜色、生肖、楼层或日常事项，即刻按当前命盘与今日干支判定吉凶分值。</div>`;
       fireBoostersHtml = `<section class="section-block fire-boosters-section">
           <div class="section-head reality-head">
             <div>
@@ -959,6 +978,19 @@
             <span>${esc(isDayWarm ? (fb.warmDayTip || "") : (fb.coldDayTip || ""))}</span>
           </div>
           ${visualBodyHtml}
+          <div class="reality-probe-box">
+            <div class="reality-probe-head">
+              <h3 class="reality-probe-title">五行吉凶速测</h3>
+              <span class="small muted">支持中英文输入 · 实时联动今日能量</span>
+            </div>
+            <form class="reality-probe-form" id="reality-probe-form">
+              <input type="text" class="ctrl-input reality-probe-input" id="reality-probe-input" value="${esc(state.realityProbeQuery)}" placeholder="输入地点、方位、行业、颜色、生肖、楼层或日常事项（如：深圳、哈尔滨、绿色、7楼）..." autocomplete="off">
+              <button type="submit" class="ctrl-btn is-primary">测算反馈</button>
+              <button type="button" class="ctrl-btn" id="btn-probe-clear"${state.realityProbeQuery ? "" : " hidden"}>清空</button>
+            </form>
+            <div class="reality-probe-chips">${probeChipsHtml}</div>
+            <div id="reality-probe-result" aria-live="polite">${probeResultHtml}</div>
+          </div>
         </section>`;
     }
 
@@ -1119,6 +1151,64 @@
       });
     });
 
+    const probeForm = document.getElementById("reality-probe-form");
+    const probeInput = document.getElementById("reality-probe-input");
+    const probeClear = document.getElementById("btn-probe-clear");
+    const probeResultEl = document.getElementById("reality-probe-result");
+    const runRealityProbe = (rawVal, manualEl) => {
+      const q = String(rawVal == null ? "" : rawVal).trim();
+      state.realityProbeQuery = q;
+      state.realityProbeManualEl = manualEl || "";
+      if (probeClear) probeClear.hidden = !q;
+      if (!probeResultEl) return;
+      if (!q && !state.realityProbeManualEl) {
+        state.realityProbeResult = null;
+        probeResultEl.innerHTML = `<div class="reality-probe-empty">输入任意地点、方位、行业、颜色、生肖、楼层或日常事项，即刻按当前命盘与今日干支判定吉凶分值。</div>`;
+        if (state.embedMode) setTimeout(notifyParentHeight, 30);
+        return;
+      }
+      if (!window.LifeAdvisor || typeof window.LifeAdvisor.evaluateRealityFactor !== "function") {
+        probeResultEl.innerHTML = `<div class="reality-probe-empty">当前引擎暂未包含速测模块，请刷新页面后重试。</div>`;
+        return;
+      }
+      const profile = getProfile();
+      const dayEval = window.BaziModel.evaluateDay(state.date, profile);
+      const fb = (getPlans() && getPlans().fireBoosters) || {};
+      const res = window.LifeAdvisor.evaluateRealityFactor(q, dayEval, profile, fb.items || [], state.realityProbeManualEl);
+      state.realityProbeResult = res;
+      probeResultEl.innerHTML = renderRealityProbeResultHtml(res);
+      if (state.embedMode) setTimeout(notifyParentHeight, 30);
+    };
+
+    if (probeForm && probeInput) {
+      probeForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runRealityProbe(probeInput.value, "");
+      });
+    }
+    if (probeClear && probeInput) {
+      probeClear.addEventListener("click", () => {
+        probeInput.value = "";
+        runRealityProbe("", "");
+        probeInput.focus();
+      });
+    }
+    panel.querySelectorAll("[data-probe-chip]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.dataset.probeChip || "";
+        if (probeInput) probeInput.value = val;
+        runRealityProbe(val, "");
+      });
+    });
+    if (probeResultEl) {
+      probeResultEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-probe-manual]");
+        if (!btn) return;
+        const el = btn.dataset.probeManual || "";
+        runRealityProbe(probeInput ? probeInput.value : state.realityProbeQuery, el);
+      });
+    }
+
     panel.querySelectorAll("[data-shichen-idx]").forEach((node) => {
       node.addEventListener("click", () => {
         state.selectedShichen = Number(node.dataset.shichenIdx);
@@ -1183,18 +1273,76 @@
     });
   }
 
+  function renderRealityProbeResultHtml(res) {
+    if (!res) return "";
+    const isUnknown = res.confidence === "manual" || res.score == null;
+    const toneCls = isUnknown ? "is-manual" : (res.score >= 0.7 ? "is-pos" : (res.score <= -0.7 ? "is-neg" : "is-neutral"));
+    const scoreText = isUnknown ? "待定" : `${fmtSigned(res.score, 1)}分`;
+    const segs = Array.isArray(res.segments) && res.segments.length ? res.segments : [];
+    let barHtml = "";
+    if (!isUnknown && segs.length) {
+      const magPct = Math.min(100, (Math.abs(res.score) / 3.0) * 100);
+      const halfLeft = res.score < 0 ? 50 - magPct * 0.5 : 50;
+      const fillW = Math.max(2, magPct * 0.5);
+      const segDivs = segs.map((s) => {
+        const wPct = Math.round(Number(s.frac || 0) * 1000) / 10;
+        const colCls = s.yinMetal ? " cold-metal-fill" : "";
+        const styleBg = s.yinMetal ? "" : `background:${getColor(s.el || "土")};`;
+        return `<span class="probe-seg${colCls}" style="width:${wPct}%;${styleBg}"></span>`;
+      }).join("");
+      barHtml = `<div class="reality-probe-bar-row">
+        <span class="probe-axis-label">不利 -3</span>
+        <div class="reality-probe-bar-track" aria-hidden="true">
+          <span class="probe-zero-line"></span>
+          <span class="probe-bar-fill" style="left:${halfLeft.toFixed(1)}%;width:${fillW.toFixed(1)}%;">${segDivs}</span>
+        </div>
+        <span class="probe-axis-label">有利 +3</span>
+        <span class="probe-ratio-text">${esc(res.ratioText || "")}</span>
+      </div>`;
+    }
+    const manualChoices = ["火", "木", "土", "暖金", "阴金", "水"];
+    const manualHtml = (isUnknown || res.confidence === "medium")
+      ? `<div class="reality-probe-manual-row">
+          <span class="small muted">${isUnknown ? "手选属性立即测算：" : "若属性判断有偏，可手动重选："}</span>
+          <div class="reality-probe-manual-btns">
+            ${manualChoices.map((el) => `<button type="button" class="reality-probe-chip" data-probe-manual="${esc(el)}">${esc(el)}</button>`).join("")}
+          </div>
+        </div>`
+      : "";
+    return `<div class="reality-probe-card ${toneCls}">
+      <div class="reality-probe-top">
+        <div class="reality-probe-title-wrap">
+          <span class="reality-probe-verdict">${esc(res.verdictLabel || "")}</span>
+          <strong class="reality-probe-matched">${esc(res.matchedLabel || res.query || "")}</strong>
+        </div>
+        <div class="reality-probe-right">
+          <span class="reality-probe-badge">${esc(res.category || "")} · ${esc(res.confidenceLabel || "")}</span>
+          <span class="reality-probe-score">${esc(scoreText)}</span>
+        </div>
+      </div>
+      ${barHtml}
+      <div class="reality-probe-details">
+        <p><span class="domain-label">命理判定</span>${esc(res.reason || "")}</p>
+        ${res.actionTip ? `<p><span class="domain-label">实操建议</span>${esc(res.actionTip)}</p>` : ""}
+        ${res.todayContext ? `<p><span class="domain-label">今日联动</span>${esc(res.todayContext)}</p>` : ""}
+        ${res.compareNote ? `<p class="probe-compare-note"><span class="domain-label">基准对照</span>${esc(res.compareNote)}</p>` : ""}
+      </div>
+      ${manualHtml}
+    </div>`;
+  }
+
   function buildRealityWuxingSvg(items, selectedId) {
     if (!Array.isArray(items) || !items.length) return `<div class="empty-state">暂无环境五行数据</div>`;
     const posItems = items.filter((x) => Number(x.score || 0) >= 0).sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
     const negItems = items.filter((x) => Number(x.score || 0) < 0).sort((a, b) => Number(a.score || 0) - Number(b.score || 0));
-    const W = 980;
-    const x0 = 548;
+    const W = 1100;
+    const x0 = 656;
     const maxScale = 3.0;
-    const halfW = 250;
+    const halfW = 240;
     const rowH = 36;
     const barH = 20;
     const topY = 48;
-    const gapY = negItems.length ? 30 : 0;
+    const gapY = negItems.length ? 40 : 0;
     const rowsH = posItems.length * rowH + gapY + negItems.length * rowH;
     const H = topY + rowsH + 18;
 
@@ -1240,8 +1388,8 @@
 
       return `<g class="reality-bar-hit${isSel ? " is-selected" : ""}" data-reality-id="${esc(item.id || "")}">
         <rect class="reality-row-bg" x="4" y="${(cy - rowH / 2 + 1).toFixed(1)}" width="${W - 8}" height="${rowH - 2}" rx="4" fill="${rowBg}" stroke="${isSel ? "rgba(240,180,59,0.42)" : "transparent"}" stroke-width="1"></rect>
-        <text x="14" y="${(cy + 4).toFixed(1)}" font-size="12.5" font-weight="${isSel ? "700" : "500"}" fill="#F4F7F2">${esc(item.title || "")}</text>
-        <text x="248" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${isNeg ? "#E88B7A" : "#8CCEB1"}">${esc(item.tag || "")}</text>
+        <text x="14" y="${(cy + 4).toFixed(1)}" font-size="12" font-weight="${isSel ? "700" : "500"}" fill="#F4F7F2">${esc(item.title || "")}</text>
+        <text x="352" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${isNeg ? "#E88B7A" : "#8CCEB1"}">${esc(item.tag || "")}</text>
         ${segRects}
         <rect x="${barStart.toFixed(1)}" y="${y.toFixed(1)}" width="${barLen.toFixed(1)}" height="${barH}" fill="none" stroke="${selStroke}" stroke-width="${isSel ? 1.5 : 0.7}" rx="2"></rect>
         <text x="${scoreX.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="${scoreAnchor}" font-size="11.5" font-weight="700" fill="${scoreCol}">${esc(fmtSigned(sc, 1))}分</text>
