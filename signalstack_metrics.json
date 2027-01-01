@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 03:56 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "updated_at": "2027-01-02 04:06 BJT",
+  "sync_interval": "Cloud 1h + Local 1h (Auto-sync)",
   "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款Chrome插件(VaultTabs/TableMint LIVE · ChatMint待上架) + 41页pSEO + X冷却至01-06",
   "totals": {
-    "views_total": 5199,
-    "views_label": "5199+",
-    "views_sub": "TikTok 3920 · YouTube 1234 · X 38+ · Web 7",
+    "views_total": 5205,
+    "views_label": "5205+",
+    "views_sub": "TikTok 3926 · YouTube 1234 · X 38+ · Web 7",
     "likes_total": 117,
     "likes_label": "117",
     "likes_sub": "TikTok 88 · YouTube 28 · X 1",
@@ -15,7 +15,7 @@
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
     "published_total": 38,
     "published_label": "38 公开",
-    "published_sub": "TikTok 23+0排期 · YouTube 15",
+    "published_sub": "TikTok 23+0排期 · Shorts 15",
     "ga4_views_7d": 7,
     "ga4_active_users_7d": 6,
     "ga4_events_7d": 26,
@@ -27,16 +27,16 @@
       "followers": 13,
       "following": 67,
       "profile_likes": 88,
-      "views_sum": 3920,
+      "views_sum": 3926,
       "published_count": 23,
       "scheduled_count": 0,
-      "updated_at": "2027-01-02 03:56 BJT"
+      "updated_at": "2027-01-02 04:06 BJT"
     },
     "youtube": {
       "views_sum": 1234,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 03:56 BJT",
+      "updated_at": "2027-01-02 04:06 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -55,7 +55,7 @@
       "key_events_7d": 0,
       "verify_sessions": 1,
       "organic_sessions": 0,
-      "updated_at": "2027-01-02 03:06 BJT"
+      "updated_at": "2027-01-02 04:06 BJT"
     }
   },
   "channels": [
@@ -64,7 +64,7 @@
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 23条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3920 播 / 88 赞 / 13 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞)。",
+      "desc": "@danxiaogu888 · 3926 播 / 88 赞 / 13 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞)。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -479,7 +479,7 @@
       "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 112,
+      "views": 118,
       "likes": 6,
       "comments": 0,
       "date": "01-01 21:30",
@@ -506,7 +506,7 @@
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:46",
+      "date": "12-28 17:45",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
@@ -878,15 +878,15 @@
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5199,
+      "cum_views": 5205,
       "cum_likes": 117,
       "cum_followers": 26,
-      "tt_views": 3920,
+      "tt_views": 3926,
       "yt_views": 1234,
       "tt_likes": 88,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 80,
+      "delta_views": 86,
       "delta_likes": 5,
       "delta_followers": 0
     }
