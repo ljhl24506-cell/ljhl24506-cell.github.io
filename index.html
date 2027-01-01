@@ -8,48 +8,48 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Antigravity Sentinel">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0B0908">
 <style>
   .ss-milestones-wrap { margin: 14px 0; }
-  .ss-milestones-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; font-weight:700; color:#e2e8f0; }
+  .ss-milestones-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; font-weight:700; color:#F7F2EC; }
   .ss-milestones-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; }
   @media (max-width: 720px) { .ss-milestones-grid { grid-template-columns: 1fr; } }
-  .ss-milestone-card { background:rgba(15,23,42,.72); border:1px solid rgba(56,189,248,.22); border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:6px; }
-  .ss-milestone-meta { font-size:11px; color:#94a3b8; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .cinema-preprod-box { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:18px 14px; text-align:center; background:linear-gradient(155deg,#0f172a 0%,#1e293b 55%,#0b1120 100%); color:#e2e8f0; gap:8px; box-sizing:border-box; }
+  .ss-milestone-card { background:rgba(23,19,17,.84); border:1px solid rgba(232,173,130,.18); border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:6px; }
+  .ss-milestone-meta { font-size:11px; color:#B3A598; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .cinema-preprod-box { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:18px 14px; text-align:center; background:linear-gradient(155deg,#171311 0%,#261B16 55%,#0B0908 100%); color:#F7F2EC; gap:8px; box-sizing:border-box; }
   .cinema-preprod-icon { font-size:28px; opacity:.9; }
-  .cinema-preprod-label { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#38bdf8; }
-  .cinema-preprod-stats { font-size:12px; color:#cbd5e1; line-height:1.45; }
+  .cinema-preprod-label { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#E5533D; }
+  .cinema-preprod-stats { font-size:12px; color:#D6C9BC; line-height:1.45; }
   .cinema-preprod-badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(251,191,36,.16); color:#fbbf24; border:1px solid rgba(251,191,36,.42); }
   .bazi-embed-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
   .bazi-embed-head h2 { margin:0; font-size:15.5px; letter-spacing:-0.01em; }
-  .bazi-embed-head h2 span { font-size:12px; font-weight:500; color:#94a3b8; margin-left:8px; }
-  .bazi-embed-frame { width:100%; min-height:760px; border:1px solid rgba(148,163,184,.25); border-radius:12px; background:#FAF8F4; display:block; }
-  .bazi-lock-box { padding:36px 20px; text-align:center; background:rgba(15,23,42,.55); border:1px solid rgba(56,189,248,.22); border-radius:12px; color:#e2e8f0; }
-  .bazi-lock-box p { margin:8px auto 16px; max-width:420px; font-size:13px; color:#94a3b8; line-height:1.55; }
+  .bazi-embed-head h2 span { font-size:12px; font-weight:500; color:#B3A598; margin-left:8px; }
+  .bazi-embed-frame { width:100%; min-height:760px; border:1px solid rgba(232,173,130,.20); border-radius:12px; background:#0B0908; display:block; }
+  .bazi-lock-box { padding:36px 20px; text-align:center; background:rgba(23,19,17,.78); border:1px solid rgba(229,83,61,.28); border-radius:12px; color:#F7F2EC; }
+  .bazi-lock-box p { margin:8px auto 16px; max-width:420px; font-size:13px; color:#B3A598; line-height:1.55; }
 </style>
 <style>
   :root {
-    --bg: #060913;
-    --card: rgba(15, 23, 42, 0.72);
-    --card-solid: #0f172a;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --border: rgba(148, 163, 184, 0.16);
-    --border-hi: rgba(56, 189, 248, 0.42);
-    --up: #ff4d6d;
-    --down: #10b981;
-    --blue: #38bdf8;
-    --indigo: #6366f1;
-    --purple: #a78bfa;
-    --blue-bg: rgba(56, 189, 248, 0.14);
-    --warn: #f59e0b;
-    --warn-bg: rgba(245, 158, 11, 0.16);
-    --ok: #10b981;
-    --ok-bg: rgba(16, 185, 129, 0.15);
-    --danger: #ff4d6d;
-    --danger-bg: rgba(255, 77, 109, 0.15);
-    --shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --bg: #0B0908;
+    --card: rgba(23, 19, 17, 0.84);
+    --card-solid: #171311;
+    --text: #F7F2EC;
+    --muted: #B3A598;
+    --border: rgba(232, 173, 130, 0.16);
+    --border-hi: rgba(229, 83, 61, 0.48);
+    --up: #E5533D;
+    --down: #34B37A;
+    --blue: #E5533D;
+    --indigo: #D97742;
+    --purple: #34B37A;
+    --blue-bg: rgba(229, 83, 61, 0.16);
+    --warn: #E8AD2B;
+    --warn-bg: rgba(232, 173, 43, 0.16);
+    --ok: #34B37A;
+    --ok-bg: rgba(52, 179, 122, 0.16);
+    --danger: #F0624C;
+    --danger-bg: rgba(229, 83, 61, 0.18);
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 232, 210, 0.06);
   }
   * { box-sizing: border-box; }
   html, body { min-height: 100%; }
@@ -58,10 +58,10 @@
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
     background-color: var(--bg);
     background-image:
-      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
-      radial-gradient(ellipse 70% 45% at 85% 0%, rgba(167, 139, 250, 0.16), transparent 60%),
-      radial-gradient(ellipse 60% 45% at 50% 105%, rgba(99, 102, 241, 0.12), transparent 65%),
-      radial-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      radial-gradient(ellipse 82% 52% at 12% -10%, rgba(229, 83, 61, 0.22), transparent 62%),
+      radial-gradient(ellipse 72% 46% at 88% 0%, rgba(52, 179, 122, 0.18), transparent 62%),
+      radial-gradient(ellipse 60% 45% at 50% 105%, rgba(232, 173, 43, 0.12), transparent 66%),
+      radial-gradient(rgba(232, 173, 130, 0.06) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
     background-attachment: fixed;
     color: var(--text);
@@ -74,9 +74,9 @@
     100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
   }
   @keyframes pulse-cyan {
-    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5); }
-    70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(229, 83, 61, 0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(229, 83, 61, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 83, 61, 0); }
   }
   @keyframes shimmer {
     0% { background-position: -200% center; }
@@ -94,7 +94,7 @@
     margin-bottom: 14px;
     transition: border-color 0.25s ease, transform 0.25s ease;
   }
-  .card:hover { border-color: rgba(148, 163, 184, 0.28); }
+  .card:hover { border-color: rgba(232, 173, 130, 0.28); }
   .banner {
     display: flex;
     flex-wrap: wrap;
@@ -121,7 +121,7 @@
     font-weight: 800;
     font-size: 18px;
     letter-spacing: -0.01em;
-    background: linear-gradient(135deg, #f8fafc 0%, #38bdf8 55%, #a78bfa 100%);
+    background: linear-gradient(135deg, #FFF7ED 0%, #E5533D 52%, #E8AD2B 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -136,27 +136,27 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #e0f2fe;
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(167, 139, 250, 0.24), rgba(56, 189, 248, 0.22));
+    color: #FEF3C7;
+    background: linear-gradient(90deg, rgba(229, 83, 61, 0.26), rgba(52, 179, 122, 0.22), rgba(232, 173, 43, 0.24));
     background-size: 200% auto;
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    border: 1px solid rgba(229, 83, 61, 0.48);
+    box-shadow: 0 0 18px rgba(229, 83, 61, 0.22);
     animation: shimmer 6s linear infinite;
   }
   .sub { color: var(--muted); font-size: 12px; }
   .btn {
-    background: linear-gradient(135deg, #0284c7, #6366f1);
-    color: #f8fafc;
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: linear-gradient(135deg, #0284c7, #34B37A);
+    color: #FFF7ED;
+    border: 1px solid rgba(229, 83, 61, 0.35);
     border-radius: 10px;
     padding: 8px 16px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.24);
+    box-shadow: 0 4px 16px rgba(229, 83, 61, 0.24);
     transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
   }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(99, 102, 241, 0.36); }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(52, 179, 122, 0.36); }
   .btn:active { transform: translateY(0); }
   .btn:disabled { opacity: 0.55; cursor: wait; }
   .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -181,10 +181,10 @@
     height: 2px;
     background: linear-gradient(90deg, var(--blue), var(--purple));
   }
-  .kpi.kpi-takeover::before { background: linear-gradient(90deg, #a78bfa, #38bdf8, #ff4d6d); }
-  .kpi.kpi-pnl::before { background: linear-gradient(90deg, #ff4d6d, #f59e0b); }
-  .kpi.kpi-mv::before { background: linear-gradient(90deg, #38bdf8, #10b981); }
-  .kpi.kpi-alpha::before { background: linear-gradient(90deg, #38bdf8, #a78bfa); }
+  .kpi.kpi-takeover::before { background: linear-gradient(90deg, #E8AD2B, #E5533D, #E5533D); }
+  .kpi.kpi-pnl::before { background: linear-gradient(90deg, #E5533D, #E8AD2B); }
+  .kpi.kpi-mv::before { background: linear-gradient(90deg, #E5533D, #34B37A); }
+  .kpi.kpi-alpha::before { background: linear-gradient(90deg, #E5533D, #E8AD2B); }
   .grid3.grid3-inner { margin-bottom: 12px; gap: 10px; }
   .kpi.kpi-inner { background: rgba(6, 9, 19, 0.52); box-shadow: none; padding: 12px 14px; border-radius: 12px; }
   .kpi.kpi-inner .kpi-val { font-size: 22px; }
@@ -215,7 +215,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    color: #f8fafc;
+    color: #FFF7ED;
   }
   h2 span { font-size: 11.5px; font-weight: 500; color: var(--muted); }
   .table-wrap {
@@ -224,41 +224,41 @@
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    scrollbar-color: rgba(232, 173, 130, 0.35) transparent;
   }
   .table-wrap::-webkit-scrollbar { height: 6px; width: 6px; }
   .table-wrap::-webkit-scrollbar-track { background: transparent; }
-  .table-wrap::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 99px; }
+  .table-wrap::-webkit-scrollbar-thumb { background: rgba(232, 173, 130, 0.3); border-radius: 99px; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-  th, td { padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.1); text-align: right; white-space: nowrap; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid rgba(232, 173, 130, 0.1); text-align: right; white-space: nowrap; }
   tbody tr { transition: background 0.15s ease; }
-  tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+  tbody tr:hover { background: rgba(229, 83, 61, 0.06); }
   th {
     position: sticky;
     top: 0;
-    background: rgba(15, 23, 42, 0.94);
+    background: rgba(23, 19, 17, 0.94);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    color: #94a3b8;
+    color: #B3A598;
     font-weight: 600;
     font-size: 11px;
     letter-spacing: 0.03em;
     z-index: 1;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    border-bottom: 1px solid rgba(232, 173, 130, 0.22);
   }
   th:first-child, td:first-child, th.left, td.left { text-align: left; }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid transparent; }
-  .b-blue { background: var(--blue-bg); color: var(--blue); border-color: rgba(56, 189, 248, 0.3); }
+  .b-blue { background: var(--blue-bg); color: var(--blue); border-color: rgba(229, 83, 61, 0.3); }
   .b-ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(16, 185, 129, 0.32); }
   .b-warn { background: var(--warn-bg); color: var(--warn); border-color: rgba(245, 158, 11, 0.32); }
   .b-bad { background: var(--danger-bg); color: var(--danger); border-color: rgba(255, 77, 109, 0.32); }
-  .b-purple { background: rgba(167, 139, 250, 0.16); color: var(--purple); border-color: rgba(167, 139, 250, 0.32); }
-  .pts { color: var(--purple); letter-spacing: 1.5px; font-size: 11.5px; text-shadow: 0 0 10px rgba(167, 139, 250, 0.65); }
+  .b-purple { background: rgba(232, 173, 43, 0.16); color: var(--purple); border-color: rgba(232, 173, 43, 0.32); }
+  .pts { color: var(--purple); letter-spacing: 1.5px; font-size: 11.5px; text-shadow: 0 0 10px rgba(232, 173, 43, 0.65); }
   .lock { max-width: 400px; margin: 16vh auto 0; text-align: center; }
   .lock input {
     width: 100%;
     padding: 11px 14px;
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    border: 1px solid rgba(232, 173, 130, 0.25);
     border-radius: 10px;
     background: rgba(6, 9, 19, 0.7);
     color: var(--text);
@@ -267,7 +267,7 @@
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .lock input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+  .lock input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(229, 83, 61, 0.18); }
   .err { color: var(--danger); font-size: 12px; margin-top: 8px; }
   svg.chart-lg { width: 100%; height: 220px; display: block; touch-action: pan-y; }
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
@@ -284,10 +284,10 @@
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .tab.active {
-    background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #a855f7 100%);
+    background: linear-gradient(135deg, #0ea5e9 0%, #34B37A 55%, #a855f7 100%);
     color: #ffffff;
-    border-color: rgba(125, 211, 252, 0.55);
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.34);
+    border-color: rgba(245, 158, 11, 0.55);
+    box-shadow: 0 0 22px rgba(229, 83, 61, 0.34);
   }
   .legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
   .lg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; box-shadow: 0 0 8px currentColor; }
@@ -300,7 +300,7 @@
     padding: 6px 10px;
     border-radius: 8px;
     background: rgba(6, 9, 19, 0.45);
-    border: 1px solid rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(232, 173, 130, 0.12);
     font-variant-numeric: tabular-nums;
   }
   .hidden { display: none !important; }
@@ -321,7 +321,7 @@
     padding: 3px;
     border-radius: 999px;
     background: rgba(6, 9, 19, 0.68);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    border: 1px solid rgba(232, 173, 130, 0.22);
     gap: 2px;
   }
   .seg-btn {
@@ -340,9 +340,9 @@
   }
   .seg-btn:hover { color: var(--text); }
   .seg-btn.active {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.85), rgba(99, 102, 241, 0.88));
-    color: #f8fafc;
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.85), rgba(52, 179, 122, 0.88));
+    color: #FFF7ED;
+    box-shadow: 0 0 16px rgba(229, 83, 61, 0.28);
   }
   .lock-alt {
     display: inline-block;
@@ -357,7 +357,7 @@
     padding: 4px 8px;
     transition: color 160ms ease, transform 160ms ease;
   }
-  .lock-alt:hover { color: #7dd3fc; transform: translateX(2px); }
+  .lock-alt:hover { color: #F59E0B; transform: translateX(2px); }
   .guest-bar {
     display: flex;
     flex-wrap: wrap;
@@ -369,7 +369,7 @@
   .guest-back {
     background: rgba(30, 41, 59, 0.85);
     color: var(--text);
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    border: 1px solid rgba(232, 173, 130, 0.28);
     border-radius: 10px;
     padding: 6px 13px;
     font-family: inherit;
@@ -378,7 +378,7 @@
     cursor: pointer;
     transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
   }
-  .guest-back:hover { border-color: var(--blue); background: rgba(56, 189, 248, 0.14); transform: translateY(-1px); }
+  .guest-back:hover { border-color: var(--blue); background: rgba(229, 83, 61, 0.14); transform: translateY(-1px); }
   .skill-head {
     display: flex;
     flex-wrap: wrap;
@@ -399,19 +399,19 @@
     width: 170px;
     max-width: 100%;
     background: rgba(6, 9, 19, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    border: 1px solid rgba(232, 173, 130, 0.24);
     border-radius: 999px;
-    color: #f8fafc;
+    color: #FFF7ED;
     font-family: inherit;
     font-size: 12px;
     padding: 5px 12px;
     outline: none;
     transition: border-color 160ms ease, box-shadow 160ms ease, width 180ms ease;
   }
-  .atlas-search::placeholder { color: rgba(148, 163, 184, 0.72); }
+  .atlas-search::placeholder { color: rgba(232, 173, 130, 0.72); }
   .atlas-search:focus {
     border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    box-shadow: 0 0 0 3px rgba(229, 83, 61, 0.16);
     width: 205px;
   }
   .skill-stage {
@@ -423,13 +423,13 @@
     border-radius: 16px;
     overflow: hidden;
     background:
-      radial-gradient(circle at 22% 24%, rgba(56, 189, 248, 0.08), transparent 42%),
+      radial-gradient(circle at 22% 24%, rgba(229, 83, 61, 0.08), transparent 42%),
       radial-gradient(circle at 78% 28%, rgba(251, 191, 36, 0.06), transparent 42%),
-      radial-gradient(circle at 72% 76%, rgba(192, 132, 252, 0.07), transparent 44%),
-      radial-gradient(circle at 28% 78%, rgba(52, 211, 153, 0.06), transparent 44%),
-      radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.55), rgba(3, 6, 14, 0.96) 78%),
+      radial-gradient(circle at 72% 76%, rgba(232, 173, 43, 0.07), transparent 44%),
+      radial-gradient(circle at 28% 78%, rgba(52, 179, 122, 0.06), transparent 44%),
+      radial-gradient(circle at 50% 50%, rgba(23, 19, 17, 0.55), rgba(3, 6, 14, 0.96) 78%),
       #040711;
-    border: 1px solid rgba(56, 189, 248, 0.24);
+    border: 1px solid rgba(229, 83, 61, 0.24);
     box-shadow: inset 0 0 72px rgba(2, 6, 23, 0.92), 0 12px 34px rgba(0, 0, 0, 0.42);
   }
   .skill-stage.expanded {
@@ -437,7 +437,7 @@
     inset: 14px;
     height: auto;
     z-index: 60;
-    border-color: rgba(56, 189, 248, 0.45);
+    border-color: rgba(229, 83, 61, 0.45);
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.88), inset 0 0 90px rgba(2, 6, 23, 0.92);
   }
   .atlas-backdrop {
@@ -473,7 +473,7 @@
     padding: 4px 11px;
     border-radius: 999px;
     background: rgba(5, 8, 18, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    border: 1px solid rgba(232, 173, 130, 0.22);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     font-size: 11px;
@@ -487,8 +487,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #38bdf8;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    background: #E5533D;
+    box-shadow: 0 0 10px rgba(229, 83, 61, 0.8);
     transition: transform 240ms ease, opacity 240ms ease;
   }
   .stage-tools {
@@ -504,10 +504,10 @@
   .stage-tool-btn {
     appearance: none;
     background: rgba(5, 8, 18, 0.74);
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    border: 1px solid rgba(232, 173, 130, 0.24);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    color: #e2e8f0;
+    color: #EFE7DE;
     border-radius: 999px;
     padding: 4px 10px;
     font-family: inherit;
@@ -519,7 +519,7 @@
   }
   .stage-tool-btn:hover {
     border-color: var(--blue);
-    background: rgba(56, 189, 248, 0.16);
+    background: rgba(229, 83, 61, 0.16);
     color: #ffffff;
   }
   .stage-hud {
@@ -530,7 +530,7 @@
     gap: 8px;
     padding: 8px 14px;
     background: rgba(4, 7, 17, 0.88);
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    border-top: 1px solid rgba(232, 173, 130, 0.14);
     font-size: 11.5px;
     color: rgba(203, 213, 225, 0.84);
     flex-shrink: 0;
@@ -540,8 +540,8 @@
     padding: 3px 10px;
     border-radius: 999px;
     background: rgba(6, 9, 19, 0.66);
-    border: 1px solid rgba(56, 189, 248, 0.28);
-    color: #e0f2fe;
+    border: 1px solid rgba(229, 83, 61, 0.28);
+    color: #FEF3C7;
     font-weight: 600;
   }
   .skill-inspector {
@@ -549,8 +549,8 @@
     padding: 14px 16px;
     border-radius: 12px;
     background: rgba(6, 9, 19, 0.6);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-left: 3px solid var(--insp-color, #38bdf8);
+    border: 1px solid rgba(232, 173, 130, 0.2);
+    border-left: 3px solid var(--insp-color, #E5533D);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -560,27 +560,27 @@
   }
   .insp-main { flex: 1 1 360px; min-width: 0; }
   .insp-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-  .insp-title { font-size: 16px; font-weight: 700; color: #f8fafc; }
+  .insp-title { font-size: 16px; font-weight: 700; color: #FFF7ED; }
   .insp-domain-pill {
     font-size: 10.5px;
     font-weight: 700;
     letter-spacing: 0.03em;
-    color: var(--insp-color, #38bdf8);
+    color: var(--insp-color, #E5533D);
     padding: 2px 8px;
     border-radius: 999px;
-    background: rgba(15, 23, 42, 0.82);
-    border: 1px solid var(--insp-color, #38bdf8);
+    background: rgba(23, 19, 17, 0.82);
+    border: 1px solid var(--insp-color, #E5533D);
   }
   .insp-en { font-size: 12.5px; color: var(--muted); }
   .insp-slug {
     font-size: 11px;
-    color: #cbd5e1;
-    background: rgba(148, 163, 184, 0.12);
+    color: #D6C9BC;
+    background: rgba(232, 173, 130, 0.12);
     padding: 1px 7px;
     border-radius: 6px;
   }
-  .insp-tagline { font-size: 12.5px; color: var(--insp-color, #38bdf8); margin-top: 4px; font-weight: 600; }
-  .insp-desc { font-size: 13px; color: #cbd5e1; margin: 6px 0 0; line-height: 1.55; max-width: 74ch; }
+  .insp-tagline { font-size: 12.5px; color: var(--insp-color, #E5533D); margin-top: 4px; font-weight: 600; }
+  .insp-desc { font-size: 13px; color: #D6C9BC; margin: 6px 0 0; line-height: 1.55; max-width: 74ch; }
   .insp-links-wrap { margin-top: 10px; }
   .insp-links-label {
     font-size: 10.5px;
@@ -596,10 +596,10 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(23, 19, 17, 0.72);
+    border: 1px solid rgba(232, 173, 130, 0.22);
     border-radius: 999px;
-    color: #e2e8f0;
+    color: #EFE7DE;
     font-family: inherit;
     font-size: 11px;
     padding: 3px 9px;
@@ -607,19 +607,19 @@
     transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
   }
   .insp-link-pill:hover {
-    border-color: var(--lp-color, #38bdf8);
+    border-color: var(--lp-color, #E5533D);
     background: rgba(30, 41, 59, 0.9);
     color: #ffffff;
     transform: translateY(-1px);
   }
   .insp-link-pill.cross { border-style: dashed; }
-  .insp-link-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lp-color, #38bdf8); flex-shrink: 0; }
+  .insp-link-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lp-color, #E5533D); flex-shrink: 0; }
   .insp-actions { flex: 0 1 290px; display: flex; flex-wrap: wrap; gap: 7px; align-content: flex-start; justify-content: flex-end; }
   .trig-btn {
     appearance: none;
     background: rgba(30, 41, 59, 0.72);
-    color: #e2e8f0;
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #EFE7DE;
+    border: 1px solid rgba(232, 173, 130, 0.24);
     border-radius: 8px;
     padding: 6px 10px;
     font-family: inherit;
@@ -631,15 +631,15 @@
   }
   .trig-btn:hover {
     border-color: var(--blue);
-    background: rgba(56, 189, 248, 0.16);
+    background: rgba(229, 83, 61, 0.16);
     color: #ffffff;
     transform: translateY(-1px);
   }
   .insp-jump-btn {
     appearance: none;
-    background: rgba(56, 189, 248, 0.14);
-    color: #e0f2fe;
-    border: 1px solid rgba(56, 189, 248, 0.42);
+    background: rgba(229, 83, 61, 0.14);
+    color: #FEF3C7;
+    border: 1px solid rgba(229, 83, 61, 0.42);
     border-radius: 8px;
     padding: 6px 11px;
     font-family: inherit;
@@ -648,7 +648,7 @@
     cursor: pointer;
     transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
   }
-  .insp-jump-btn:hover { background: rgba(56, 189, 248, 0.26); border-color: #7dd3fc; transform: translateY(-1px); }
+  .insp-jump-btn:hover { background: rgba(229, 83, 61, 0.26); border-color: #F59E0B; transform: translateY(-1px); }
   .cards-bar {
     display: flex;
     flex-wrap: wrap;
@@ -660,13 +660,13 @@
     font-size: 12px;
     color: var(--muted);
   }
-  .cards-bar strong { color: #e2e8f0; }
+  .cards-bar strong { color: #EFE7DE; }
   .cards-toggle-btn {
     appearance: none;
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(23, 19, 17, 0.72);
+    border: 1px solid rgba(232, 173, 130, 0.24);
     border-radius: 999px;
-    color: #cbd5e1;
+    color: #D6C9BC;
     font-family: inherit;
     font-size: 11.5px;
     font-weight: 600;
@@ -674,7 +674,7 @@
     cursor: pointer;
     transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
   }
-  .cards-toggle-btn:hover { border-color: var(--blue); color: #f8fafc; background: rgba(56, 189, 248, 0.14); }
+  .cards-toggle-btn:hover { border-color: var(--blue); color: #FFF7ED; background: rgba(229, 83, 61, 0.14); }
   .skill-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -685,8 +685,8 @@
     position: relative;
     padding: 13px 14px;
     border-radius: 12px;
-    background: rgba(15, 23, 42, 0.56);
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(23, 19, 17, 0.56);
+    border: 1px solid rgba(232, 173, 130, 0.16);
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -694,48 +694,48 @@
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
   }
   .skill-card.hub-card {
-    border-top: 2px solid var(--sk-color, #38bdf8);
-    background: rgba(15, 23, 42, 0.68);
+    border-top: 2px solid var(--sk-color, #E5533D);
+    background: rgba(23, 19, 17, 0.68);
   }
   .skill-card:hover {
     transform: translateY(-2px);
-    border-color: var(--sk-color, #38bdf8);
-    background: rgba(15, 23, 42, 0.8);
+    border-color: var(--sk-color, #E5533D);
+    background: rgba(23, 19, 17, 0.8);
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
   }
   .skill-card.active {
-    border-color: var(--sk-color, #38bdf8);
-    background: rgba(15, 23, 42, 0.9);
-    box-shadow: 0 0 0 1px var(--sk-color, #38bdf8), 0 8px 24px rgba(0, 0, 0, 0.38);
+    border-color: var(--sk-color, #E5533D);
+    background: rgba(23, 19, 17, 0.9);
+    box-shadow: 0 0 0 1px var(--sk-color, #E5533D), 0 8px 24px rgba(0, 0, 0, 0.38);
   }
   .sk-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .sk-dot-name { display: flex; align-items: center; gap: 7px; min-width: 0; }
-  .sk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--sk-color, #38bdf8); box-shadow: 0 0 10px var(--sk-color, #38bdf8); }
-  .sk-name { font-size: 13.5px; font-weight: 700; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sk-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--sk-color, #E5533D); box-shadow: 0 0 10px var(--sk-color, #E5533D); }
+  .sk-name { font-size: 13.5px; font-weight: 700; color: #FFF7ED; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sk-cat { font-size: 10.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .sk-sub { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-  .sk-tag { font-size: 11.5px; color: var(--sk-color, #38bdf8); font-weight: 600; }
-  .sk-desc { font-size: 12px; color: #cbd5e1; line-height: 1.48; flex: 1 1 auto; }
+  .sk-tag { font-size: 11.5px; color: var(--sk-color, #E5533D); font-weight: 600; }
+  .sk-desc { font-size: 12px; color: #D6C9BC; line-height: 1.48; flex: 1 1 auto; }
   .sk-trigs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
   .sk-trig-mini {
     appearance: none;
     background: rgba(6, 9, 19, 0.56);
-    border: 1px solid rgba(148, 163, 184, 0.2);
+    border: 1px solid rgba(232, 173, 130, 0.2);
     border-radius: 6px;
-    color: #cbd5e1;
+    color: #D6C9BC;
     font-family: inherit;
     font-size: 11px;
     padding: 3px 7px;
     cursor: pointer;
     transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
   }
-  .sk-trig-mini:hover { border-color: var(--sk-color, #38bdf8); color: #f8fafc; background: rgba(56, 189, 248, 0.14); }
+  .sk-trig-mini:hover { border-color: var(--sk-color, #E5533D); color: #FFF7ED; background: rgba(229, 83, 61, 0.14); }
   .sk-explore-btn {
     appearance: none;
     background: rgba(30, 41, 59, 0.72);
-    border: 1px solid var(--sk-color, #38bdf8);
+    border: 1px solid var(--sk-color, #E5533D);
     border-radius: 6px;
-    color: #f8fafc;
+    color: #FFF7ED;
     font-family: inherit;
     font-size: 11px;
     font-weight: 600;
@@ -743,14 +743,14 @@
     cursor: pointer;
     transition: background-color 160ms ease, transform 160ms ease;
   }
-  .sk-explore-btn:hover { background: rgba(56, 189, 248, 0.18); transform: translateY(-1px); }
+  .sk-explore-btn:hover { background: rgba(229, 83, 61, 0.18); transform: translateY(-1px); }
   .copy-toast {
     position: fixed;
     left: 50%;
     bottom: 22px;
     transform: translate(-50%, 16px);
-    background: rgba(15, 23, 42, 0.94);
-    border: 1px solid rgba(56, 189, 248, 0.48);
+    background: rgba(23, 19, 17, 0.94);
+    border: 1px solid rgba(229, 83, 61, 0.48);
     color: #f0f9ff;
     padding: 8px 16px;
     border-radius: 999px;
@@ -793,9 +793,9 @@
     overflow: hidden;
     padding: 18px 20px;
     border-radius: 14px;
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(6, 9, 19, 0.82));
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-left: 3px solid var(--prin-color, #38bdf8);
+    background: linear-gradient(135deg, rgba(23, 19, 17, 0.86), rgba(6, 9, 19, 0.82));
+    border: 1px solid rgba(232, 173, 130, 0.22);
+    border-left: 3px solid var(--prin-color, #E5533D);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px rgba(0, 0, 0, 0.34);
     margin-bottom: 14px;
     transition: border-color 220ms ease;
@@ -814,11 +814,11 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--prin-color, #38bdf8);
+    color: var(--prin-color, #E5533D);
     padding: 3px 9px;
     border-radius: 999px;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(229, 83, 61, 0.12);
+    border: 1px solid rgba(232, 173, 130, 0.25);
   }
   .prin-cat-pill {
     font-size: 11px;
@@ -826,8 +826,8 @@
     padding: 3px 9px;
     border-radius: 999px;
     background: rgba(30, 41, 59, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    color: #e2e8f0;
+    border: 1px solid rgba(232, 173, 130, 0.22);
+    color: #EFE7DE;
   }
   .prin-progress-pill {
     font-size: 11px;
@@ -843,8 +843,8 @@
   .prin-btn {
     appearance: none;
     background: rgba(30, 41, 59, 0.8);
-    color: #e2e8f0;
-    border: 1px solid rgba(148, 163, 184, 0.26);
+    color: #EFE7DE;
+    border: 1px solid rgba(232, 173, 130, 0.26);
     border-radius: 9px;
     padding: 6px 12px;
     font-family: inherit;
@@ -853,20 +853,20 @@
     cursor: pointer;
     transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
   }
-  .prin-btn:hover { border-color: var(--prin-color, #38bdf8); color: #ffffff; background: rgba(56, 189, 248, 0.16); transform: translateY(-1px); }
+  .prin-btn:hover { border-color: var(--prin-color, #E5533D); color: #ffffff; background: rgba(229, 83, 61, 0.16); transform: translateY(-1px); }
   .prin-btn.done { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
-  .prin-hero-title { font-size: 14px; font-weight: 700; color: var(--prin-color, #38bdf8); margin-bottom: 6px; letter-spacing: 0.01em; }
+  .prin-hero-title { font-size: 14px; font-weight: 700; color: var(--prin-color, #E5533D); margin-bottom: 6px; letter-spacing: 0.01em; }
   .prin-hero-mantra {
     font-size: 20px;
     font-weight: 800;
     line-height: 1.35;
-    color: #f8fafc;
+    color: #FFF7ED;
     margin: 0 0 10px;
     letter-spacing: -0.01em;
   }
   .prin-hero-body {
     font-size: 13.5px;
-    color: #cbd5e1;
+    color: #D6C9BC;
     line-height: 1.62;
     margin: 0 0 14px;
     max-width: 78ch;
@@ -883,7 +883,7 @@
     line-height: 1.48;
     text-align: left;
     font-family: inherit;
-    color: #e2e8f0;
+    color: #EFE7DE;
   }
   .prin-callout.trap {
     background: rgba(255, 77, 109, 0.09);
@@ -922,8 +922,8 @@
     overflow: hidden;
     padding: 15px 15px 14px;
     border-radius: 13px;
-    background: rgba(15, 23, 42, 0.62);
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(23, 19, 17, 0.62);
+    border: 1px solid rgba(232, 173, 130, 0.16);
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -935,19 +935,19 @@
     position: absolute;
     inset: 0 0 auto 0;
     height: 2px;
-    background: var(--p-color, #38bdf8);
+    background: var(--p-color, #E5533D);
     opacity: 0.85;
   }
   .prin-card:hover {
     transform: translateY(-2px);
-    border-color: var(--p-color, #38bdf8);
-    background: rgba(15, 23, 42, 0.82);
+    border-color: var(--p-color, #E5533D);
+    background: rgba(23, 19, 17, 0.82);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
   }
   .prin-card.active {
-    border-color: var(--p-color, #38bdf8);
-    background: rgba(15, 23, 42, 0.9);
-    box-shadow: 0 0 0 1px var(--p-color, #38bdf8), 0 10px 26px rgba(0, 0, 0, 0.4);
+    border-color: var(--p-color, #E5533D);
+    background: rgba(23, 19, 17, 0.9);
+    box-shadow: 0 0 0 1px var(--p-color, #E5533D), 0 10px 26px rgba(0, 0, 0, 0.4);
   }
   .prin-card.checked { border-color: rgba(16, 185, 129, 0.38); }
   .prin-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -956,11 +956,11 @@
     font-size: 11px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
-    color: var(--p-color, #38bdf8);
+    color: var(--p-color, #E5533D);
     padding: 2px 7px;
     border-radius: 6px;
     background: rgba(6, 9, 19, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    border: 1px solid rgba(232, 173, 130, 0.22);
   }
   .prin-cat {
     font-size: 10.5px;
@@ -974,9 +974,9 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    border: 1px solid rgba(148, 163, 184, 0.34);
+    border: 1px solid rgba(232, 173, 130, 0.34);
     background: rgba(6, 9, 19, 0.55);
-    color: #94a3b8;
+    color: #B3A598;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
@@ -986,19 +986,19 @@
     flex-shrink: 0;
     transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
   }
-  .prin-chk:hover { border-color: #34d399; color: #6ee7b7; }
-  .prin-chk.done { border-color: #10b981; background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
-  .prin-title { font-size: 15px; font-weight: 700; color: #f8fafc; line-height: 1.3; }
-  .prin-tag { font-size: 11.5px; font-weight: 600; color: var(--p-color, #38bdf8); margin-top: -4px; }
+  .prin-chk:hover { border-color: #34B37A; color: #6ee7b7; }
+  .prin-chk.done { border-color: #34B37A; background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+  .prin-title { font-size: 15px; font-weight: 700; color: #FFF7ED; line-height: 1.3; }
+  .prin-tag { font-size: 11.5px; font-weight: 600; color: var(--p-color, #E5533D); margin-top: -4px; }
   .prin-mantra {
     font-size: 13px;
     font-weight: 600;
-    color: #e2e8f0;
+    color: #EFE7DE;
     line-height: 1.45;
     padding-left: 10px;
-    border-left: 2px solid var(--p-color, #38bdf8);
+    border-left: 2px solid var(--p-color, #E5533D);
   }
-  .prin-body { font-size: 12px; color: #94a3b8; line-height: 1.5; flex: 1 1 auto; }
+  .prin-body { font-size: 12px; color: #B3A598; line-height: 1.5; flex: 1 1 auto; }
   .prin-trap {
     font-size: 11.5px;
     color: #fecdd3;
@@ -1050,7 +1050,7 @@
   .ss-head h2 { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
   .ss-head h2 span { font-size: 12px; font-weight: 500; color: var(--muted); }
   .ss-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-  .ss-card { border: 1px solid var(--border); border-radius: 12px; padding: 11px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .ss-card { border: 1px solid var(--border); border-radius: 12px; padding: 11px; background: color-mix(in srgb, var(--card) 92%, #FFF7ED 8%); display: flex; flex-direction: column; gap: 7px; min-width: 0; }
   .ss-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 6px; }
   .ss-card-title { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
   .ss-tag { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
@@ -1064,24 +1064,24 @@
   @media (max-width: 680px) { .ss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 460px) { .ss-grid { grid-template-columns: 1fr; } }
   .ss-link:hover { border-color: #2563eb; color: #2563eb; transform: translateY(-1px); }
-  .ss-link.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .ss-link.primary { background: #171311; color: #fff; border-color: #171311; }
   .ss-link.primary:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
   .ss-quickbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; }
   .ss-qbtn { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--ink); text-decoration: none; font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: border-color .15s, color .15s; }
   .ss-qbtn:hover { border-color: #2563eb; color: #2563eb; }
-  .ss-qbtn.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .ss-qbtn.primary { background: #171311; color: #fff; border-color: #171311; }
   .ss-qbtn.primary:hover { background: #1e293b; color: #fff; }
   .ss-qnote { font-size: 11px; color: var(--muted); flex-basis: 100%; margin-top: 2px; line-height: 1.4; }
   .ss-refresh-btn { border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s; }
   .ss-refresh-btn:hover { border-color: #2563eb; color: #2563eb; }
   .ss-refresh-btn:disabled { opacity: 0.6; cursor: default; }
   .ss-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
-  .ss-kpi { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); }
+  .ss-kpi { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: color-mix(in srgb, var(--card) 92%, #FFF7ED 8%); }
   .ss-kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
   .ss-kpi-val { font-size: 22px; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .ss-kpi-sub { font-size: 11px; color: #10b981; margin-top: 3px; line-height: 1.35; }
-  .ss-tag.pause { background: rgba(148, 163, 184, 0.16); color: #64748b; }
-  .ss-table-wrap { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--card) 92%, #f8fafc 8%); overflow-x: auto; }
+  .ss-kpi-sub { font-size: 11px; color: #34B37A; margin-top: 3px; line-height: 1.35; }
+  .ss-tag.pause { background: rgba(232, 173, 130, 0.16); color: #64748b; }
+  .ss-table-wrap { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--card) 92%, #FFF7ED 8%); overflow-x: auto; }
   .ss-table-scroll { max-height: 290px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--border); }
   .ss-table-scroll .ss-table thead th { position: sticky; top: 0; background: var(--card); z-index: 2; box-shadow: inset 0 -1px 0 var(--border); }
   .ss-table-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
@@ -1095,7 +1095,7 @@
   .ss-table a.ss-vlink { color: var(--ink); text-decoration: none; font-weight: 600; }
   .ss-table a.ss-vlink:hover { color: #2563eb; text-decoration: underline; }
   .ss-plat { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: rgba(37, 99, 235, 0.1); color: #2563eb; }
-  .ss-plat.tt { background: rgba(15, 23, 42, 0.12); color: var(--ink); }
+  .ss-plat.tt { background: rgba(23, 19, 17, 0.12); color: var(--ink); }
   .ss-plat.yt { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
   .ss-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
   .ss-chart-title { font-size: 13px; font-weight: 700; color: var(--ink); }
@@ -1103,7 +1103,7 @@
   .ss-chart-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
   .ss-chart-tab { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s; white-space: nowrap; }
   .ss-chart-tab:hover { color: var(--ink); }
-  .ss-chart-tab.active { background: #0f172a; color: #fff; }
+  .ss-chart-tab.active { background: #171311; color: #fff; }
   .ss-bars { display: flex; align-items: flex-end; gap: 10px; min-height: 172px; padding: 20px 8px 6px; overflow-x: auto; border-bottom: 1px solid var(--border); }
   .ss-bar-col { flex: 1 0 42px; max-width: 78px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; border-radius: 8px; padding: 4px 2px 2px; transition: background .15s; }
   .ss-bar-col:hover, .ss-bar-col.selected { background: rgba(37, 99, 235, 0.06); }
@@ -1111,10 +1111,10 @@
   .ss-bar-val.zero { color: var(--muted); font-weight: 600; }
   .ss-bar-track { width: 100%; height: 118px; display: flex; align-items: flex-end; justify-content: center; }
   .ss-bar-fill { width: 68%; min-width: 18px; max-width: 40px; border-radius: 6px 6px 2px 2px; transition: height .25s ease; }
-  .ss-bar-fill.likes { background: linear-gradient(180deg, #f43f5e, #fb7185); }
+  .ss-bar-fill.likes { background: linear-gradient(180deg, #f43f5e, #F0624C); }
   .ss-bar-fill.views { background: linear-gradient(180deg, #2563eb, #60a5fa); }
-  .ss-bar-fill.followers { background: linear-gradient(180deg, #10b981, #34d399); }
-  .ss-bar-fill.zero { background: rgba(148, 163, 184, 0.35); }
+  .ss-bar-fill.followers { background: linear-gradient(180deg, #34B37A, #34B37A); }
+  .ss-bar-fill.zero { background: rgba(232, 173, 130, 0.35); }
   .ss-bar-date { font-size: 10.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .ss-chart-summary { margin-top: 8px; font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
   .ss-chart-summary strong { color: var(--ink); }
@@ -1124,7 +1124,7 @@
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
-    background: #060913;
+    background: #0B0908;
   }
   .ambient-video-wrap video {
     width: 100%;
@@ -1148,7 +1148,7 @@
   }
   .motion-toggle-btn.off {
     color: var(--muted);
-    border-color: rgba(148, 163, 184, 0.22);
+    border-color: rgba(232, 173, 130, 0.22);
   }
   .cinema-head {
     display: flex;
@@ -1167,7 +1167,7 @@
     max-height: 440px;
     width: 100%;
     background: #040711;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(229, 83, 61, 0.3);
     box-shadow: 0 20px 52px rgba(0, 0, 0, 0.6);
     margin-bottom: 16px;
   }
@@ -1189,8 +1189,8 @@
     gap: 12px;
     background: linear-gradient(180deg, transparent 0%, rgba(4, 7, 17, 0.76) 45%, rgba(4, 7, 17, 0.94) 100%);
   }
-  .cinema-stage-title { font-size: 18px; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em; }
-  .cinema-stage-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; max-width: 560px; }
+  .cinema-stage-title { font-size: 18px; font-weight: 800; color: #FFF7ED; letter-spacing: -0.01em; }
+  .cinema-stage-sub { font-size: 12.5px; color: #D6C9BC; margin-top: 3px; max-width: 560px; }
   .cinema-stage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .cinema-grid {
     display: grid;
@@ -1203,19 +1203,19 @@
     position: relative;
     border-radius: 14px;
     overflow: hidden;
-    background: rgba(15, 23, 42, 0.66);
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(23, 19, 17, 0.66);
+    border: 1px solid rgba(232, 173, 130, 0.18);
     display: flex;
     flex-direction: column;
     transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
   }
   .cinema-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(56, 189, 248, 0.48);
+    border-color: rgba(229, 83, 61, 0.48);
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   }
-  .cinema-card.is-backdrop { border-color: rgba(52, 211, 153, 0.52); }
-  .cinema-card.rev-ok { border-color: rgba(52, 211, 153, 0.58); }
+  .cinema-card.is-backdrop { border-color: rgba(52, 179, 122, 0.52); }
+  .cinema-card.rev-ok { border-color: rgba(52, 179, 122, 0.58); }
   .cinema-card.rev-fix { border-color: rgba(251, 191, 36, 0.65); }
   .cinema-thumb {
     position: relative;
@@ -1254,9 +1254,9 @@
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.03em;
-    color: #f8fafc;
+    color: #FFF7ED;
     background: rgba(4, 7, 17, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    border: 1px solid rgba(232, 173, 130, 0.28);
     backdrop-filter: blur(6px);
   }
   .cinema-pill-warn {
@@ -1272,7 +1272,7 @@
     border-radius: 6px;
     font-size: 10.5px;
     font-weight: 700;
-    color: #f8fafc;
+    color: #FFF7ED;
     background: rgba(4, 7, 17, 0.82);
     font-variant-numeric: tabular-nums;
   }
@@ -1283,14 +1283,14 @@
     gap: 6px;
     flex: 1 1 auto;
   }
-  .cinema-title { font-size: 13.5px; font-weight: 700; color: #f8fafc; line-height: 1.3; }
+  .cinema-title { font-size: 13.5px; font-weight: 700; color: #FFF7ED; line-height: 1.3; }
   .cinema-desc { font-size: 11.5px; color: var(--muted); line-height: 1.42; flex: 1 1 auto; }
   .cinema-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
   .cinema-btn {
     appearance: none;
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    border: 1px solid rgba(232, 173, 130, 0.28);
     background: rgba(30, 41, 59, 0.78);
-    color: #f1f5f9;
+    color: #F7F2EC;
     font-family: inherit;
     font-size: 11px;
     font-weight: 700;
@@ -1299,15 +1299,15 @@
     cursor: pointer;
     transition: border-color 150ms ease, background-color 150ms ease;
   }
-  .cinema-btn:hover { border-color: var(--blue); background: rgba(56, 189, 248, 0.18); }
+  .cinema-btn:hover { border-color: var(--blue); background: rgba(229, 83, 61, 0.18); }
   .cinema-btn.primary {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(99, 102, 241, 0.9));
-    border-color: rgba(125, 211, 252, 0.45);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(52, 179, 122, 0.9));
+    border-color: rgba(245, 158, 11, 0.45);
     color: #ffffff;
   }
   .cinema-btn.rev-ok-active {
     background: rgba(16, 185, 129, 0.28);
-    border-color: rgba(52, 211, 153, 0.6);
+    border-color: rgba(52, 179, 122, 0.6);
     color: #a7f3d0;
   }
   .cinema-btn.rev-fix-active {
@@ -1316,7 +1316,7 @@
     color: #fde68a;
   }
   .cinema-btn.active-bg {
-    border-color: rgba(52, 211, 153, 0.55);
+    border-color: rgba(52, 179, 122, 0.55);
     background: rgba(16, 185, 129, 0.22);
     color: #a7f3d0;
   }
@@ -1336,7 +1336,7 @@
     width: 100%;
     max-width: 960px;
     background: #0b1120;
-    border: 1px solid rgba(56, 189, 248, 0.36);
+    border: 1px solid rgba(229, 83, 61, 0.36);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
@@ -1347,7 +1347,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 12px 16px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    border-bottom: 1px solid rgba(232, 173, 130, 0.18);
   }
   .cinema-lightbox video {
     width: 100%;
@@ -1381,7 +1381,7 @@
       <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (55) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 八字罗盘 →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 Bazi Compass →</button>
     </div>
   </div>
 
@@ -1397,7 +1397,7 @@
           <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (55)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
-          <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 八字罗盘</button>
+          <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 Bazi Compass</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
@@ -1420,7 +1420,7 @@
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Daily Principles (10)</button>
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 Cinema</button>
-          <button class="seg-btn" type="button" data-mode="bazi" onclick="setAppMode('bazi')">🧭 八字罗盘</button>
+          <button class="seg-btn" type="button" data-mode="bazi" onclick="setAppMode('bazi')">🧭 Bazi Compass</button>
         </div>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
       </div>
@@ -1447,18 +1447,11 @@
 
       <div class="skill-stage" id="skillStage">
         <div class="skill-canvas-wrap" id="skillCanvasWrap">
-          <div class="breath-pill" id="breathPill"><span class="breath-dot" id="breathDot"></span><span id="breathPhaseText">Inhale · Slow</span></div>
-          <div class="stage-tools">
-            <button type="button" class="stage-tool-btn" id="paceBtn" onclick="cycleBreathPace()" title="Adjust breathing and flow pace">Pace: Slow</button>
-            <button type="button" class="stage-tool-btn" onclick="atlasZoom(1.18)" title="Zoom in">＋</button>
-            <button type="button" class="stage-tool-btn" onclick="atlasZoom(0.85)" title="Zoom out">－</button>
-            <button type="button" class="stage-tool-btn" onclick="atlasResetView()" title="Reset view">Fit</button>
-            <button type="button" class="stage-tool-btn" id="expandBtn" onclick="toggleAtlasExpand()" title="Expand or collapse graph">⤢</button>
-          </div>
+          <div class="breath-pill" id="breathPill"><span class="breath-dot" id="breathDot"></span><span id="breathPhaseText">Inhale · Deep</span></div>
           <canvas id="skillWebCanvas"></canvas>
         </div>
         <div class="stage-hud">
-          <span>Drag nodes · Hover to spotlight links · Click space for slow motes · Tap node to inspect</span>
+          <span>Drag nodes · Hover to spotlight links · Tap node to inspect</span>
           <span class="stage-stat" id="captureStat">Nodes: 56 · Links: 125 · Motes: 0</span>
         </div>
       </div>
@@ -1485,17 +1478,17 @@
 
     <section id="signalStackSection" class="card hidden">
       <div class="ss-head">
-        <h2>SignalStack · Overseas AI Growth <span id="ssMeta">双轨视频 + 35页pSEO联盟矩阵 + $19引流数字产品 · Cloud Auto-sync 1h</span></h2>
+        <h2>SignalStack · Overseas AI Growth <span id="ssMeta">Dual-Track Video + 35 pSEO Tools + $19 Digital Product · Auto-sync 1h</span></h2>
         <button id="ssRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSignalStackMetrics_(true)">↻ Sync Metrics</button>
       </div>
       <div class="ss-quickbar">
-        <a class="ss-qbtn primary" href="https://signalstack-studio.netlify.app/tools/" target="_blank" rel="noopener noreferrer">🧮 35页 /tools/ 矩阵 ↗</a>
+        <a class="ss-qbtn primary" href="https://signalstack-studio.netlify.app/tools/" target="_blank" rel="noopener noreferrer">🧮 35 /tools/ Matrix ↗</a>
         <a class="ss-qbtn primary" href="https://5026056601902.gumroad.com/l/knbckd" target="_blank" rel="noopener noreferrer">💳 $19 Quick-Fix Kit ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/pricing#quick-fix-kit" target="_blank" rel="noopener noreferrer">定价 #quick-fix-kit ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer">FlowCost 主站 ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer">聚合 /links ↗</a>
-        <a class="ss-qbtn" href="https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" target="_blank" rel="noopener noreferrer">GA4 后台 ↗</a>
-        <span class="ss-qnote">策略：双轨视频 + 35页pSEO联盟矩阵 + $19引流数字产品（Gumroad knbckd 已 LIVE）</span>
+        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/pricing#quick-fix-kit" target="_blank" rel="noopener noreferrer">Pricing ↗</a>
+        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer">FlowCost Home ↗</a>
+        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer">Links Hub ↗</a>
+        <a class="ss-qbtn" href="https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" target="_blank" rel="noopener noreferrer">GA4 Console ↗</a>
+        <span class="ss-qnote">Dual-track video + 35 pSEO tools + $19 lead digital kit (Gumroad LIVE)</span>
       </div>
       <div id="ssKpiRow" class="ss-kpi-row"></div>
       <div id="ssMilestonesPanel" class="ss-milestones-wrap"></div>
@@ -1508,7 +1501,7 @@
 
     <section id="cinemaSection" class="card hidden">
       <div class="cinema-head">
-        <h2>🎬 SignalStack Cinema · 双轨视频进度 <span id="cinemaMeta">8 支在线正片 + 1 张待办蓝图</span></h2>
+        <h2>🎬 SignalStack Cinema · Dual-Track Reels <span id="cinemaMeta">8 Live Reels + 1 Blueprint</span></h2>
         <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
           <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (9)</button>
           <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (7)</button>
@@ -1517,21 +1510,21 @@
       </div>
       <div id="cinemaStage" class="cinema-stage"></div>
       <div id="cinemaGrid" class="cinema-grid"></div>
-      <div class="foot-note">轨道 A（《THE LAST SIGNAL》Ep 01–06 + S1 大电影）+ 轨道 B（60s+ 原创搞笑合集）· 点击「✓ 通过 / ⚠ 需改」可本地标记审核结果</div>
+      <div class="foot-note">Track A (THE LAST SIGNAL Ep 01–06 + S1 Movie) + Track B (60s+ Original Comedy) · Mark Pass / Fix locally</div>
     </section>
 
     <section id="baziSection" class="card hidden">
       <div class="bazi-embed-head">
-        <h2>🧭 人生八字罗盘 <span>六大生活维度 · 月度零轴曲线 · 规划与待办（加密内嵌）</span></h2>
-        <a class="ss-qbtn" href="./bazi/" target="_blank" rel="noopener noreferrer">↗ 独立全屏</a>
+        <h2>🧭 Bazi Compass <span>6 Life Domains · Monthly Zero-Axis Curve · Plans &amp; Todos (Encrypted)</span></h2>
+        <a class="ss-qbtn" href="./bazi/" target="_blank" rel="noopener noreferrer">↗ Open Fullscreen</a>
       </div>
       <div id="baziEmbedWrap" class="hidden">
-        <iframe id="baziFrame" class="bazi-embed-frame" title="人生八字罗盘" loading="lazy"></iframe>
+        <iframe id="baziFrame" class="bazi-embed-frame" title="Bazi Compass" loading="lazy"></iframe>
       </div>
       <div id="baziGuestLock" class="bazi-lock-box">
-        <strong style="font-size:15px">该模块已启用 AES-256-GCM 零明文加密保护</strong>
-        <p>请先输入投资哨兵访问密钥解锁主站，即可同一浏览器自动无感解密八字罗盘、长期规划与每日/长期待办。</p>
-        <button class="cinema-btn primary" type="button" onclick="closeGuestSkills()">输入密钥解锁</button>
+        <strong style="font-size:15px">Protected with AES-256-GCM Zero-Plaintext Encryption</strong>
+        <p>Unlock Sentinel with your access key first to automatically decrypt Bazi Compass, long-term plans, and daily/long-term todos in this browser.</p>
+        <button class="cinema-btn primary" type="button" onclick="closeGuestSkills()">Enter Access Key</button>
       </div>
     </section>
 
@@ -1630,7 +1623,7 @@
 <div id="cinemaLightbox" class="cinema-lightbox hidden" onclick="if(event.target===this)closeCinemaLightbox_()">
   <div class="cinema-lightbox-inner">
     <div class="cinema-lightbox-top">
-      <strong id="cinemaLbTitle" style="font-size:14px;color:#f8fafc">Flow Reel</strong>
+      <strong id="cinemaLbTitle" style="font-size:14px;color:#FFF7ED">Flow Reel</strong>
       <div style="display:flex;gap:8px;align-items:center">
         <button id="cinemaLbBackdropBtn" type="button" class="cinema-btn hidden" onclick="setBackdropFromLightbox_()">🌌 Set as Backdrop</button>
         <button type="button" class="cinema-btn" onclick="closeCinemaLightbox_()">✕ Close</button>
@@ -1818,14 +1811,14 @@ function renderDualChart(elId, labels, sA, sB, sC, opts) {
       (withArea ? ' filter="url(#' + glowId + ')"' : '') +
       ' stroke-linecap="round" stroke-linejoin="round"/>' +
       '<circle cx="' + lx + '" cy="' + ly + '" r="8" fill="' + color + '" opacity="0.24"/>' +
-      '<circle cx="' + lx + '" cy="' + ly + '" r="3.6" fill="' + color + '" stroke="#060913" stroke-width="1.4"/>';
+      '<circle cx="' + lx + '" cy="' + ly + '" r="3.6" fill="' + color + '" stroke="#0B0908" stroke-width="1.4"/>';
   };
 
   const midY = (minV + maxV) / 2;
   const svgCls = opts.svgClass || "chart-lg";
   const interactiveAttr = opts.interactiveId ? ' id="' + opts.interactiveId + '" style="cursor:crosshair"' : '';
-  const cA = opts.colorA || "#ff4d6d";
-  const cB = opts.colorB || "#38bdf8";
+  const cA = opts.colorA || "#E5533D";
+  const cB = opts.colorB || "#34B37A";
 
   el.innerHTML =
     '<svg class="' + svgCls + '"' + interactiveAttr + ' viewBox="0 0 ' + W + ' ' + H + '">' +
@@ -1839,17 +1832,17 @@ function renderDualChart(elId, labels, sA, sB, sC, opts) {
           '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
         '</filter>' +
       '</defs>' +
-      '<line x1="' + P.l + '" y1="' + P.t + '" x2="' + (W - P.r) + '" y2="' + P.t + '" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 4" stroke-width="1"/>' +
-      '<line x1="' + P.l + '" y1="' + yPos(midY).toFixed(1) + '" x2="' + (W - P.r) + '" y2="' + yPos(midY).toFixed(1) + '" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 4" stroke-width="1"/>' +
-      '<line x1="' + P.l + '" y1="' + baseB + '" x2="' + (W - P.r) + '" y2="' + baseB + '" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>' +
-      '<line x1="' + P.l + '" y1="' + y0 + '" x2="' + (W - P.r) + '" y2="' + y0 + '" stroke="rgba(148,163,184,0.45)" stroke-dasharray="5 4" stroke-width="1"/>' +
+      '<line x1="' + P.l + '" y1="' + P.t + '" x2="' + (W - P.r) + '" y2="' + P.t + '" stroke="rgba(232,173,130,0.12)" stroke-dasharray="3 4" stroke-width="1"/>' +
+      '<line x1="' + P.l + '" y1="' + yPos(midY).toFixed(1) + '" x2="' + (W - P.r) + '" y2="' + yPos(midY).toFixed(1) + '" stroke="rgba(232,173,130,0.12)" stroke-dasharray="3 4" stroke-width="1"/>' +
+      '<line x1="' + P.l + '" y1="' + baseB + '" x2="' + (W - P.r) + '" y2="' + baseB + '" stroke="rgba(232,173,130,0.16)" stroke-width="1"/>' +
+      '<line x1="' + P.l + '" y1="' + y0 + '" x2="' + (W - P.r) + '" y2="' + y0 + '" stroke="rgba(232,173,130,0.45)" stroke-dasharray="5 4" stroke-width="1"/>' +
       '<text x="' + (P.l - 8) + '" y="' + (P.t + 4) + '" font-size="10.5" fill="var(--muted)" text-anchor="end">' + opts.fmt(maxV) + '</text>' +
       '<text x="' + (P.l - 8) + '" y="' + (yPos(midY) + 3).toFixed(1) + '" font-size="10.5" fill="var(--muted)" text-anchor="end">' + opts.fmt(midY) + '</text>' +
       '<text x="' + (P.l - 8) + '" y="' + baseB + '" font-size="10.5" fill="var(--muted)" text-anchor="end">' + opts.fmt(minV) + '</text>' +
-      (sC && sC.length ? makeLine(sC, opts.colorC || "#a78bfa", "5 3", 1.7, false) : "") +
+      (sC && sC.length ? makeLine(sC, opts.colorC || "#E8AD2B", "5 3", 1.7, false) : "") +
       makeLine(sB, cB, "", 2.0, false) +
       makeLine(sA, cA, "", 2.6, true) +
-      '<line id="' + elId + 'Cur" x1="-10" y1="' + P.t + '" x2="-10" y2="' + baseB + '" stroke="rgba(56,189,248,0.65)" stroke-dasharray="3 3" stroke-width="1.2" visibility="hidden"/>' +
+      '<line id="' + elId + 'Cur" x1="-10" y1="' + P.t + '" x2="-10" y2="' + baseB + '" stroke="rgba(229,83,61,0.65)" stroke-dasharray="3 3" stroke-width="1.2" visibility="hidden"/>' +
       '<text x="' + P.l + '" y="' + (H - 6) + '" font-size="10.5" fill="var(--muted)">' + esc(labels[0]) + '</text>' +
       '<text x="' + (W - P.r) + '" y="' + (H - 6) + '" font-size="10.5" fill="var(--muted)" text-anchor="end">' + esc(labels[labels.length - 1]) + '</text>' +
     '</svg>';
@@ -1929,8 +1922,8 @@ function renderLongTerm(d) {
   }
   legEl.innerHTML =
     '<span class="badge ' + (alpha >= 0 ? "b-bad" : "b-ok") + '">Alpha vs CSI 300 ' + fmtSignedPct(alpha) + '</span>' +
-    '<span><i class="lg-dot" style="background:#ff4d6d;color:#ff4d6d"></i>Portfolio <b class="' + pCls + '">' + fmtSignedPct(last.p) + '</b></span>' +
-    '<span><i class="lg-dot" style="background:#38bdf8;color:#38bdf8"></i>CSI 300 <b class="' + hCls + '">' + fmtSignedPct(last.h) + '</b></span>' +
+    '<span><i class="lg-dot" style="background:#E5533D;color:#E5533D"></i>Portfolio <b class="' + pCls + '">' + fmtSignedPct(last.p) + '</b></span>' +
+    '<span><i class="lg-dot" style="background:#34B37A;color:#34B37A"></i>CSI 300 <b class="' + hCls + '">' + fmtSignedPct(last.h) + '</b></span>' +
     '<span class="sub">' + esc(series[0].date) + ' → ' + esc(last.date) + '</span>';
 
   const labels = series.map(s => s.date.slice(5));
@@ -1941,7 +1934,7 @@ function renderLongTerm(d) {
     null,
     {
       width: 920, height: 220, svgClass: "chart-lg", interactiveId: "ltSvg",
-      colorA: "#ff4d6d", colorB: "#38bdf8", minPad: 1,
+      colorA: "#E5533D", colorB: "#34B37A", minPad: 1,
       fmt: v => (v > 0 ? "+" : "") + v.toFixed(1) + "%"
     }
   );
@@ -2104,7 +2097,7 @@ function render(d) {
     intraMeta.textContent = "Portfolio " + fmtSignedPct(dayPortPct) + " vs CSI 300 " + fmtSignedPct(dayHsPct) + " (Alpha " + fmtSignedPct(dayAlphaPct) + ")";
   }
   renderDualChart("pnlChart", intraLabels, intraP, intraH, null, {
-    width: 920, height: 185, svgClass: "chart-lg", colorA: "#ff4d6d", colorB: "#38bdf8", minPad: 0.3,
+    width: 920, height: 185, svgClass: "chart-lg", colorA: "#E5533D", colorB: "#34B37A", minPad: 0.3,
     emptyText: "No intraday 5-min ticks yet", fmt: v => (v > 0 ? "+" : "") + v.toFixed(2) + "%"
   });
 
@@ -2243,12 +2236,12 @@ function manualRefresh() {
 }
 
 var LIFE_DOMAINS = [
-  { id: "invest", label: "Invest & Risk", short: "Invest", color: "#38bdf8", rgb: "56, 189, 248", angle: -2.62 },
-  { id: "health", label: "Health & Vitality", short: "Health", color: "#34d399", rgb: "52, 211, 153", angle: 2.62 },
-  { id: "craft", label: "Work & AI Craft", short: "Work & AI", color: "#fbbf24", rgb: "251, 191, 36", angle: -1.57 },
-  { id: "learn", label: "Cognition & Language", short: "Learn", color: "#818cf8", rgb: "129, 140, 248", angle: -0.52 },
-  { id: "classics", label: "Classics & Horizon", short: "Classics", color: "#c084fc", rgb: "192, 132, 252", angle: 0.52 },
-  { id: "principles", label: "Operating Principles", short: "Principles", color: "#fb7185", rgb: "251, 113, 133", angle: 1.57 }
+  { id: "invest", label: "Invest & Risk", short: "Invest", color: "#E5533D", rgb: "229, 83, 61", angle: -2.62 },
+  { id: "health", label: "Health & Vitality", short: "Health", color: "#34B37A", rgb: "52, 179, 122", angle: 2.62 },
+  { id: "craft", label: "Work & AI Craft", short: "Work & AI", color: "#E8AD2B", rgb: "251, 191, 36", angle: -1.57 },
+  { id: "learn", label: "Cognition & Language", short: "Learn", color: "#F97316", rgb: "249, 115, 22", angle: -0.52 },
+  { id: "classics", label: "Classics & Horizon", short: "Classics", color: "#E8AD2B", rgb: "232, 173, 43", angle: 0.52 },
+  { id: "principles", label: "Operating Principles", short: "Principles", color: "#F0624C", rgb: "240, 98, 76", angle: 1.57 }
 ];
 
 var SKILLS_DATA = [
@@ -2257,7 +2250,7 @@ var SKILLS_DATA = [
     id: "hub-invest", cat: "invest", tier: 1, parent: null,
     title: "Investment Engine", short: "Invest Engine", en: "Domain Hub",
     tagline: "Dual-Helix · Sentinel · 6 Master Lenses",
-    color: "#38bdf8", rgb: "56, 189, 248",
+    color: "#E5533D", rgb: "229, 83, 61",
     desc: "Core capital-compounding architecture uniting the Dual-Helix CSI 300 reservoir, 3-zone trend state machine, 5-minute cloud sentinel, portfolio tracker, and six classic master frameworks.",
     triggers: ["Review portfolio positioning", "Run cross-system stock audit", "Check Dual-Helix rules"]
   },
@@ -2265,7 +2258,7 @@ var SKILLS_DATA = [
     id: "inv-dual-helix", cat: "invest", tier: 2, parent: "hub-invest",
     title: "Dual-Helix Engine", short: "Dual-Helix", en: "Pacing & Reservoir",
     tagline: "Stocks <-> CSI 300 <-> Liquidity",
-    color: "#38bdf8", rgb: "56, 189, 248",
+    color: "#E5533D", rgb: "229, 83, 61",
     desc: "Two-ring balancing protocol separating stock-to-index spread rotation (inner ring) from index-to-cash reservoir pacing (outer ring), keeping high-conviction leaders anchored with strict no-skip discipline.",
     triggers: ["Check Dual-Helix swap signal", "Explain inner vs outer ring", "Evaluate CSI 300 spread"]
   },
@@ -2273,7 +2266,7 @@ var SKILLS_DATA = [
     id: "inv-sentinel", cat: "invest", tier: 2, parent: "hub-invest",
     title: "Cloud Sentinel 5m", short: "Sentinel 5m", en: "Live Monitor",
     tagline: "Apps Script · 5-Min Silent Guard",
-    color: "#38bdf8", rgb: "56, 189, 248",
+    color: "#E5533D", rgb: "229, 83, 61",
     desc: "Serverless 5-minute market monitor polling quotes, tracking risk floors, logging snapshots silently, and dispatching ultra-concise one-line action alerts only when real thresholds trigger.",
     triggers: ["Check sentinel status", "Summarize today's alerts", "Verify cloud snapshot sync"]
   },
@@ -2281,7 +2274,7 @@ var SKILLS_DATA = [
     id: "inv-state-machine", cat: "invest", tier: 2, parent: "hub-invest",
     title: "3-Zone State Machine", short: "State Machine", en: "Valuation & Trend",
     tagline: "Blue / Red / Black · Purple Dots",
-    color: "#38bdf8", rgb: "56, 189, 248",
+    color: "#E5533D", rgb: "229, 83, 61",
     desc: "Unified regime classifier blending 50/30/20 weighted cashflow, PE, and dividend yield with multi-horizon trend guardrails and purple-dot conviction sizing across A-share and HK watchlists.",
     triggers: ["Explain Blue/Red/Black zones", "Check weighted yield math", "Audit purple-dot ranking"]
   },
@@ -2289,7 +2282,7 @@ var SKILLS_DATA = [
     id: "inv-xueqiu", cat: "invest", tier: 2, parent: "hub-invest",
     title: "Portfolio Tracker", short: "Portfolios", en: "Composite Sync",
     tagline: "9 Masters · Stepped Weighting",
-    color: "#38bdf8", rgb: "56, 189, 248",
+    color: "#E5533D", rgb: "229, 83, 61",
     desc: "Automated browser-backed tracker combining nine reference portfolios by historical CAGR share, capping single-stock concentration in clean 5% allocation tiers with refreshed pie visuals.",
     triggers: ["Sync reference portfolios", "Compare merged top holdings", "Check sector exposure"]
   },
@@ -2297,7 +2290,7 @@ var SKILLS_DATA = [
     id: "inv-harness", cat: "invest", tier: 2, parent: "hub-invest",
     title: "Harness2 Audit", short: "Harness2", en: "Read-Only QA",
     tagline: "Automated Assertion Suite",
-    color: "#38bdf8", rgb: "56, 189, 248",
+    color: "#E5533D", rgb: "229, 83, 61",
     desc: "Non-destructive local verification harness checking trend-state formulas, balance-sheet consistency, security hygiene, and concise four-system cross-audit cards.",
     triggers: ["Run market formula audit", "Verify balance consistency", "Load four-system quick card"]
   },
@@ -2305,7 +2298,7 @@ var SKILLS_DATA = [
     id: "buffett-invest", cat: "invest", tier: 2, parent: "hub-invest",
     title: "Warren Buffett · 6-Layer", short: "Buffett", en: "Value & Moat",
     tagline: "1951-2022 · 4,839-Page Anthology",
-    color: "#38bdf8", rgb: "56, 189, 248",
+    color: "#E5533D", rgb: "229, 83, 61",
     desc: "Economic moats, asset-light inflation resilience, Owner Earnings, Circle of Competence, Mr. Market, capital allocation, and accounting red flags.",
     triggers: ["Analyze with Buffett's lens", "Evaluate moat & Owner Earnings", "Run Buffett red-flag audit"]
   },
@@ -2361,7 +2354,7 @@ var SKILLS_DATA = [
     id: "invest-ops-sync", cat: "invest", tier: 2, parent: "hub-invest",
     title: "Invest Ops & Sync", short: "Invest Ops", en: "Automation Runbook",
     tagline: "Xueqiu 20-Cube · CLS L2 · Sentinel",
-    color: "#38bdf8", rgb: "56, 189, 248",
+    color: "#E5533D", rgb: "229, 83, 61",
     desc: "Operational runbook for investment Excel native updates, Safari background Xueqiu 20-cube Calmar weighting and 13 A-share pie charts, intraday/close quote sync with Cailianpress true-L2 small-order flows (±5%, 5-trading-day rolling, 15:05+ gate, Safari JSONP backfill), BJ newfqkline, US benchmarks, dynamic MV & unified Rule 9 A/H valuations, broker screenshot-to-ledger sync, cloud sentinel deployment, and launchd health diagnostics.",
     triggers: ["Sync Xueqiu 20 cubes & pies", "Update holdings from screenshot", "Audit launchd & cloud sentinel"]
   },
@@ -2371,7 +2364,7 @@ var SKILLS_DATA = [
     id: "hub-health", cat: "health", tier: 1, parent: null,
     title: "Health & Vitality", short: "Health Hub", en: "Domain Hub",
     tagline: "14-Item Daily Protocol · Body Baseline",
-    color: "#34d399", rgb: "52, 211, 153",
+    color: "#34B37A", rgb: "52, 179, 122",
     desc: "The physical foundation behind sustainable focus and calm judgment: daily micronutrients, metabolic fasting rhythm, functional strength, mobility flow, sunlight, and longitudinal habit tracking.",
     triggers: ["Log today's health check-in", "Review 7-day habit trend", "Adjust daily recovery routine"]
   },
@@ -2379,7 +2372,7 @@ var SKILLS_DATA = [
     id: "hlth-supplements", cat: "health", tier: 2, parent: "hub-health",
     title: "5-Supplement Stack", short: "Supplements", en: "Micronutrients",
     tagline: "Zinc · Mg · D3+K2 · Fish Oil · Creatine",
-    color: "#34d399", rgb: "52, 211, 153",
+    color: "#34B37A", rgb: "52, 179, 122",
     desc: "Consistent five-item baseline supporting immune resilience, sleep recovery, bone and vascular balance, cognitive energy, and strength adaptation with native daily checkboxes.",
     triggers: ["Mark supplements complete", "Check supplement timing", "Review stack synergy"]
   },
@@ -2387,7 +2380,7 @@ var SKILLS_DATA = [
     id: "hlth-fasting", cat: "health", tier: 2, parent: "hub-health",
     title: "18h+ Fasting Window", short: "Fasting 18h+", en: "Metabolic Rhythm",
     tagline: "Daily Window · 7-Day Rolling Mean",
-    color: "#34d399", rgb: "52, 211, 153",
+    color: "#34B37A", rgb: "52, 179, 122",
     desc: "Structured intermittent fasting target tracking both daily completion and actual duration hours to sustain daytime clarity, insulin sensitivity, and effortless calorie discipline.",
     triggers: ["Log fasting duration", "Compare 7-day fasting average", "Plan eating window"]
   },
@@ -2395,7 +2388,7 @@ var SKILLS_DATA = [
     id: "hlth-kettlebell", cat: "health", tier: 2, parent: "hub-health",
     title: "Kettlebell Circuit", short: "Kettlebell", en: "Torque & Power",
     tagline: "Left/Right Halos 50+ · Swings",
-    color: "#34d399", rgb: "52, 211, 153",
+    color: "#34B37A", rgb: "52, 179, 122",
     desc: "Compact full-body conditioning routine combining left/right rotational halos and vertical swings to build shoulder resilience, core anti-rotation, and posterior-chain power.",
     triggers: ["Log kettlebell reps", "Check shoulder halo form", "Progress swing volume"]
   },
@@ -2403,7 +2396,7 @@ var SKILLS_DATA = [
     id: "hlth-jingang", cat: "health", tier: 2, parent: "hub-health",
     title: "Jingang & Slapping", short: "Jingang Flow", en: "Traditional Mobility",
     tagline: "Circulation · Tension Release",
-    color: "#34d399", rgb: "52, 211, 153",
+    color: "#34B37A", rgb: "52, 179, 122",
     desc: "Daily Jingang Gong sequence paired with rhythmic meridian slapping to open thoracic posture, stimulate blood flow, and reset nervous-system tension between desk blocks.",
     triggers: ["Mark mobility flow done", "Guide breathing cadence", "Evening recovery stretch"]
   },
@@ -2411,7 +2404,7 @@ var SKILLS_DATA = [
     id: "hlth-squats", cat: "health", tier: 2, parent: "hub-health",
     title: "Squats & Strength", short: "Squats", en: "Lower-Body Engine",
     tagline: "15m Squats · Progressive Strength",
-    color: "#34d399", rgb: "52, 211, 153",
+    color: "#34B37A", rgb: "52, 179, 122",
     desc: "Daily 15-minute squat endurance paired with strength sessions to keep hip mobility, metabolic demand, and mental grit sharp without requiring gym friction.",
     triggers: ["Log squat session", "Plan strength progression", "Check knee & hip warm-up"]
   },
@@ -2437,7 +2430,7 @@ var SKILLS_DATA = [
     id: "hub-craft", cat: "craft", tier: 1, parent: null,
     title: "Engineering & AI Craft", short: "Work & AI", en: "Domain Hub",
     tagline: "90-Day Top 1% · Multi-Agent Swarms",
-    color: "#fbbf24", rgb: "251, 191, 36",
+    color: "#E8AD2B", rgb: "251, 191, 36",
     desc: "High-leverage industrial engineering and AI systems stack applying multi-agent orchestration, offline CAD automation, headless databases, and clean security isolation.",
     triggers: ["Start Pilot Mode", "Plan weekly engineering sprint", "Audit AI workflow ROI"]
   },
@@ -2445,7 +2438,7 @@ var SKILLS_DATA = [
     id: "craft-pilot", cat: "craft", tier: 2, parent: "hub-craft",
     title: "Pilot Mode · 90-Day", short: "Pilot Mode", en: "Execution Anchor",
     tagline: "AI Top 1% · Small Daily Steps",
-    color: "#fbbf24", rgb: "251, 191, 36",
+    color: "#E8AD2B", rgb: "251, 191, 36",
     desc: "Single-command operating rhythm where AI prepares drafts and scripts first and surfaces just 1-2 crisp 10-minute decisions per session to protect flow and momentum.",
     triggers: ["Launch Pilot Mode", "Check 90-day milestone queue", "Pick next 10-min step"]
   },
@@ -2453,7 +2446,7 @@ var SKILLS_DATA = [
     id: "craft-swarm", cat: "craft", tier: 2, parent: "hub-craft",
     title: "Triage Swarm", short: "Triage Swarm", en: "Multi-Agent Pipeline",
     tagline: "3 Specialists + 1 Synthesis Brief",
-    color: "#fbbf24", rgb: "251, 191, 36",
+    color: "#E8AD2B", rgb: "251, 191, 36",
     desc: "Parallel multi-agent workflow ingesting anonymized engineering status streams and synthesizing clean weekly command briefs and executive-ready DOCX deliverables.",
     triggers: ["Run weekly triage swarm", "Generate DOCX brief", "Review swarm bottleneck"]
   },
@@ -2461,7 +2454,7 @@ var SKILLS_DATA = [
     id: "craft-cad", cat: "craft", tier: 2, parent: "hub-craft",
     title: "CAD / Vault / iLogic", short: "CAD & iLogic", en: "Offline Automation",
     tagline: "Testable Engineering Scripts",
-    color: "#fbbf24", rgb: "251, 191, 36",
+    color: "#E8AD2B", rgb: "251, 191, 36",
     desc: "Decoupled mechanical-engineering scripts, ECO validation routines, and batch automation utilities built locally with synthetic fixtures so sensitive production assets stay safe.",
     triggers: ["Draft iLogic validator", "Review ECO check pipeline", "Design offline test fixture"]
   },
@@ -2469,7 +2462,7 @@ var SKILLS_DATA = [
     id: "craft-cases", cat: "craft", tier: 2, parent: "hub-craft",
     title: "Headless Cases DB", short: "Cases DB", en: "Agent-Native Memory",
     tagline: "SQLite + Markdown · Concurrent",
-    color: "#fbbf24", rgb: "251, 191, 36",
+    color: "#E8AD2B", rgb: "251, 191, 36",
     desc: "Structured, zero-GUI engineering knowledge store replacing sprawling manual spreadsheets with fast concurrent Markdown and SQLite retrieval for multi-agent workflows.",
     triggers: ["Query anonymized case pattern", "Add structured failure note", "Design schema index"]
   },
@@ -2477,7 +2470,7 @@ var SKILLS_DATA = [
     id: "craft-security", cat: "craft", tier: 2, parent: "hub-craft",
     title: "Zero-Secret Guard", short: "Zero-Secret", en: "Security Hygiene",
     tagline: "Strict Isolation · Clean Audits",
-    color: "#f59e0b", rgb: "245, 158, 11",
+    color: "#E8AD2B", rgb: "245, 158, 11",
     desc: "Physical separation of personal, investment, and engineering workspaces paired with automated pre-flight checks ensuring zero plaintext secrets or sensitive metadata leak.",
     triggers: ["Run strict security audit", "Verify workspace separation", "Check credential hygiene"]
   },
@@ -2485,7 +2478,7 @@ var SKILLS_DATA = [
     id: "craft-infra", cat: "craft", tier: 2, parent: "hub-craft",
     title: "Network & Daemons", short: "Infra & Net", en: "System Plumbing",
     tagline: "Low-Latency AI · Auto-Sync",
-    color: "#f59e0b", rgb: "245, 158, 11",
+    color: "#E8AD2B", rgb: "245, 158, 11",
     desc: "Background reliability layer spanning low-latency cross-region routing, voice responsiveness tuning, automated native spreadsheet syncs, and lightweight system daemons.",
     triggers: ["Diagnose sync daemon status", "Benchmark AI voice latency", "Check background jobs"]
   },
@@ -2493,7 +2486,7 @@ var SKILLS_DATA = [
     id: "craft-ledger", cat: "craft", tier: 2, parent: "hub-craft",
     title: "Life Ledger & Subs", short: "Life Ledger", en: "Finance Hygiene",
     tagline: "Unified Currency · ROI Audits",
-    color: "#f59e0b", rgb: "245, 158, 11",
+    color: "#E8AD2B", rgb: "245, 158, 11",
     desc: "Calm annual tracking of recurring subscriptions, service renewal dates, personal quick-reference index, and tool ROI gates so zero silent waste accumulates.",
     triggers: ["Audit upcoming renewals", "Evaluate subscription ROI", "Update quick-reference index"]
   },
@@ -2501,7 +2494,7 @@ var SKILLS_DATA = [
     id: "foundry-mech-rca", cat: "craft", tier: 2, parent: "hub-craft",
     title: "Foundry Mech RCA", short: "Foundry RCA", en: "Failure Analysis Skill",
     tagline: "Problem → Root Cause → Prevention",
-    color: "#fbbf24", rgb: "251, 191, 36",
+    color: "#E8AD2B", rgb: "251, 191, 36",
     desc: "Sanitized mining wear-parts and foundry mechanical failure one-page RCA framework covering SAG/ball mill liners, crushers, metallurgy, fasteners, rubber backing, and GA/BOM sync.",
     triggers: ["Run liner failure RCA", "Triage casting defect", "Draft one-page prevention brief"]
   },
@@ -2509,7 +2502,7 @@ var SKILLS_DATA = [
     id: "cross-region-comms", cat: "craft", tier: 2, parent: "hub-craft",
     title: "Cross-Region Comms", short: "Region Comms", en: "Bilingual Field Playbook",
     tagline: "EN/ES Bilingual · Two-Option De-Escalation",
-    color: "#f59e0b", rgb: "245, 158, 11",
+    color: "#E8AD2B", rgb: "245, 158, 11",
     desc: "Eurasia and SE Asia cross-region technical communication playbook with English and Castilian Spanish templates, field troubleshooting checklists, and two-option timeline templates.",
     triggers: ["Draft bilingual status email", "Build field checklist", "Send two-option alignment update"]
   },
@@ -2517,7 +2510,7 @@ var SKILLS_DATA = [
     id: "pstack", cat: "craft", tier: 2, parent: "hub-craft",
     title: "pstack Engineering", short: "pstack", en: "Rigorous Dev Skill",
     tagline: "Architect · Prove It Works · Unslop",
-    color: "#f59e0b", rgb: "245, 158, 11",
+    color: "#E8AD2B", rgb: "245, 158, 11",
     desc: "Streamlined Antigravity adaptation of Cursor's pstack plugin with six non-negotiables, five playbooks, adversarial interrogation, minimal refactoring, and unslopped evidence-first prose.",
     triggers: ["Use pstack mode to fix bug", "Run pstack interrogate review", "Unslop draft or technical doc"]
   },
@@ -2525,7 +2518,7 @@ var SKILLS_DATA = [
     id: "mac-local-ops", cat: "craft", tier: 2, parent: "hub-craft",
     title: "macOS Local Ops", short: "macOS Ops", en: "System Playbook",
     tagline: "AppleScript Excel · Routing · Atlas Sync",
-    color: "#f59e0b", rgb: "245, 158, 11",
+    color: "#E8AD2B", rgb: "245, 158, 11",
     desc: "macOS local operations playbook covering native Microsoft Excel AppleScript updates (preserving checkboxes, charts, and conditional formatting), personal workbook quick-reference indexes and Pilot Mode isolation, Shadowrocket split-routing with cf-ray verification, and Life OS Atlas cloud sync.",
     triggers: ["Update macOS Excel natively", "Verify Shadowrocket cf-ray", "Sync skills to Life OS Atlas"]
   },
@@ -2533,7 +2526,7 @@ var SKILLS_DATA = [
     id: "signalstack-video-ops", cat: "craft", tier: 2, parent: "hub-craft",
     title: "SignalStack Video Ops", short: "Video Ops", en: "Dual-Track AI Media",
     tagline: "Cinema S1 · Comedy 65-75s · X Cooldown",
-    color: "#fbbf24", rgb: "251, 191, 36",
+    color: "#E8AD2B", rgb: "251, 191, 36",
     desc: "Dual-track AI video production and X cooldown guardrails: YouTube SignalStack Cinema (THE LAST SIGNAL S1), TikTok @danxiaogu888 original 65-75s comedy compilations, Google Flow Omni 1.2 Flash credit budgeting, voice_engine.py neural TTS DSP & loudness gates, release_qa audits, and X @Dkansjxj3hf cooldown & anti-spam rules (auto-posting and reply-link loops disabled).",
     triggers: ["Check Flow Omni 1.2 credit budget", "Run neural TTS & release_qa", "Audit @Dkansjxj3hf X cooldown guardrails"]
   },
@@ -2543,7 +2536,7 @@ var SKILLS_DATA = [
     id: "hub-learn", cat: "learn", tier: 1, parent: null,
     title: "Cognition & Language", short: "Learn Hub", en: "Domain Hub",
     tagline: "Spanish DELE B1 · Daily ZPD Engine",
-    color: "#818cf8", rgb: "129, 140, 248",
+    color: "#F97316", rgb: "249, 115, 22",
     desc: "Compounding mental software across Castilian Spanish fluency, adaptive cross-disciplinary learning in the Zone of Proximal Development, cybernetics, Bayes, and curated books.",
     triggers: ["Start daily Spanish block", "Generate next ZPD brief", "Connect cross-domain model"]
   },
@@ -2551,7 +2544,7 @@ var SKILLS_DATA = [
     id: "lrn-spanish-input", cat: "learn", tier: 2, parent: "hub-learn",
     title: "Dreaming Spanish", short: "Spanish Input", en: "Comprehensible Input",
     tagline: "Castilian · Offline Listening Library",
-    color: "#818cf8", rgb: "129, 140, 248",
+    color: "#F97316", rgb: "249, 115, 22",
     desc: "Offline library of Superbeginner and Beginner Castilian videos building intuitive ear, cadence, and vocabulary comprehension through relaxed subtitle-free immersion.",
     triggers: ["Log listening minutes", "Pick next Spanish video", "Track 30h milestone"]
   },
@@ -2559,7 +2552,7 @@ var SKILLS_DATA = [
     id: "lrn-dele-b1", cat: "learn", tier: 2, parent: "hub-learn",
     title: "DELE B1 Roadmap", short: "DELE B1", en: "Structured Fluency",
     tagline: "A1 -> A2 -> B1 · 1h/Day Protocol",
-    color: "#818cf8", rgb: "129, 140, 248",
+    color: "#F97316", rgb: "249, 115, 22",
     desc: "Three-stage Spanish plan covering 20 core verbs, three past tenses, subjunctive foundations, mock exams, and practical workplace speaking drills.",
     triggers: ["Drill 10 core Spanish verbs", "Write 5 work sentences", "Review Spanish error log"]
   },
@@ -2567,7 +2560,7 @@ var SKILLS_DATA = [
     id: "lrn-zpd", cat: "learn", tier: 2, parent: "hub-learn",
     title: "Daily ZPD Engine", short: "ZPD Engine", en: "Adaptive Learning",
     tagline: "L1 -> L4 Calibration · Zero Repeats",
-    color: "#818cf8", rgb: "129, 140, 248",
+    color: "#F97316", rgb: "249, 115, 22",
     desc: "Personal Zone of Proximal Development curriculum rotating across eight disciplines with difficulty auto-calibrated from three-question mastery checks.",
     triggers: ["Deliver today's ZPD topic", "Answer 3 mastery questions", "Adjust learning difficulty"]
   },
@@ -2575,7 +2568,7 @@ var SKILLS_DATA = [
     id: "lrn-cybernetics", cat: "learn", tier: 2, parent: "hub-learn",
     title: "Cybernetics & Systems", short: "Cybernetics", en: "Control Loops",
     tagline: "Requisite Variety · Feedback Design",
-    color: "#a78bfa", rgb: "167, 139, 250",
+    color: "#E8AD2B", rgb: "232, 173, 43",
     desc: "Mental models from Ashby's Law of Requisite Variety, negative feedback, attenuators vs. amplifiers, emergence, and robust complex-system architecture.",
     triggers: ["Apply Ashby's Law to life", "Map feedback loops", "Find variety bottleneck"]
   },
@@ -2583,7 +2576,7 @@ var SKILLS_DATA = [
     id: "lrn-game-bayes", cat: "learn", tier: 2, parent: "hub-learn",
     title: "Bayes & Game Theory", short: "Bayes & Games", en: "Decision Science",
     tagline: "Priors · Incentives · Causal Clarity",
-    color: "#a78bfa", rgb: "167, 139, 250",
+    color: "#E8AD2B", rgb: "232, 173, 43",
     desc: "Probabilistic updating, base rates, falsification, Nash equilibria, commitment devices, and cognitive-bias checks sharpening both work and investing calls.",
     triggers: ["Run Bayesian probability check", "Analyze incentive alignment", "Spot survivorship bias"]
   },
@@ -2591,7 +2584,7 @@ var SKILLS_DATA = [
     id: "lrn-reading", cat: "learn", tier: 2, parent: "hub-learn",
     title: "Books & Media Vault", short: "Books & Vault", en: "Curated Archive",
     tagline: "Anthologies · Reading & Film List",
-    color: "#a78bfa", rgb: "167, 139, 250",
+    color: "#E8AD2B", rgb: "232, 173, 43",
     desc: "Distilled primary-source anthologies, curated book and film lists, and evergreen notes forming long-term cross-disciplinary reference memory.",
     triggers: ["Recommend next book", "Summarize master anthology", "Extract key mental model"]
   },
@@ -2601,7 +2594,7 @@ var SKILLS_DATA = [
     id: "hub-classics", cat: "classics", tier: 1, parent: null,
     title: "Classics & Horizon", short: "Classics Hub", en: "Domain Hub",
     tagline: "Eastern Wisdom · 2026-2037 Roadmap",
-    color: "#c084fc", rgb: "192, 132, 252",
+    color: "#E8AD2B", rgb: "232, 173, 43",
     desc: "Long-horizon compass blending classical Eastern cycle wisdom (I Ching & Bazi) with structured decade planning, yearly checkpoints, dependency ladders, and life basecards.",
     triggers: ["Read long-horizon compass", "Draw daily hexagram reflection", "Review stepwise goals"]
   },
@@ -2609,7 +2602,7 @@ var SKILLS_DATA = [
     id: "zhouyi", cat: "classics", tier: 2, parent: "hub-classics",
     title: "I Ching · 64 Hexagrams", short: "I Ching 64", en: "Eastern Philosophy",
     tagline: "Time · Position · Balance · Blameless",
-    color: "#c084fc", rgb: "192, 132, 252",
+    color: "#E8AD2B", rgb: "232, 173, 43",
     desc: "Plain-language Bagua & 64 Hexagrams wisdom applying Time, Position, Balance, and Blamelessness to humility, patient accumulation, career moves, and cycle risk.",
     triggers: ["Analyze with I Ching", "Explain a 64-Hexagram reading", "Daily hexagram & cycle insight"]
   },
@@ -2617,7 +2610,7 @@ var SKILLS_DATA = [
     id: "bazi", cat: "classics", tier: 2, parent: "hub-classics",
     title: "Bazi · Four Pillars", short: "Bazi Pillars", en: "Classical Cycles",
     tagline: "9 Classical Texts · Pacing Lens",
-    color: "#c084fc", rgb: "192, 132, 252",
+    color: "#E8AD2B", rgb: "232, 173, 43",
     desc: "Interactive classical framework uniting Five Elements balance, Ten Gods dynamics, and nine canonical texts for reflective timing and cycle-awareness exercises.",
     triggers: ["Review Five Elements model", "Explain classical cycle lens", "Compare seasonal balance"]
   },
@@ -2625,7 +2618,7 @@ var SKILLS_DATA = [
     id: "cls-10y", cat: "classics", tier: 2, parent: "hub-classics",
     title: "2026-2037 Horizon", short: "10Y Horizon", en: "Decade Blueprint",
     tagline: "Dual-Wheel AI + Compounding Arc",
-    color: "#c084fc", rgb: "192, 132, 252",
+    color: "#E8AD2B", rgb: "232, 173, 43",
     desc: "Three-phase decade strategy pairing AI-amplified career leverage with calm low-friction investing, grounded in humility, steady accumulation, and health first.",
     triggers: ["Check decade flywheel status", "Re-align quarterly focus", "Audit dual-wheel energy split"]
   },
@@ -2659,7 +2652,7 @@ var SKILLS_DATA = [
     id: "hub-principles", cat: "principles", tier: 1, parent: null,
     title: "Operating Principles", short: "Principles Hub", en: "Domain Hub",
     tagline: "10 Core Rules · Weak-Spot Guardrails",
-    color: "#fb7185", rgb: "251, 113, 133",
+    color: "#F0624C", rgb: "240, 98, 76",
     desc: "Concise daily mental operating manual designed to interrupt rumination, perfectionism, sunk-cost traps, cheap dopamine loops, and blurred boundaries early.",
     triggers: ["Open Daily Principles view", "Draw random principle", "Check today's review count"]
   },
@@ -2667,7 +2660,7 @@ var SKILLS_DATA = [
     id: "prn-move-on", cat: "principles", tier: 2, parent: "hub-principles",
     title: "Move On & Ship 60", short: "Ship & Move On", en: "Anti-Rumination",
     tagline: "Rules #01 #02 · Act Cleanly",
-    color: "#fb7185", rgb: "251, 113, 133",
+    color: "#F0624C", rgb: "240, 98, 76",
     desc: "Once it is someone else's turn, start the next controllable action immediately. Ship an ugly v0.1 today instead of polishing an imaginary masterpiece forever.",
     triggers: ["Copy Move On reset cue", "Ship an ugly v0.1 now", "Break rumination loop"]
   },
@@ -2675,7 +2668,7 @@ var SKILLS_DATA = [
     id: "prn-baseline", cat: "principles", tier: 2, parent: "hub-principles",
     title: "Health & Gratitude", short: "Baseline", en: "Life Main Quest",
     tagline: "Rules #03 #04 · Calm Abundance",
-    color: "#fb7185", rgb: "251, 113, 133",
+    color: "#F0624C", rgb: "240, 98, 76",
     desc: "Anchor daily on three things already working well, and never trade sleep, peace of mind, or physical health for overload stress or loud external scoreboards.",
     triggers: ["Name 3 gratitudes", "Run sleep/peace cost check", "Protect main quest"]
   },
@@ -2683,7 +2676,7 @@ var SKILLS_DATA = [
     id: "prn-focus", cat: "principles", tier: 2, parent: "hub-principles",
     title: "System > Willpower", short: "Focus Shield", en: "Quiet Compounding",
     tagline: "Rules #05 #06 #10 · Focus & 2h Slack",
-    color: "#fb7185", rgb: "251, 113, 133",
+    color: "#F0624C", rgb: "240, 98, 76",
     desc: "Design friction against cheap dopamine and compulsively refreshing feeds; guard one quiet daily block for deep compounding craft before chasing anything loud. Protect 2 hours of daily slack (15%-25% capacity buffer) for high-leverage self-upgrade rather than trading time for grind.",
     triggers: ["Copy Focus Shield cue", "Batch check window", "Start quiet craft block"]
   },
@@ -2691,7 +2684,7 @@ var SKILLS_DATA = [
     id: "prn-sunk-cost", cat: "principles", tier: 2, parent: "hub-principles",
     title: "Zero Sunk Cost", short: "No Sunk Cost", en: "Clear Judgment",
     tagline: "Rule #07 · Reset to Zero",
-    color: "#fb7185", rgb: "251, 113, 133",
+    color: "#F0624C", rgb: "240, 98, 76",
     desc: "Past time, money, and ego are gone. Evaluate every holding, project, and habit strictly by today's reality and future expected payoff: would I choose this fresh today?",
     triggers: ["Run reset-to-zero test", "Check forward expected odds", "Drop deadweight cleanly"]
   },
@@ -2699,7 +2692,7 @@ var SKILLS_DATA = [
     id: "prn-verify", cat: "principles", tier: 2, parent: "hub-principles",
     title: "Boundaries & Floor", short: "Verify Floor", en: "Rigor & Limits",
     tagline: "Rules #08 #09 · End-to-End Check",
-    color: "#fb7185", rgb: "251, 113, 133",
+    color: "#F0624C", rgb: "240, 98, 76",
     desc: "Help cleanly within clear personal limits without carrying someone else's karma. Never trust surface green lights—check the downside floor and actual end-to-end output.",
     triggers: ["Check worst-case floor", "Separate kindness & ownership", "Verify actual output"]
   }
@@ -2845,7 +2838,7 @@ var PRINCIPLES_DATA = [
     num: "01",
     cat: "mindset",
     tag: "反内耗",
-    color: "#38bdf8",
+    color: "#E5533D",
     title: "立刻翻篇，去做下一件可控的事",
     mantra: "轮到别人做决定之后，就别再拿自己的时间反复买单。",
     body: "治内耗最快的方法，是立刻启动下一件自己可控的事。表白完就去健身，面试完就投下一家，发完内容就做下一条。永远别坐着干等世界给已经交卷的事打分。",
@@ -2857,7 +2850,7 @@ var PRINCIPLES_DATA = [
     num: "02",
     cat: "execution",
     tag: "反完美主义",
-    color: "#fbbf24",
+    color: "#E8AD2B",
     title: "60 分胜过 100 分（先做出糙版再快迭代）",
     mantra: "先做出一个能跑的粗糙版，再毫不留情地迭代。",
     body: "完美主义本质上是披着外衣的拖延。今天交出一份 60 分初稿，就会立刻启动真实反馈和复利；留在脑海里的 100 分杰作，永远等于零。",
@@ -2869,7 +2862,7 @@ var PRINCIPLES_DATA = [
     num: "03",
     cat: "mindset",
     tag: "立足丰盛",
-    color: "#34d399",
+    color: "#34B37A",
     title: "每日感恩，先看见已经拥有的",
     mantra: "在追逐下一个目标之前，先锚定当下已经在运转的好事。",
     body: "感恩不是躺平，而是抵御攀比、嫉妒和长期焦躁的情绪护甲。站在丰盛的心态上出发，野心才会从焦虑抢跑变成沉着耐久的复利。",
@@ -2893,7 +2886,7 @@ var PRINCIPLES_DATA = [
     num: "05",
     cat: "execution",
     tag: "注意力护盾",
-    color: "#818cf8",
+    color: "#F97316",
     title: "用系统而不是靠意志力",
     mantra: "别用意志力去硬刚廉价多巴胺，直接切断信息流。",
     body: "高频查看会制造“一切尽在掌控”的错觉，实际却在悄悄抽干专注力并诱发冲动操作。给干扰加阻力，把查看集中到固定窗口，把 95% 的时间花在深耕手艺、运动和真实生活上。",
@@ -2905,7 +2898,7 @@ var PRINCIPLES_DATA = [
     num: "06",
     cat: "execution",
     tag: "长期手艺",
-    color: "#c084fc",
+    color: "#E8AD2B",
     title: "安静沉淀，日日复利",
     mantra: "外显谦卑，内里深蓄，一寸一寸往前长。",
     body: "持久的突破来自安静的日拱一卒，而不是吵闹的冲刺或过早掀底牌。每天守住一段不被打断的时间，投入高复利技能——体魄、语言、工具与反思，等到合适窗口再让结果自己说话。",
@@ -2917,7 +2910,7 @@ var PRINCIPLES_DATA = [
     num: "07",
     cat: "discipline",
     tag: "清醒决策",
-    color: "#fb7185",
+    color: "#F0624C",
     title: "决策不计沉没成本",
     mantra: "只按当下现实和未来赔率判断，绝不锚定历史成本。",
     body: "过去投入的时间、钱和情绪都已花掉。遇到每个艰难决定，只问一个冷静的问题：带着今天我知道的一切，如果从零开始，我还会选它吗？不会，就干脆放手，别为了面子或老成本硬扛。",
@@ -2941,7 +2934,7 @@ var PRINCIPLES_DATA = [
     num: "09",
     cat: "discipline",
     tag: "第一性严谨",
-    color: "#f59e0b",
+    color: "#E8AD2B",
     title: "贴着底线做核验",
     mantra: "永远别把表面的绿灯误当成核实过的真相。",
     body: "未经核实的假设会静悄悄地出错。把任何任务、计划或判断标为完成前，先看最坏情况的底线，用常识校验核心数据，并亲眼核验端到端的实际结果。",
@@ -2974,7 +2967,7 @@ var copyToastTimer = null;
 var skillResizeFn = null;
 var atlasSearchQuery = "";
 var showAllAtlasCards = false;
-var atlasPaceIdx = 0;
+var atlasPaceIdx = 1;
 var atlasPacePresets = [
   { label: "Slow", mult: 1.0 },
   { label: "Deep", mult: 0.65 },
@@ -3285,7 +3278,7 @@ function applyAppMode_() {
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isBazi ? "🧭 人生八字罗盘 · 规划与待办" : (isCin ? "🎬 SignalStack Cinema · 双轨视频进度" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation")));
+    if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isCin ? "🎬 SignalStack Cinema · Dual-Track Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation")));
     if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 55 NODES")));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
@@ -3677,7 +3670,7 @@ function initAmbientMesh_(reducedMotion) {
           vy: (Math.random() - 0.5) * 0.085,
           r: 1.2 + Math.random() * 1.7,
           phase: Math.random() * Math.PI * 2,
-          color: i % 3 === 0 ? "56,189,248" : (i % 3 === 1 ? "167,139,250" : "52,211,153")
+          color: i % 3 === 0 ? "229,83,61" : (i % 3 === 1 ? "232,173,43" : "52,211,153")
         });
       }
     }
@@ -3752,7 +3745,7 @@ function initAmbientMesh_(reducedMotion) {
       if (pointer.active) {
         var pDist = Math.hypot(pointer.x - na.dx, pointer.y - na.dy);
         if (pDist < 165) {
-          ctx.strokeStyle = "rgba(167,139,250," + ((1 - pDist / 165) * 0.2).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(232,173,43," + ((1 - pDist / 165) * 0.2).toFixed(3) + ")";
           ctx.lineWidth = 0.9;
           ctx.beginPath();
           ctx.moveTo(na.dx, na.dy);
@@ -3782,7 +3775,7 @@ function initSkillWeb_(reducedMotion) {
   var ctx = canvas.getContext("2d");
   var W = 980, H = 580, dpr = 1;
   var cx = 490, cy = 290;
-  var zoom = 1.0, panX = 0, panY = 0;
+  var zoom = 1.18, panX = 0, panY = 0;
   var pointer = { x: -999, y: -999, active: false };
   var hoveredId = null;
   var dragNodeId = null;
@@ -3800,7 +3793,7 @@ function initSkillWeb_(reducedMotion) {
   var lastT = 0;
   var lastHudUpdate = 0;
   var lastPhaseText = "";
-  var sparkPalette = ["#38bdf8", "#34d399", "#fbbf24", "#818cf8", "#c084fc", "#fb7185"];
+  var sparkPalette = ["#E5533D", "#34B37A", "#E8AD2B", "#F97316", "#E8AD2B", "#F0624C"];
   var fontFam = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif";
 
   function seededRng(seed) {
@@ -3858,10 +3851,10 @@ function initSkillWeb_(reducedMotion) {
     for (var i = 0; i < SKILL_LINKS.length; i++) {
       var lk = SKILL_LINKS[i];
       if (lk[2] && (i % 2 === 0)) {
-        packets.push({ from: lk[0], to: lk[1], p: rng(), spd: 0.00042 + rng() * 0.00038, color: "192, 132, 252", isCore: false });
+        packets.push({ from: lk[0], to: lk[1], p: rng(), spd: 0.00042 + rng() * 0.00038, color: "232, 173, 43", isCore: false });
       } else if (!lk[2] && i % 5 === 0) {
         var sA = SKILLS_DATA.find(function (s) { return s.id === lk[0]; });
-        packets.push({ from: lk[0], to: lk[1], p: rng(), spd: 0.00044 + rng() * 0.00038, color: sA ? sA.rgb : "56, 189, 248", isCore: false });
+        packets.push({ from: lk[0], to: lk[1], p: rng(), spd: 0.00044 + rng() * 0.00038, color: sA ? sA.rgb : "229, 83, 61", isCore: false });
       }
     }
   }
@@ -4093,14 +4086,14 @@ function initSkillWeb_(reducedMotion) {
   }
   skillResizeFn = resize;
   atlasRelayoutFn = function () {
-    panX = 0; panY = 0; zoom = 1.0;
+    panX = 0; panY = 0; zoom = 1.18;
     computeAtlasLayout_();
   };
   atlasZoomFn = function (factor) {
     zoom = Math.max(0.62, Math.min(2.4, zoom * factor));
   };
   atlasResetFn = function () {
-    zoom = 1.0; panX = 0; panY = 0;
+    zoom = 1.18; panX = 0; panY = 0;
     SKILLS_DATA.forEach(function (s) {
       if (orbState[s.id]) { orbState[s.id].ox = 0; orbState[s.id].oy = 0; }
     });
@@ -4220,14 +4213,14 @@ function initSkillWeb_(reducedMotion) {
           pulses.push({ x1: cx + panX, y1: cy + panY, x2: pst.sx, y2: pst.sy, color: d.color, p: 0 });
         }
       });
-      rings.push({ x: cx + panX, y: cy + panY, r: 24, maxR: 92, color: "125, 211, 252", alpha: 0.65 });
+      rings.push({ x: cx + panX, y: cy + panY, r: 24, maxR: 92, color: "245, 158, 11", alpha: 0.65 });
       return;
     }
     if (hit) {
       selectSkill_(hit.id);
       atlasPulseFn(hit.id);
     } else {
-      rings.push({ x: px, y: py, r: 5, maxR: 46, color: "56, 189, 248", alpha: 0.52 });
+      rings.push({ x: px, y: py, r: 5, maxR: 46, color: "229, 83, 61", alpha: 0.52 });
       for (var b = 0; b < 3; b++) spawnSpark(px, py, true);
       if (sparks.length > 22) sparks.splice(0, sparks.length - 22);
     }
@@ -4403,7 +4396,7 @@ function initSkillWeb_(reducedMotion) {
       var rR = minDim * ringFracs[ri] * bScaleLat;
       ctx.beginPath();
       ctx.ellipse(originX, originY, rR * (isMobile ? 1.06 : 1.38), rR * 0.94, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(56,189,248," + (0.042 + 0.025 * breath - ri * 0.008).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(229,83,61," + (0.042 + 0.025 * breath - ri * 0.008).toFixed(3) + ")";
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -4482,7 +4475,7 @@ function initSkillWeb_(reducedMotion) {
       } else if (isSpotlight) {
         alpha = 0.055;
         lw = 0.7;
-        col = isCross ? "rgba(192,132,252," + alpha + ")" : "rgba(148,163,184," + alpha + ")";
+        col = isCross ? "rgba(192,132,252," + alpha + ")" : "rgba(232,173,130," + alpha + ")";
       } else {
         alpha = isCross ? (0.14 + 0.06 * breath) : ((sa.tier === 1 || sb.tier === 1) ? (0.2 + 0.09 * breath) : (0.11 + 0.05 * breath));
         lw = isCross ? 0.95 : ((sa.tier === 1 || sb.tier === 1) ? 1.15 : 0.82);
@@ -4604,7 +4597,7 @@ function initSkillWeb_(reducedMotion) {
       var pu = pulses[pui];
       pu.p += 0.011 * dtScale * paceMult;
       if (pu.p >= 1) {
-        rings.push({ x: pu.x2, y: pu.y2, r: 8, maxR: 38, color: "125, 211, 252", alpha: 0.36 });
+        rings.push({ x: pu.x2, y: pu.y2, r: 8, maxR: 38, color: "245, 158, 11", alpha: 0.36 });
         pulses.splice(pui, 1);
         continue;
       }
@@ -4620,35 +4613,35 @@ function initSkillWeb_(reducedMotion) {
     if (!isSingle) {
       var coreR = (isMobile ? 24 : 31) * (1 + 0.068 * breathRaw);
       var cg = ctx.createRadialGradient(originX, originY, coreR * 0.2, originX, originY, coreR * 2.8);
-      cg.addColorStop(0, "rgba(125,211,252," + (0.38 + 0.16 * breath).toFixed(3) + ")");
-      cg.addColorStop(0.45, "rgba(99,102,241," + (0.14 + 0.08 * breath).toFixed(3) + ")");
-      cg.addColorStop(1, "rgba(4,7,17,0)");
+      cg.addColorStop(0, "rgba(245,158,11," + (0.38 + 0.16 * breath).toFixed(3) + ")");
+      cg.addColorStop(0.45, "rgba(52,179,122," + (0.14 + 0.08 * breath).toFixed(3) + ")");
+      cg.addColorStop(1, "rgba(11,9,8,0)");
       ctx.fillStyle = cg;
       ctx.beginPath();
       ctx.arc(originX, originY, coreR * 2.8, 0, Math.PI * 2);
       ctx.fill();
 
       // Outer breathing progress arc
-      ctx.strokeStyle = "rgba(56,189,248," + (0.24 + 0.22 * breath).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(229,83,61," + (0.24 + 0.22 * breath).toFixed(3) + ")";
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.arc(originX, originY, coreR + 6 + 3 * breath, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (0.12 + 0.88 * breath));
       ctx.stroke();
 
-      ctx.fillStyle = "rgba(8,13,26,0.94)";
-      ctx.strokeStyle = "rgba(125,211,252," + (0.62 + 0.28 * breath).toFixed(3) + ")";
+      ctx.fillStyle = "rgba(18,14,12,0.94)";
+      ctx.strokeStyle = "rgba(245,158,11," + (0.62 + 0.28 * breath).toFixed(3) + ")";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(originX, originY, coreR, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = "#f8fafc";
+      ctx.fillStyle = "#FFF7ED";
       ctx.font = (isMobile ? "700 9.5px " : "700 11.5px ") + fontFam;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("LIFE OS", originX, originY - (isMobile ? 5 : 6));
-      ctx.fillStyle = "#7dd3fc";
+      ctx.fillStyle = "#F59E0B";
       ctx.font = (isMobile ? "600 8.5px " : "600 9.5px ") + fontFam;
       ctx.fillText(visible.length + " NODES", originX, originY + (isMobile ? 6 : 7.5));
     }
@@ -4680,7 +4673,7 @@ function initSkillWeb_(reducedMotion) {
       ctx.fill();
 
       // Node disk
-      ctx.fillStyle = s2.tier === 1 ? (isSel || isHov ? "rgba(15,23,42,0.96)" : "rgba(8,13,26,0.9)") : (isSel || isHov ? "#f8fafc" : s2.color);
+      ctx.fillStyle = s2.tier === 1 ? (isSel || isHov ? "rgba(23,19,17,0.96)" : "rgba(18,14,12,0.9)") : (isSel || isHov ? "#FFF7ED" : s2.color);
       ctx.strokeStyle = (isSel || isHov) ? "#ffffff" : s2.color;
       ctx.lineWidth = s2.tier === 1 ? ((isSel || isHov) ? 2.4 : 1.7) : ((isSel || isHov) ? 2.2 : 1.1);
       ctx.beginPath();
@@ -4702,7 +4695,7 @@ function initSkillWeb_(reducedMotion) {
         var lblFont = s2.tier === 1
           ? ((isMobile ? "700 10.5px " : "700 12px ") + fontFam)
           : ((isSel || isHov ? "700 " : "500 ") + (isMobile ? "9.5px " : "10.5px ") + fontFam);
-        var lblCol = (isSel || isHov) ? "#ffffff" : (s2.tier === 1 ? "#f1f5f9" : "rgba(226,232,240,0.92)");
+        var lblCol = (isSel || isHov) ? "#ffffff" : (s2.tier === 1 ? "#F7F2EC" : "rgba(226,232,240,0.92)");
         var lblAlpha = isSpotlight ? (isHit ? 1.0 : 0.16) : (s2.tier === 1 || isSel ? 1.0 : 0.88);
         drawLabel_(s2.short, st2.sx, st2.sy + rr + (s2.tier === 1 ? 5 : 4), lblFont, lblCol, lblAlpha);
       }
@@ -5615,7 +5608,7 @@ function renderSsMilestones_(data) {
       (linksHtml ? '<div class="ss-links">' + linksHtml + '</div>' : '') +
       '</div>';
   }).join("");
-  el.innerHTML = '<div class="ss-milestones-head"><span>🚀 核心资产与新交付里程碑</span><span>共 ' + list.length + ' 项</span></div><div class="ss-milestones-grid">' + cards + '</div>';
+  el.innerHTML = '<div class="ss-milestones-head"><span>🚀 Core Assets & Milestones</span><span>' + list.length + ' items</span></div><div class="ss-milestones-grid">' + cards + '</div>';
 }
 
 function renderSsDailyChart_(data) {
