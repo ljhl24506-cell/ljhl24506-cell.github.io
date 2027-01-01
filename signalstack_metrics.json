@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 00:56 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "updated_at": "2027-01-02 01:05 BJT",
+  "sync_interval": "Cloud 1h + Local 1h (Auto-sync)",
   "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款Chrome插件(VaultTabs/TableMint LIVE · ChatMint待上架) + 41页pSEO + X冷却至01-06",
   "totals": {
-    "views_total": 5130,
-    "views_label": "5130+",
-    "views_sub": "TikTok 3852 · YouTube 1233 · X 38+ · Web 7",
-    "likes_total": 113,
-    "likes_label": "113",
-    "likes_sub": "TikTok 84 · YouTube 28 · X 1",
+    "views_total": 5136,
+    "views_label": "5136+",
+    "views_sub": "TikTok 3858 · YouTube 1233 · X 38+ · Web 7",
+    "likes_total": 115,
+    "likes_label": "115",
+    "likes_sub": "TikTok 86 · YouTube 28 · X 1",
     "followers_total": 26,
     "followers_label": "26",
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
     "published_total": 38,
     "published_label": "38 公开",
-    "published_sub": "TikTok 23+0排期 · YouTube 15",
+    "published_sub": "TikTok 23+0排期 · Shorts 15",
     "ga4_views_7d": 7,
     "ga4_active_users_7d": 6,
     "ga4_events_7d": 26,
@@ -26,17 +26,17 @@
     "tiktok": {
       "followers": 13,
       "following": 67,
-      "profile_likes": 84,
-      "views_sum": 3852,
+      "profile_likes": 86,
+      "views_sum": 3858,
       "published_count": 23,
       "scheduled_count": 0,
-      "updated_at": "2027-01-02 00:56 BJT"
+      "updated_at": "2027-01-02 01:05 BJT"
     },
     "youtube": {
       "views_sum": 1233,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 00:56 BJT",
+      "updated_at": "2027-01-02 01:05 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -55,7 +55,7 @@
       "key_events_7d": 0,
       "verify_sessions": 1,
       "organic_sessions": 0,
-      "updated_at": "2027-01-02 00:04 BJT"
+      "updated_at": "2027-01-02 01:05 BJT"
     }
   },
   "channels": [
@@ -64,7 +64,7 @@
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 23条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3852 播 / 84 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞)。",
+      "desc": "@danxiaogu888 · 3858 播 / 86 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞)。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -494,7 +494,7 @@
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:46",
+      "date": "12-28 17:45",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
@@ -522,6 +522,18 @@
       "url": "https://www.youtube.com/shorts/Sj1WtneE0Qg"
     },
     {
+      "platform": "TikTok",
+      "id": "7725323830276656415",
+      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 50,
+      "likes": 4,
+      "comments": 0,
+      "date": "01-01 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
+    },
+    {
       "platform": "Shorts",
       "id": "C4LKWwMhSeM",
       "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)",
@@ -532,18 +544,6 @@
       "comments": 1,
       "date": "12-28",
       "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7725323830276656415",
-      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 44,
-      "likes": 2,
-      "comments": 0,
-      "date": "01-01 21:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
     },
     {
       "platform": "Shorts",
@@ -878,16 +878,16 @@
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5130,
-      "cum_likes": 113,
+      "cum_views": 5136,
+      "cum_likes": 115,
       "cum_followers": 26,
-      "tt_views": 3852,
+      "tt_views": 3858,
       "yt_views": 1233,
-      "tt_likes": 84,
+      "tt_likes": 86,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 11,
-      "delta_likes": 1,
+      "delta_views": 17,
+      "delta_likes": 3,
       "delta_followers": 0
     }
   ]
