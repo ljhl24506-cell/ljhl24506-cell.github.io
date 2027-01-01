@@ -535,12 +535,12 @@ def build_pipeline(
             "note": f"已通过验证并公开 HD 长片（{movie_views} 播 / {movie_likes} 赞）；Ep 01–06 全部 6 集引流评论已挂载",
         },
         {
-            "group": "路线 4/5 · Chrome 插件双品 + 35页 pSEO",
-            "label": "VaultTabs & TableMint 均已过审上线 CWS + 35 页计算器矩阵",
-            "status": "✅ 双插件 LIVE",
+            "group": "路线 4–6 · 3款Chrome插件 + 41页pSEO",
+            "label": "VaultTabs & TableMint CWS LIVE · ChatMint 就绪 · 41 页矩阵",
+            "status": "✅ 2 LIVE · 54 URLs",
             "status_class": "ok",
-            "window": "VaultTabs PH 01-05",
-            "note": "VaultTabs & TableMint 均已 Published - public（高佣金联盟按决策延期至盈利后再启动）",
+            "window": "PH 01-05 / 01-07",
+            "note": "VaultTabs/TableMint 均已 Published - public 且 PH 排期就绪；ChatMint $15 Gumroad LIVE 待 Edge/CWS 上架；GSC 54 URLs Success（高佣金联盟延期至盈利后）",
         },
         {
             "group": "路线 1 · X (@Dkansjxj3hf)",
@@ -548,7 +548,7 @@ def build_pipeline(
             "status": "⏸️ 冷却至 01-06",
             "status_class": "pause",
             "window": "2026-12-30 ~ 2027-01-06",
-            "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链",
+            "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问",
         },
     ]
 
@@ -802,6 +802,12 @@ def main() -> int:
     cb_item = next((v for v in new_tt_videos if str(v.get("id") or "") == "7724497648308210974"), None)
     cb_views = int(cb_item.get("views") or 0) if cb_item else 0
     cb_likes = int(cb_item.get("likes") or 0) if cb_item else 0
+    cb2_item = next((v for v in new_tt_videos if str(v.get("id") or "") == "7725081489112714526"), None)
+    cb2_views = int(cb2_item.get("views") or 0) if cb2_item else 0
+    cb2_likes = int(cb2_item.get("likes") or 0) if cb2_item else 0
+    hoa_item = next((v for v in new_tt_videos if str(v.get("id") or "") == "7724866920465337631"), None)
+    hoa_views = int(hoa_item.get("views") or 0) if hoa_item else 0
+    hoa_likes = int(hoa_item.get("likes") or 0) if hoa_item else 0
 
     tt_links = [
         {"label": "TikTok Studio 后台", "url": "https://www.tiktok.com/tiktokstudio/content", "primary": True},
@@ -821,7 +827,7 @@ def main() -> int:
 
     base["updated_at"] = now_str
     base["sync_interval"] = "Cloud Auto-sync 1h (GitHub Actions)"
-    base["strategy"] = "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 双Chrome插件(VaultTabs/TableMint) + 35页pSEO + X冷却至01-06"
+    base["strategy"] = "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款Chrome插件(VaultTabs/TableMint LIVE · ChatMint待上架) + 41页pSEO + X冷却至01-06"
     base["cloud_sync_notes"] = "; ".join(notes)
     base["totals"] = {
         "views_total": views_total,
@@ -848,7 +854,7 @@ def main() -> int:
             "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
             "tag": f"✅ {tt_pub}公开 + {tt_sch}排期" if tt_sch else f"✅ {tt_pub}条已公开",
             "tag_class": "ok",
-            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条最高 {tt_max_likes} 赞）。轨道 B CELLBLOCK Ep 01: {cb_views}播/{cb_likes}赞。",
+            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条最高 {tt_max_likes} 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 ({cb_views}播/{cb_likes}赞) · Ep 02 ({cb2_views}播/{cb2_likes}赞) · HOA Ep 01 ({hoa_views}播/{hoa_likes}赞)。",
             "links": tt_links,
         },
         {
@@ -864,7 +870,7 @@ def main() -> int:
             "title": "𝕏 X（Twitter）· 静默冷却中",
             "tag": f"⏸️ 冷却至 01-06",
             "tag_class": "pause",
-            "desc": f"@Dkansjxj3hf · {x_raw.get('posts', 0)} 帖 / {x_raw.get('following', 0)} 关注 / {x_fl} 粉；2026-12-30 触发临时限流标签，已清空排期并静默冷却至 2027-01-06。",
+            "desc": f"@Dkansjxj3hf · {x_raw.get('posts', 0)} 帖 / {x_raw.get('following', 0)} 关注 / {x_fl} 粉；2026-12-30 触发临时限流标签，已清空排期并静默冷却至 2027-01-06（0 自动化触碰）。",
             "links": [
                 {"label": "@Dkansjxj3hf 主页", "url": "https://x.com/Dkansjxj3hf", "primary": True},
                 {"label": "Day 1 置顶帖", "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"},
@@ -872,26 +878,29 @@ def main() -> int:
         },
         {
             "id": "web",
-            "title": "🌐 双 Chrome 插件 (CWS LIVE) & 35页pSEO",
-            "tag": "✅ VaultTabs & TableMint",
+            "title": "🌐 3款Chrome插件 & 41页pSEO矩阵",
+            "tag": "✅ 2 LIVE · 54 URLs",
             "tag_class": "ok",
-            "desc": f"VaultTabs 与 TableMint 均已 Published - public；35 页计算器矩阵已提交 GSC（42 URLs Success）。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
+            "desc": f"VaultTabs & TableMint 已上线 CWS（PH 分别排期 01-05 / 01-07），ChatMint 打包就绪待 Edge/CWS 上架；41 页 pSEO 矩阵已部署并提交 GSC（54 URLs Success）。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
             "links": [
                 {"label": "VaultTabs 商店页", "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi", "primary": True},
                 {"label": "TableMint 商店页", "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"},
-                {"label": "35页计算器目录", "url": "https://signalstack-studio.netlify.app/tools/"},
+                {"label": "41页计算器目录", "url": "https://signalstack-studio.netlify.app/tools/"},
+                {"label": "ChatMint 预热页", "url": "https://signalstack-studio.netlify.app/chatmint"},
             ],
         },
         {
             "id": "gumroad",
-            "title": "💳 Gumroad · $19 Quick-Fix Kit (LIVE) + $29 Vault",
-            "tag": "✅ $19 已上线",
+            "title": "💳 Gumroad · 3插件Pro($15) + $19 Kit + $29 Vault",
+            "tag": "✅ 5款商品在售",
             "tag_class": "ok",
-            "desc": "$19 引流品 AI Cost & Routing Quick-Fix Kit (knbckd) 已正式上线，并与 /pricing#quick-fix-kit 及 35 页 pSEO 动态结果 CTA 联动；主力包 $29 Vault (ttrlcr) 同步在售。",
+            "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入官网 /pricing 与 41 页 pSEO 结果 CTA。",
             "links": [
-                {"label": "$19 引流品页", "url": "https://5026056601902.gumroad.com/l/knbckd", "primary": True},
-                {"label": "Pricing 页", "url": "https://signalstack-studio.netlify.app/pricing"},
-                {"label": "Gumroad 后台", "url": "https://gumroad.com/dashboard"},
+                {"label": "Pricing 总览页", "url": "https://signalstack-studio.netlify.app/pricing", "primary": True},
+                {"label": "VaultTabs $15", "url": "https://5026056601902.gumroad.com/l/vaulttabs-pro"},
+                {"label": "TableMint $15", "url": "https://5026056601902.gumroad.com/l/tablemint-pro"},
+                {"label": "ChatMint $15", "url": "https://5026056601902.gumroad.com/l/chatmint-pro"},
+                {"label": "Quick-Fix $19", "url": "https://5026056601902.gumroad.com/l/knbckd"},
             ],
         },
     ]

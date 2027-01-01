@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01 13:39 BJT",
-  "sync_interval": "Cloud 1h (24/7) + Local 4h",
-  "strategy": "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2",
+  "updated_at": "2027-01-01 15:30 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款Chrome插件(VaultTabs/TableMint LIVE · ChatMint待上架) + 41页pSEO + X冷却至01-06",
   "totals": {
-    "views_total": 5016,
-    "views_label": "5016+",
-    "views_sub": "TikTok 3735 · YouTube 1228 · X 38+ · Web 15",
+    "views_total": 5020,
+    "views_label": "5020+",
+    "views_sub": "TikTok 3738 · YouTube 1229 · X 38+ · Web 15",
     "likes_total": 109,
     "likes_label": "109",
     "likes_sub": "TikTok 80 · YouTube 28 · X 1",
@@ -15,7 +15,7 @@
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
     "published_total": 37,
     "published_label": "37 公开",
-    "published_sub": "TikTok 22+1排期 · Shorts 15",
+    "published_sub": "TikTok 22+1排期 · YouTube 15",
     "ga4_views_7d": 15,
     "ga4_active_users_7d": 7,
     "ga4_events_7d": 47,
@@ -27,16 +27,16 @@
       "followers": 13,
       "following": 67,
       "profile_likes": 80,
-      "views_sum": 3735,
+      "views_sum": 3738,
       "published_count": 22,
       "scheduled_count": 1,
-      "updated_at": "2027-01-01 13:39 BJT"
+      "updated_at": "2027-01-01 15:30 BJT"
     },
     "youtube": {
-      "views_sum": 1228,
+      "views_sum": 1229,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-01 13:39 BJT",
+      "updated_at": "2027-01-01 15:30 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -64,7 +64,7 @@
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 22公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3735 播 / 80 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
+      "desc": "@danxiaogu888 · 3738 播 / 80 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (178播/8赞) · HOA Ep 01 (221播/11赞)。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -90,7 +90,7 @@
       "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
       "tag": "✅ 15公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1228 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1229 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -113,10 +113,10 @@
     },
     {
       "id": "x",
-      "title": "𝕏 X（Twitter）· Day 4/5 排期恢复运营",
-      "tag": "✅ 90帖 · 3粉",
-      "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 90 帖 / 76 关注 / 3 粉；Day 4 (今晚21:30起) + Day 5 共 10 帖定时队列已排期自动运行。",
+      "title": "𝕏 X（Twitter）· 静默冷却中",
+      "tag": "⏸️ 冷却至 01-06",
+      "tag_class": "pause",
+      "desc": "@Dkansjxj3hf · 90 帖 / 76 关注 / 3 粉；2026-12-30 触发临时限流标签，已清空排期并静默冷却至 2027-01-06（0 自动化触碰）。",
       "links": [
         {
           "label": "@Dkansjxj3hf 主页",
@@ -131,57 +131,92 @@
     },
     {
       "id": "web",
-      "title": "🌐 Netlify 35页pSEO矩阵 & GSC收录",
-      "tag": "✅ 42 URLs · GSC已验",
+      "title": "🌐 3款Chrome插件 & 41页pSEO矩阵",
+      "tag": "✅ 2 LIVE · 54 URLs",
       "tag_class": "ok",
-      "desc": "35 页交互式成本计算器已上线并提交 GSC（42 URLs Success）；待首批 5 个高佣金联盟链接替换。GA4 近 7 天 15 Views / 7 活跃。",
+      "desc": "VaultTabs & TableMint 已上线 CWS（PH 分别排期 01-05 / 01-07），ChatMint 打包就绪待 Edge/CWS 上架；41 页 pSEO 矩阵已部署并提交 GSC（54 URLs Success）。GA4 近 7 天 15 Views / 7 活跃。",
       "links": [
         {
-          "label": "35页计算器目录",
-          "url": "https://signalstack-studio.netlify.app/tools/",
+          "label": "VaultTabs 商店页",
+          "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi",
           "primary": true
         },
         {
-          "label": "FlowCost 主站",
-          "url": "https://signalstack-studio.netlify.app/"
+          "label": "TableMint 商店页",
+          "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"
         },
         {
-          "label": "GA4 数据后台",
-          "url": "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome"
+          "label": "41页计算器目录",
+          "url": "https://signalstack-studio.netlify.app/tools/"
+        },
+        {
+          "label": "ChatMint 预热页",
+          "url": "https://signalstack-studio.netlify.app/chatmint"
         }
       ]
     },
     {
       "id": "gumroad",
-      "title": "💳 Gumroad · $19 Quick-Fix Kit (LIVE) + $29 Vault",
-      "tag": "✅ $19 已上线",
+      "title": "💳 Gumroad · 3插件Pro($15) + $19 Kit + $29 Vault",
+      "tag": "✅ 5款商品在售",
       "tag_class": "ok",
-      "desc": "$19 引流品 AI Cost & Routing Quick-Fix Kit (knbckd) 已正式上线，并与 /pricing#quick-fix-kit 及 35 页 pSEO 动态结果 CTA 联动；主力包 $29 Vault (ttrlcr) 同步在售。",
+      "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入官网 /pricing 与 41 页 pSEO 结果 CTA。",
       "links": [
         {
-          "label": "$19 引流品页",
-          "url": "https://5026056601902.gumroad.com/l/knbckd",
+          "label": "Pricing 总览页",
+          "url": "https://signalstack-studio.netlify.app/pricing",
           "primary": true
         },
         {
-          "label": "Pricing 页",
-          "url": "https://signalstack-studio.netlify.app/pricing"
+          "label": "VaultTabs $15",
+          "url": "https://5026056601902.gumroad.com/l/vaulttabs-pro"
         },
         {
-          "label": "Gumroad 后台",
-          "url": "https://gumroad.com/dashboard"
+          "label": "TableMint $15",
+          "url": "https://5026056601902.gumroad.com/l/tablemint-pro"
+        },
+        {
+          "label": "ChatMint $15",
+          "url": "https://5026056601902.gumroad.com/l/chatmint-pro"
+        },
+        {
+          "label": "Quick-Fix $19",
+          "url": "https://5026056601902.gumroad.com/l/knbckd"
         }
       ]
     }
   ],
   "milestones": [
     {
-      "id": "pseo-35",
-      "title": "35页 pSEO 计算器矩阵",
-      "tag": "✅ LIVE · 42 Sitemap URLs",
+      "id": "chrome-extensions",
+      "title": "3 款本地优先 Chrome 插件 (MV3)",
+      "tag": "✅ 2 LIVE · 1 就绪",
       "tag_class": "ok",
-      "desc": "覆盖 LLM 成本/路由/自动化 ROI 的 35 页工具站（含动态 CTA 桥接 + Top 5 新增高 ROI 计算器），长期零成本承接搜索流量。",
-      "meta": "signalstack-studio.netlify.app/tools/ · 42 sitemap URLs",
+      "desc": "VaultTabs & TableMint 已公开上线 CWS（PH 分别排期 01-05 / 01-07）；ChatMint 打包就绪（12/12 单测通过）+ $15 Gumroad LIVE，待 Edge/CWS 额度解锁上架。",
+      "meta": "CWS 2/2 额度 · VaultTabs / TableMint / ChatMint",
+      "links": [
+        {
+          "label": "VaultTabs CWS",
+          "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi",
+          "primary": true
+        },
+        {
+          "label": "TableMint CWS",
+          "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"
+        },
+        {
+          "label": "ChatMint 预热页",
+          "url": "https://signalstack-studio.netlify.app/chatmint"
+        }
+      ]
+    },
+    {
+      "id": "pseo-41",
+      "title": "41 页 pSEO 计算器矩阵",
+      "tag": "✅ LIVE · 54 Sitemap URLs",
+      "tag_class": "ok",
+      "desc": "在原 35 页 LLM/自动化 ROI 工具基础上新增 6 页插件竞品与成本计算器，直连 CWS 与 $15 Pro；GSC 已提交 54 URLs Success。",
+      "meta": "signalstack-studio.netlify.app/tools/ · 54 sitemap URLs",
       "links": [
         {
           "label": "打开 /tools/ 矩阵",
@@ -195,43 +230,34 @@
       ]
     },
     {
-      "id": "quick-fix-kit-19",
-      "title": "$19 AI Cost & Routing Quick-Fix Kit",
-      "tag": "✅ LIVE on Gumroad",
+      "id": "gumroad-suite",
+      "title": "Gumroad 5 款数字商品矩阵",
+      "tag": "✅ 5 LIVE on Gumroad",
       "tag_class": "ok",
-      "desc": "低门槛引流数字产品已在 Gumroad 正式上线（knbckd），并与 /pricing#quick-fix-kit 及 pSEO 动态 CTA 桥接联动。",
-      "meta": "Gumroad ID: knbckd · 定价 $19 · 已接入 pricing 页",
+      "desc": "三款插件 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与工具站结果 CTA。",
+      "meta": "$15 × 3 + $19 + $29 · 均已 Live",
       "links": [
         {
-          "label": "Gumroad 商品页",
-          "url": "https://5026056601902.gumroad.com/l/knbckd",
+          "label": "Pricing 总览页",
+          "url": "https://signalstack-studio.netlify.app/pricing",
           "primary": true
         },
         {
-          "label": "pricing#quick-fix-kit",
-          "url": "https://signalstack-studio.netlify.app/pricing#quick-fix-kit"
+          "label": "Quick-Fix $19",
+          "url": "https://5026056601902.gumroad.com/l/knbckd"
         }
       ]
     },
     {
-      "id": "imitation-playbooks",
-      "title": "3 份模仿作战手册",
-      "tag": "✅ 已落盘 · 可复用",
-      "tag_class": "ok",
-      "desc": "imitation_playbooks/ 三件套：20 个零重复 pSEO 新页选题 / 5 套 TikTok 60s 三连反转剧本 / Gumroad $9–$49 定价与卖点基准。",
-      "meta": "ai_revenue_engine/docs/imitation_playbooks/",
-      "links": []
-    },
-    {
       "id": "track-b-comedy",
-      "title": "轨道 B · 60s 原创搞笑合集",
-      "tag": "✅ 1条LIVE · 1条待审",
+      "title": "轨道 B · 60s 原创搞笑三母题赛马",
+      "tag": "🔥 3 LIVE · 1 排期",
       "tag_class": "ok",
-      "desc": "CELLBLOCK MEOW Ep 01 已在 TikTok 上线（7724497648308210974，可于 #cinema 预览 5.2MB 轻量片）；HOA FELINE TRIBUNAL Ep 01 预生产就绪（0 积分消耗，观察期至 2026-12-31 07:16 BJT）。",
-      "meta": "TikTok 7724497648308210974 · HOA 11镜/70s/264cr预估",
+      "desc": "CELLBLOCK Ep 01/02 与 HOA FELINE TRIBUNAL Ep 01 均已公开；TIP SCREEN COURT Ep 01（84.4s）今晚 21:30 BJT 排期上线，Ep 03 紧剪包就绪（Flow 余 4,075）。",
+      "meta": "TikTok @danxiaogu888 · Flow 余 4,075 积分",
       "links": [
         {
-          "label": "CELLBLOCK MEOW TikTok",
+          "label": "CELLBLOCK Ep 01",
           "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974",
           "primary": true
         },
@@ -273,7 +299,7 @@
       "label": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 277,
+      "views": 278,
       "likes": 7,
       "comments": 2,
       "date": "12-29",
@@ -429,7 +455,7 @@
       "label": "CELLBLOCK MEOW · Ep 02 假释听证会 (60s原创搞笑)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 175,
+      "views": 178,
       "likes": 8,
       "comments": 0,
       "date": "12-31 21:30",
@@ -468,7 +494,7 @@
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:45",
+      "date": "12-28 17:46",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
@@ -703,11 +729,11 @@
   "pipeline": [
     {
       "group": "轨道 B · 60s 原创搞笑 (TikTok)",
-      "label": "CELLBLOCK MEOW Ep 01 在跑 · HOA FELINE TRIBUNAL Ep 01 预生产就绪",
-      "status": "🔥 48h 观察中",
+      "label": "CELLBLOCK Ep 01/02 · HOA Ep 01 · TIP SCREEN COURT Ep 01",
+      "status": "🔥 三母题赛马中",
       "status_class": "ok",
-      "window": "12-31 07:16 BJT 复盘",
-      "note": "CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞；HOA 0 积分待命（Flow 余额 4,889）"
+      "window": "01-01 21:30 接力",
+      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 178/8赞 · HOA Ep 01: 221/11赞（Flow 余 4,075）"
     },
     {
       "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -715,7 +741,7 @@
       "status": "✅ 6/6 已收官",
       "status_class": "ok",
       "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1078 播（频道共 15 公开 / 1228 播）"
+      "note": "S1 6 集 Shorts 合计 1079 播（频道共 15 公开 / 1229 播）"
     },
     {
       "group": "轨道 A · S1 全季大电影 (20m 20s)",
@@ -726,23 +752,23 @@
       "note": "已通过验证并公开 HD 长片（0 播 / 0 赞）；Ep 01–06 全部 6 集引流评论已挂载"
     },
     {
-      "group": "路线 A · 35页 pSEO + $19 引流品",
-      "label": "35 页计算器矩阵 + Gumroad Quick-Fix Kit (knbckd)",
-      "status": "✅ 已上线 · 待换联盟链",
+      "group": "路线 4–6 · 3款Chrome插件 + 41页pSEO",
+      "label": "VaultTabs & TableMint CWS LIVE · ChatMint 就绪 · 41 页矩阵",
+      "status": "✅ 2 LIVE · 54 URLs",
       "status_class": "ok",
-      "window": "GSC 42 URLs 已验",
-      "note": "待 15 分钟用 wgnmthl123@gmail.com 注册首批 5 联盟替换 /go/ 占位链接"
+      "window": "PH 01-05 / 01-07",
+      "note": "VaultTabs/TableMint 均已 Published - public 且 PH 排期就绪；ChatMint $15 Gumroad LIVE 待 Edge/CWS 上架；GSC 54 URLs Success（高佣金联盟延期至盈利后）"
     },
     {
-      "group": "路线 1 · X 引擎 v2 (Day 4–5)",
-      "label": "@Dkansjxj3hf 恢复运营（主帖 0 外链 + 自回复挂 /links UTM）",
-      "status": "✅ 10帖排期在跑",
-      "status_class": "ok",
-      "window": "12-29 21:30 ~ 12-31 07:30",
-      "note": "Day 4 (5帖) + Day 5 Build-in-Public (5帖) 均已入列"
+      "group": "路线 1 · X (@Dkansjxj3hf)",
+      "label": "临时限流标签静默冷却中（禁一切自动化操作）",
+      "status": "⏸️ 冷却至 01-06",
+      "status_class": "pause",
+      "window": "2026-12-30 ~ 2027-01-06",
+      "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=79); tt_vids=22/22(total=23); yt=OK(n=15,views=1228,subs=10,likes=28[14/14]); yt_watch=1/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=80); tt_vids=20/22(total=23); yt=OK(n=15,views=1229,subs=10,likes=28[14/14]); yt_watch=1/1",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -838,11 +864,11 @@
     },
     {
       "date": "2027-01-01",
-      "cum_views": 5016,
+      "cum_views": 5020,
       "cum_likes": 109,
       "cum_followers": 26,
-      "tt_views": 3735,
-      "yt_views": 1228,
+      "tt_views": 3738,
+      "yt_views": 1229,
       "tt_likes": 80,
       "yt_subs": 10,
       "yt_likes": 28,
