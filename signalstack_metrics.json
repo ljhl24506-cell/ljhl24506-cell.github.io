@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01 09:38 BJT",
-  "sync_interval": "Cloud 1h (24/7) + Local 4h",
-  "strategy": "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2",
+  "updated_at": "2027-01-01 11:04 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 双Chrome插件(VaultTabs/TableMint) + 35页pSEO + X冷却至01-06",
   "totals": {
-    "views_total": 4986,
-    "views_label": "4986+",
-    "views_sub": "TikTok 3705 · YouTube 1228 · X 38+ · Web 15",
+    "views_total": 5000,
+    "views_label": "5000+",
+    "views_sub": "TikTok 3719 · YouTube 1228 · X 38+ · Web 15",
     "likes_total": 108,
     "likes_label": "108",
     "likes_sub": "TikTok 79 · YouTube 28 · X 1",
@@ -15,7 +15,7 @@
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
     "published_total": 37,
     "published_label": "37 公开",
-    "published_sub": "TikTok 22+1排期 · Shorts 15",
+    "published_sub": "TikTok 22+1排期 · YouTube 15",
     "ga4_views_7d": 15,
     "ga4_active_users_7d": 7,
     "ga4_events_7d": 47,
@@ -27,16 +27,16 @@
       "followers": 13,
       "following": 67,
       "profile_likes": 79,
-      "views_sum": 3705,
+      "views_sum": 3719,
       "published_count": 22,
       "scheduled_count": 1,
-      "updated_at": "2027-01-01 09:38 BJT"
+      "updated_at": "2027-01-01 11:04 BJT"
     },
     "youtube": {
       "views_sum": 1228,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-01 09:38 BJT",
+      "updated_at": "2027-01-01 11:04 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -64,7 +64,7 @@
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 22公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3705 播 / 79 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞，12-31 07:16 满 48h 复盘。",
+      "desc": "@danxiaogu888 · 3719 播 / 79 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B CELLBLOCK Ep 01: 238播/21赞。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -113,10 +113,10 @@
     },
     {
       "id": "x",
-      "title": "𝕏 X（Twitter）· Day 4/5 排期恢复运营",
-      "tag": "✅ 90帖 · 3粉",
-      "tag_class": "ok",
-      "desc": "@Dkansjxj3hf · 90 帖 / 77 关注 / 3 粉；Day 4 (今晚21:30起) + Day 5 共 10 帖定时队列已排期自动运行。",
+      "title": "𝕏 X（Twitter）· 静默冷却中",
+      "tag": "⏸️ 冷却至 01-06",
+      "tag_class": "pause",
+      "desc": "@Dkansjxj3hf · 90 帖 / 77 关注 / 3 粉；2026-12-30 触发临时限流标签，已清空排期并静默冷却至 2027-01-06。",
       "links": [
         {
           "label": "@Dkansjxj3hf 主页",
@@ -131,23 +131,23 @@
     },
     {
       "id": "web",
-      "title": "🌐 Netlify 35页pSEO矩阵 & GSC收录",
-      "tag": "✅ 42 URLs · GSC已验",
+      "title": "🌐 双 Chrome 插件 (CWS LIVE) & 35页pSEO",
+      "tag": "✅ VaultTabs & TableMint",
       "tag_class": "ok",
-      "desc": "35 页交互式成本计算器已上线并提交 GSC（42 URLs Success）；待首批 5 个高佣金联盟链接替换。GA4 近 7 天 15 Views / 7 活跃。",
+      "desc": "VaultTabs 与 TableMint 均已 Published - public；35 页计算器矩阵已提交 GSC（42 URLs Success）。GA4 近 7 天 15 Views / 7 活跃。",
       "links": [
         {
-          "label": "35页计算器目录",
-          "url": "https://signalstack-studio.netlify.app/tools/",
+          "label": "VaultTabs 商店页",
+          "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi",
           "primary": true
         },
         {
-          "label": "FlowCost 主站",
-          "url": "https://signalstack-studio.netlify.app/"
+          "label": "TableMint 商店页",
+          "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"
         },
         {
-          "label": "GA4 数据后台",
-          "url": "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome"
+          "label": "35页计算器目录",
+          "url": "https://signalstack-studio.netlify.app/tools/"
         }
       ]
     },
@@ -429,7 +429,7 @@
       "label": "CELLBLOCK MEOW · Ep 02 假释听证会 (60s原创搞笑)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 145,
+      "views": 159,
       "likes": 7,
       "comments": 0,
       "date": "12-31 21:30",
@@ -468,7 +468,7 @@
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:45",
+      "date": "12-28 17:46",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
@@ -653,18 +653,6 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723296142829571359",
-      "label": "Batch 1 BP2 · Claude 限流双栏 Meme",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26 01:33",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
-    },
-    {
-      "platform": "TikTok",
       "id": "7723579246014172447",
       "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
       "status": "已公开",
@@ -674,6 +662,18 @@
       "comments": 0,
       "date": "12-26 19:53",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723579246014172447"
+    },
+    {
+      "platform": "TikTok",
+      "id": "7723296142829571359",
+      "label": "Batch 1 BP2 · Claude 限流双栏 Meme",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 01:33",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
     },
     {
       "platform": "YouTube",
@@ -703,11 +703,11 @@
   "pipeline": [
     {
       "group": "轨道 B · 60s 原创搞笑 (TikTok)",
-      "label": "CELLBLOCK MEOW Ep 01 在跑 · HOA FELINE TRIBUNAL Ep 01 预生产就绪",
-      "status": "🔥 48h 观察中",
+      "label": "CELLBLOCK Ep 01/02 · HOA Ep 01 · TIP SCREEN COURT Ep 01",
+      "status": "🔥 三母题赛马中",
       "status_class": "ok",
-      "window": "12-31 07:16 BJT 复盘",
-      "note": "CELLBLOCK MEOW Ep 01 实测 238 播 / 21 赞；HOA 0 积分待命（Flow 余额 4,889）"
+      "window": "01-01 21:30 接力",
+      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 159/7赞 · HOA Ep 01: 221/11赞（Flow 余 4,075）"
     },
     {
       "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -726,23 +726,23 @@
       "note": "已通过验证并公开 HD 长片（0 播 / 0 赞）；Ep 01–06 全部 6 集引流评论已挂载"
     },
     {
-      "group": "路线 A · 35页 pSEO + $19 引流品",
-      "label": "35 页计算器矩阵 + Gumroad Quick-Fix Kit (knbckd)",
-      "status": "✅ 已上线 · 待换联盟链",
+      "group": "路线 4/5 · Chrome 插件双品 + 35页 pSEO",
+      "label": "VaultTabs & TableMint 均已过审上线 CWS + 35 页计算器矩阵",
+      "status": "✅ 双插件 LIVE",
       "status_class": "ok",
-      "window": "GSC 42 URLs 已验",
-      "note": "待 15 分钟用 wgnmthl123@gmail.com 注册首批 5 联盟替换 /go/ 占位链接"
+      "window": "VaultTabs PH 01-05",
+      "note": "VaultTabs & TableMint 均已 Published - public（高佣金联盟按决策延期至盈利后再启动）"
     },
     {
-      "group": "路线 1 · X 引擎 v2 (Day 4–5)",
-      "label": "@Dkansjxj3hf 恢复运营（主帖 0 外链 + 自回复挂 /links UTM）",
-      "status": "✅ 10帖排期在跑",
-      "status_class": "ok",
-      "window": "12-29 21:30 ~ 12-31 07:30",
-      "note": "Day 4 (5帖) + Day 5 Build-in-Public (5帖) 均已入列"
+      "group": "路线 1 · X (@Dkansjxj3hf)",
+      "label": "临时限流标签静默冷却中（禁一切自动化操作）",
+      "status": "⏸️ 冷却至 01-06",
+      "status_class": "pause",
+      "window": "2026-12-30 ~ 2027-01-06",
+      "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=94); tt_vids=20/22(total=23); yt=OK(n=15,views=1228,subs=10,likes=28[14/14]); yt_watch=1/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=79); tt_vids=22/22(total=23); yt=OK(n=15,views=1228,subs=10,likes=28[14/14]); yt_watch=1/1",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -838,12 +838,12 @@
     },
     {
       "date": "2027-01-01",
-      "cum_views": 4986,
-      "cum_likes": 123,
+      "cum_views": 5000,
+      "cum_likes": 108,
       "cum_followers": 26,
-      "tt_views": 3705,
+      "tt_views": 3719,
       "yt_views": 1228,
-      "tt_likes": 94,
+      "tt_likes": 79,
       "yt_subs": 10,
       "yt_likes": 28,
       "delta_views": 0,
