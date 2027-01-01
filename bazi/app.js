@@ -523,18 +523,24 @@
     const errEl = document.getElementById("vault-error");
     const form = document.getElementById("vault-form");
     const inp = document.getElementById("vault-passphrase");
-    if (gate) gate.hidden = false;
+    const cachedKeys = Array.from(new Set(
+      [safeReadString(STORAGE_KEYS.vaultKey), safeReadString(STORAGE_KEYS.sentinelKey)]
+        .map((k) => String(k || "").trim())
+        .filter(Boolean)
+    ));
     if (shell) shell.hidden = true;
+    if (gate) gate.hidden = cachedKeys.length > 0;
 
     let vaultObj = null;
     try {
       const verMeta = document.querySelector('meta[name="bazi-vault-version"]');
       const ver = verMeta && verMeta.getAttribute ? (verMeta.getAttribute("content") || "").trim() : "";
       const vaultUrl = ver ? `vault.enc.json?v=${encodeURIComponent(ver)}` : "vault.enc.json";
-      const res = await fetch(vaultUrl, { cache: "no-store" });
+      const res = await fetch(vaultUrl, { cache: ver ? "force-cache" : "no-store" });
       if (!res.ok) throw new Error(`无法加载加密数据包 (${res.status})`);
       vaultObj = await res.json();
     } catch (err) {
+      if (gate) gate.hidden = false;
       if (errEl) {
         errEl.textContent = err.message || "加密数据包加载失败";
         errEl.hidden = false;
@@ -566,12 +572,6 @@
       }
     };
 
-    const cachedPw = safeReadString(STORAGE_KEYS.vaultKey) || safeReadString(STORAGE_KEYS.sentinelKey);
-    if (cachedPw) {
-      const ok = await tryUnlock(cachedPw, true);
-      if (ok) return;
-    }
-
     if (form && inp) {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -580,6 +580,13 @@
         await tryUnlock(pw, false);
       });
     }
+
+    for (const pw of cachedKeys) {
+      const ok = await tryUnlock(pw, true);
+      if (ok) return;
+    }
+
+    if (gate) gate.hidden = false;
   }
 
   async function initBackendSync() {
