@@ -635,8 +635,8 @@ def main() -> int:
             )
         else:
             is_future = is_future_bjt_short(sched_date, now_bjt)
-            status = "⏰ 已排期" if is_future else str(prev.get("status") or "已公开")
-            status_cls = "wait" if is_future else str(prev.get("status_class") or "ok")
+            status = "⏰ 已排期" if is_future else "已公开"
+            status_cls = "wait" if is_future else "ok"
             new_tt_videos.append(
                 {
                     "platform": "TikTok",

@@ -13,9 +13,9 @@
     "followers_total": 26,
     "followers_label": "26",
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
-    "published_total": 35,
-    "published_label": "35 公开",
-    "published_sub": "TikTok 20+3排期 · YouTube 15",
+    "published_total": 37,
+    "published_label": "37 公开",
+    "published_sub": "TikTok 22+1排期 · YouTube 15",
     "ga4_views_7d": 9,
     "ga4_active_users_7d": 1,
     "ga4_events_7d": 23,
@@ -28,8 +28,8 @@
       "following": 67,
       "profile_likes": 94,
       "views_sum": 3697,
-      "published_count": 20,
-      "scheduled_count": 3,
+      "published_count": 22,
+      "scheduled_count": 1,
       "updated_at": "2027-01-01 09:17 BJT"
     },
     "youtube": {
@@ -62,7 +62,7 @@
     {
       "id": "tiktok",
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
-      "tag": "✅ 20公开 + 3排期",
+      "tag": "✅ 22公开 + 1排期",
       "tag_class": "ok",
       "desc": "@danxiaogu888 · 3697 播 / 94 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B CELLBLOCK Ep 01: 238播/21赞。",
       "links": [
@@ -449,6 +449,18 @@
     },
     {
       "platform": "TikTok",
+      "id": "7723235285533855007",
+      "label": "Track C · 30秒内容复用 ROI 算账",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 104,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-25 21:38",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
+    },
+    {
+      "platform": "TikTok",
       "id": "7724288586673130782",
       "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)",
       "status": "已公开",
@@ -652,6 +664,18 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
     },
     {
+      "platform": "TikTok",
+      "id": "7723579246014172447",
+      "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "12-26 19:53",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7723579246014172447"
+    },
+    {
       "platform": "YouTube",
       "id": "vwL6skuHIRc",
       "label": "THE LAST SIGNAL · S1 Full Movie (20m20s HD)",
@@ -665,18 +689,6 @@
     },
     {
       "platform": "TikTok",
-      "id": "7723235285533855007",
-      "label": "Track C · 30秒内容复用 ROI 算账",
-      "status": "⏰ 已排期",
-      "status_class": "wait",
-      "views": 104,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-25 21:38",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723235285533855007"
-    },
-    {
-      "platform": "TikTok",
       "id": "7725323830276656415",
       "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
       "status": "⏰ 已排期",
@@ -686,18 +698,6 @@
       "comments": 0,
       "date": "01-01 21:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7723579246014172447",
-      "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
-      "status": "⏰ 已排期",
-      "status_class": "wait",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26 19:53",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7723579246014172447"
     }
   ],
   "pipeline": [
