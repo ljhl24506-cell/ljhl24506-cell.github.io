@@ -50,6 +50,9 @@ DELETED_TT_IDS = {
 
 # (video_id, display_label, published_or_scheduled_bjt_short)
 TT_CATALOG: list[tuple[str, str, str]] = [
+    ("7725323830276656415", "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)", "01-01 21:30"),
+    ("7725081489112714526", "CELLBLOCK MEOW · Ep 02 假释听证会 (60s原创搞笑)", "12-31 21:30"),
+    ("7724866920465337631", "HOA FELINE TRIBUNAL · Ep 01 物业猫咪法庭 (60s原创搞笑)", "12-30 21:30"),
     ("7724497648308210974", "CELLBLOCK MEOW · Ep 01 宠物监狱提审 (60s原创搞笑)", "12-29 07:16"),
     ("7724288586673130782", "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)", "12-28 17:46"),
     ("7723964249541840159", "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)", "12-27 20:47"),
@@ -414,6 +417,8 @@ def is_future_bjt_short(short_date: str, now_bjt: dt.datetime) -> bool:
         )
         if (cand - now_bjt).days < -180:
             cand = cand.replace(year=now_bjt.year + 1)
+        elif (cand - now_bjt).days > 180:
+            cand = cand.replace(year=now_bjt.year - 1)
         return cand > now_bjt + dt.timedelta(minutes=2)
     except Exception:
         return False
@@ -456,14 +461,14 @@ def update_daily_history(
     prev_today = by_date.get(today_str, {})
     by_date[today_str] = {
         "date": today_str,
-        "cum_views": max(int(prev_today.get("cum_views") or 0), cum_views),
-        "cum_likes": max(int(prev_today.get("cum_likes") or 0), cum_likes),
+        "cum_views": cum_views if cum_views > 0 else int(prev_today.get("cum_views") or 0),
+        "cum_likes": cum_likes if cum_likes > 0 else int(prev_today.get("cum_likes") or 0),
         "cum_followers": cum_followers if cum_followers > 0 else int(prev_today.get("cum_followers") or 0),
-        "tt_views": max(int(prev_today.get("tt_views") or 0), tt_views),
-        "yt_views": max(int(prev_today.get("yt_views") or 0), yt_views),
-        "tt_likes": max(int(prev_today.get("tt_likes") or 0), tt_likes),
-        "yt_subs": max(int(prev_today.get("yt_subs") or 0), yt_subs),
-        "yt_likes": max(int(prev_today.get("yt_likes") or 0), yt_likes),
+        "tt_views": tt_views if tt_views > 0 else int(prev_today.get("tt_views") or 0),
+        "yt_views": yt_views if yt_views > 0 else int(prev_today.get("yt_views") or 0),
+        "tt_likes": tt_likes if tt_likes > 0 else int(prev_today.get("tt_likes") or 0),
+        "yt_subs": yt_subs if yt_subs > 0 else int(prev_today.get("yt_subs") or 0),
+        "yt_likes": yt_likes if yt_likes > 0 else int(prev_today.get("yt_likes") or 0),
     }
 
     ordered = [by_date[k] for k in sorted(by_date.keys())]
@@ -495,6 +500,10 @@ def build_pipeline(
 
     cb_views = _views_for(new_tt_videos, "7724497648308210974")
     cb_likes = _likes_for(new_tt_videos, "7724497648308210974")
+    cb2_views = _views_for(new_tt_videos, "7725081489112714526")
+    cb2_likes = _likes_for(new_tt_videos, "7725081489112714526")
+    hoa_views = _views_for(new_tt_videos, "7724866920465337631")
+    hoa_likes = _likes_for(new_tt_videos, "7724866920465337631")
     s1_yt_ids = ("sAwWAU5bDso", "C4LKWwMhSeM", "uGPKra1ylGU", "Sj1WtneE0Qg", "GsfC1lBs2iI", "_yEp_68DmzQ")
     s1_yt_views = sum(_views_for(new_yt_videos, vid) for vid in s1_yt_ids)
     movie_views = _views_for(new_yt_videos, "vwL6skuHIRc")
@@ -503,11 +512,11 @@ def build_pipeline(
     return [
         {
             "group": "轨道 B · 60s 原创搞笑 (TikTok)",
-            "label": "CELLBLOCK MEOW Ep 01 在跑 · HOA FELINE TRIBUNAL Ep 01 预生产就绪",
-            "status": "🔥 48h 观察中",
+            "label": "CELLBLOCK Ep 01/02 · HOA Ep 01 · TIP SCREEN COURT Ep 01",
+            "status": "🔥 三母题赛马中",
             "status_class": "ok",
-            "window": "12-31 07:16 BJT 复盘",
-            "note": f"CELLBLOCK MEOW Ep 01 实测 {cb_views} 播 / {cb_likes} 赞；HOA 0 积分待命（Flow 余额 4,889）",
+            "window": "01-01 21:30 接力",
+            "note": f"CELLBLOCK Ep 01: {cb_views}/{cb_likes}赞 · Ep 02: {cb2_views}/{cb2_likes}赞 · HOA Ep 01: {hoa_views}/{hoa_likes}赞（Flow 余 4,075）",
         },
         {
             "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -526,20 +535,20 @@ def build_pipeline(
             "note": f"已通过验证并公开 HD 长片（{movie_views} 播 / {movie_likes} 赞）；Ep 01–06 全部 6 集引流评论已挂载",
         },
         {
-            "group": "路线 A · 35页 pSEO + $19 引流品",
-            "label": "35 页计算器矩阵 + Gumroad Quick-Fix Kit (knbckd)",
-            "status": "✅ 已上线 · 待换联盟链",
+            "group": "路线 4/5 · Chrome 插件双品 + 35页 pSEO",
+            "label": "VaultTabs & TableMint 均已过审上线 CWS + 35 页计算器矩阵",
+            "status": "✅ 双插件 LIVE",
             "status_class": "ok",
-            "window": "GSC 42 URLs 已验",
-            "note": "待 15 分钟用 wgnmthl123@gmail.com 注册首批 5 联盟替换 /go/ 占位链接",
+            "window": "VaultTabs PH 01-05",
+            "note": "VaultTabs & TableMint 均已 Published - public（高佣金联盟按决策延期至盈利后再启动）",
         },
         {
-            "group": "路线 1 · X 引擎 v2 (Day 4–5)",
-            "label": "@Dkansjxj3hf 恢复运营（主帖 0 外链 + 自回复挂 /links UTM）",
-            "status": "✅ 10帖排期在跑",
-            "status_class": "ok",
-            "window": "12-29 21:30 ~ 12-31 07:30",
-            "note": "Day 4 (5帖) + Day 5 Build-in-Public (5帖) 均已入列",
+            "group": "路线 1 · X (@Dkansjxj3hf)",
+            "label": "临时限流标签静默冷却中（禁一切自动化操作）",
+            "status": "⏸️ 冷却至 01-06",
+            "status_class": "pause",
+            "window": "2026-12-30 ~ 2027-01-06",
+            "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链",
         },
     ]
 
@@ -558,7 +567,7 @@ def main() -> int:
     old_yt_map: dict[str, dict[str, Any]] = {}
     for v in base.get("videos", []):
         vid = str(v.get("id") or "")
-        if v.get("platform") == "TikTok" and vid and vid not in DELETED_TT_IDS:
+        if v.get("platform") == "TikTok" and vid and vid not in DELETED_TT_IDS and not vid.startswith("tt-"):
             old_tt_map[vid] = dict(v)
         elif v.get("platform") in ("Shorts", "YouTube") and vid:
             old_yt_map[vid] = dict(v)
@@ -812,7 +821,7 @@ def main() -> int:
 
     base["updated_at"] = now_str
     base["sync_interval"] = "Cloud Auto-sync 1h (GitHub Actions)"
-    base["strategy"] = "双轨视频（科幻S1 6集收官 + TikTok 60s原创搞笑）+ 35页pSEO联盟矩阵 + $19引流品 + X引擎v2"
+    base["strategy"] = "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 双Chrome插件(VaultTabs/TableMint) + 35页pSEO + X冷却至01-06"
     base["cloud_sync_notes"] = "; ".join(notes)
     base["totals"] = {
         "views_total": views_total,
@@ -839,7 +848,7 @@ def main() -> int:
             "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
             "tag": f"✅ {tt_pub}公开 + {tt_sch}排期" if tt_sch else f"✅ {tt_pub}条已公开",
             "tag_class": "ok",
-            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条最高 {tt_max_likes} 赞）。轨道 B 首包 CELLBLOCK MEOW Ep 01 实测 {cb_views} 播 / {cb_likes} 赞，12-31 07:16 满 48h 复盘。",
+            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条最高 {tt_max_likes} 赞）。轨道 B CELLBLOCK Ep 01: {cb_views}播/{cb_likes}赞。",
             "links": tt_links,
         },
         {
@@ -852,10 +861,10 @@ def main() -> int:
         },
         {
             "id": "x",
-            "title": "𝕏 X（Twitter）· Day 4/5 排期恢复运营",
-            "tag": f"✅ {x_raw.get('posts', 0)}帖 · {x_fl}粉",
-            "tag_class": "ok",
-            "desc": f"@Dkansjxj3hf · {x_raw.get('posts', 0)} 帖 / {x_raw.get('following', 0)} 关注 / {x_fl} 粉；Day 4 (今晚21:30起) + Day 5 共 10 帖定时队列已排期自动运行。",
+            "title": "𝕏 X（Twitter）· 静默冷却中",
+            "tag": f"⏸️ 冷却至 01-06",
+            "tag_class": "pause",
+            "desc": f"@Dkansjxj3hf · {x_raw.get('posts', 0)} 帖 / {x_raw.get('following', 0)} 关注 / {x_fl} 粉；2026-12-30 触发临时限流标签，已清空排期并静默冷却至 2027-01-06。",
             "links": [
                 {"label": "@Dkansjxj3hf 主页", "url": "https://x.com/Dkansjxj3hf", "primary": True},
                 {"label": "Day 1 置顶帖", "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"},
@@ -863,14 +872,14 @@ def main() -> int:
         },
         {
             "id": "web",
-            "title": "🌐 Netlify 35页pSEO矩阵 & GSC收录",
-            "tag": "✅ 42 URLs · GSC已验",
+            "title": "🌐 双 Chrome 插件 (CWS LIVE) & 35页pSEO",
+            "tag": "✅ VaultTabs & TableMint",
             "tag_class": "ok",
-            "desc": f"35 页交互式成本计算器已上线并提交 GSC（42 URLs Success）；待首批 5 个高佣金联盟链接替换。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
+            "desc": f"VaultTabs 与 TableMint 均已 Published - public；35 页计算器矩阵已提交 GSC（42 URLs Success）。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
             "links": [
-                {"label": "35页计算器目录", "url": "https://signalstack-studio.netlify.app/tools/", "primary": True},
-                {"label": "FlowCost 主站", "url": "https://signalstack-studio.netlify.app/"},
-                {"label": "GA4 数据后台", "url": "https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome"},
+                {"label": "VaultTabs 商店页", "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi", "primary": True},
+                {"label": "TableMint 商店页", "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"},
+                {"label": "35页计算器目录", "url": "https://signalstack-studio.netlify.app/tools/"},
             ],
         },
         {
