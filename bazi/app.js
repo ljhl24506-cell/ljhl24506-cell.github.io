@@ -47,13 +47,6 @@
     wealth: "财务",
   };
 
-  const QUICK_SAMPLES = [
-    { date: "2027-01-01", label: "2027-01-01 元旦" },
-    { date: "2026-07-15", label: "2026-07-15 乙未三刑" },
-    { date: "2027-06-15", label: "2027-06-15 丙午冲顶" },
-    { date: "2027-12-14", label: "2027-12-14 换运节点" },
-  ];
-
   const DEFAULT_TODOS = {
     checks: {},
     customDaily: {},
@@ -803,11 +796,6 @@
     const isLuckSwitch = Boolean(pillars.isLuckSwitchDay || dayEval.isLuckSwitchDay);
     const { planDay, monthAnchor, customList } = getDailyPlanData(state.date);
 
-    const sampleButtons = QUICK_SAMPLES.map((s) => {
-      const act = s.date === state.date ? " is-active" : "";
-      return `<button type="button" class="sample-link${act}" data-sample-date="${s.date}">${esc(s.label)}</button>`;
-    }).join("");
-
     const layersHtml = layers.map((ly) => {
       const isExtThree = ly.key === "ext" && ly.gz.length > 2;
       const segs = ly.bd && ly.bd.segments;
@@ -818,30 +806,30 @@
       const cls = ly.key === "day" ? "layer-col is-day" : "layer-col";
       const contrib = ly.bd && ly.bd.weighted != null ? ly.bd.weighted : ly.score;
       const barHtml = Array.isArray(segs) && segs.length
-        ? renderSegmentsHtml(segs, `${ly.gz} 加权分 ${fmtSigned(contrib, 2)}`, false)
-        : renderSegmentsHtml(splitSegmentsForGz(ly.gz, Boolean(ly.warm)), ly.gz, false);
+        ? renderSegmentsHtml(segs, `${ly.gz} 加权分 ${fmtSigned(contrib, 2)}`, true)
+        : renderSegmentsHtml(splitSegmentsForGz(ly.gz, Boolean(ly.warm)), ly.gz, true);
       return `<div class="${cls}">
-        <div class="layer-top"><span>${esc(ly.name)}</span><span>${ly.warm ? "暖" : "寒"}</span></div>
-        <div class="layer-gz">${gzHtml}</div>
-        ${barHtml}
-        <div class="layer-meta">
-          <span>${esc(subText)}</span>
+        <div class="layer-top"><span>${esc(ly.name)}</span><span class="layer-temp">${ly.warm ? "暖" : "寒"}</span></div>
+        <div class="layer-gz-row">
+          <div class="layer-gz">${gzHtml}</div>
           <span class="layer-score">${esc(fmtSigned(contrib, 2))}</span>
         </div>
+        ${barHtml}
+        <div class="layer-meta"><span>${esc(subText)}</span></div>
       </div>`;
     }).join("");
 
     const domainsHtml = domains.map((dm) => {
       const tone = ["good", "steady", "caution", "risk"].includes(dm.tone) ? dm.tone : "steady";
       const dScore = dm.score != null ? fmtSigned(dm.score, 1) : "";
-      return `<article class="domain-tile tone-${tone}">
+      const actionLine = [dm.advice, dm.pitfall ? `忌：${dm.pitfall}` : ""].filter(Boolean).join(" ");
+      return `<article class="domain-tile tone-${tone} is-compact">
         <div class="domain-head">
           <h3 class="domain-name">${esc(dm.name)}</h3>
           <span class="domain-metric">${esc(dm.toneLabel || "")}${dScore ? ` ${esc(dScore)}` : ""}</span>
         </div>
-        <div class="domain-row"><span class="domain-label">现象</span>${esc(dm.phenomenon)}</div>
-        <div class="domain-row"><span class="domain-label">建议</span>${esc(dm.advice)}</div>
-        <div class="domain-row"><span class="domain-label">留意</span>${esc(dm.pitfall)}</div>
+        <div class="domain-compact-row"><span class="domain-label">状态</span>${esc(dm.phenomenon)}</div>
+        <div class="domain-compact-row"><span class="domain-label">动作</span>${esc(actionLine)}</div>
       </article>`;
     }).join("");
 
@@ -849,7 +837,7 @@
     const customItems = customList.map((it) => renderTodoItemHtml(it, { custom: true, dateKey: state.date })).join("");
     const todoBodyHtml = (dayPlanItems || customItems)
       ? `<div class="todo-list">${dayPlanItems}${customItems}</div>`
-      : `<div class="empty-state">当日无预设细化待办，可在下方随时补充今日要做的事。</div>`;
+      : `<div class="empty-state">当日无预设细化待办，可在下方随时补充。</div>`;
 
     const synergiesHtml = synergies.length
       ? synergies.map((sy) => {
@@ -895,10 +883,10 @@
         }).join("")
       : `<div class="empty-state">今日无明显刑冲合害穿触发，五层能量按底盘平稳运行。</div>`;
 
-    const phenomenaHtml = (advice.phenomena || []).map((p) => `<li>${esc(p)}</li>`).join("");
     const risksHtml = (advice.risks || []).map((r) => {
-      const sev = r.severity === "high" || r.severity === "risk" ? " is-high" : r.severity === "low" ? " is-low" : "";
-      return `<li class="risk-item${sev}"><strong>${esc(r.title || "风险")}</strong>：${esc(r.detail || "")}</li>`;
+      const isHigh = r.severity === "high" || r.severity === "risk";
+      const sevCls = isHigh ? " is-high" : (r.severity === "low" ? " is-low" : " is-med");
+      return `<li class="compact-risk-item${sevCls}"><strong>${esc(r.title || "风险")}</strong>：${esc(r.detail || "")}</li>`;
     }).join("");
     const doHtml = (advice.doList || []).map((x) => `<li>${esc(x)}</li>`).join("");
     const avoidHtml = (advice.avoidList || []).map((x) => `<li>${esc(x)}</li>`).join("");
@@ -913,118 +901,145 @@
       ? bw.avoidShichen.join("、")
       : shichens.filter((s) => s.avoid).map((s) => `${s.label || s.branch + "时"} ${s.range || ""}`).join("、");
     const activeScName = activeSc ? (activeSc.label || `${activeSc.branch}时`) : "";
+    const shortBestWin = bestWinText ? bestWinText.split("、")[0] : "辰巳午未";
+
+    const isDayWarm = Boolean(warmth.mWarm && warmth.dWarm) || Number(scores.total || 0) >= 2.5;
+    const fb = (getPlans() && getPlans().fireBoosters) || null;
+    const fireBoostersHtml = fb && Array.isArray(fb.items) && fb.items.length
+      ? `<section class="section-block fire-boosters-section">
+          <div class="section-head">
+            <h2 class="section-title">🔥 ${esc(fb.title || "现实补火能量源")}</h2>
+            ${fb.subtitle ? `<span class="section-meta">${esc(fb.subtitle)}</span>` : ""}
+          </div>
+          <div class="fire-day-banner${isDayWarm ? " is-warm" : " is-cold"}">
+            <span class="fire-banner-lead">${isDayWarm ? "暖局顺推" : "寒局补火"}</span>
+            <span>${esc(isDayWarm ? (fb.warmDayTip || "") : (fb.coldDayTip || ""))}</span>
+          </div>
+          <div class="fire-booster-grid">
+            ${fb.items.map((item) => {
+              const elCls = item.el === "木" ? "is-wood" : "is-fire";
+              return `<article class="fire-booster-card ${elCls}">
+                <div class="fire-booster-head">
+                  <span class="fire-booster-title">${esc(item.title || "")}</span>
+                  <span class="fire-booster-tag">${esc(item.tag || "")}</span>
+                </div>
+                <p class="fire-booster-detail">${esc(item.detail || "")}</p>
+              </article>`;
+            }).join("")}
+          </div>
+        </section>`
+      : "";
+
+    const statusLine = [scores.tierLabel || "", warmth.statusLabel || (warmth.mWarm ? "暖局解冻" : "寒局防守")].filter(Boolean).join(" · ");
+    const compactBreakdown = `底盘 ${fmtSigned(baseTotal, 1)} · 共振 ${fmtSigned(synergyAdj, 1)} · 作用 ${fmtSigned(interactionAdj, 1)}`;
+    const metaParts = [advice.dayArchetype || "", getTermSummary(pillars), pillars.weekday || ""].filter(Boolean);
+    const monthLine = monthAnchor ? `${monthAnchor.label}${monthAnchor.coreLine ? ` · ${monthAnchor.coreLine}` : ""}` : "";
 
     panel.innerHTML = `
-      <div class="date-bar">
+      <div class="date-bar is-compact">
         <div class="date-nav-group">
           <button type="button" class="ctrl-btn" id="btn-prev-day" aria-label="前一天">&lt; 前一天</button>
           <input type="date" class="ctrl-input date-input" id="input-date" value="${esc(state.date)}" min="2017-01-01" max="2047-12-31">
           <button type="button" class="ctrl-btn" id="btn-today-day">今天</button>
           <button type="button" class="ctrl-btn" id="btn-next-day" aria-label="后一天">后一天 &gt;</button>
         </div>
-        <div class="sample-strip" role="group" aria-label="样本日期快选">${sampleButtons}</div>
       </div>
 
-      <section class="today-summary">
+      <section class="today-summary is-compact">
         <div>
           <h1 class="today-headline">${esc(advice.headline || "今日能量罗盘")}</h1>
-          <div class="today-subline">
-            <span>原型：<strong>${esc(advice.dayArchetype || "常规流日")}</strong></span>
-            <span>${esc(getTermSummary(pillars))}</span>
-            <span>${esc(pillars.weekday || "")}</span>
-          </div>
+          <div class="today-subline">${metaParts.map((m) => `<span>${esc(m)}</span>`).join("")}</div>
           ${isLuckSwitch ? `<div class="luck-switch-notice">换运节点提示：今日正式交入新一步大运（${esc(pillars.persLuck || "")}），宜留意阶段节奏切换并沉淀关键决定。</div>` : ""}
         </div>
-        <div class="score-readout">
+        <div class="score-readout is-compact">
           <div class="score-big" style="color:${scoreColor(scores.total)}">${esc(displayScore)}</div>
-          <div class="score-tier">${esc(scores.tierLabel || "")}</div>
-          <div class="score-warmth">${esc(warmth.statusLabel || (warmth.mWarm ? "暖局解冻" : "寒局防守"))}</div>
-          <div class="score-breakdown" aria-label="综合终分构成">
-            <span>基础五层分 <strong>${esc(fmtSigned(baseTotal, 1))}</strong></span>
-            ${interactionAdj !== 0 ? `<span>作用修正 <strong>${esc(fmtSigned(interactionAdj, 1))}</strong></span>` : ""}
-            <span>合化/方局/通天通地 <strong style="color:${synergyAdj < 0 ? "var(--fire)" : synergyAdj > 0 ? "var(--wood)" : "var(--ink)"}">${esc(fmtSigned(synergyAdj, 1))}</strong></span>
-            <span>综合终分 <strong>${esc(displayScore)}</strong></span>
-          </div>
+          <div class="score-status-line">${esc(statusLine)}</div>
+          <div class="score-compact-breakdown">${esc(compactBreakdown)}</div>
         </div>
       </section>
 
-      <div class="layers-grid" aria-label="五层八字能量拆解">${layersHtml}</div>
+      <div class="layers-grid is-compact" aria-label="五层八字能量拆解">${layersHtml}</div>
 
-      <section class="section-block">
-        <div class="section-head">
+      <section class="section-block is-compact">
+        <div class="section-head is-tight">
           <h2 class="section-title">六大生活维度指引</h2>
-          <span class="section-meta">色条表示顺逆倾向：木顺 / 水稳 / 金缓 / 火警</span>
+          <span class="section-meta">木顺 / 水稳 / 金缓 / 火警</span>
         </div>
-        <div class="domains-grid">${domainsHtml}</div>
+        <div class="domains-grid is-compact">${domainsHtml}</div>
       </section>
 
-      <section class="section-block">
-        <div class="section-head">
-          <h2 class="section-title">今日待办与当月规划锚点</h2>
-          <span class="section-meta">${planDay && planDay.tag ? esc(planDay.tag) : (monthAnchor ? `${esc(monthAnchor.label)} · ${esc(monthAnchor.coreLine || "")}` : "支持自定义追加")}</span>
+      <section class="compact-action-grid">
+        <div class="compact-action-pane is-do">
+          <h2 class="editorial-subhead is-do">✓ 今日宜</h2>
+          <ul class="compact-bullet-list">${doHtml}</ul>
+        </div>
+        <div class="compact-action-pane is-avoid">
+          <h2 class="editorial-subhead is-avoid">✕ 今日慎</h2>
+          ${risksHtml ? `<ul class="compact-risk-list">${risksHtml}</ul>` : ""}
+          <ul class="compact-bullet-list">${avoidHtml}</ul>
+        </div>
+      </section>
+
+      <section class="section-block is-compact">
+        <div class="section-head is-tight">
+          <h2 class="section-title">今日待办</h2>
+          <span class="section-meta">${planDay && planDay.tag ? esc(planDay.tag) : "支持自定义追加"}</span>
         </div>
         ${todoBodyHtml}
         <form class="todo-add-row" id="today-todo-form">
           <input type="text" class="ctrl-input" id="today-todo-input" placeholder="添加 ${esc(state.date)} 自定义待办...">
           <button type="submit" class="ctrl-btn is-primary">添加待办</button>
         </form>
-        ${renderMonthAnchorHtml(monthAnchor)}
+        ${monthLine ? `<div class="compact-anchor-bar">
+          <span class="small muted">${esc(monthLine)}</span>
+          <button type="button" class="link-btn" id="btn-goto-month-plan">查看完整月度规划 →</button>
+        </div>` : ""}
       </section>
 
-      <section class="section-block">
-        <div class="section-head">
-          <h2 class="section-title">合化 · 方局 · 通天通地（非线性共振）</h2>
-          <span class="section-meta">${synEnabled ? `已启用 · 修正 ${esc(fmtSigned(synergyAdj, 1))} 分（上限 ±${esc(String((profile.synergyConfig && profile.synergyConfig.maxAdj) != null ? profile.synergyConfig.maxAdj : 4.5))}）` : "已关闭"}</span>
-        </div>
-        <div class="synergy-list">${synergiesHtml}</div>
-      </section>
-
-      <section class="section-block">
-        <div class="section-head">
-          <h2 class="section-title">今日触发的刑冲合害穿</h2>
-          <span class="section-meta">作用修正 ${esc(fmtSigned(interactionAdj, 1))} 分</span>
-        </div>
-        <div class="interactions-list">${interactionsHtml}</div>
-      </section>
-
-      <section class="editorial-split">
-        <div class="editorial-pane">
-          <h2 class="section-title" style="margin-bottom:10px;">当日现象与潜在风险</h2>
-          <ul class="editorial-list">${phenomenaHtml}</ul>
-          ${risksHtml ? `<div class="editorial-subhead is-risk">留意风险</div><ul class="risk-list">${risksHtml}</ul>` : ""}
-        </div>
-        <div class="editorial-pane">
-          <div class="do-avoid-cols">
-            <div>
-              <h2 class="editorial-subhead is-do">今日宜做（3条）</h2>
-              <ul class="editorial-list">${doHtml}</ul>
+      <details class="tech-drawer" id="tech-drawer">
+        <summary class="tech-drawer-summary">
+          <span>底层拆解与十二时辰（共振 ${synergies.length} 项 · 刑冲 ${interactions.length} 项 · 首选时段 ${esc(shortBestWin)}）</span>
+          <span class="tech-drawer-chevron" aria-hidden="true">展开</span>
+        </summary>
+        <div class="tech-drawer-body">
+          <div class="tech-sub-block">
+            <div class="section-head is-tight">
+              <h3 class="section-title">合化 · 方局 · 通天通地（非线性共振）</h3>
+              <span class="section-meta">${synEnabled ? `已启用 · 修正 ${esc(fmtSigned(synergyAdj, 1))} 分（上限 ±${esc(String((profile.synergyConfig && profile.synergyConfig.maxAdj) != null ? profile.synergyConfig.maxAdj : 4.5))}）` : "已关闭"}</span>
             </div>
-            <div>
-              <h2 class="editorial-subhead is-avoid">今日慎避（3条）</h2>
-              <ul class="editorial-list">${avoidHtml}</ul>
+            <div class="synergy-list">${synergiesHtml}</div>
+          </div>
+
+          <div class="tech-sub-block">
+            <div class="section-head is-tight">
+              <h3 class="section-title">今日触发的刑冲合害穿</h3>
+              <span class="section-meta">作用修正 ${esc(fmtSigned(interactionAdj, 1))} 分</span>
+            </div>
+            <div class="interactions-list">${interactionsHtml}</div>
+          </div>
+
+          <div class="tech-sub-block">
+            <div class="section-head is-tight">
+              <h3 class="section-title">十二时辰能量分布</h3>
+              <div class="chart-legend">${renderElementLegend()}</div>
+            </div>
+            <div class="chart-scroll">${shichenSvg}</div>
+            <div class="shichen-windows">
+              <span><strong>首选时段：</strong>${esc(bestWinText || "辰巳午未优先")}</span>
+              <span><strong>回避时段：</strong>${esc(avoidWinText || "无极端凶时")}</span>
+              ${activeSc ? `<span class="muted"><strong>${esc(activeScName)}(${esc(activeSc.gz || "")})：</strong>${esc(activeSc.tip || "")}</span>` : ""}
             </div>
           </div>
         </div>
-      </section>
+      </details>
 
-      <section class="section-block">
-        <div class="section-head">
-          <h2 class="section-title">十二时辰能量分布</h2>
-          <div class="chart-legend">${renderElementLegend()}</div>
-        </div>
-        <div class="chart-scroll">${shichenSvg}</div>
-        <div class="shichen-windows">
-          <span><strong>首选时段：</strong>${esc(bestWinText || "辰巳午未优先")}</span>
-          <span><strong>回避时段：</strong>${esc(avoidWinText || "无极端凶时")}</span>
-          ${activeSc ? `<span class="muted"><strong>${esc(activeScName)}(${esc(activeSc.gz || "")})：</strong>${esc(activeSc.tip || "")}</span>` : ""}
-        </div>
-      </section>
+      ${fireBoostersHtml}
     `;
 
-    bindTodayEvents(panel);
+    bindTodayEvents(panel, Boolean(monthAnchor));
   }
 
-  function bindTodayEvents(panel) {
+  function bindTodayEvents(panel, hasMonthAnchor) {
     document.getElementById("btn-prev-day").addEventListener("click", () => openDateInToday(shiftDate(state.date, -1)));
     document.getElementById("btn-next-day").addEventListener("click", () => openDateInToday(shiftDate(state.date, 1)));
     document.getElementById("btn-today-day").addEventListener("click", () => openDateInToday(getInitialDate()));
@@ -1032,14 +1047,35 @@
       if (e.target.value) openDateInToday(e.target.value);
     });
 
-    panel.querySelectorAll("[data-sample-date]").forEach((btn) => {
-      btn.addEventListener("click", () => openDateInToday(btn.dataset.sampleDate));
-    });
+    const gotoPlanBtn = document.getElementById("btn-goto-month-plan");
+    if (gotoPlanBtn) {
+      gotoPlanBtn.addEventListener("click", () => {
+        state.planTab = hasMonthAnchor ? "y2027" : "daily";
+        safeWriteStorage(STORAGE_KEYS.planTab, state.planTab);
+        setView("plans");
+      });
+    }
+
+    const drawer = document.getElementById("tech-drawer");
+    if (drawer) {
+      drawer.addEventListener("toggle", () => {
+        const chev = drawer.querySelector(".tech-drawer-chevron");
+        if (chev) chev.textContent = drawer.open ? "收起" : "展开";
+        if (state.embedMode) setTimeout(notifyParentHeight, 30);
+      });
+    }
 
     panel.querySelectorAll("[data-shichen-idx]").forEach((node) => {
       node.addEventListener("click", () => {
         state.selectedShichen = Number(node.dataset.shichenIdx);
         renderTodayView(panel);
+        const nextDrawer = document.getElementById("tech-drawer");
+        if (nextDrawer) {
+          nextDrawer.open = true;
+          const chev = nextDrawer.querySelector(".tech-drawer-chevron");
+          if (chev) chev.textContent = "收起";
+        }
+        if (state.embedMode) setTimeout(notifyParentHeight, 30);
       });
     });
 

@@ -1416,7 +1416,6 @@
       <div class="banner-actions">
         <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
           <button class="seg-btn active" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
-          <button class="seg-btn" type="button" data-mode="skills" onclick="setAppMode('skills')">Life Atlas</button>
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Daily Principles (10)</button>
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 Cinema</button>
@@ -1451,14 +1450,10 @@
           <canvas id="skillWebCanvas"></canvas>
         </div>
         <div class="stage-hud">
-          <span>Drag nodes · Hover to spotlight links · Tap node to inspect</span>
+          <span>Drag nodes · Hover to spotlight links · Click space for slow motes</span>
           <span class="stage-stat" id="captureStat">Nodes: 56 · Links: 125 · Motes: 0</span>
         </div>
       </div>
-
-      <div class="skill-inspector" id="skillInspector"></div>
-      <div class="cards-bar" id="skillCardsBar"></div>
-      <div class="skill-grid" id="skillCardsGrid"></div>
     </section>
 
     <section id="principlesSection" class="card hidden">
@@ -1530,13 +1525,6 @@
 
     <div id="sentinelSections">
     <div id="liveErrBox" class="card hidden" style="border-color:var(--warn);background:var(--warn-bg);font-size:12px"></div>
-
-    <div class="grid3" id="kpiGrid"></div>
-
-    <div class="card">
-      <h2><span id="intraTitle">Intraday 5-Min Comparison: Portfolio vs CSI 300</span> <span id="intraMeta">% | Red=Portfolio Blue=CSI 300</span></h2>
-      <div id="pnlChart"></div>
-    </div>
 
     <div class="card">
       <h2>Cumulative Return: Live Portfolio vs CSI 300 <span id="ltMeta">--</span></h2>
@@ -2038,68 +2026,9 @@ function render(d) {
   }
 
   const L = d.live;
-  const histCh = Array.isArray(d.historyChrono) ? d.historyChrono : [];
-  const latestDay = histCh.length > 0 ? String(histCh[histCh.length - 1].t || "").slice(0, 5) : "";
-  const todayCh = latestDay ? histCh.filter(r => String(r.t || "").slice(0, 5) === latestDay) : histCh;
-
   const isFreshToday = !!(L && Number(L.freshCount || 0) > 0);
-  const lastHistTick = todayCh.length > 0 ? todayCh[todayCh.length - 1] : null;
-  const dayDateTag = isFreshToday ? String(d.nowBj || "").slice(5, 10) : (latestDay || String(d.snapshotDate || "").slice(5, 10));
-  const dayStatusTag = isFreshToday ? (L.isTrading ? "Live Intraday" : "Today Close") : ("Last Session " + dayDateTag);
-  const dayPnl = isFreshToday ? L.totalDayPnl : (lastHistTick && lastHistTick.pnl !== undefined ? Number(lastHistTick.pnl) : (L ? L.totalDayPnl : null));
-  const dayPortPct = isFreshToday ? L.portDailyPct : (lastHistTick && lastHistTick.p !== undefined ? Number(lastHistTick.p) : (L ? L.portDailyPct : null));
-  const dayHsPct = isFreshToday ? L.hsDailyPct : (lastHistTick && lastHistTick.h !== undefined ? Number(lastHistTick.h) : (L ? L.hsDailyPct : null));
-  const dayAlphaPct = (dayPortPct !== null && dayHsPct !== null) ? Math.round((dayPortPct - dayHsPct) * 100) / 100 : (L ? L.alphaDailyPct : null);
-
-  const hasExactHoldings = Array.isArray(d.holdings) && d.holdings.length > 0 && d.holdings.every(h => h.price !== null && Number(h.shares) > 0);
-  const exactStockVal = hasExactHoldings
-    ? d.holdings.reduce((acc, h) => acc + Number(h.price) * Number(h.shares), 0)
-    : (L ? Number(L.totalStockVal || 0) : 0);
-  const exactCash = L ? Number(L.cash || 0) : 0;
-  const exactTotalAssets = exactStockVal + exactCash;
-
-  const pnlCls = dayPnl > 0 ? "up" : (dayPnl < 0 ? "down" : "");
-  const alphaCls = dayAlphaPct > 0 ? "up" : (dayAlphaPct < 0 ? "down" : "");
-
-  document.getElementById("kpiGrid").innerHTML =
-    '<div class="kpi kpi-pnl">' +
-      '<div class="kpi-label">' + (isFreshToday ? "Today's PnL" : "Last Session PnL") + (dayDateTag ? " (" + esc(dayDateTag) + ")" : "") + '</div>' +
-      '<div class="kpi-val ' + pnlCls + '">' + fmtSignedMoney(dayPnl) + ' <span style="font-size:14px">' + fmtSignedPct(dayPortPct) + '</span></div>' +
-      '<div class="kpi-foot">' + esc(dayStatusTag) + ' · Portfolio ' + fmtSignedPct(dayPortPct) + '</div>' +
-    '</div>' +
-    '<div class="kpi kpi-alpha">' +
-      '<div class="kpi-label">' + (isFreshToday ? "Today vs CSI 300" : "Last Session vs CSI 300") + (dayDateTag ? " (" + esc(dayDateTag) + ")" : "") + '</div>' +
-      '<div class="kpi-val ' + alphaCls + '">' + fmtSignedPct(dayAlphaPct) + '</div>' +
-      '<div class="kpi-foot">Portfolio ' + fmtSignedPct(dayPortPct) + ' | CSI 300 ' + fmtSignedPct(dayHsPct) + '</div>' +
-    '</div>' +
-    '<div class="kpi kpi-mv">' +
-      '<div class="kpi-label">Total Securities Assets (CNY)</div>' +
-      '<div class="kpi-val">' + (L ? fmtMoney(exactTotalAssets) : "--") + '</div>' +
-      '<div class="kpi-foot">Equity ' + (L ? fmtMoney(exactStockVal) : "--") + ' · Cash ' + (L ? fmtMoney(exactCash) : "--") + ' | ' + (d.holdings ? d.holdings.length : 0) + ' Positions</div>' +
-    '</div>';
 
   renderLongTerm(d);
-
-  const intraLabels = todayCh.map(r => (r.t || "").slice(6));
-  const intraP = todayCh.map(r => r.p !== undefined ? Number(r.p) : ((Number(r.v) - Number(r.pnl)) > 0 ? Math.round((Number(r.pnl) / (Number(r.v) - Number(r.pnl))) * 10000) / 100 : 0));
-  const intraH = todayCh.map(r => r.h !== undefined ? Number(r.h) : (L && L.hsDailyPct !== undefined ? Number(L.hsDailyPct) : 0));
-  if (intraLabels.length > 0 && intraLabels[0] > "09:30") {
-    intraLabels.unshift("09:30");
-    intraP.unshift(0);
-    intraH.unshift(0);
-  }
-  const intraTitle = document.getElementById("intraTitle");
-  if (intraTitle) {
-    intraTitle.textContent = latestDay ? ("Intraday 5-Min Comparison (" + latestDay + "): Portfolio vs CSI 300") : "Intraday 5-Min Comparison: Portfolio vs CSI 300";
-  }
-  const intraMeta = document.getElementById("intraMeta");
-  if (L) {
-    intraMeta.textContent = "Portfolio " + fmtSignedPct(dayPortPct) + " vs CSI 300 " + fmtSignedPct(dayHsPct) + " (Alpha " + fmtSignedPct(dayAlphaPct) + ")";
-  }
-  renderDualChart("pnlChart", intraLabels, intraP, intraH, null, {
-    width: 920, height: 185, svgClass: "chart-lg", colorA: "#E85A42", colorB: "#38C486", minPad: 0.3,
-    emptyText: "No intraday 5-min ticks yet", fmt: v => (v > 0 ? "+" : "") + v.toFixed(2) + "%"
-  });
 
   document.getElementById("histMeta").textContent = d.historyCount + " records (rolling last 80 trading ticks, newest first)";
   document.getElementById("histBody").innerHTML = d.historyDesc.length === 0
@@ -2175,6 +2104,10 @@ function render(d) {
   }).join("");
 
   document.getElementById("refreshMeta").textContent = "Updated " + d.nowBj.slice(11) + " · Auto-refresh 60s";
+  const smVis = document.getElementById("skillMatrixSection");
+  if (smVis && !smVis.classList.contains("hidden") && typeof skillResizeFn === "function") {
+    setTimeout(skillResizeFn, 40);
+  }
 }
 
 function showLock(msg) {
@@ -3288,7 +3221,7 @@ function applyAppMode_() {
     }
     if (isBazi) ensureBaziEmbed_(Boolean(activeKey));
   } else {
-    if (sm) sm.classList.toggle("hidden", currentAppMode !== "skills");
+    if (sm) sm.classList.toggle("hidden", currentAppMode !== "sentinel");
     if (pm) pm.classList.toggle("hidden", currentAppMode !== "principles");
     if (ssm) ssm.classList.toggle("hidden", currentAppMode !== "signalstack");
     if (cm) cm.classList.toggle("hidden", currentAppMode !== "cinema");
@@ -3310,7 +3243,8 @@ function applyAppMode_() {
 }
 
 function setAppMode(mode) {
-  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack" || mode === "cinema" || mode === "bazi") ? mode : "sentinel";
+  var norm = mode === "skills" ? "sentinel" : mode;
+  currentAppMode = (norm === "sentinel" || norm === "principles" || norm === "signalstack" || norm === "cinema" || norm === "bazi") ? norm : "sentinel";
   try {
     var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "cinema" ? "#cinema" : (currentAppMode === "bazi" ? "#bazi" : "")));
     var nextUrl = location.pathname + hashPart;
@@ -6199,6 +6133,7 @@ function renderCinema_() {
 
   if (saved) {
     activeKey = saved;
+    if (reqPage === "skills") currentAppMode = "sentinel";
     if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "cinema" || reqPage === "bazi") openGuestView(reqPage);
     fetchData(saved, false);
   } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema" || reqPage === "bazi") {
