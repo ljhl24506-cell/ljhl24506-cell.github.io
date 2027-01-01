@@ -131,10 +131,10 @@
     },
     {
       "id": "web",
-      "title": "🌐 双 Chrome 插件 (CWS LIVE) & 35页pSEO",
-      "tag": "✅ VaultTabs & TableMint",
+      "title": "🌐 3 Chrome 插件 & 41页pSEO矩阵",
+      "tag": "✅ 2 LIVE · 1 筹备中",
       "tag_class": "ok",
-      "desc": "VaultTabs 与 TableMint 均已 Published - public；35 页计算器矩阵已提交 GSC（42 URLs Success）。GA4 近 7 天 15 Views / 7 活跃。",
+      "desc": "VaultTabs 与 TableMint 均已 Published - public；ChatMint 筹备提交 CWS；41 页计算器矩阵已更新待 GSC 重提。GA4 近 7 天 15 Views / 7 活跃。",
       "links": [
         {
           "label": "VaultTabs 商店页",
@@ -146,30 +146,43 @@
           "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"
         },
         {
-          "label": "35页计算器目录",
+          "label": "ChatMint 预览页",
+          "url": "https://signalstack-studio.netlify.app/chatmint"
+        },
+        {
+          "label": "41页计算器目录",
           "url": "https://signalstack-studio.netlify.app/tools/"
         }
       ]
     },
     {
       "id": "gumroad",
-      "title": "💳 Gumroad · $19 Quick-Fix Kit (LIVE) + $29 Vault",
-      "tag": "✅ $19 已上线",
+      "title": "💳 Gumroad · 4 款数字产品全线 LIVE",
+      "tag": "✅ $15×2 · $19 · $29",
       "tag_class": "ok",
-      "desc": "$19 引流品 AI Cost & Routing Quick-Fix Kit (knbckd) 已正式上线，并与 /pricing#quick-fix-kit 及 35 页 pSEO 动态结果 CTA 联动；主力包 $29 Vault (ttrlcr) 同步在售。",
+      "desc": "VaultTabs Pro ($15)、TableMint Pro ($15)、AI Cost & Routing Quick-Fix Kit ($19, knbckd) 与 Solo Operator Vault ($29, ttrlcr) 均已上线 Gumroad。",
       "links": [
         {
-          "label": "$19 引流品页",
-          "url": "https://5026056601902.gumroad.com/l/knbckd",
+          "label": "VaultTabs Pro $15",
+          "url": "https://5026056601902.gumroad.com/l/vaulttabs-pro",
           "primary": true
+        },
+        {
+          "label": "TableMint Pro $15",
+          "url": "https://5026056601902.gumroad.com/l/tablemint-pro",
+          "primary": true
+        },
+        {
+          "label": "$19 Quick-Fix Kit",
+          "url": "https://5026056601902.gumroad.com/l/knbckd"
+        },
+        {
+          "label": "$29 Operator Vault",
+          "url": "https://5026056601902.gumroad.com/l/ttrlcr"
         },
         {
           "label": "Pricing 页",
           "url": "https://signalstack-studio.netlify.app/pricing"
-        },
-        {
-          "label": "Gumroad 后台",
-          "url": "https://gumroad.com/dashboard"
         }
       ]
     }
