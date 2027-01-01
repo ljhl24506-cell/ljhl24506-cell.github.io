@@ -1,24 +1,24 @@
 :root {
-  --bg: #0B0908;
-  --surface: #171311;
-  --surface-tint: #211B18;
-  --surface-hover: #2A221E;
-  --ink: #F7F2EC;
-  --muted: #B3A598;
-  --divider: rgba(232, 173, 130, 0.16);
-  --divider-strong: rgba(232, 173, 130, 0.30);
+  --bg: #0C1C15;
+  --surface: #12271E;
+  --surface-tint: #183327;
+  --surface-hover: #1F4032;
+  --ink: #F4F7F2;
+  --muted: #9FC0AE;
+  --divider: rgba(128, 206, 168, 0.16);
+  --divider-strong: rgba(128, 206, 168, 0.30);
 
   /* Strictly 5 Wu Xing colors (dark-obsidian calibrated for Fire x Wood) */
-  --fire: #E5533D;
-  --fire-soft: rgba(229, 83, 61, 0.16);
-  --wood: #34B37A;
-  --wood-soft: rgba(52, 179, 122, 0.16);
-  --earth: #B8834E;
-  --earth-soft: rgba(184, 131, 78, 0.17);
-  --metal: #E8AD2B;
-  --metal-soft: rgba(232, 173, 43, 0.17);
-  --water: #4E8EC2;
-  --water-soft: rgba(78, 142, 194, 0.16);
+  --fire: #E85A42;
+  --fire-soft: rgba(232, 90, 66, 0.16);
+  --wood: #38C486;
+  --wood-soft: rgba(56, 196, 134, 0.16);
+  --earth: #C48E54;
+  --earth-soft: rgba(196, 142, 84, 0.17);
+  --metal: #F0B43B;
+  --metal-soft: rgba(240, 180, 59, 0.17);
+  --water: #589AD0;
+  --water-soft: rgba(88, 154, 208, 0.16);
 
   /* 3 body font-size steps + 1 compact chart/table step */
   --text-h: 18px;
@@ -55,8 +55,8 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 80% 50% at 12% -10%, rgba(229, 83, 61, 0.18), transparent 60%),
-    radial-gradient(ellipse 70% 45% at 88% 0%, rgba(52, 179, 122, 0.15), transparent 60%);
+    radial-gradient(ellipse 80% 50% at 12% -10%, rgba(232, 90, 66, 0.18), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 88% 0%, rgba(56, 196, 134, 0.15), transparent 60%);
   background-attachment: fixed;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -94,14 +94,14 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 9, 8, 0.92);
+  background: rgba(12, 28, 21, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--divider);
   transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
 }
 
 .app-header.is-scrolled {
-  background: rgba(23, 19, 17, 0.96);
+  background: rgba(18, 39, 30, 0.96);
   border-bottom-color: var(--divider-strong);
 }
 
@@ -163,7 +163,7 @@ a {
 
 .nav-tab:hover {
   color: var(--ink);
-  background: rgba(33, 27, 24, 0.72);
+  background: rgba(24, 51, 39, 0.72);
 }
 
 .nav-tab.is-active {
@@ -331,8 +331,8 @@ a {
     -45deg,
     #E0A11B,
     #E0A11B 4px,
-    rgba(11, 9, 8, 0.52) 4px,
-    rgba(11, 9, 8, 0.52) 7px
+    rgba(12, 28, 21, 0.52) 4px,
+    rgba(12, 28, 21, 0.52) 7px
   );
 }
 
@@ -445,7 +445,7 @@ a {
 
 .sample-link:hover {
   color: var(--ink);
-  background: rgba(33, 27, 24, 0.72);
+  background: rgba(24, 51, 39, 0.72);
 }
 
 .sample-link.is-active {

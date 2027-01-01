@@ -11,11 +11,11 @@
   };
 
   const ELEMENT_COLORS = {
-    "火": "#E5533D",
-    "木": "#34B37A",
-    "土": "#B8834E",
-    "金": "#E8AD2B",
-    "水": "#4E8EC2",
+    "火": "#E85A42",
+    "木": "#38C486",
+    "土": "#C48E54",
+    "金": "#F0B43B",
+    "水": "#589AD0",
   };
 
   const CHAR_ELEMENT = {
@@ -151,7 +151,7 @@
   }
 
   function getColor(el) {
-    return ELEMENT_COLORS[el] || "#B8834E";
+    return ELEMENT_COLORS[el] || "#C48E54";
   }
 
   function isColdMetalChar(ch, warm) {
@@ -221,8 +221,8 @@
   function svgPatternDefs() {
     return `<defs>
       <pattern id="hatch-cold-metal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-        <rect width="7" height="7" fill="#E8AD2B"></rect>
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#0B0908" stroke-width="2.6" stroke-opacity="0.58"></line>
+        <rect width="7" height="7" fill="#F0B43B"></rect>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#0C1C15" stroke-width="2.6" stroke-opacity="0.58"></line>
       </pattern>
     </defs>`;
   }
@@ -1112,8 +1112,8 @@
     const gridHtml = [maxAbs * 0.5, 0, -maxAbs * 0.5].map((gv) => {
       const y = zeroY - (gv / maxAbs) * (innerH / 2);
       const isZero = Math.abs(gv) < 0.001;
-      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? "#B3A598" : "rgba(232,173,130,0.20)"}" stroke-width="${isZero ? 1.2 : 1}" stroke-dasharray="${isZero ? "" : "3,3"}"></line>
-        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#B3A598">${isZero ? "0" : fmtSigned(gv, 1)}</text>`;
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? "#9FC0AE" : "rgba(128,206,168,0.20)"}" stroke-width="${isZero ? 1.2 : 1}" stroke-dasharray="${isZero ? "" : "3,3"}"></line>
+        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#9FC0AE">${isZero ? "0" : fmtSigned(gv, 1)}</text>`;
     }).join("");
 
     const barsHtml = shichens.map((s, idx) => {
@@ -1127,16 +1127,16 @@
       const labelY = sc >= 0 ? y - 6 : y + barH + 13;
       const isSel = selectedIdx === s.index;
       const tagText = s.best ? "宜" : (s.avoid ? "慎" : "");
-      const tagCol = s.best ? "#34B37A" : "#E5533D";
+      const tagCol = s.best ? "#38C486" : "#E85A42";
       const segsSvg = renderBarSegmentsSvg(x, y, barW, barH, sc >= 0, s.segments, gz, Boolean(s.warm));
 
       return `<g class="chart-bar-hit${isSel ? " is-selected" : ""}" data-shichen-idx="${s.index}">
         <rect x="${(cx - slotW / 2 + 2).toFixed(1)}" y="${padT - 10}" width="${(slotW - 4).toFixed(1)}" height="${innerH + 54}" fill="transparent"></rect>
         ${segsSvg}
-        <rect class="bar-outline" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="none" stroke="${isSel ? "#F7F2EC" : "transparent"}" stroke-width="1.6" rx="1"></rect>
+        <rect class="bar-outline" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="none" stroke="${isSel ? "#F4F7F2" : "transparent"}" stroke-width="1.6" rx="1"></rect>
         <text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${scoreColor(sc)}">${esc(formatScoreDisplay(s.display != null ? s.display : sc))}</text>
-        <text x="${cx.toFixed(1)}" y="${H - 36}" text-anchor="middle" font-size="12" font-weight="600" fill="#F7F2EC">${esc(scName)}</text>
-        <text x="${cx.toFixed(1)}" y="${H - 21}" text-anchor="middle" font-size="11" fill="#B3A598">${esc(gz)}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 36}" text-anchor="middle" font-size="12" font-weight="600" fill="#F4F7F2">${esc(scName)}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 21}" text-anchor="middle" font-size="11" fill="#9FC0AE">${esc(gz)}</text>
         ${tagText ? `<text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="${tagCol}">${tagText}</text>` : ""}
       </g>`;
     }).join("");
@@ -1317,7 +1317,7 @@
     const xOf = (idx) => padL + (points.length > 1 ? (idx / (points.length - 1)) * innerW : innerW / 2);
     const yOf = (val) => zeroY - (val / maxAbs) * (innerH / 2);
 
-    // Split segments cleanly at zero crossings so above-0 is strictly #34B37A and below-0 is strictly #4E8EC2.
+    // Split segments cleanly at zero crossings so above-0 is strictly #38C486 and below-0 is strictly #589AD0.
     const posLines = [];
     const negLines = [];
     const posAreas = [];
@@ -1332,18 +1332,18 @@
       const y2 = yOf(b.score);
 
       if ((a.score >= 0 && b.score >= 0) || (a.score < 0 && b.score < 0)) {
-        const line = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${a.score >= 0 ? "#34B37A" : "#4E8EC2"}" stroke-width="2.4" stroke-linecap="round"></line>`;
-        const area = `<polygon points="${x1.toFixed(1)},${zeroY.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${zeroY.toFixed(1)}" fill="${a.score >= 0 ? "rgba(52,179,122,0.22)" : "rgba(78,142,194,0.20)"}"></polygon>`;
+        const line = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${a.score >= 0 ? "#38C486" : "#589AD0"}" stroke-width="2.4" stroke-linecap="round"></line>`;
+        const area = `<polygon points="${x1.toFixed(1)},${zeroY.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${zeroY.toFixed(1)}" fill="${a.score >= 0 ? "rgba(56,196,134,0.22)" : "rgba(88,154,208,0.20)"}"></polygon>`;
         if (a.score >= 0) { posLines.push(line); posAreas.push(area); }
         else { negLines.push(line); negAreas.push(area); }
       } else {
         const t = a.score / (a.score - b.score);
         const mx = x1 + (x2 - x1) * t;
         const firstPos = a.score >= 0;
-        const c1 = firstPos ? "#34B37A" : "#4E8EC2";
-        const c2 = firstPos ? "#4E8EC2" : "#34B37A";
-        const f1 = firstPos ? "rgba(52,179,122,0.22)" : "rgba(78,142,194,0.20)";
-        const f2 = firstPos ? "rgba(78,142,194,0.20)" : "rgba(52,179,122,0.22)";
+        const c1 = firstPos ? "#38C486" : "#589AD0";
+        const c2 = firstPos ? "#589AD0" : "#38C486";
+        const f1 = firstPos ? "rgba(56,196,134,0.22)" : "rgba(88,154,208,0.20)";
+        const f2 = firstPos ? "rgba(88,154,208,0.20)" : "rgba(56,196,134,0.22)";
 
         const l1 = `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${mx.toFixed(1)}" y2="${zeroY.toFixed(1)}" stroke="${c1}" stroke-width="2.4" stroke-linecap="round"></line>`;
         const l2 = `<line x1="${mx.toFixed(1)}" y1="${zeroY.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c2}" stroke-width="2.4" stroke-linecap="round"></line>`;
@@ -1358,8 +1358,8 @@
     const gridHtml = gridYs.map((gv) => {
       const y = yOf(gv);
       const isZero = Math.abs(gv) < 0.001;
-      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? "#B3A598" : "rgba(232,173,130,0.20)"}" stroke-width="${isZero ? 1.5 : 1}" stroke-dasharray="${isZero ? "" : "3,3"}"></line>
-        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#B3A598">${isZero ? "0" : fmtSigned(gv, 1)}</text>`;
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? "#9FC0AE" : "rgba(128,206,168,0.20)"}" stroke-width="${isZero ? 1.5 : 1}" stroke-dasharray="${isZero ? "" : "3,3"}"></line>
+        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#9FC0AE">${isZero ? "0" : fmtSigned(gv, 1)}</text>`;
     }).join("");
 
     const dotsHtml = points.map((p, idx) => {
@@ -1371,20 +1371,20 @@
       const showDayLabel = idx === 0 || idx === points.length - 1 || p.dayNum % labelStep === 1 || isSel;
       return `<g class="chart-bar-hit" data-curve-day="${esc(p.dateStr)}">
         <rect x="${(cx - innerW / points.length / 2).toFixed(1)}" y="${padT}" width="${(innerW / points.length).toFixed(1)}" height="${innerH + 34}" fill="transparent"></rect>
-        ${isSel ? `<line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${padT + innerH}" stroke="${p.score >= 0 ? "#34B37A" : "#4E8EC2"}" stroke-width="1" stroke-dasharray="3,3" opacity="0.65"></line>` : ""}
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isSel ? 6.5 : 4.2}" fill="${fill}" stroke="#0B0908" stroke-width="${isSel ? 2 : 1.3}"></circle>
-        ${isSel ? `<text x="${cx.toFixed(1)}" y="${(p.score >= 0 ? cy - 11 : cy + 18).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${p.score >= 0 ? "#34B37A" : "#4E8EC2"}">${esc(p.display)}</text>` : ""}
-        ${showDayLabel ? `<text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" font-weight="${isSel ? "700" : "500"}" fill="${isSel ? "#F7F2EC" : "#B3A598"}">${p.dayNum}</text>` : ""}
-        ${p.term ? `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10" font-weight="600" fill="#34B37A">${esc(p.term)}</text>` : ""}
+        ${isSel ? `<line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${padT + innerH}" stroke="${p.score >= 0 ? "#38C486" : "#589AD0"}" stroke-width="1" stroke-dasharray="3,3" opacity="0.65"></line>` : ""}
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isSel ? 6.5 : 4.2}" fill="${fill}" stroke="#0C1C15" stroke-width="${isSel ? 2 : 1.3}"></circle>
+        ${isSel ? `<text x="${cx.toFixed(1)}" y="${(p.score >= 0 ? cy - 11 : cy + 18).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${p.score >= 0 ? "#38C486" : "#589AD0"}">${esc(p.display)}</text>` : ""}
+        ${showDayLabel ? `<text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" font-weight="${isSel ? "700" : "500"}" fill="${isSel ? "#F4F7F2" : "#9FC0AE"}">${p.dayNum}</text>` : ""}
+        ${p.term ? `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10" font-weight="600" fill="#38C486">${esc(p.term)}</text>` : ""}
       </g>`;
     }).join("");
 
     return `<svg viewBox="0 0 ${W} ${H}" class="chart-svg" role="img" aria-label="月度投资与运势零轴走势曲线">
       ${svgPatternDefs()}
-      <rect x="${padL}" y="${padT}" width="${innerW}" height="${(innerH / 2).toFixed(1)}" fill="rgba(52,179,122,0.08)"></rect>
-      <rect x="${padL}" y="${zeroY.toFixed(1)}" width="${innerW}" height="${(innerH / 2).toFixed(1)}" fill="rgba(78,142,194,0.08)"></rect>
-      <text x="${padL + 10}" y="${padT + 16}" font-size="12" font-weight="600" fill="#34B37A">横轴上方（&gt; 0）· 可大胆投资 / 积极布局</text>
-      <text x="${padL + 10}" y="${padT + innerH - 8}" font-size="12" font-weight="600" fill="#4E8EC2">横轴下方（&lt; 0）· 不要硬投 / 严守防守</text>
+      <rect x="${padL}" y="${padT}" width="${innerW}" height="${(innerH / 2).toFixed(1)}" fill="rgba(56,196,134,0.08)"></rect>
+      <rect x="${padL}" y="${zeroY.toFixed(1)}" width="${innerW}" height="${(innerH / 2).toFixed(1)}" fill="rgba(88,154,208,0.08)"></rect>
+      <text x="${padL + 10}" y="${padT + 16}" font-size="12" font-weight="600" fill="#38C486">横轴上方（&gt; 0）· 可大胆投资 / 积极布局</text>
+      <text x="${padL + 10}" y="${padT + innerH - 8}" font-size="12" font-weight="600" fill="#589AD0">横轴下方（&lt; 0）· 不要硬投 / 严守防守</text>
       ${gridHtml}
       ${posAreas.join("")}
       ${negAreas.join("")}
@@ -1512,13 +1512,13 @@
           <text x="${(x1 + w / 2).toFixed(1)}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF" style="paint-order:stroke;stroke:rgba(29,32,38,0.55);stroke-width:3px;">${esc(it.gz)}</text>
         </g>`;
       }).join("");
-      return `<text x="${padL - 12}" y="${y + h / 2 + 5}" text-anchor="end" font-size="12.5" font-weight="600" fill="#F7F2EC">${label}</text>${segs}`;
+      return `<text x="${padL - 12}" y="${y + h / 2 + 5}" text-anchor="end" font-size="12.5" font-weight="600" fill="#F4F7F2">${label}</text>${segs}`;
     }
 
     const ticks = [2017, 2022, 2027, 2032, 2037, 2042, 2047].map((yr) => {
       const x = xOf(yr);
-      return `<line x1="${x.toFixed(1)}" y1="28" x2="${x.toFixed(1)}" y2="152" stroke="rgba(232,173,130,0.20)" stroke-width="1"></line>
-        <text x="${x.toFixed(1)}" y="172" text-anchor="middle" font-size="12" fill="#B3A598">${yr}</text>`;
+      return `<line x1="${x.toFixed(1)}" y1="28" x2="${x.toFixed(1)}" y2="152" stroke="rgba(128,206,168,0.20)" stroke-width="1"></line>
+        <text x="${x.toFixed(1)}" y="172" text-anchor="middle" font-size="12" fill="#9FC0AE">${yr}</text>`;
     }).join("");
 
     const nextSwitch = rawPers.find((lk) => lk.switchYear > 2027 && lk.switchYear < 2029);
@@ -1530,10 +1530,10 @@
       ${ticks}
       ${drawTrack(extTrack, 38, 44, "外部大运", () => false)}
       ${drawTrack(rawPers, 98, 44, "自身大运", (gz) => gz.includes("巳") || gz.includes("午"))}
-      <line x1="${nowX.toFixed(1)}" y1="24" x2="${nowX.toFixed(1)}" y2="154" stroke="#4E8EC2" stroke-width="1.4" stroke-dasharray="3,3"></line>
-      <text x="${(nowX - 6).toFixed(1)}" y="18" text-anchor="end" font-size="11.5" font-weight="600" fill="#4E8EC2">2027.01</text>
-      <line x1="${markerX.toFixed(1)}" y1="24" x2="${markerX.toFixed(1)}" y2="154" stroke="#E5533D" stroke-width="1.8" stroke-dasharray="4,3"></line>
-      <text x="${(markerX + 5).toFixed(1)}" y="18" text-anchor="start" font-size="11.5" font-weight="700" fill="#E5533D">${nextSwitch ? `交${esc(nextSwitch.gz)}` : "换运节点"}</text>
+      <line x1="${nowX.toFixed(1)}" y1="24" x2="${nowX.toFixed(1)}" y2="154" stroke="#589AD0" stroke-width="1.4" stroke-dasharray="3,3"></line>
+      <text x="${(nowX - 6).toFixed(1)}" y="18" text-anchor="end" font-size="11.5" font-weight="600" fill="#589AD0">2027.01</text>
+      <line x1="${markerX.toFixed(1)}" y1="24" x2="${markerX.toFixed(1)}" y2="154" stroke="#E85A42" stroke-width="1.8" stroke-dasharray="4,3"></line>
+      <text x="${(markerX + 5).toFixed(1)}" y="18" text-anchor="start" font-size="11.5" font-weight="700" fill="#E85A42">${nextSwitch ? `交${esc(nextSwitch.gz)}` : "换运节点"}</text>
     </svg>`;
   }
 
@@ -1569,8 +1569,8 @@
     const gridHtml = [maxAbs * 0.5, 0, -maxAbs * 0.5].map((gv) => {
       const y = zeroY - (gv / maxAbs) * (innerH / 2);
       const isZero = Math.abs(gv) < 0.001;
-      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? "#B3A598" : "rgba(232,173,130,0.20)"}" stroke-width="${isZero ? 1.2 : 1}" stroke-dasharray="${isZero ? "" : "3,3"}"></line>
-        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#B3A598">${isZero ? "0" : fmtSigned(gv, 1)}</text>`;
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? "#9FC0AE" : "rgba(128,206,168,0.20)"}" stroke-width="${isZero ? 1.2 : 1}" stroke-dasharray="${isZero ? "" : "3,3"}"></line>
+        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#9FC0AE">${isZero ? "0" : fmtSigned(gv, 1)}</text>`;
     }).join("");
 
     const barsHtml = series.map((d, idx) => {
@@ -1587,13 +1587,13 @@
       const segsSvg = renderBarSegmentsSvg(x, y, barW, barH, sc >= 0, d.segments, gz, Boolean(d.warm));
 
       return `<g class="chart-bar-hit${isSel ? " is-selected" : ""}" data-year-bar="${yr}">
-        <rect x="${(cx - slotW / 2 + 1).toFixed(1)}" y="${padT - 10}" width="${(slotW - 2).toFixed(1)}" height="${innerH + 74}" fill="${isSel ? "rgba(232,173,130,0.10)" : "transparent"}"></rect>
+        <rect x="${(cx - slotW / 2 + 1).toFixed(1)}" y="${padT - 10}" width="${(slotW - 2).toFixed(1)}" height="${innerH + 74}" fill="${isSel ? "rgba(128,206,168,0.10)" : "transparent"}"></rect>
         ${segsSvg}
-        <rect class="bar-outline" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="none" stroke="${isSel ? "#F7F2EC" : "transparent"}" stroke-width="1.8" rx="1"></rect>
+        <rect class="bar-outline" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="none" stroke="${isSel ? "#F4F7F2" : "transparent"}" stroke-width="1.8" rx="1"></rect>
         <text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="${scoreColor(sc)}">${esc(formatScoreDisplay(d.display != null ? d.display : sc))}</text>
-        <text x="${cx.toFixed(1)}" y="${H - 48}" text-anchor="middle" font-size="11.5" font-weight="${isSel ? "700" : "500"}" fill="#F7F2EC">${yr}</text>
-        <text x="${cx.toFixed(1)}" y="${H - 32}" text-anchor="middle" font-size="11" fill="#B3A598">${esc(gz)}</text>
-        ${empText ? `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${empText.startsWith("-") ? "#E5533D" : "#34B37A"}">${esc(empText)}</text>` : ""}
+        <text x="${cx.toFixed(1)}" y="${H - 48}" text-anchor="middle" font-size="11.5" font-weight="${isSel ? "700" : "500"}" fill="#F4F7F2">${yr}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 32}" text-anchor="middle" font-size="11" fill="#9FC0AE">${esc(gz)}</text>
+        ${empText ? `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${empText.startsWith("-") ? "#E85A42" : "#38C486"}">${esc(empText)}</text>` : ""}
       </g>`;
     }).join("");
 
@@ -1637,8 +1637,8 @@
     const gridHtml = [maxAbs * 0.5, 0, -maxAbs * 0.5].map((gv) => {
       const y = zeroY - (gv / maxAbs) * (innerH / 2);
       const isZero = Math.abs(gv) < 0.001;
-      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? "#B3A598" : "rgba(232,173,130,0.20)"}" stroke-width="${isZero ? 1.2 : 1}" stroke-dasharray="${isZero ? "" : "3,3"}"></line>
-        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#B3A598">${isZero ? "0" : fmtSigned(gv, 1)}</text>`;
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isZero ? "#9FC0AE" : "rgba(128,206,168,0.20)"}" stroke-width="${isZero ? 1.2 : 1}" stroke-dasharray="${isZero ? "" : "3,3"}"></line>
+        <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#9FC0AE">${isZero ? "0" : fmtSigned(gv, 1)}</text>`;
     }).join("");
 
     const barsHtml = series.map((d, idx) => {
@@ -1658,11 +1658,11 @@
         <rect x="${(cx - slotW / 2 + 2).toFixed(1)}" y="${padT - 10}" width="${(slotW - 4).toFixed(1)}" height="${innerH + extraPad + 2}" fill="transparent"></rect>
         ${segsSvg}
         <text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${scoreColor(sc)}">${esc(formatScoreDisplay(d.display != null ? d.display : sc))}</text>
-        <text x="${cx.toFixed(1)}" y="${is2026 ? H - 62 : (is2027 ? H - 48 : H - 28)}" text-anchor="middle" font-size="12" font-weight="600" fill="#F7F2EC">${mo}月</text>
-        <text x="${cx.toFixed(1)}" y="${is2026 ? H - 46 : (is2027 ? H - 32 : H - 12)}" text-anchor="middle" font-size="11" fill="#B3A598">${esc(gz)}</text>
-        ${emp && emp.pnl ? `<text x="${cx.toFixed(1)}" y="${H - 28}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${emp.pnl.startsWith("-") ? "#E5533D" : "#34B37A"}">${esc(emp.pnl)}</text>` : ""}
-        ${emp && emp.alpha ? `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#4E8EC2">α${esc(emp.alpha)}</text>` : ""}
-        ${pm && pm.targetWan != null ? `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B8834E">${esc(String(pm.targetWan))}万</text>` : ""}
+        <text x="${cx.toFixed(1)}" y="${is2026 ? H - 62 : (is2027 ? H - 48 : H - 28)}" text-anchor="middle" font-size="12" font-weight="600" fill="#F4F7F2">${mo}月</text>
+        <text x="${cx.toFixed(1)}" y="${is2026 ? H - 46 : (is2027 ? H - 32 : H - 12)}" text-anchor="middle" font-size="11" fill="#9FC0AE">${esc(gz)}</text>
+        ${emp && emp.pnl ? `<text x="${cx.toFixed(1)}" y="${H - 28}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${emp.pnl.startsWith("-") ? "#E85A42" : "#38C486"}">${esc(emp.pnl)}</text>` : ""}
+        ${emp && emp.alpha ? `<text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" fill="#589AD0">α${esc(emp.alpha)}</text>` : ""}
+        ${pm && pm.targetWan != null ? `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#C48E54">${esc(String(pm.targetWan))}万</text>` : ""}
       </g>`;
     }).join("");
 
