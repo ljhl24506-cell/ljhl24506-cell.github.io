@@ -73,6 +73,11 @@
     serverOnline: false,
     vaultMode: false,
     unlocked: true,
+    embedMode: false,
+    cloudSyncUrl: "",
+    cloudKey: "",
+    cloudSyncStatus: "idle",
+    cloudPushTimer: null,
     todos: cloneObj(DEFAULT_TODOS),
     toastTimer: null,
   };
@@ -282,10 +287,124 @@
     return base;
   }
 
+  function notifyParentHeight() {
+    if (!state.embedMode || window.parent === window) return;
+    try {
+      const h = Math.max(
+        document.documentElement ? document.documentElement.scrollHeight : 0,
+        document.body ? document.body.scrollHeight : 0,
+        640
+      );
+      window.parent.postMessage({ type: "bazi-resize", height: Math.ceil(h) + 8 }, location.origin);
+    } catch {
+      // Ignore cross-origin messaging errors.
+    }
+  }
+
+  async function pullCloudTodos() {
+    if (!state.vaultMode || !state.cloudSyncUrl || !state.cloudKey) return;
+    state.cloudSyncStatus = "syncing";
+    updateHeaderStatus();
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 7000);
+      const res = await fetch(state.cloudSyncUrl, {
+        method: "POST",
+        credentials: "omit",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "get_bazi_todos", k: state.cloudKey }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(t);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || !data.ok) {
+        state.cloudSyncStatus = "local";
+        updateHeaderStatus();
+        return;
+      }
+      const remoteTs = data.todos && data.todos.updatedAt ? Date.parse(data.todos.updatedAt) || 0 : 0;
+      const localTs = state.todos && state.todos.updatedAt ? Date.parse(state.todos.updatedAt) || 0 : 0;
+      if (data.todos && remoteTs > localTs) {
+        state.todos = normalizeTodos(data.todos);
+        safeWriteStorage(STORAGE_KEYS.todos, state.todos);
+        state.cloudSyncStatus = "synced";
+        updateHeaderStatus();
+        renderActiveView();
+      } else if (localTs > remoteTs && hasAnyTodoData(state.todos)) {
+        state.cloudSyncStatus = "syncing";
+        updateHeaderStatus();
+        await pushCloudTodosNow();
+      } else {
+        state.cloudSyncStatus = "synced";
+        updateHeaderStatus();
+      }
+    } catch {
+      state.cloudSyncStatus = "local";
+      updateHeaderStatus();
+    }
+  }
+
+  function hasAnyTodoData(todos) {
+    if (!todos) return false;
+    return Boolean(
+      Object.keys(todos.checks || {}).length
+      || Object.keys(todos.customDaily || {}).length
+      || (todos.customLongTerm || []).length
+      || Object.keys(todos.stepStatusOverrides || {}).length
+    );
+  }
+
+  async function pushCloudTodosNow() {
+    if (!state.vaultMode || !state.cloudSyncUrl || !state.cloudKey) return false;
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch(state.cloudSyncUrl, {
+        method: "POST",
+        credentials: "omit",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "save_bazi_todos", k: state.cloudKey, todos: state.todos }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(t);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data && data.ok) {
+        state.cloudSyncStatus = "synced";
+        updateHeaderStatus();
+        return true;
+      }
+      state.cloudSyncStatus = "local";
+      updateHeaderStatus();
+      return false;
+    } catch {
+      state.cloudSyncStatus = "local";
+      updateHeaderStatus();
+      return false;
+    }
+  }
+
+  function scheduleCloudTodosPush() {
+    if (!state.vaultMode || !state.cloudSyncUrl || !state.cloudKey) return;
+    state.cloudSyncStatus = "syncing";
+    updateHeaderStatus();
+    clearTimeout(state.cloudPushTimer);
+    state.cloudPushTimer = setTimeout(() => {
+      pushCloudTodosNow();
+    }, 450);
+  }
+
   async function persistTodos() {
     state.todos.updatedAt = new Date().toISOString();
     safeWriteStorage(STORAGE_KEYS.todos, state.todos);
-    if (state.serverOnline && !state.vaultMode) {
+    if (state.vaultMode) {
+      scheduleCloudTodosPush();
+      return;
+    }
+    if (state.serverOnline) {
       try {
         const res = await fetch("/api/todos", {
           method: "PUT",
@@ -306,15 +425,26 @@
     const lockBtn = document.getElementById("btn-vault-lock");
     if (conn) {
       if (state.vaultMode) {
-        conn.textContent = "加密已解锁";
-        conn.className = "status-text is-online";
+        if (state.cloudSyncStatus === "synced") {
+          conn.textContent = "云端已同步";
+          conn.className = "status-text is-online";
+        } else if (state.cloudSyncStatus === "syncing") {
+          conn.textContent = "同步中...";
+          conn.className = "status-text is-online";
+        } else if (state.cloudSyncStatus === "local") {
+          conn.textContent = "本地暂存";
+          conn.className = "status-text is-offline";
+        } else {
+          conn.textContent = "加密已解锁";
+          conn.className = "status-text is-online";
+        }
       } else {
         conn.textContent = state.serverOnline ? "本机已连接" : "离线模式";
         conn.className = `status-text ${state.serverOnline ? "is-online" : "is-offline"}`;
       }
     }
     if (dt) dt.textContent = state.date;
-    if (lockBtn) lockBtn.hidden = !state.vaultMode;
+    if (lockBtn) lockBtn.hidden = !state.vaultMode || state.embedMode;
   }
 
   function enginesReady() {
@@ -374,6 +504,9 @@
     if (payload.profile && window.BaziCalibration && typeof window.BaziCalibration.setProfile === "function") {
       window.BaziCalibration.setProfile(payload.profile, { source: "vault", persist: false });
     }
+    if (typeof payload.cloudSyncUrl === "string" && payload.cloudSyncUrl.startsWith("https://")) {
+      state.cloudSyncUrl = payload.cloudSyncUrl;
+    }
     const localTodos = safeReadStorage(STORAGE_KEYS.todos, null);
     if (localTodos && localTodos.updatedAt) {
       state.todos = normalizeTodos(localTodos);
@@ -410,6 +543,7 @@
     const tryUnlock = async (pw, silent) => {
       try {
         const payload = await decryptVault(vaultObj, pw);
+        state.cloudKey = pw;
         hydrateVaultPayload(payload);
         safeWriteStorage(STORAGE_KEYS.vaultKey, pw);
         state.unlocked = true;
@@ -418,6 +552,8 @@
         if (errEl) errEl.hidden = true;
         updateHeaderStatus();
         renderActiveView();
+        notifyParentHeight();
+        pullCloudTodos();
         return true;
       } catch {
         if (!silent && errEl) {
@@ -516,7 +652,11 @@
       history.replaceState(null, "", `#${viewName}`);
     }
     renderActiveView();
-    window.scrollTo({ top: 0, behavior: "auto" });
+    if (state.embedMode) {
+      setTimeout(notifyParentHeight, 30);
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
   }
 
   function openDateInToday(dateStr) {
@@ -2037,6 +2177,21 @@
     const hashView = (location.hash || "").replace("#", "");
     const initialView = ["today", "calendar", "timeline", "plans"].includes(hashView) ? hashView : "today";
     state.planTab = safeReadStorage(STORAGE_KEYS.planTab, "daily") || "daily";
+
+    try {
+      const sp = new URLSearchParams(location.search || "");
+      state.embedMode = sp.get("embed") === "1";
+    } catch {
+      state.embedMode = false;
+    }
+    if (state.embedMode && document.body) {
+      document.body.classList.add("is-embed");
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(() => notifyParentHeight());
+        ro.observe(document.body);
+      }
+      window.addEventListener("load", notifyParentHeight);
+    }
 
     const d = parseDateStr(state.date);
     state.calYear = Math.min(2037, Math.max(2021, d.getFullYear()));

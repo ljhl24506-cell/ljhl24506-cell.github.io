@@ -2193,6 +2193,21 @@ a {
   }
 }
 
+body.is-embed {
+  min-height: 0;
+  background: var(--bg);
+}
+
+body.is-embed .app-header {
+  position: static;
+  backdrop-filter: none;
+}
+
+body.is-embed .app-main {
+  max-width: none;
+  padding: 16px 18px 24px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

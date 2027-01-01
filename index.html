@@ -21,6 +21,12 @@
   .cinema-preprod-label { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#38bdf8; }
   .cinema-preprod-stats { font-size:12px; color:#cbd5e1; line-height:1.45; }
   .cinema-preprod-badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(251,191,36,.16); color:#fbbf24; border:1px solid rgba(251,191,36,.42); }
+  .bazi-embed-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+  .bazi-embed-head h2 { margin:0; font-size:15.5px; letter-spacing:-0.01em; }
+  .bazi-embed-head h2 span { font-size:12px; font-weight:500; color:#94a3b8; margin-left:8px; }
+  .bazi-embed-frame { width:100%; min-height:760px; border:1px solid rgba(148,163,184,.25); border-radius:12px; background:#FAF8F4; display:block; }
+  .bazi-lock-box { padding:36px 20px; text-align:center; background:rgba(15,23,42,.55); border:1px solid rgba(56,189,248,.22); border-radius:12px; color:#e2e8f0; }
+  .bazi-lock-box p { margin:8px auto 16px; max-width:420px; font-size:13px; color:#94a3b8; line-height:1.55; }
 </style>
 <style>
   :root {
@@ -1375,7 +1381,7 @@
       <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (55) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
-      <a class="lock-alt" href="./bazi/" style="text-decoration:none;display:inline-flex;align-items:center">🧭 八字罗盘 →</a>
+      <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 八字罗盘 →</button>
     </div>
   </div>
 
@@ -1391,7 +1397,7 @@
           <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (55)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
-          <a class="seg-btn" href="./bazi/" style="text-decoration:none;display:inline-flex;align-items:center">🧭 八字罗盘</a>
+          <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 八字罗盘</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
@@ -1414,7 +1420,7 @@
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Daily Principles (10)</button>
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 Cinema</button>
-          <a class="seg-btn" href="./bazi/" style="text-decoration:none;display:inline-flex;align-items:center">🧭 八字罗盘</a>
+          <button class="seg-btn" type="button" data-mode="bazi" onclick="setAppMode('bazi')">🧭 八字罗盘</button>
         </div>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
       </div>
@@ -1512,6 +1518,21 @@
       <div id="cinemaStage" class="cinema-stage"></div>
       <div id="cinemaGrid" class="cinema-grid"></div>
       <div class="foot-note">轨道 A（《THE LAST SIGNAL》Ep 01–06 + S1 大电影）+ 轨道 B（60s+ 原创搞笑合集）· 点击「✓ 通过 / ⚠ 需改」可本地标记审核结果</div>
+    </section>
+
+    <section id="baziSection" class="card hidden">
+      <div class="bazi-embed-head">
+        <h2>🧭 人生八字罗盘 <span>六大生活维度 · 月度零轴曲线 · 规划与待办（加密内嵌）</span></h2>
+        <a class="ss-qbtn" href="./bazi/" target="_blank" rel="noopener noreferrer">↗ 独立全屏</a>
+      </div>
+      <div id="baziEmbedWrap" class="hidden">
+        <iframe id="baziFrame" class="bazi-embed-frame" title="人生八字罗盘" loading="lazy"></iframe>
+      </div>
+      <div id="baziGuestLock" class="bazi-lock-box">
+        <strong style="font-size:15px">该模块已启用 AES-256-GCM 零明文加密保护</strong>
+        <p>请先输入投资哨兵访问密钥解锁主站，即可同一浏览器自动无感解密八字罗盘、长期规划与每日/长期待办。</p>
+        <button class="cinema-btn primary" type="button" onclick="closeGuestSkills()">输入密钥解锁</button>
+      </div>
     </section>
 
     <div id="sentinelSections">
@@ -3145,6 +3166,7 @@ function getRequestedPage_() {
     if (h === "#principles" || h === "#rules") return "principles";
     if (h === "#signalstack" || h === "#ss") return "signalstack";
     if (h === "#cinema" || h === "#videos" || h === "#flow") return "cinema";
+    if (h === "#bazi" || h === "#compass") return "bazi";
     if (h === "#skills" || h === "#atlas" || h === "#graph") return "skills";
     if (h.length > 1) {
       var hp = new URLSearchParams(location.hash.slice(1));
@@ -3152,6 +3174,7 @@ function getRequestedPage_() {
       if (hPage === "principles") return "principles";
       if (hPage === "signalstack" || hPage === "ss") return "signalstack";
       if (hPage === "cinema" || hPage === "videos" || hPage === "flow") return "cinema";
+      if (hPage === "bazi" || hPage === "compass") return "bazi";
       if (hPage === "skills" || hPage === "atlas" || hPage === "graph") return "skills";
     }
     if (location.search && location.search.length > 1) {
@@ -3160,6 +3183,7 @@ function getRequestedPage_() {
       if (sPage === "principles") return "principles";
       if (sPage === "signalstack" || sPage === "ss") return "signalstack";
       if (sPage === "cinema" || sPage === "videos" || sPage === "flow") return "cinema";
+      if (sPage === "bazi" || sPage === "compass") return "bazi";
       if (sPage === "skills" || sPage === "atlas" || sPage === "graph") return "skills";
     }
   } catch (e) {}
@@ -3213,11 +3237,34 @@ function syncUnlockedView_() {
   applyAppMode_();
 }
 
+function ensureBaziEmbed_(unlocked) {
+  var wrap = document.getElementById("baziEmbedWrap");
+  var lockBox = document.getElementById("baziGuestLock");
+  var frame = document.getElementById("baziFrame");
+  if (wrap) wrap.classList.toggle("hidden", !unlocked);
+  if (lockBox) lockBox.classList.toggle("hidden", unlocked);
+  if (unlocked && frame && !frame.getAttribute("src")) {
+    frame.setAttribute("src", "./bazi/?embed=1");
+  }
+}
+
+window.addEventListener("message", function (ev) {
+  if (ev.origin !== location.origin) return;
+  var d = ev.data;
+  if (!d || d.type !== "bazi-resize") return;
+  var frame = document.getElementById("baziFrame");
+  var h = Number(d.height || 0);
+  if (frame && Number.isFinite(h) && h > 400 && h < 12000) {
+    frame.style.height = Math.ceil(h) + "px";
+  }
+});
+
 function applyAppMode_() {
   var sm = document.getElementById("skillMatrixSection");
   var pm = document.getElementById("principlesSection");
   var ssm = document.getElementById("signalStackSection");
   var cm = document.getElementById("cinemaSection");
+  var bm = document.getElementById("baziSection");
   var ss = document.getElementById("sentinelSections");
   var btns = document.querySelectorAll("#modeSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
@@ -3229,27 +3276,32 @@ function applyAppMode_() {
     var isPrin = guestViewType === "principles";
     var isSS = guestViewType === "signalstack";
     var isCin = guestViewType === "cinema";
-    if (sm) sm.classList.toggle("hidden", isPrin || isSS || isCin);
+    var isBazi = guestViewType === "bazi";
+    if (sm) sm.classList.toggle("hidden", isPrin || isSS || isCin || isBazi);
     if (pm) pm.classList.toggle("hidden", !isPrin);
     if (ssm) ssm.classList.toggle("hidden", !isSS);
     if (cm) cm.classList.toggle("hidden", !isCin);
+    if (bm) bm.classList.toggle("hidden", !isBazi);
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isCin ? "🎬 SignalStack Cinema · 双轨视频进度" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
-    if (gp) gp.textContent = isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 55 NODES"));
+    if (gt) gt.textContent = isBazi ? "🧭 人生八字罗盘 · 规划与待办" : (isCin ? "🎬 SignalStack Cinema · 双轨视频进度" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation")));
+    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 55 NODES")));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
       if (gm === guestViewType) gBtns[j].classList.add("active");
       else gBtns[j].classList.remove("active");
     }
+    if (isBazi) ensureBaziEmbed_(Boolean(activeKey));
   } else {
     if (sm) sm.classList.toggle("hidden", currentAppMode !== "skills");
     if (pm) pm.classList.toggle("hidden", currentAppMode !== "principles");
     if (ssm) ssm.classList.toggle("hidden", currentAppMode !== "signalstack");
     if (cm) cm.classList.toggle("hidden", currentAppMode !== "cinema");
+    if (bm) bm.classList.toggle("hidden", currentAppMode !== "bazi");
     if (ss) ss.classList.toggle("hidden", currentAppMode !== "sentinel");
+    if (currentAppMode === "bazi") ensureBaziEmbed_(Boolean(activeKey));
   }
   var rm = document.getElementById("refreshMeta");
   if (rm) rm.classList.toggle("hidden", guestSkillsMode || currentAppMode !== "sentinel");
@@ -3265,9 +3317,9 @@ function applyAppMode_() {
 }
 
 function setAppMode(mode) {
-  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack" || mode === "cinema") ? mode : "sentinel";
+  currentAppMode = (mode === "skills" || mode === "sentinel" || mode === "principles" || mode === "signalstack" || mode === "cinema" || mode === "bazi") ? mode : "sentinel";
   try {
-    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "cinema" ? "#cinema" : ""));
+    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "cinema" ? "#cinema" : (currentAppMode === "bazi" ? "#bazi" : "")));
     var nextUrl = location.pathname + hashPart;
     if ((location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3278,7 +3330,7 @@ function setAppMode(mode) {
 
 function openGuestView(view) {
   guestSkillsMode = true;
-  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema") ? view : "skills";
+  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema" || view === "bazi") ? view : "skills";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
@@ -3286,7 +3338,7 @@ function openGuestView(view) {
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
   try {
-    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : ""));
+    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : (guestViewType === "bazi" ? "#bazi" : "")));
     var nextUrl = location.pathname + hashPart;
     if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3304,7 +3356,7 @@ function closeGuestSkills() {
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("lockView").classList.remove("hidden");
   try {
-    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack" || location.hash === "#cinema") {
+    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack" || location.hash === "#cinema" || location.hash === "#bazi") {
       history.replaceState(null, "", location.pathname);
     }
   } catch (e) {}
@@ -6130,7 +6182,7 @@ function renderCinema_() {
 
 (function init() {
   var reqPage = getRequestedPage_();
-  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") currentAppMode = reqPage;
+  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema" || reqPage === "bazi") currentAppMode = reqPage;
   let urlKey = "";
   try {
     if (location.hash && location.hash.length > 1) {
@@ -6143,7 +6195,7 @@ function renderCinema_() {
     }
     if (urlKey) {
       try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
-      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : (reqPage === "cinema" ? "#cinema" : "")))); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : (reqPage === "cinema" ? "#cinema" : (reqPage === "bazi" ? "#bazi" : ""))))); } catch (e) {}
     }
   } catch (e) {}
 
@@ -6154,9 +6206,9 @@ function renderCinema_() {
 
   if (saved) {
     activeKey = saved;
-    if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "cinema") openGuestView(reqPage);
+    if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "cinema" || reqPage === "bazi") openGuestView(reqPage);
     fetchData(saved, false);
-  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema") {
+  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema" || reqPage === "bazi") {
     openGuestView(reqPage);
   } else {
     showLock("");
