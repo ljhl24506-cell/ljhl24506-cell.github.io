@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bazi-vault-mode" content="encrypted">
+  <title>人生八字罗盘</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="vault-gate" id="vault-gate" hidden>
+    <form class="vault-card" id="vault-form" autocomplete="off">
+      <h1 class="vault-title">人生八字罗盘</h1>
+      <p class="vault-desc">当前为加密静态版。请输入访问口令在浏览器本地解密档案与规划数据。</p>
+      <input type="password" class="ctrl-input vault-input" id="vault-passphrase" placeholder="输入访问口令" required>
+      <button type="submit" class="ctrl-btn is-primary vault-submit" id="vault-submit">解锁进入</button>
+      <p class="vault-error" id="vault-error" role="alert" hidden></p>
+    </form>
+  </div>
+
+  <div id="app-shell">
+    <header class="app-header" id="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a href="#today" class="brand-title" id="brand-home">人生八字罗盘</a>
+        </div>
+        <nav class="nav-tabs" role="tablist" aria-label="主视图切换">
+          <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="today">今日罗盘</button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="calendar">月度曲线</button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="timeline">年度与大运</button>
+          <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="plans">规划与待办</button>
+        </nav>
+        <div class="header-status" id="header-status" aria-live="polite">
+          <span class="status-text" id="connection-label">检测中</span>
+          <span class="status-sep" aria-hidden="true">/</span>
+          <span class="status-date" id="header-date">2027-01-01</span>
+          <button type="button" class="link-btn vault-lock-btn" id="btn-vault-lock" hidden>锁定</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="view-today" class="view-panel is-active" role="tabpanel" aria-label="今日罗盘"></section>
+      <section id="view-calendar" class="view-panel" role="tabpanel" aria-label="月度曲线" hidden></section>
+      <section id="view-timeline" class="view-panel" role="tabpanel" aria-label="年度与大运" hidden></section>
+      <section id="view-plans" class="view-panel" role="tabpanel" aria-label="规划与待办" hidden></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
