@@ -63,6 +63,7 @@
     curveSelectedDate: null,
     selectedYear: null,
     selectedShichen: null,
+    selectedRealityId: null,
     serverOnline: false,
     vaultMode: false,
     unlocked: true,
@@ -905,30 +906,46 @@
 
     const isDayWarm = Boolean(warmth.mWarm && warmth.dWarm) || Number(scores.total || 0) >= 2.5;
     const fb = (getPlans() && getPlans().fireBoosters) || null;
-    const fireBoostersHtml = fb && Array.isArray(fb.items) && fb.items.length
-      ? `<section class="section-block fire-boosters-section">
-          <div class="section-head">
-            <h2 class="section-title">🔥 ${esc(fb.title || "现实补火能量源")}</h2>
-            ${fb.subtitle ? `<span class="section-meta">${esc(fb.subtitle)}</span>` : ""}
+    let fireBoostersHtml = "";
+    if (fb && Array.isArray(fb.items) && fb.items.length) {
+      const posItems = fb.items.filter((x) => Number(x.score || 0) >= 0);
+      const negItems = fb.items.filter((x) => Number(x.score || 0) < 0);
+      const posSum = posItems.reduce((acc, x) => acc + Number(x.score || 0), 0);
+      const negSum = negItems.reduce((acc, x) => acc + Number(x.score || 0), 0);
+      const netSum = posSum + negSum;
+      const selItem = fb.items.find((x) => x.id === state.selectedRealityId) || fb.items[0];
+      const selIsNeg = Number(selItem.score || 0) < 0;
+      fireBoostersHtml = `<section class="section-block fire-boosters-section">
+          <div class="section-head reality-head">
+            <div>
+              <h2 class="section-title">🔥 ${esc(fb.title || "现实环境五行增益与避害图谱")}</h2>
+              ${fb.subtitle ? `<div class="section-meta" style="margin-top:3px;">${esc(fb.subtitle)}</div>` : ""}
+            </div>
+            <div class="reality-summary-pills">
+              <span class="reality-pill is-pos">有利 ${posItems.length} 项 ${esc(fmtSigned(posSum, 1))}分</span>
+              <span class="reality-pill is-neg">有害 ${negItems.length} 项 ${esc(fmtSigned(negSum, 1))}分</span>
+              <span class="reality-pill is-net">净增益 ${esc(fmtSigned(netSum, 1))}分</span>
+            </div>
           </div>
           <div class="fire-day-banner${isDayWarm ? " is-warm" : " is-cold"}">
             <span class="fire-banner-lead">${isDayWarm ? "暖局顺推" : "寒局补火"}</span>
             <span>${esc(isDayWarm ? (fb.warmDayTip || "") : (fb.coldDayTip || ""))}</span>
           </div>
-          <div class="fire-booster-grid">
-            ${fb.items.map((item) => {
-              const elCls = item.el === "木" ? "is-wood" : "is-fire";
-              return `<article class="fire-booster-card ${elCls}">
-                <div class="fire-booster-head">
-                  <span class="fire-booster-title">${esc(item.title || "")}</span>
-                  <span class="fire-booster-tag">${esc(item.tag || "")}</span>
-                </div>
-                <p class="fire-booster-detail">${esc(item.detail || "")}</p>
-              </article>`;
-            }).join("")}
+          <div class="reality-legend-row">
+            <div class="chart-legend">${renderElementLegend()}</div>
+            <span class="small muted">左偏扣分 · 零轴基准 · 右偏提分</span>
           </div>
-        </section>`
-      : "";
+          <div class="chart-scroll reality-chart-wrap">${buildRealityWuxingSvg(fb.items, selItem.id)}</div>
+          <div class="reality-detail-bar${selIsNeg ? " is-neg" : " is-pos"}" role="status" aria-live="polite">
+            <span class="reality-detail-score">${esc(fmtSigned(selItem.score, 1))}分</span>
+            <div class="reality-detail-body">
+              <strong>${esc(selItem.title || "")}</strong>
+              <span class="reality-detail-meta">${esc(selItem.tag || "")} · ${esc(selItem.ratioText || "")}</span>
+              <div class="reality-detail-text">${esc(selItem.detail || "")}</div>
+            </div>
+          </div>
+        </section>`;
+    }
 
     const statusLine = [scores.tierLabel || "", warmth.statusLabel || (warmth.mWarm ? "暖局解冻" : "寒局防守")].filter(Boolean).join(" · ");
     const compactBreakdown = `底盘 ${fmtSigned(baseTotal, 1)} · 共振 ${fmtSigned(synergyAdj, 1)} · 作用 ${fmtSigned(interactionAdj, 1)}`;
@@ -1065,6 +1082,14 @@
       });
     }
 
+    panel.querySelectorAll("[data-reality-id]").forEach((node) => {
+      node.addEventListener("click", () => {
+        state.selectedRealityId = node.dataset.realityId;
+        renderTodayView(panel);
+        if (state.embedMode) setTimeout(notifyParentHeight, 30);
+      });
+    });
+
     panel.querySelectorAll("[data-shichen-idx]").forEach((node) => {
       node.addEventListener("click", () => {
         state.selectedShichen = Number(node.dataset.shichenIdx);
@@ -1127,6 +1152,104 @@
         if (onRerender) onRerender();
       });
     });
+  }
+
+  function buildRealityWuxingSvg(items, selectedId) {
+    if (!Array.isArray(items) || !items.length) return `<div class="empty-state">暂无环境五行数据</div>`;
+    const posItems = items.filter((x) => Number(x.score || 0) >= 0).sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
+    const negItems = items.filter((x) => Number(x.score || 0) < 0).sort((a, b) => Number(a.score || 0) - Number(b.score || 0));
+    const W = 980;
+    const x0 = 548;
+    const maxScale = 3.0;
+    const halfW = 250;
+    const rowH = 36;
+    const barH = 20;
+    const topY = 48;
+    const gapY = negItems.length ? 30 : 0;
+    const rowsH = posItems.length * rowH + gapY + negItems.length * rowH;
+    const H = topY + rowsH + 18;
+
+    const ticks = [-3, -2, -1, 0, 1, 2, 3];
+    const gridHtml = ticks.map((tv) => {
+      const tx = x0 + (tv / maxScale) * halfW;
+      const isZero = tv === 0;
+      return `<line x1="${tx.toFixed(1)}" y1="${topY - 8}" x2="${tx.toFixed(1)}" y2="${H - 12}" stroke="${isZero ? "#F4F7F2" : "rgba(128,206,168,0.18)"}" stroke-width="${isZero ? 1.5 : 1}" stroke-dasharray="${isZero ? "" : "3,4"}"></line>
+        <text x="${tx.toFixed(1)}" y="${topY - 14}" text-anchor="middle" font-size="11" font-weight="${isZero ? "700" : "500"}" fill="${isZero ? "#F4F7F2" : "#9FC0AE"}">${isZero ? "0" : fmtSigned(tv, 1)}</text>`;
+    }).join("");
+
+    const headZones = `
+      <text x="${x0 - halfW * 0.52}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E85A42">◀ 有害泄耗（扣分项）</text>
+      <text x="${x0 + halfW * 0.52}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38C486">有利增益（提分项）▶</text>
+      <text x="14" y="18" text-anchor="start" font-size="11.5" font-weight="600" fill="#9FC0AE">现实项目 · 分类</text>
+      <text x="${W - 14}" y="18" text-anchor="end" font-size="11.5" font-weight="600" fill="#9FC0AE">五行占比</text>
+    `;
+
+    const drawRow = (item, cy) => {
+      const sc = Number(item.score || 0);
+      const isNeg = sc < 0;
+      const barLen = Math.max(8, (Math.min(maxScale, Math.abs(sc)) / maxScale) * halfW);
+      const barStart = isNeg ? x0 - barLen : x0;
+      const y = cy - barH / 2;
+      const isSel = item.id === selectedId;
+      const segs = Array.isArray(item.segments) && item.segments.length ? item.segments : [{ el: item.el || "火", frac: 1 }];
+
+      let cursor = barStart;
+      const segRects = segs.map((seg, i) => {
+        const w = i === segs.length - 1 ? (barStart + barLen - cursor) : barLen * Number(seg.frac || 0);
+        const rx = segs.length === 1 ? 3 : 0;
+        const fill = seg.yinMetal ? "url(#hatch-cold-metal)" : getColor(seg.el || "土");
+        const rect = `<rect x="${cursor.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(1, w).toFixed(1)}" height="${barH}" fill="${fill}" rx="${rx}"></rect>`;
+        cursor += w;
+        return rect;
+      }).join("");
+
+      const scoreX = isNeg ? barStart - 7 : barStart + barLen + 7;
+      const scoreAnchor = isNeg ? "end" : "start";
+      const scoreCol = isNeg ? "#E85A42" : "#38C486";
+      const rowBg = isSel ? "rgba(240,180,59,0.12)" : "transparent";
+      const selStroke = isSel ? "#F0B43B" : "rgba(244,247,242,0.14)";
+
+      return `<g class="reality-bar-hit${isSel ? " is-selected" : ""}" data-reality-id="${esc(item.id || "")}">
+        <rect class="reality-row-bg" x="4" y="${(cy - rowH / 2 + 1).toFixed(1)}" width="${W - 8}" height="${rowH - 2}" rx="4" fill="${rowBg}" stroke="${isSel ? "rgba(240,180,59,0.42)" : "transparent"}" stroke-width="1"></rect>
+        <text x="14" y="${(cy + 4).toFixed(1)}" font-size="12.5" font-weight="${isSel ? "700" : "500"}" fill="#F4F7F2">${esc(item.title || "")}</text>
+        <text x="248" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${isNeg ? "#E88B7A" : "#8CCEB1"}">${esc(item.tag || "")}</text>
+        ${segRects}
+        <rect x="${barStart.toFixed(1)}" y="${y.toFixed(1)}" width="${barLen.toFixed(1)}" height="${barH}" fill="none" stroke="${selStroke}" stroke-width="${isSel ? 1.5 : 0.7}" rx="2"></rect>
+        <text x="${scoreX.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="${scoreAnchor}" font-size="11.5" font-weight="700" fill="${scoreCol}">${esc(fmtSigned(sc, 1))}分</text>
+        <text x="${W - 14}" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#C4D8CC">${esc(item.ratioText || "")}</text>
+      </g>`;
+    };
+
+    let curY = topY + rowH / 2;
+    const posSvg = posItems.map((it) => {
+      const s = drawRow(it, curY);
+      curY += rowH;
+      return s;
+    }).join("");
+
+    let sepSvg = "";
+    if (negItems.length) {
+      const lineY = curY - rowH / 2 + gapY / 2;
+      sepSvg = `<line x1="12" y1="${lineY.toFixed(1)}" x2="${W - 12}" y2="${lineY.toFixed(1)}" stroke="rgba(232,90,66,0.38)" stroke-width="1" stroke-dasharray="5,4"></line>
+        <text x="14" y="${(lineY + 12).toFixed(1)}" font-size="10.5" font-weight="700" fill="#E85A42">以下为有害泄耗项（须主动规避或减量）</text>`;
+      curY += gapY;
+    }
+
+    const negSvg = negItems.map((it) => {
+      const s = drawRow(it, curY);
+      curY += rowH;
+      return s;
+    }).join("");
+
+    return `<svg viewBox="0 0 ${W} ${H}" class="chart-svg reality-svg" role="img" aria-label="现实环境五行增益与避害双向打分图">
+      ${svgPatternDefs()}
+      <rect x="0" y="0" width="${W}" height="${H}" fill="rgba(12,28,21,0.55)" rx="6"></rect>
+      ${headZones}
+      ${gridHtml}
+      ${posSvg}
+      ${sepSvg}
+      ${negSvg}
+    </svg>`;
   }
 
   function buildShichenSvg(shichens, selectedIdx) {
