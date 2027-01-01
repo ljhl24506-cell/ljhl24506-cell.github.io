@@ -1377,8 +1377,8 @@
     <button class="btn" style="width:100%" onclick="unlock()">Unlock Dashboard</button>
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
-      <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (10) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (55) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (11) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (56) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 Bazi Compass →</button>
@@ -1389,12 +1389,12 @@
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
         <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
-        <span id="guestPill" class="brand-pill">6 DOMAINS · 55 NODES</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 56 NODES</span>
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
-          <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (10)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (55)</button>
+          <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (11)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (56)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
           <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 Bazi Compass</button>
@@ -1416,7 +1416,7 @@
       <div class="banner-actions">
         <div class="seg-ctrl" id="modeSwitch" role="tablist" aria-label="View mode">
           <button class="seg-btn active" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
-          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Daily Principles (10)</button>
+          <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Daily Principles (11)</button>
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 Cinema</button>
           <button class="seg-btn" type="button" data-mode="bazi" onclick="setAppMode('bazi')">🧭 Bazi Compass</button>
@@ -1429,14 +1429,14 @@
 
     <section id="skillMatrixSection" class="card hidden">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 55 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 56 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (55)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (56)</button>
             <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (14)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
-            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (13)</button>
+            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (14)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
             <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (7)</button>
             <button class="seg-btn" type="button" data-cat="principles" onclick="setSkillCat('principles')">Principles (6)</button>
@@ -1451,18 +1451,18 @@
         </div>
         <div class="stage-hud">
           <span>Drag nodes · Hover to spotlight links · Click space for slow motes</span>
-          <span class="stage-stat" id="captureStat">Nodes: 56 · Links: 125 · Motes: 0</span>
+          <span class="stage-stat" id="captureStat">Nodes: 57 · Links: 132 · Motes: 0</span>
         </div>
       </div>
     </section>
 
     <section id="principlesSection" class="card hidden">
       <div class="prin-head">
-        <h2>Daily Operating Principles <span id="prinMeta">10 Core Rules · Weak-Spot Guardrails &amp; Daily Review</span></h2>
+        <h2>Daily Operating Principles <span id="prinMeta">11 Core Rules · Weak-Spot Guardrails &amp; Daily Review</span></h2>
         <div class="seg-ctrl" id="prinCatSwitch" role="tablist" aria-label="Principle category">
-          <button class="seg-btn active" type="button" data-pcat="all" onclick="setPrinCat('all')">All (10)</button>
+          <button class="seg-btn active" type="button" data-pcat="all" onclick="setPrinCat('all')">All (11)</button>
           <button class="seg-btn" type="button" data-pcat="mindset" onclick="setPrinCat('mindset')">Mindset (3)</button>
-          <button class="seg-btn" type="button" data-pcat="execution" onclick="setPrinCat('execution')">Execution (4)</button>
+          <button class="seg-btn" type="button" data-pcat="execution" onclick="setPrinCat('execution')">Execution (5)</button>
           <button class="seg-btn" type="button" data-pcat="discipline" onclick="setPrinCat('discipline')">Discipline (3)</button>
         </div>
       </div>
@@ -2361,7 +2361,7 @@ var SKILLS_DATA = [
     triggers: ["Update latest weight", "Check monthly completion rate", "Celebrate active streak"]
   },
 
-  // ===== 3. WORK & AI CRAFT (13 nodes: 1 hub + 12 leaves) =====
+  // ===== 3. WORK & AI CRAFT (14 nodes: 1 hub + 13 leaves) =====
   {
     id: "hub-craft", cat: "craft", tier: 1, parent: null,
     title: "Engineering & AI Craft", short: "Work & AI", en: "Domain Hub",
@@ -2465,6 +2465,14 @@ var SKILLS_DATA = [
     color: "#F0B43B", rgb: "251, 191, 36",
     desc: "Dual-track AI video production and X cooldown guardrails: YouTube SignalStack Cinema (THE LAST SIGNAL S1), TikTok @danxiaogu888 original 65-75s comedy compilations, Google Flow Omni 1.2 Flash credit budgeting, voice_engine.py neural TTS DSP & loudness gates, release_qa audits, and X @Dkansjxj3hf cooldown & anti-spam rules (auto-posting and reply-link loops disabled).",
     triggers: ["Check Flow Omni 1.2 credit budget", "Run neural TTS & release_qa", "Audit @Dkansjxj3hf X cooldown guardrails"]
+  },
+  {
+    id: "craft-opc", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "One-Person Company", short: "OPC Logic", en: "Solo Founder + AI Agent",
+    tagline: "1 Human + AI · Leverage vs. Payroll",
+    color: "#F0B43B", rgb: "251, 191, 36",
+    desc: "Operating model treating yourself as a one-employee company paired with an AI agent rather than hiring headcount. Paying ~¥692/mo (HK$799 Google AI Ultra) vs. ¥3,000+/mo for a junior graduate yields 24/7 execution across coding, research, media, and ops—so the sole mandate is converting that leverage into measurable profit.",
+    triggers: ["Audit AI agent ROI vs. payroll", "Review One-Person Company priorities", "Turn AI leverage into revenue"]
   },
 
   // ===== 4. COGNITION & LANGUAGE (7 nodes: 1 hub + 6 leaves) =====
@@ -2587,7 +2595,7 @@ var SKILLS_DATA = [
   {
     id: "hub-principles", cat: "principles", tier: 1, parent: null,
     title: "Operating Principles", short: "Principles Hub", en: "Domain Hub",
-    tagline: "10 Core Rules · Weak-Spot Guardrails",
+    tagline: "11 Core Rules · Weak-Spot Guardrails",
     color: "#F0624C", rgb: "240, 98, 76",
     desc: "Concise daily mental operating manual designed to interrupt rumination, perfectionism, sunk-cost traps, cheap dopamine loops, and blurred boundaries early.",
     triggers: ["Open Daily Principles view", "Draw random principle", "Check today's review count"]
@@ -2634,8 +2642,8 @@ var SKILLS_DATA = [
   }
 ];
 
-// Explicit Obsidian edge graph: 49 Hub-Leaf spokes + 33 intra-cluster links + 37 cross-domain bridges = 119 edges
-// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 125 total visible links)
+// Explicit Obsidian edge graph: 50 Hub-Leaf spokes + 36 intra-cluster links + 40 cross-domain bridges = 126 edges
+// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 132 total visible links)
 var SKILL_LINKS = [
   // Structural Hub -> Leaf spokes (Invest: 13)
   ["hub-invest", "inv-dual-helix", false],
@@ -2659,7 +2667,7 @@ var SKILL_LINKS = [
   ["hub-health", "hlth-squats", false],
   ["hub-health", "hlth-sunlight", false],
   ["hub-health", "hlth-body-comp", false],
-  // Structural Hub -> Leaf spokes (Work & AI: 12)
+  // Structural Hub -> Leaf spokes (Work & AI: 13)
   ["hub-craft", "craft-pilot", false],
   ["hub-craft", "craft-swarm", false],
   ["hub-craft", "craft-cad", false],
@@ -2672,6 +2680,7 @@ var SKILL_LINKS = [
   ["hub-craft", "pstack", false],
   ["hub-craft", "mac-local-ops", false],
   ["hub-craft", "signalstack-video-ops", false],
+  ["hub-craft", "craft-opc", false],
   // Structural Hub -> Leaf spokes (Learn: 6)
   ["hub-learn", "lrn-spanish-input", false],
   ["hub-learn", "lrn-dele-b1", false],
@@ -2693,7 +2702,7 @@ var SKILL_LINKS = [
   ["hub-principles", "prn-sunk-cost", false],
   ["hub-principles", "prn-verify", false],
 
-  // Intra-cluster sibling & ring links (33)
+  // Intra-cluster sibling & ring links (36)
   ["buffett-invest", "zhinanbunan-invest", false],
   ["zhinanbunan-invest", "darenzhiming-invest", false],
   ["darenzhiming-invest", "his1963-invest", false],
@@ -2720,6 +2729,9 @@ var SKILL_LINKS = [
   ["mac-local-ops", "craft-infra", false],
   ["mac-local-ops", "craft-security", false],
   ["signalstack-video-ops", "craft-swarm", false],
+  ["craft-opc", "craft-ledger", false],
+  ["craft-opc", "craft-pilot", false],
+  ["craft-opc", "signalstack-video-ops", false],
   ["craft-security", "craft-infra", false],
   ["lrn-spanish-input", "lrn-dele-b1", false],
   ["lrn-zpd", "lrn-cybernetics", false],
@@ -2728,7 +2740,7 @@ var SKILL_LINKS = [
   ["cls-10y", "cls-2027", false],
   ["cls-2027", "cls-ladder", false],
 
-  // Cross-domain Obsidian wikilink bridges (37)
+  // Cross-domain Obsidian wikilink bridges (40)
   ["inv-dual-helix", "lrn-cybernetics", true],
   ["inv-state-machine", "prn-sunk-cost", true],
   ["shanpiaoyan-invest", "prn-sunk-cost", true],
@@ -2765,7 +2777,10 @@ var SKILL_LINKS = [
   ["lrn-game-bayes", "zhinanbunan-invest", true],
   ["lrn-reading", "buffett-invest", true],
   ["lrn-reading", "zhouyi", true],
-  ["lrn-zpd", "prn-focus", true]
+  ["lrn-zpd", "prn-focus", true],
+  ["craft-opc", "prn-sunk-cost", true],
+  ["craft-opc", "inv-dual-helix", true],
+  ["craft-opc", "cls-10y", true]
 ];
 
 var PRINCIPLES_DATA = [
@@ -2888,6 +2903,18 @@ var PRINCIPLES_DATA = [
     body: "《周易》讲“亢龙有悔、盈不可久”，排队论金曼公式证明当利用率逼近 100%、空闲余量 1-ρ 趋近于 0 时，等待与失控会垂直撞墙。保留 15%–25% 的安全冗余（Slack）绝非懒惰，而是真实世界里必须缴纳的系统存活保险费。工作底线从每天留 1 小时正式升级为 2 小时空白，拒绝低效满载的辛苦钱，把这段时间专项投入自我提升与底层升级，换取未来成倍的长期回报。",
     trap: "把日程和精力排满到 95%–100%，用低价值忙碌制造勤奋幻觉，一遇突发就被打穿，挤压掉真正能拉大差距的成长时间。",
     cue: "留出今天 2 小时空白：不赚辛苦钱，优先投入高复利自我升级。"
+  },
+  {
+    id: "one-person-company",
+    num: "11",
+    cat: "execution",
+    tag: "一人公司",
+    color: "#F0B43B",
+    title: "One-Person Company Logic（一人公司 · AI 杠杆）",
+    mantra: "把自己当成只有 1 名员工的公司：你负责判断与拍板，AI 智能体负责 24 小时执行与盈利放大。",
+    body: "用算账替代习惯：与其每月花 3,000+ 元雇一名应届新人（沟通内耗高、产出上限有限），不如用约 692 元/月（HK$799 Google AI Ultra）配备全天候 AI 智能体，同时覆盖代码、投研、自动化、内容与运营。关键不是省钱，而是把 AI 杠杆精准压向能产生真实利润与复利的产品上。",
+    trap: "把 AI 当成闲聊玩具或盲目堆砌无产出的自动化，忘记“一人公司”的唯一考核指标是真实盈利与现金流。",
+    cue: "用老板视角派活：这件任务交由 AI 执行后，能否直接换回时间、资产或现金流？"
   }
 ];
 
@@ -3173,7 +3200,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270101040847");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270101041022");
   }
 }
 
@@ -3215,7 +3242,7 @@ function applyAppMode_() {
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
     if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isCin ? "🎬 SignalStack Cinema · Dual-Track Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation")));
-    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "10 CORE PRINCIPLES" : "6 DOMAINS · 55 NODES")));
+    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 56 NODES")));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3504,8 +3531,8 @@ function renderSkillCards_() {
       '<button type="button" class="cards-toggle-btn" onclick="clearAtlasSearch_()">Clear Search</button>';
   } else if (currentSkillCat === "all" && !showAllAtlasCards) {
     list = base.filter(function (s) { return s.tier === 1; });
-    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 55 interconnected nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 55 Nodes</button>';
+    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 56 interconnected nodes</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 56 Nodes</button>';
   } else if (currentSkillCat === "all" && showAllAtlasCards) {
     list = base.slice().sort(function (a, b) {
       if (a.tier !== b.tier) return a.tier - b.tier;
@@ -3517,7 +3544,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (55)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (56)</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
