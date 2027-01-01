@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-01 21:02 BJT",
-  "sync_interval": "Cloud 1h + Local 1h (Auto-sync)",
+  "updated_at": "2027-01-01 21:56 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款Chrome插件(VaultTabs/TableMint LIVE · ChatMint待上架) + 41页pSEO + X冷却至01-06",
   "totals": {
-    "views_total": 5089,
-    "views_label": "5089+",
-    "views_sub": "TikTok 3805 · YouTube 1231 · X 38+ · Web 15",
+    "views_total": 5090,
+    "views_label": "5090+",
+    "views_sub": "TikTok 3806 · YouTube 1231 · X 38+ · Web 15",
     "likes_total": 111,
     "likes_label": "111",
     "likes_sub": "TikTok 82 · YouTube 28 · X 1",
     "followers_total": 26,
     "followers_label": "26",
     "followers_sub": "TikTok 13 · YouTube 10 · X 3",
-    "published_total": 37,
-    "published_label": "37 公开",
-    "published_sub": "TikTok 22+1排期 · Shorts 15",
+    "published_total": 38,
+    "published_label": "38 公开",
+    "published_sub": "TikTok 23+0排期 · YouTube 15",
     "ga4_views_7d": 15,
     "ga4_active_users_7d": 7,
     "ga4_events_7d": 47,
@@ -27,16 +27,16 @@
       "followers": 13,
       "following": 67,
       "profile_likes": 82,
-      "views_sum": 3805,
-      "published_count": 22,
-      "scheduled_count": 1,
-      "updated_at": "2027-01-01 21:02 BJT"
+      "views_sum": 3806,
+      "published_count": 23,
+      "scheduled_count": 0,
+      "updated_at": "2027-01-01 21:56 BJT"
     },
     "youtube": {
       "views_sum": 1231,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-01 21:02 BJT",
+      "updated_at": "2027-01-01 21:56 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -62,9 +62,9 @@
     {
       "id": "tiktok",
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
-      "tag": "✅ 22公开 + 1排期",
+      "tag": "✅ 23条已公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 3805 播 / 82 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (245播/10赞) · HOA Ep 01 (221播/11赞)。",
+      "desc": "@danxiaogu888 · 3806 播 / 82 赞 / 13 粉 / 67 关注；16 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (246播/10赞) · HOA Ep 01 (221播/11赞)。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -383,7 +383,7 @@
       "label": "CELLBLOCK MEOW · Ep 02 假释听证会 (60s原创搞笑)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 245,
+      "views": 246,
       "likes": 10,
       "comments": 0,
       "date": "12-31 21:30",
@@ -494,7 +494,7 @@
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:45",
+      "date": "12-28 17:46",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
@@ -679,6 +679,18 @@
     },
     {
       "platform": "TikTok",
+      "id": "7725323830276656415",
+      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "date": "01-01 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
+    },
+    {
+      "platform": "TikTok",
       "id": "7723579246014172447",
       "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
       "status": "已公开",
@@ -712,18 +724,6 @@
       "comments": 1,
       "date": "12-30",
       "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7725323830276656415",
-      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
-      "status": "⏰ 已排期",
-      "status_class": "wait",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "date": "01-01 21:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
     }
   ],
   "pipeline": [
@@ -733,7 +733,7 @@
       "status": "🔥 三母题赛马中",
       "status_class": "ok",
       "window": "01-01 21:30 接力",
-      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 245/10赞 · HOA Ep 01: 221/11赞（Flow 余 4,075）"
+      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 246/10赞 · HOA Ep 01: 221/11赞（Flow 余 4,075）"
     },
     {
       "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -768,7 +768,7 @@
       "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=82); tt_vids=22/22(total=23); yt=OK(n=15,views=1229,subs=10,likes=28[14/14]); yt_watch=0/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=82); tt_vids=23/23(total=23); yt=OK(n=15,views=1231,subs=10,likes=28[14/14]); yt_watch=1/1",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -864,15 +864,15 @@
     },
     {
       "date": "2027-01-01",
-      "cum_views": 5089,
+      "cum_views": 5090,
       "cum_likes": 111,
       "cum_followers": 26,
-      "tt_views": 3805,
+      "tt_views": 3806,
       "yt_views": 1231,
       "tt_likes": 82,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 269,
+      "delta_views": 270,
       "delta_likes": 11,
       "delta_followers": 0
     }
