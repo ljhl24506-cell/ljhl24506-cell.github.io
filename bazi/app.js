@@ -64,6 +64,8 @@
     selectedYear: null,
     selectedShichen: null,
     selectedRealityId: null,
+    realityViewMode: "image",
+    vaultAssets: {},
     serverOnline: false,
     vaultMode: false,
     unlocked: true,
@@ -492,6 +494,9 @@
     if (payload.plans) {
       window.PlansData = payload.plans;
     }
+    if (payload.assets && typeof payload.assets === "object") {
+      state.vaultAssets = payload.assets;
+    }
     if (payload.profile && window.BaziCalibration && typeof window.BaziCalibration.setProfile === "function") {
       window.BaziCalibration.setProfile(payload.profile, { source: "vault", persist: false });
     }
@@ -520,7 +525,10 @@
 
     let vaultObj = null;
     try {
-      const res = await fetch("vault.enc.json", { cache: "no-store" });
+      const verMeta = document.querySelector('meta[name="bazi-vault-version"]');
+      const ver = verMeta && verMeta.getAttribute ? (verMeta.getAttribute("content") || "").trim() : "";
+      const vaultUrl = ver ? `vault.enc.json?v=${encodeURIComponent(ver)}` : "vault.enc.json";
+      const res = await fetch(vaultUrl, { cache: "no-store" });
       if (!res.ok) throw new Error(`无法加载加密数据包 (${res.status})`);
       vaultObj = await res.json();
     } catch (err) {
@@ -915,23 +923,12 @@
       const netSum = posSum + negSum;
       const selItem = fb.items.find((x) => x.id === state.selectedRealityId) || fb.items[0];
       const selIsNeg = Number(selItem.score || 0) < 0;
-      fireBoostersHtml = `<section class="section-block fire-boosters-section">
-          <div class="section-head reality-head">
-            <div>
-              <h2 class="section-title">🔥 ${esc(fb.title || "现实环境五行增益与避害图谱")}</h2>
-              ${fb.subtitle ? `<div class="section-meta" style="margin-top:3px;">${esc(fb.subtitle)}</div>` : ""}
-            </div>
-            <div class="reality-summary-pills">
-              <span class="reality-pill is-pos">有利 ${posItems.length} 项 ${esc(fmtSigned(posSum, 1))}分</span>
-              <span class="reality-pill is-neg">有害 ${negItems.length} 项 ${esc(fmtSigned(negSum, 1))}分</span>
-              <span class="reality-pill is-net">净增益 ${esc(fmtSigned(netSum, 1))}分</span>
-            </div>
-          </div>
-          <div class="fire-day-banner${isDayWarm ? " is-warm" : " is-cold"}">
-            <span class="fire-banner-lead">${isDayWarm ? "暖局顺推" : "寒局补火"}</span>
-            <span>${esc(isDayWarm ? (fb.warmDayTip || "") : (fb.coldDayTip || ""))}</span>
-          </div>
-          <div class="reality-legend-row">
+      const chartImgSrc = (state.vaultAssets && state.vaultAssets.realityWuxingChart)
+        || (!state.vaultMode && fb.chartImageSrc ? fb.chartImageSrc : "");
+      const showImageMode = Boolean(chartImgSrc) && state.realityViewMode !== "interactive";
+      const visualBodyHtml = showImageMode
+        ? `<div class="reality-img-wrap"><img id="reality-chart-img" class="reality-chart-img" src="${esc(chartImgSrc)}" alt="${esc(fb.title || "环境五行图谱")}"></div>`
+        : `<div class="reality-legend-row">
             <div class="chart-legend">${renderElementLegend()}</div>
             <span class="small muted">左偏扣分 · 零轴基准 · 右偏提分</span>
           </div>
@@ -943,7 +940,25 @@
               <span class="reality-detail-meta">${esc(selItem.tag || "")} · ${esc(selItem.ratioText || "")}</span>
               <div class="reality-detail-text">${esc(selItem.detail || "")}</div>
             </div>
+          </div>`;
+      fireBoostersHtml = `<section class="section-block fire-boosters-section">
+          <div class="section-head reality-head">
+            <div>
+              <h2 class="section-title">🔥 ${esc(fb.title || "环境五行图谱")}</h2>
+              ${fb.subtitle ? `<div class="section-meta" style="margin-top:3px;">${esc(fb.subtitle)}</div>` : ""}
+            </div>
+            <div class="reality-summary-pills">
+              <span class="reality-pill is-pos">有利 ${posItems.length} 项 ${esc(fmtSigned(posSum, 1))}分</span>
+              <span class="reality-pill is-neg">有害 ${negItems.length} 项 ${esc(fmtSigned(negSum, 1))}分</span>
+              <span class="reality-pill is-net">净增益 ${esc(fmtSigned(netSum, 1))}分</span>
+              ${chartImgSrc ? `<button type="button" class="reality-mode-btn" id="btn-toggle-reality-view">${showImageMode ? "切换交互明细" : "切回高清总图"}</button>` : ""}
+            </div>
           </div>
+          <div class="fire-day-banner${isDayWarm ? " is-warm" : " is-cold"}">
+            <span class="fire-banner-lead">${isDayWarm ? "暖局顺推" : "寒局补火"}</span>
+            <span>${esc(isDayWarm ? (fb.warmDayTip || "") : (fb.coldDayTip || ""))}</span>
+          </div>
+          ${visualBodyHtml}
         </section>`;
     }
 
@@ -1080,6 +1095,20 @@
         if (chev) chev.textContent = drawer.open ? "收起" : "展开";
         if (state.embedMode) setTimeout(notifyParentHeight, 30);
       });
+    }
+
+    const realityToggleBtn = document.getElementById("btn-toggle-reality-view");
+    if (realityToggleBtn) {
+      realityToggleBtn.addEventListener("click", () => {
+        state.realityViewMode = state.realityViewMode === "interactive" ? "image" : "interactive";
+        renderTodayView(panel);
+        if (state.embedMode) setTimeout(notifyParentHeight, 30);
+      });
+    }
+
+    const realityImg = document.getElementById("reality-chart-img");
+    if (realityImg && state.embedMode) {
+      realityImg.addEventListener("load", () => setTimeout(notifyParentHeight, 30));
     }
 
     panel.querySelectorAll("[data-reality-id]").forEach((node) => {
@@ -1241,7 +1270,7 @@
       return s;
     }).join("");
 
-    return `<svg viewBox="0 0 ${W} ${H}" class="chart-svg reality-svg" role="img" aria-label="现实环境五行增益与避害双向打分图">
+    return `<svg viewBox="0 0 ${W} ${H}" class="chart-svg reality-svg" role="img" aria-label="环境五行双向打分图">
       ${svgPatternDefs()}
       <rect x="0" y="0" width="${W}" height="${H}" fill="rgba(12,28,21,0.55)" rx="6"></rect>
       ${headZones}

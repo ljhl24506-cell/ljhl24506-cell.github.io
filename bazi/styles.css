@@ -2499,6 +2499,39 @@ body.is-embed .app-main {
   background: var(--metal-soft);
 }
 
+.reality-mode-btn {
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--divider-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.reality-mode-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--metal);
+  color: var(--metal);
+}
+
+.reality-img-wrap {
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+  background: #0C1C15;
+  overflow: hidden;
+}
+
+.reality-chart-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .reality-legend-row {
   display: flex;
   justify-content: space-between;
