@@ -2347,7 +2347,7 @@ var SKILLS_DATA = [
     title: "Invest Ops & Sync", short: "Invest Ops", en: "Automation Runbook",
     tagline: "Xueqiu 15-Cube · CLS L2 · Sentinel",
     color: "#E85A42", rgb: "232, 90, 66",
-    desc: "Operational runbook for investment Excel native updates, Safari background Xueqiu 15-cube Calmar weighting and 8 A-share pie charts, intraday/close quote sync with Cailianpress true-L2 small-order flows (±5%, 5-trading-day rolling, 15:05+ gate, Safari JSONP backfill), BJ newfqkline, US benchmarks, dynamic MV & unified Rule 9 A/H valuations, broker screenshot-to-ledger sync, featured 3-market sheet & LIVE_PORTFOLIOS_JSON sync, cloud sentinel deployment, and launchd health diagnostics.",
+    desc: "Operational runbook for investment Excel native updates, Safari background Xueqiu 15-cube Calmar weighting and 8 A-share pie charts, intraday/close quote sync with Cailianpress true-L2 small-order flows (±5%, 5-trading-day rolling, 15:05+ gate, Safari JSONP backfill), BJ newfqkline, US benchmarks, dynamic MV & unified Rule 9 A/H valuations, broker screenshot-to-ledger sync, featured 3-market sheet & LIVE_PORTFOLIOS_JSON sync & headless Chrome QA, cloud sentinel deployment, and launchd health diagnostics.",
     triggers: ["Sync Xueqiu 15 cubes & pies", "Update holdings from screenshot", "Audit launchd & cloud sentinel"]
   },
 
@@ -3267,7 +3267,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102011650");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102014714");
   }
 }
 
@@ -4743,19 +4743,19 @@ var ssSelectedDate_ = "";
 var ssLastData_ = null;
 var SIGNALSTACK_FALLBACK = {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 08:41 BJT",
+  "updated_at": "2027-01-02 09:20 BJT",
   "sync_interval": "Cloud 1h + Local Headless 1h (Zero-Safari)",
   "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(VaultTabs/TableMint CWS LIVE · 3款Firefox AMO 0/0/0就绪) + 47页pSEO/60 URLs + X冷却至01-06",
   "totals": {
-    "views_total": 5303,
-    "views_label": "5303+",
-    "views_sub": "TikTok 4022 · YouTube 1236 · X 38+ · Web 7",
-    "likes_total": 120,
-    "likes_label": "120",
-    "likes_sub": "TikTok 91 · YouTube 28 · X 1",
-    "followers_total": 26,
-    "followers_label": "26",
-    "followers_sub": "TikTok 13 · YouTube 10 · X 3",
+    "views_total": 5312,
+    "views_label": "5312+",
+    "views_sub": "TikTok 4030 · YouTube 1237 · X 38+ · Web 7",
+    "likes_total": 121,
+    "likes_label": "121",
+    "likes_sub": "TikTok 92 · YouTube 28 · X 1",
+    "followers_total": 27,
+    "followers_label": "27",
+    "followers_sub": "TikTok 14 · YouTube 10 · X 3",
     "published_total": 38,
     "published_label": "38 公开",
     "published_sub": "TikTok 23+1排期 · Shorts 15",
@@ -4767,19 +4767,19 @@ var SIGNALSTACK_FALLBACK = {
   },
   "raw": {
     "tiktok": {
-      "followers": 13,
+      "followers": 14,
       "following": 67,
-      "profile_likes": 91,
-      "views_sum": 4022,
+      "profile_likes": 92,
+      "views_sum": 4030,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 08:41 BJT"
+      "updated_at": "2027-01-02 09:20 BJT"
     },
     "youtube": {
-      "views_sum": 1236,
+      "views_sum": 1237,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 08:41 BJT",
+      "updated_at": "2027-01-02 09:20 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -4807,7 +4807,7 @@ var SIGNALSTACK_FALLBACK = {
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 23公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 4022 播 / 91 赞 / 13 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (214播/9赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
+      "desc": "@danxiaogu888 · 4030 播 / 92 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (222播/10赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -4833,7 +4833,7 @@ var SIGNALSTACK_FALLBACK = {
       "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
       "tag": "✅ 15公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1236 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1237 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -5000,7 +5000,7 @@ var SIGNALSTACK_FALLBACK = {
       "title": "轨道 B · 60s 原创搞笑三母题赛马",
       "tag": "🔥 4 LIVE · Ep 03 排期",
       "tag_class": "ok",
-      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (214/9赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
+      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (222/10赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
       "meta": "TikTok @danxiaogu888 · Flow 余 3,861 积分",
       "links": [
         {
@@ -5186,6 +5186,18 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "platform": "TikTok",
+      "id": "7725323830276656415",
+      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 222,
+      "likes": 10,
+      "comments": 0,
+      "date": "01-01 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
+    },
+    {
+      "platform": "TikTok",
       "id": "7724866920465337631",
       "label": "HOA FELINE TRIBUNAL · Ep 01 物业猫咪法庭 (60s原创搞笑)",
       "status": "已公开",
@@ -5207,18 +5219,6 @@ var SIGNALSTACK_FALLBACK = {
       "comments": 0,
       "date": "12-25 22:43",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723252184116137246"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7725323830276656415",
-      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 214,
-      "likes": 9,
-      "comments": 0,
-      "date": "01-01 21:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
     },
     {
       "platform": "TikTok",
@@ -5274,7 +5274,7 @@ var SIGNALSTACK_FALLBACK = {
       "label": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 80,
+      "views": 81,
       "likes": 1,
       "comments": 2,
       "date": "12-29",
@@ -5492,7 +5492,7 @@ var SIGNALSTACK_FALLBACK = {
       "status": "🔥 4 LIVE · Ep 03 排期",
       "status_class": "ok",
       "window": "01-02 21:30 Ep 03 接力",
-      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 214/9赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
+      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 222/10赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
     },
     {
       "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -5500,7 +5500,7 @@ var SIGNALSTACK_FALLBACK = {
       "status": "✅ 6/6 已收官",
       "status_class": "ok",
       "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1086 播（频道共 15 公开 / 1236 播）"
+      "note": "S1 6 集 Shorts 合计 1087 播（频道共 15 公开 / 1237 播）"
     },
     {
       "group": "轨道 A · S1 全季大电影 (20m 20s)",
@@ -5527,7 +5527,7 @@ var SIGNALSTACK_FALLBACK = {
       "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=89); tt_vids=23/23(total=23); yt=OK(n=15,views=1236,subs=10,likes=28[14/14]); yt_watch=1/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=91); tt_vids=23/23(total=24); yt=OK(n=15,views=1236,subs=10,likes=28[14/14]); yt_watch=1/1",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -5637,17 +5637,17 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5303,
-      "cum_likes": 120,
-      "cum_followers": 26,
-      "tt_views": 4022,
-      "yt_views": 1236,
-      "tt_likes": 91,
+      "cum_views": 5312,
+      "cum_likes": 121,
+      "cum_followers": 27,
+      "tt_views": 4030,
+      "yt_views": 1237,
+      "tt_likes": 92,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 184,
-      "delta_likes": 8,
-      "delta_followers": 0
+      "delta_views": 193,
+      "delta_likes": 9,
+      "delta_followers": 1
     }
   ]
 };
