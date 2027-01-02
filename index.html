@@ -1391,7 +1391,7 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (11) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (57) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (58) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 Bazi Compass →</button>
@@ -1402,12 +1402,12 @@
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
         <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
-        <span id="guestPill" class="brand-pill">6 DOMAINS · 57 NODES</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 58 NODES</span>
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (11)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (57)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (58)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
           <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 Bazi Compass</button>
@@ -1442,14 +1442,14 @@
 
     <section id="skillMatrixSection" class="card hidden">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 57 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 58 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (57)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (58)</button>
             <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (14)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
-            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (15)</button>
+            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (16)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
             <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (7)</button>
             <button class="seg-btn" type="button" data-cat="principles" onclick="setSkillCat('principles')">Principles (6)</button>
@@ -1464,7 +1464,7 @@
         </div>
         <div class="stage-hud">
           <span>Drag nodes · Hover to spotlight links · Click space for slow motes</span>
-          <span class="stage-stat" id="captureStat">Nodes: 57 · Links: 132 · Motes: 0</span>
+          <span class="stage-stat" id="captureStat">Nodes: 58 · Links: 138 · Motes: 0</span>
         </div>
       </div>
     </section>
@@ -2507,6 +2507,14 @@ var SKILLS_DATA = [
     triggers: ["Use pstack mode to fix bug", "Run G6 blind-audit Interrogate", "Unslop draft or technical doc"]
   },
   {
+    id: "agent-reach", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Agent Reach", short: "Agent Reach", en: "Multi-Platform Reader",
+    tagline: "GitHub · YouTube · Bilibili · V2EX · Web",
+    color: "#F0B43B", rgb: "245, 158, 11",
+    desc: "Read-only multi-platform CLI (v1.6.3 via uv) with JSON output for searching and reading GitHub, YouTube, Bilibili, V2EX, and web content, plus optional X, Reddit, Xiaohongshu, Xueqiu, and Xiaoyuzhou channels.",
+    triggers: ["Search YouTube/Bilibili subtitles", "Read GitHub/V2EX thread via Reach", "Add optional X or Reddit channel"]
+  },
+  {
     id: "mac-local-ops", cat: "craft", tier: 2, parent: "hub-craft",
     title: "macOS Local Ops", short: "macOS Ops", en: "System Playbook",
     tagline: "AppleScript Excel · Routing · Atlas Sync",
@@ -2706,8 +2714,8 @@ var SKILLS_DATA = [
   }
 ];
 
-// Explicit Obsidian edge graph: 50 Hub-Leaf spokes + 36 intra-cluster links + 40 cross-domain bridges = 126 edges
-// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 132 total visible links)
+// Explicit Obsidian edge graph: 52 Hub-Leaf spokes + 38 intra-cluster links + 42 cross-domain bridges = 132 edges
+// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 138 total visible links)
 var SKILL_LINKS = [
   // Structural Hub -> Leaf spokes (Invest: 13)
   ["hub-invest", "inv-dual-helix", false],
@@ -2731,7 +2739,7 @@ var SKILL_LINKS = [
   ["hub-health", "hlth-squats", false],
   ["hub-health", "hlth-sunlight", false],
   ["hub-health", "hlth-body-comp", false],
-  // Structural Hub -> Leaf spokes (Work & AI: 14)
+  // Structural Hub -> Leaf spokes (Work & AI: 15)
   ["hub-craft", "craft-pilot", false],
   ["hub-craft", "craft-swarm", false],
   ["hub-craft", "craft-cad", false],
@@ -2745,6 +2753,7 @@ var SKILL_LINKS = [
   ["hub-craft", "mac-local-ops", false],
   ["hub-craft", "signalstack-video-ops", false],
   ["hub-craft", "enhance-prompt", false],
+  ["hub-craft", "agent-reach", false],
   ["hub-craft", "craft-opc", false],
   // Structural Hub -> Leaf spokes (Learn: 6)
   ["hub-learn", "lrn-spanish-input", false],
@@ -2767,7 +2776,7 @@ var SKILL_LINKS = [
   ["hub-principles", "prn-sunk-cost", false],
   ["hub-principles", "prn-verify", false],
 
-  // Intra-cluster sibling & ring links (37)
+  // Intra-cluster sibling & ring links (38)
   ["buffett-invest", "zhinanbunan-invest", false],
   ["zhinanbunan-invest", "darenzhiming-invest", false],
   ["darenzhiming-invest", "his1963-invest", false],
@@ -2795,6 +2804,7 @@ var SKILL_LINKS = [
   ["mac-local-ops", "craft-infra", false],
   ["mac-local-ops", "craft-security", false],
   ["signalstack-video-ops", "craft-swarm", false],
+  ["agent-reach", "signalstack-video-ops", false],
   ["craft-opc", "craft-ledger", false],
   ["craft-opc", "craft-pilot", false],
   ["craft-opc", "signalstack-video-ops", false],
@@ -2806,7 +2816,7 @@ var SKILL_LINKS = [
   ["cls-10y", "cls-2027", false],
   ["cls-2027", "cls-ladder", false],
 
-  // Cross-domain Obsidian wikilink bridges (41)
+  // Cross-domain Obsidian wikilink bridges (42)
   ["inv-dual-helix", "lrn-cybernetics", true],
   ["inv-state-machine", "prn-sunk-cost", true],
   ["shanpiaoyan-invest", "prn-sunk-cost", true],
@@ -2844,6 +2854,7 @@ var SKILL_LINKS = [
   ["lrn-game-bayes", "zhinanbunan-invest", true],
   ["lrn-reading", "buffett-invest", true],
   ["lrn-reading", "zhouyi", true],
+  ["agent-reach", "lrn-reading", true],
   ["lrn-zpd", "prn-focus", true],
   ["craft-opc", "prn-sunk-cost", true],
   ["craft-opc", "inv-dual-helix", true],
@@ -3267,7 +3278,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102020603");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102024234");
   }
 }
 
@@ -3309,7 +3320,7 @@ function applyAppMode_() {
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
     if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isCin ? "🎬 SignalStack Cinema · Dual-Track Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation")));
-    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 57 NODES")));
+    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 58 NODES")));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3598,8 +3609,8 @@ function renderSkillCards_() {
       '<button type="button" class="cards-toggle-btn" onclick="clearAtlasSearch_()">Clear Search</button>';
   } else if (currentSkillCat === "all" && !showAllAtlasCards) {
     list = base.filter(function (s) { return s.tier === 1; });
-    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 57 interconnected nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 57 Nodes</button>';
+    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 58 interconnected nodes</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 58 Nodes</button>';
   } else if (currentSkillCat === "all" && showAllAtlasCards) {
     list = base.slice().sort(function (a, b) {
       if (a.tier !== b.tier) return a.tier - b.tier;
@@ -3611,7 +3622,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (57)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (58)</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
@@ -4743,13 +4754,13 @@ var ssSelectedDate_ = "";
 var ssLastData_ = null;
 var SIGNALSTACK_FALLBACK = {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 09:20 BJT",
+  "updated_at": "2027-01-02 10:21 BJT",
   "sync_interval": "Cloud 1h + Local Headless 1h (Zero-Safari)",
-  "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(VaultTabs/TableMint CWS LIVE · 3款Firefox AMO 0/0/0就绪) + 47页pSEO/60 URLs + X冷却至01-06",
+  "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(2 CWS LIVE · 3 Firefox AMO已提交待审) + 47页pSEO/60 URLs + X冷却至01-06",
   "totals": {
-    "views_total": 5312,
-    "views_label": "5312+",
-    "views_sub": "TikTok 4030 · YouTube 1237 · X 38+ · Web 7",
+    "views_total": 5326,
+    "views_label": "5326+",
+    "views_sub": "TikTok 4044 · YouTube 1237 · X 38+ · Web 7",
     "likes_total": 121,
     "likes_label": "121",
     "likes_sub": "TikTok 92 · YouTube 28 · X 1",
@@ -4770,16 +4781,16 @@ var SIGNALSTACK_FALLBACK = {
       "followers": 14,
       "following": 67,
       "profile_likes": 92,
-      "views_sum": 4030,
+      "views_sum": 4044,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 09:20 BJT"
+      "updated_at": "2027-01-02 10:21 BJT"
     },
     "youtube": {
       "views_sum": 1237,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 09:20 BJT",
+      "updated_at": "2027-01-02 10:21 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -4807,7 +4818,7 @@ var SIGNALSTACK_FALLBACK = {
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 23公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 4030 播 / 92 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (222播/10赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
+      "desc": "@danxiaogu888 · 4044 播 / 92 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (236播/10赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -4875,9 +4886,9 @@ var SIGNALSTACK_FALLBACK = {
     {
       "id": "web",
       "title": "🌐 3款跨端扩展 & 47页pSEO矩阵",
-      "tag": "✅ 2 CWS · 3 AMO · 60 URLs",
+      "tag": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
       "tag_class": "ok",
-      "desc": "VaultTabs & TableMint CWS LIVE（PH 排期 01-05 / 01-07），ChatMint $15 Gumroad LIVE（CWS 2/2 排队），全部 3 款 Firefox AMO MV3 包均通过 web-ext lint (0/0/0)；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，静态 /api/presets 404 已修复）。GA4 近 7 天 7 Views / 6 活跃。",
+      "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，/api/presets 404 已修复）；GitHub showcase 仓已上线。GA4 近 7 天 7 Views / 6 活跃。",
       "links": [
         {
           "label": "VaultTabs 商店页",
@@ -4895,15 +4906,19 @@ var SIGNALSTACK_FALLBACK = {
         {
           "label": "ChatMint 详情页",
           "url": "https://signalstack-studio.netlify.app/chatmint"
+        },
+        {
+          "label": "GitHub Showcase",
+          "url": "https://github.com/ljhl24506-cell/signalstack-extensions"
         }
       ]
     },
     {
       "id": "gumroad",
       "title": "💳 Gumroad · 3插件Pro($15) + $19 Kit + $29 Vault",
-      "tag": "✅ 5款商品在售",
+      "tag": "✅ 5款在售 · PHLAUNCH $3 Off",
       "tag_class": "ok",
-      "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入官网 /pricing 与 47 页 pSEO 结果 CTA。",
+      "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入 /pricing 与 47 页 pSEO CTA；PHLAUNCH 优惠码（$3 off，Jan 4–9 UTC）已排期。",
       "links": [
         {
           "label": "Pricing 总览页",
@@ -4933,10 +4948,10 @@ var SIGNALSTACK_FALLBACK = {
     {
       "id": "chrome-extensions",
       "title": "3 款本地优先扩展 (CWS + Firefox AMO)",
-      "tag": "✅ 2 CWS LIVE · 3 AMO 0/0/0",
+      "tag": "✅ 2 CWS LIVE · 3 AMO 待审",
       "tag_class": "ok",
-      "desc": "VaultTabs & TableMint CWS LIVE（PH 排期 01-05 / 01-07）；ChatMint $15 Gumroad LIVE（CWS 2/2 排队）；全部 3 款 Firefox AMO MV3 包均通过 web-ext lint (0/0/0) 与 43/43 单测。",
-      "meta": "CWS 2 LIVE + 3 Firefox AMO MV3 (0/0/0) · ChatMint CWS 2/2 排队",
+      "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next VaultTabs 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）均已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；ChatMint $15 Gumroad LIVE，GitHub showcase 仓已上线。",
+      "meta": "CWS 2 LIVE + AMO 3 Awaiting Review (6968803/6968816/6968841)",
       "links": [
         {
           "label": "VaultTabs CWS",
@@ -4950,6 +4965,10 @@ var SIGNALSTACK_FALLBACK = {
         {
           "label": "ChatMint 详情页",
           "url": "https://signalstack-studio.netlify.app/chatmint"
+        },
+        {
+          "label": "GitHub Showcase",
+          "url": "https://github.com/ljhl24506-cell/signalstack-extensions"
         }
       ]
     },
@@ -4975,10 +4994,10 @@ var SIGNALSTACK_FALLBACK = {
     {
       "id": "gumroad-suite",
       "title": "Gumroad 5 款数字商品矩阵",
-      "tag": "✅ 5 LIVE on Gumroad",
+      "tag": "✅ 5 LIVE · PHLAUNCH $3 Off",
       "tag_class": "ok",
-      "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA。",
-      "meta": "$15 × 3 + $19 + $29 · 均已 Live",
+      "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA；优惠码 PHLAUNCH（$3 off，Jan 4–9 UTC）已创建排期。",
+      "meta": "$15 × 3 + $19 + $29 · PHLAUNCH Scheduled (Jan 4–9 UTC)",
       "links": [
         {
           "label": "Pricing 总览页",
@@ -5000,7 +5019,7 @@ var SIGNALSTACK_FALLBACK = {
       "title": "轨道 B · 60s 原创搞笑三母题赛马",
       "tag": "🔥 4 LIVE · Ep 03 排期",
       "tag_class": "ok",
-      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (222/10赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
+      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (236/10赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
       "meta": "TikTok @danxiaogu888 · Flow 余 3,861 积分",
       "links": [
         {
@@ -5190,7 +5209,7 @@ var SIGNALSTACK_FALLBACK = {
       "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 222,
+      "views": 236,
       "likes": 10,
       "comments": 0,
       "date": "01-01 21:30",
@@ -5492,7 +5511,7 @@ var SIGNALSTACK_FALLBACK = {
       "status": "🔥 4 LIVE · Ep 03 排期",
       "status_class": "ok",
       "window": "01-02 21:30 Ep 03 接力",
-      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 222/10赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
+      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 236/10赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
     },
     {
       "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -5512,11 +5531,11 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "group": "路线 4–6 · 3款扩展(CWS+AMO) + 47页pSEO",
-      "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO就绪 · 47页/60 URLs",
-      "status": "✅ 2 CWS · 3 AMO · 60 URLs",
+      "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO待审 · 47页/60 URLs",
+      "status": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
       "status_class": "ok",
       "window": "PH 01-05 / 01-07",
-      "note": "Netlify Deploy 6b383d8fbc523da77b5c5972 已上线（47页pSEO / 60 Sitemap URLs，静态 /api/presets 404 已修复）；VaultTabs/TableMint CWS LIVE 且 PH 排期就绪；全部 3 款 Firefox AMO MV3 包通过 web-ext lint (0/0/0)；ChatMint $15 Gumroad LIVE（CWS 2/2 排队中）"
+      "note": "3款Firefox AMO v1.0.0 全部提交 Awaiting Review（0 err/0 warn：ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；PH 01-05/01-07 首评已清洗复验，Gumroad PHLAUNCH $3 off (Jan 4–9 UTC) 已排期，Launching Next 已提交(/thanks/)；Netlify Deploy 6b383d8fbc523da77b5c5972（47页pSEO/60 URLs，/api/presets修复）；GitHub showcase 仓已上线"
     },
     {
       "group": "路线 1 · X (@Dkansjxj3hf)",
@@ -5527,7 +5546,7 @@ var SIGNALSTACK_FALLBACK = {
       "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=13,lk=91); tt_vids=23/23(total=24); yt=OK(n=15,views=1236,subs=10,likes=28[14/14]); yt_watch=1/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=92); tt_vids=23/23(total=24); yt=OK(n=15,views=1237,subs=10,likes=28[14/14]); yt_watch=1/1",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -5637,15 +5656,15 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5312,
+      "cum_views": 5326,
       "cum_likes": 121,
       "cum_followers": 27,
-      "tt_views": 4030,
+      "tt_views": 4044,
       "yt_views": 1237,
       "tt_likes": 92,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 193,
+      "delta_views": 207,
       "delta_likes": 9,
       "delta_followers": 1
     }
