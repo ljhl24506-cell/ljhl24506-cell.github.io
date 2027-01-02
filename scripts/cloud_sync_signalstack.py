@@ -50,6 +50,7 @@ DELETED_TT_IDS = {
 
 # (video_id, display_label, published_or_scheduled_bjt_short)
 TT_CATALOG: list[tuple[str, str, str]] = [
+    ("7725995771803274509", "CELLBLOCK MEOW · Ep 03 猫薄荷卧底案 (64s原创搞笑)", "01-02 21:30"),
     ("7725323830276656415", "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)", "01-01 21:30"),
     ("7725081489112714526", "CELLBLOCK MEOW · Ep 02 假释听证会 (60s原创搞笑)", "12-31 21:30"),
     ("7724866920465337631", "HOA FELINE TRIBUNAL · Ep 01 物业猫咪法庭 (60s原创搞笑)", "12-30 21:30"),
@@ -504,6 +505,17 @@ def build_pipeline(
     cb2_likes = _likes_for(new_tt_videos, "7725081489112714526")
     hoa_views = _views_for(new_tt_videos, "7724866920465337631")
     hoa_likes = _likes_for(new_tt_videos, "7724866920465337631")
+    tsc_views = _views_for(new_tt_videos, "7725323830276656415")
+    tsc_likes = _likes_for(new_tt_videos, "7725323830276656415")
+    cb3_item = next((v for v in new_tt_videos if str(v.get("id") or "") == "7725995771803274509"), None)
+    cb3_live = bool(cb3_item and cb3_item.get("status_class") == "ok")
+    cb3_views = int(cb3_item.get("views") or 0) if cb3_item else 0
+    cb3_likes = int(cb3_item.get("likes") or 0) if cb3_item else 0
+    cb3_part = (
+        f"Ep 03: {cb3_views}/{cb3_likes}赞"
+        if cb3_live
+        else "Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT"
+    )
     s1_yt_ids = ("sAwWAU5bDso", "C4LKWwMhSeM", "uGPKra1ylGU", "Sj1WtneE0Qg", "GsfC1lBs2iI", "_yEp_68DmzQ")
     s1_yt_views = sum(_views_for(new_yt_videos, vid) for vid in s1_yt_ids)
     movie_views = _views_for(new_yt_videos, "vwL6skuHIRc")
@@ -512,11 +524,11 @@ def build_pipeline(
     return [
         {
             "group": "轨道 B · 60s 原创搞笑 (TikTok)",
-            "label": "CELLBLOCK Ep 01/02 · HOA Ep 01 · TIP SCREEN COURT Ep 01",
-            "status": "🔥 三母题赛马中",
+            "label": "CELLBLOCK Ep 01/02/03 · HOA Ep 01 · TIP SCREEN COURT Ep 01",
+            "status": "🔥 5 LIVE" if cb3_live else "🔥 4 LIVE · Ep 03 排期",
             "status_class": "ok",
-            "window": "01-01 21:30 接力",
-            "note": f"CELLBLOCK Ep 01: {cb_views}/{cb_likes}赞 · Ep 02: {cb2_views}/{cb2_likes}赞 · HOA Ep 01: {hoa_views}/{hoa_likes}赞（Flow 余 4,075）",
+            "window": "01-02 21:30 Ep 03 接力",
+            "note": f"CELLBLOCK Ep 01: {cb_views}/{cb_likes}赞 · Ep 02: {cb2_views}/{cb2_likes}赞 · HOA Ep 01: {hoa_views}/{hoa_likes}赞 · TIP SCREEN COURT Ep 01: {tsc_views}/{tsc_likes}赞 · {cb3_part}（Flow 余 3,861 积分）",
         },
         {
             "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -535,12 +547,12 @@ def build_pipeline(
             "note": f"已通过验证并公开 HD 长片（{movie_views} 播 / {movie_likes} 赞）；Ep 01–06 全部 6 集引流评论已挂载",
         },
         {
-            "group": "路线 4–6 · 3款Chrome插件 + 41页pSEO",
-            "label": "VaultTabs & TableMint CWS LIVE · ChatMint 就绪 · 41 页矩阵",
-            "status": "✅ 2 LIVE · 54 URLs",
+            "group": "路线 4–6 · 3款扩展(CWS+AMO) + 47页pSEO",
+            "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO就绪 · 47页/60 URLs",
+            "status": "✅ 2 CWS · 3 AMO · 60 URLs",
             "status_class": "ok",
             "window": "PH 01-05 / 01-07",
-            "note": "VaultTabs/TableMint 均已 Published - public 且 PH 排期就绪；ChatMint $15 Gumroad LIVE 待 Edge/CWS 上架；GSC 54 URLs Success（高佣金联盟延期至盈利后）",
+            "note": "Netlify Deploy 6b383d8fbc523da77b5c5972 已上线（47页pSEO / 60 Sitemap URLs，静态 /api/presets 404 已修复）；VaultTabs/TableMint CWS LIVE 且 PH 排期就绪；全部 3 款 Firefox AMO MV3 包通过 web-ext lint (0/0/0)；ChatMint $15 Gumroad LIVE（CWS 2/2 排队中）",
         },
         {
             "group": "路线 1 · X (@Dkansjxj3hf)",
@@ -549,6 +561,111 @@ def build_pipeline(
             "status_class": "pause",
             "window": "2026-12-30 ~ 2027-01-06",
             "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问",
+        },
+    ]
+
+
+def build_milestones(new_tt_videos: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def _v(vid: str) -> tuple[int, int, bool]:
+        item = next((x for x in new_tt_videos if str(x.get("id") or "") == vid), None)
+        if not item:
+            return 0, 0, False
+        return int(item.get("views") or 0), int(item.get("likes") or 0), item.get("status_class") == "ok"
+
+    cb_v, cb_l, _ = _v("7724497648308210974")
+    cb2_v, cb2_l, _ = _v("7725081489112714526")
+    hoa_v, hoa_l, _ = _v("7724866920465337631")
+    tsc_v, tsc_l, _ = _v("7725323830276656415")
+    cb3_v, cb3_l, cb3_live = _v("7725995771803274509")
+    cb3_note = (
+        f"CELLBLOCK Ep 03 ({cb3_v}/{cb3_l}赞) 已上线"
+        if cb3_live
+        else "CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT"
+    )
+    return [
+        {
+            "id": "chrome-extensions",
+            "title": "3 款本地优先扩展 (CWS + Firefox AMO)",
+            "tag": "✅ 2 CWS LIVE · 3 AMO 0/0/0",
+            "tag_class": "ok",
+            "desc": "VaultTabs & TableMint CWS LIVE（PH 排期 01-05 / 01-07）；ChatMint $15 Gumroad LIVE（CWS 2/2 排队）；全部 3 款 Firefox AMO MV3 包均通过 web-ext lint (0/0/0) 与 43/43 单测。",
+            "meta": "CWS 2 LIVE + 3 Firefox AMO MV3 (0/0/0) · ChatMint CWS 2/2 排队",
+            "links": [
+                {
+                    "label": "VaultTabs CWS",
+                    "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi",
+                    "primary": True,
+                },
+                {
+                    "label": "TableMint CWS",
+                    "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc",
+                },
+                {
+                    "label": "ChatMint 详情页",
+                    "url": "https://signalstack-studio.netlify.app/chatmint",
+                },
+            ],
+        },
+        {
+            "id": "pseo-47",
+            "title": "47 页 pSEO 计算器矩阵 (60 Sitemap URLs)",
+            "tag": "✅ LIVE · 60 Sitemap URLs",
+            "tag_class": "ok",
+            "desc": "47 页交互式成本计算器（含新增 6 页 ChatMint / AI 对话导出工具）与 60 Sitemap URLs 已部署 Netlify（Deploy 6b383d8fbc523da77b5c5972），静态 /api/presets 404 已修复并补齐 JSON-LD 与 OG 预览。",
+            "meta": "signalstack-studio.netlify.app/tools/ · 60 sitemap URLs",
+            "links": [
+                {
+                    "label": "打开 /tools/ 矩阵",
+                    "url": "https://signalstack-studio.netlify.app/tools/",
+                    "primary": True,
+                },
+                {
+                    "label": "FlowCost 主站",
+                    "url": "https://signalstack-studio.netlify.app/",
+                },
+            ],
+        },
+        {
+            "id": "gumroad-suite",
+            "title": "Gumroad 5 款数字商品矩阵",
+            "tag": "✅ 5 LIVE on Gumroad",
+            "tag_class": "ok",
+            "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA。",
+            "meta": "$15 × 3 + $19 + $29 · 均已 Live",
+            "links": [
+                {
+                    "label": "Pricing 总览页",
+                    "url": "https://signalstack-studio.netlify.app/pricing",
+                    "primary": True,
+                },
+                {
+                    "label": "ChatMint $15",
+                    "url": "https://5026056601902.gumroad.com/l/chatmint-pro",
+                },
+                {
+                    "label": "Quick-Fix $19",
+                    "url": "https://5026056601902.gumroad.com/l/knbckd",
+                },
+            ],
+        },
+        {
+            "id": "track-b-comedy",
+            "title": "轨道 B · 60s 原创搞笑三母题赛马",
+            "tag": "🔥 5 LIVE" if cb3_live else "🔥 4 LIVE · Ep 03 排期",
+            "tag_class": "ok",
+            "desc": f"CELLBLOCK Ep 01 ({cb_v}/{cb_l}赞) · Ep 02 ({cb2_v}/{cb2_l}赞) · HOA Ep 01 ({hoa_v}/{hoa_l}赞) · TIP SCREEN COURT Ep 01 ({tsc_v}/{tsc_l}赞) 均已公开；{cb3_note}（Flow 余 3,861 积分）。",
+            "meta": "TikTok @danxiaogu888 · Flow 余 3,861 积分",
+            "links": [
+                {
+                    "label": "CELLBLOCK Ep 01",
+                    "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974",
+                    "primary": True,
+                },
+                {
+                    "label": "去 Cinema 预览",
+                    "url": "#cinema",
+                },
+            ],
         },
     ]
 
@@ -808,6 +925,14 @@ def main() -> int:
     hoa_item = next((v for v in new_tt_videos if str(v.get("id") or "") == "7724866920465337631"), None)
     hoa_views = int(hoa_item.get("views") or 0) if hoa_item else 0
     hoa_likes = int(hoa_item.get("likes") or 0) if hoa_item else 0
+    tsc_item = next((v for v in new_tt_videos if str(v.get("id") or "") == "7725323830276656415"), None)
+    tsc_views = int(tsc_item.get("views") or 0) if tsc_item else 0
+    tsc_likes = int(tsc_item.get("likes") or 0) if tsc_item else 0
+    cb3_item = next((v for v in new_tt_videos if str(v.get("id") or "") == "7725995771803274509"), None)
+    cb3_live = bool(cb3_item and cb3_item.get("status_class") == "ok")
+    cb3_views = int(cb3_item.get("views") or 0) if cb3_item else 0
+    cb3_likes = int(cb3_item.get("likes") or 0) if cb3_item else 0
+    cb3_summary = f"Ep 03 ({cb3_views}播/{cb3_likes}赞)" if cb3_live else "Ep 03 排期 01-02 21:30"
 
     tt_links = [
         {"label": "TikTok Studio 后台", "url": "https://www.tiktok.com/tiktokstudio/content", "primary": True},
@@ -827,7 +952,7 @@ def main() -> int:
 
     base["updated_at"] = now_str
     base["sync_interval"] = "Cloud Auto-sync 1h (GitHub Actions)"
-    base["strategy"] = "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款Chrome插件(VaultTabs/TableMint LIVE · ChatMint待上架) + 41页pSEO + X冷却至01-06"
+    base["strategy"] = "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(VaultTabs/TableMint CWS LIVE · 3款Firefox AMO 0/0/0就绪) + 47页pSEO/60 URLs + X冷却至01-06"
     base["cloud_sync_notes"] = "; ".join(notes)
     base["totals"] = {
         "views_total": views_total,
@@ -854,7 +979,7 @@ def main() -> int:
             "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
             "tag": f"✅ {tt_pub}公开 + {tt_sch}排期" if tt_sch else f"✅ {tt_pub}条已公开",
             "tag_class": "ok",
-            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条最高 {tt_max_likes} 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 ({cb_views}播/{cb_likes}赞) · Ep 02 ({cb2_views}播/{cb2_likes}赞) · HOA Ep 01 ({hoa_views}播/{hoa_likes}赞)。",
+            "desc": f"@danxiaogu888 · {tt_views} 播 / {tt_likes} 赞 / {tt_fl} 粉 / {tt_raw.get('following', 0)} 关注；{tt_over100} 条破百（最高 {tt_top['views'] if tt_top else 0} 播、单条最高 {tt_max_likes} 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 ({cb_views}播/{cb_likes}赞) · Ep 02 ({cb2_views}播/{cb2_likes}赞) · HOA Ep 01 ({hoa_views}播/{hoa_likes}赞) · TIP SCREEN COURT Ep 01 ({tsc_views}播/{tsc_likes}赞) · {cb3_summary}（Flow 余 3,861）。",
             "links": tt_links,
         },
         {
@@ -878,15 +1003,15 @@ def main() -> int:
         },
         {
             "id": "web",
-            "title": "🌐 3款Chrome插件 & 41页pSEO矩阵",
-            "tag": "✅ 2 LIVE · 54 URLs",
+            "title": "🌐 3款跨端扩展 & 47页pSEO矩阵",
+            "tag": "✅ 2 CWS · 3 AMO · 60 URLs",
             "tag_class": "ok",
-            "desc": f"VaultTabs & TableMint 已上线 CWS（PH 分别排期 01-05 / 01-07），ChatMint 打包就绪待 Edge/CWS 上架；41 页 pSEO 矩阵已部署并提交 GSC（54 URLs Success）。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
+            "desc": f"VaultTabs & TableMint CWS LIVE（PH 排期 01-05 / 01-07），ChatMint $15 Gumroad LIVE（CWS 2/2 排队），全部 3 款 Firefox AMO MV3 包均通过 web-ext lint (0/0/0)；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，静态 /api/presets 404 已修复）。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
             "links": [
                 {"label": "VaultTabs 商店页", "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi", "primary": True},
                 {"label": "TableMint 商店页", "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"},
-                {"label": "41页计算器目录", "url": "https://signalstack-studio.netlify.app/tools/"},
-                {"label": "ChatMint 预热页", "url": "https://signalstack-studio.netlify.app/chatmint"},
+                {"label": "47页计算器目录", "url": "https://signalstack-studio.netlify.app/tools/"},
+                {"label": "ChatMint 详情页", "url": "https://signalstack-studio.netlify.app/chatmint"},
             ],
         },
         {
@@ -894,7 +1019,7 @@ def main() -> int:
             "title": "💳 Gumroad · 3插件Pro($15) + $19 Kit + $29 Vault",
             "tag": "✅ 5款商品在售",
             "tag_class": "ok",
-            "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入官网 /pricing 与 41 页 pSEO 结果 CTA。",
+            "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入官网 /pricing 与 47 页 pSEO 结果 CTA。",
             "links": [
                 {"label": "Pricing 总览页", "url": "https://signalstack-studio.netlify.app/pricing", "primary": True},
                 {"label": "VaultTabs $15", "url": "https://5026056601902.gumroad.com/l/vaulttabs-pro"},
@@ -909,6 +1034,7 @@ def main() -> int:
         new_tt_videos + new_yt_videos,
         key=lambda v: (1 if v.get("status_class") == "wait" else 0, -(int(v.get("views") or 0))),
     )
+    base["milestones"] = build_milestones(new_tt_videos)
     base["pipeline"] = build_pipeline(new_tt_videos, new_yt_videos, yt_pub, yt_views)
 
     METRICS_PATH.write_text(json.dumps(base, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
