@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 14:56 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "updated_at": "2027-01-02 15:23 BJT",
+  "sync_interval": "Cloud 1h + Local Headless 1h (Zero-Safari)",
   "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(2 CWS LIVE · 3 Firefox AMO已提交待审) + 47页pSEO/60 URLs + X冷却至01-06",
   "totals": {
     "views_total": 5342,
@@ -15,7 +15,7 @@
     "followers_sub": "TikTok 14 · YouTube 10 · X 3",
     "published_total": 38,
     "published_label": "38 公开",
-    "published_sub": "TikTok 23+1排期 · YouTube 15",
+    "published_sub": "TikTok 23+1排期 · Shorts 15",
     "ga4_views_7d": 7,
     "ga4_active_users_7d": 6,
     "ga4_events_7d": 26,
@@ -30,13 +30,13 @@
       "views_sum": 4058,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 14:56 BJT"
+      "updated_at": "2027-01-02 15:23 BJT"
     },
     "youtube": {
       "views_sum": 1239,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 14:56 BJT",
+      "updated_at": "2027-01-02 15:23 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -518,7 +518,7 @@
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:46",
+      "date": "12-28 17:45",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
