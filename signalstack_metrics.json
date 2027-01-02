@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-02 19:18 BJT",
+  "updated_at": "2027-01-02 19:25 BJT",
   "sync_interval": "Cloud Auto-sync 1h (GitHub Actions · TikTok-Only)",
   "strategy": "仅保留 TikTok @danxiaogu888（60s+ 原创搞笑单线）",
   "totals": {
@@ -27,7 +27,7 @@
       "views_sum": 4059,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 19:18 BJT"
+      "updated_at": "2027-01-02 19:25 BJT"
     }
   },
   "channels": [
