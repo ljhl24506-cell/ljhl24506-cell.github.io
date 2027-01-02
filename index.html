@@ -1394,7 +1394,7 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (11) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (63) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (58) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack (TikTok) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 Bazi Compass →</button>
     </div>
@@ -1404,12 +1404,12 @@
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
         <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
-        <span id="guestPill" class="brand-pill">6 DOMAINS · 63 NODES</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 58 NODES</span>
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (11)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (63)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (58)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 Bazi Compass</button>
         </div>
@@ -1442,16 +1442,17 @@
 
     <section id="skillMatrixSection" class="card hidden">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 63 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 58 Nodes · 22 Installed Skills</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (63)</button>
-            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (15)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (58)</button>
+            <button class="seg-btn" type="button" data-cat="skills" onclick="setSkillCat('skills')">Skills (22)</button>
+            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (14)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
-            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (19)</button>
+            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (15)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
-            <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (7)</button>
+            <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (8)</button>
             <button class="seg-btn" type="button" data-cat="principles" onclick="setSkillCat('principles')">Principles (6)</button>
           </div>
         </div>
@@ -1464,7 +1465,7 @@
         </div>
         <div class="stage-hud">
           <span>Drag nodes · Hover to spotlight links · Click space for slow motes</span>
-          <span class="stage-stat" id="captureStat">Nodes: 63 · Links: 149 · Motes: 0</span>
+          <span class="stage-stat" id="captureStat">Nodes: 58 · Links: 134 · Motes: 0</span>
         </div>
       </div>
     </section>
@@ -1579,7 +1580,7 @@
     </div>
 
     <div class="card" id="portfoliosCard">
-      <h2>精选组合 <span id="pfMeta">--</span></h2>
+      <h2>A股组合 · 港股组合 · 美股组合 <span id="pfMeta">--</span></h2>
       <div class="pf-grid" id="pfGrid"></div>
     </div>
 
@@ -2208,9 +2209,9 @@ var SKILLS_DATA = [
   {
     id: "hub-invest", cat: "invest", tier: 1, parent: null,
     title: "Investment Engine", short: "Invest Engine", en: "Domain Hub",
-    tagline: "Dual-Helix · Sentinel · 6 Master Lenses",
+    tagline: "Dual-Helix · Sentinel · 7 Masters · audit",
     color: "#E85A42", rgb: "232, 90, 66",
-    desc: "Core capital-compounding architecture uniting the Dual-Helix CSI 300 reservoir, 3-zone trend state machine, 5-minute cloud sentinel, portfolio tracker, and six classic master frameworks.",
+    desc: "Core capital-compounding architecture uniting the Dual-Helix CSI 300 reservoir, 3-zone trend state machine, 5-minute cloud sentinel, 15-cube portfolio tracker, audit skill, and seven master frameworks.",
     triggers: ["Review portfolio positioning", "Run cross-system stock audit", "Check Dual-Helix rules"]
   },
   {
@@ -2240,21 +2241,13 @@ var SKILLS_DATA = [
   {
     id: "inv-xueqiu", cat: "invest", tier: 2, parent: "hub-invest",
     title: "Portfolio Tracker", short: "Portfolios", en: "Composite Sync",
-    tagline: "9 Masters · Stepped Weighting",
+    tagline: "15 Cubes · Top-9 Calmar",
     color: "#E85A42", rgb: "232, 90, 66",
-    desc: "Automated browser-backed tracker combining nine reference portfolios by historical CAGR share, capping single-stock concentration in clean 5% allocation tiers with refreshed pie visuals.",
+    desc: "Automated browser-backed tracker combining 15 Xueqiu reference portfolios by Calmar^2 x Years share into clean Top-9 holdings (100% normalized) with refreshed pie visuals.",
     triggers: ["Sync reference portfolios", "Compare merged top holdings", "Check sector exposure"]
   },
   {
-    id: "inv-harness", cat: "invest", tier: 2, parent: "hub-invest",
-    title: "Harness2 Audit", short: "Harness2", en: "Read-Only QA",
-    tagline: "Automated Assertion Suite",
-    color: "#E85A42", rgb: "232, 90, 66",
-    desc: "Non-destructive local verification harness checking trend-state formulas, balance-sheet consistency, security hygiene, and concise four-system cross-audit cards.",
-    triggers: ["Run market formula audit", "Verify balance consistency", "Load four-system quick card"]
-  },
-  {
-    id: "buffett-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "buffett-invest", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "巴菲特护城河与所有者盈余",
     title: "Warren Buffett · 6-Layer", short: "Buffett", en: "Value & Moat",
     tagline: "1951-2022 · 4,839-Page Anthology",
     color: "#E85A42", rgb: "232, 90, 66",
@@ -2262,7 +2255,7 @@ var SKILLS_DATA = [
     triggers: ["Analyze with Buffett's lens", "Evaluate moat & Owner Earnings", "Run Buffett red-flag audit"]
   },
   {
-    id: "zhinanbunan-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "zhinanbunan-invest", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "知难不难供需格局与轮动",
     title: "Zhinanbunan · Pingping", short: "Zhinanbunan", en: "Supply & Monopoly",
     tagline: "ZH1026282 · 26x in 10Y (~39% CAGR)",
     color: "#60a5fa", rgb: "96, 165, 250",
@@ -2270,7 +2263,7 @@ var SKILLS_DATA = [
     triggers: ["Analyze via Zhinanbunan", "Check supply-side survivor moat", "Review rotation & allocation"]
   },
   {
-    id: "darenzhiming-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "darenzhiming-invest", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "達人知命排雷与港股扣税PB",
     title: "Darenzhiming · 5-Layer", short: "Darenzhiming", en: "Cashflow & PB",
     tagline: "22.2% CAGR (30Y) · 35x Rotation",
     color: "#60a5fa", rgb: "96, 165, 250",
@@ -2278,7 +2271,7 @@ var SKILLS_DATA = [
     triggers: ["Vet via Darenzhiming gates", "Calc HK Connect after-tax PB", "Assess domestic vs global moat"]
   },
   {
-    id: "his1963-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "his1963-invest", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "HIS1963 动态股息率与三切法",
     title: "HIS1963 · Dynamic Yield", short: "HIS1963", en: "Yield & Floor",
     tagline: "15.7x in 10Y (32.8% CAGR) · 9/10 Wins",
     color: "#2dd4bf", rgb: "45, 212, 191",
@@ -2286,7 +2279,7 @@ var SKILLS_DATA = [
     triggers: ["Calc HIS1963 dividend floor", "Run 3-way yield switch check", "Score credit rating table"]
   },
   {
-    id: "ludinggong-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "ludinggong-invest", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "超级鹿鼎公乌龟流周期铁底",
     title: "Ludinggong · Turtle", short: "Ludinggong", en: "Defense & Sizing",
     tagline: "41x in 12Y · 35.6% CAGR",
     color: "#2dd4bf", rgb: "45, 212, 191",
@@ -2294,7 +2287,7 @@ var SKILLS_DATA = [
     triggers: ["Evaluate with Turtle Strategy", "Audit cycle floor & bylaws", "Plan valuation sizing & swings"]
   },
   {
-    id: "shanpiaoyan-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "shanpiaoyan-invest", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "单缥烟守拙与无成本快斩",
     title: "Shanpiaoyan · Costless Cut", short: "Shanpiaoyan", en: "Global Cost Edge",
     tagline: "28.13% CAGR (13Y) · Cycle Re-Rating",
     color: "#60a5fa", rgb: "96, 165, 250",
@@ -2302,7 +2295,7 @@ var SKILLS_DATA = [
     triggers: ["Screen with Shanpiaoyan", "Re-rate global cost monopoly", "Run sunk-cost-free switch"]
   },
   {
-    id: "modest-invest", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "modest-invest", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "modest_ 概率×赔率×效率",
     title: "Modest_ · Common Sense", short: "Modest_", en: "Prob · Odds · Speed",
     tagline: "18.75% CAGR (8.5Y) · A8 Track",
     color: "#60a5fa", rgb: "96, 165, 250",
@@ -2310,7 +2303,7 @@ var SKILLS_DATA = [
     triggers: ["Screen with Modest_ 3D", "Check sell & stop-loss rules", "Split liquidity vs. logic drop"]
   },
   {
-    id: "invest-ops-sync", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "invest-ops-sync", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "行情工作簿/雪球/云端哨兵运维",
     title: "Invest Ops & Sync", short: "Invest Ops", en: "Automation Runbook",
     tagline: "Xueqiu 15-Cube · CLS L2 · Sentinel",
     color: "#E85A42", rgb: "232, 90, 66",
@@ -2318,7 +2311,7 @@ var SKILLS_DATA = [
     triggers: ["Sync Xueqiu 15 cubes & pies", "Update holdings from screenshot", "Audit launchd & cloud sentinel"]
   },
   {
-    id: "audit", cat: "invest", tier: 2, parent: "hub-invest",
+    id: "audit", cat: "invest", tier: 2, parent: "hub-invest", isSkill: true, zh: "一键审股 · 双螺旋动态调仓",
     title: "audit · Stock Auditor", short: "audit", en: "Private Auditor",
     tagline: "Blacklist Gate · 7 Masters · Dynamic Δ",
     color: "#E85A42", rgb: "232, 90, 66",
@@ -2330,7 +2323,7 @@ var SKILLS_DATA = [
   {
     id: "hub-health", cat: "health", tier: 1, parent: null,
     title: "Health & Vitality", short: "Health Hub", en: "Domain Hub",
-    tagline: "14-Item Daily Protocol · Body Baseline",
+    tagline: "16-Item Daily Protocol · Body Baseline",
     color: "#38C486", rgb: "56, 196, 134",
     desc: "The physical foundation behind sustainable focus and calm judgment: daily micronutrients, metabolic fasting rhythm, functional strength, mobility flow, sunlight, and longitudinal habit tracking.",
     triggers: ["Log today's health check-in", "Review 7-day habit trend", "Adjust daily recovery routine"]
@@ -2370,7 +2363,7 @@ var SKILLS_DATA = [
   {
     id: "hlth-squats", cat: "health", tier: 2, parent: "hub-health",
     title: "Squats & Strength", short: "Squats", en: "Lower-Body Engine",
-    tagline: "15m Squats · Progressive Strength",
+    tagline: "15m Zhan Zhuang · Squats & Pushups",
     color: "#38C486", rgb: "56, 196, 134",
     desc: "Daily 15-minute squat endurance paired with strength sessions to keep hip mobility, metabolic demand, and mental grit sharp without requiring gym friction.",
     triggers: ["Log squat session", "Plan strength progression", "Check knee & hip warm-up"]
@@ -2380,7 +2373,7 @@ var SKILLS_DATA = [
     title: "Daily Sunlight", short: "Sunlight", en: "Circadian Anchor",
     tagline: "Standalone Outdoor Hours Metric",
     color: "#2dd4bf", rgb: "45, 212, 191",
-    desc: "Independent outdoor light exposure metric tracked alongside the core 14 items to anchor melatonin timing, deepen restorative sleep, and stabilize baseline mood.",
+    desc: "Independent outdoor light exposure metric tracked as part of the unified 16-item daily protocol to anchor melatonin timing, deepen restorative sleep, and stabilize baseline mood.",
     triggers: ["Log outdoor sunlight hours", "Optimize morning light cue", "Link light to sleep quality"]
   },
   {
@@ -2434,31 +2427,7 @@ var SKILLS_DATA = [
     triggers: ["Query anonymized case pattern", "Add structured failure note", "Design schema index"]
   },
   {
-    id: "craft-security", cat: "craft", tier: 2, parent: "hub-craft",
-    title: "Zero-Secret Guard", short: "Zero-Secret", en: "Security Hygiene",
-    tagline: "Strict Isolation · Clean Audits",
-    color: "#F0B43B", rgb: "245, 158, 11",
-    desc: "Physical separation of personal, investment, and engineering workspaces paired with automated pre-flight checks ensuring zero plaintext secrets or sensitive metadata leak.",
-    triggers: ["Run strict security audit", "Verify workspace separation", "Check credential hygiene"]
-  },
-  {
-    id: "craft-infra", cat: "craft", tier: 2, parent: "hub-craft",
-    title: "Network & Daemons", short: "Infra & Net", en: "System Plumbing",
-    tagline: "Low-Latency AI · Auto-Sync",
-    color: "#F0B43B", rgb: "245, 158, 11",
-    desc: "Background reliability layer spanning low-latency cross-region routing, voice responsiveness tuning, automated native spreadsheet syncs, and lightweight system daemons.",
-    triggers: ["Diagnose sync daemon status", "Benchmark AI voice latency", "Check background jobs"]
-  },
-  {
-    id: "craft-ledger", cat: "craft", tier: 2, parent: "hub-craft",
-    title: "Life Ledger & Subs", short: "Life Ledger", en: "Finance Hygiene",
-    tagline: "Unified Currency · ROI Audits",
-    color: "#F0B43B", rgb: "245, 158, 11",
-    desc: "Calm annual tracking of recurring subscriptions, service renewal dates, personal quick-reference index, and tool ROI gates so zero silent waste accumulates.",
-    triggers: ["Audit upcoming renewals", "Evaluate subscription ROI", "Update quick-reference index"]
-  },
-  {
-    id: "foundry-mech-rca", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "foundry-mech-rca", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "耐磨件失效根因 RCA 简报",
     title: "Foundry Mech RCA", short: "Foundry RCA", en: "Failure Analysis Skill",
     tagline: "Problem → Root Cause → Prevention",
     color: "#F0B43B", rgb: "251, 191, 36",
@@ -2466,7 +2435,7 @@ var SKILLS_DATA = [
     triggers: ["Run liner failure RCA", "Triage casting defect", "Draft one-page prevention brief"]
   },
   {
-    id: "cross-region-comms", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "cross-region-comms", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "跨区双语工程沟通模板",
     title: "Cross-Region Comms", short: "Region Comms", en: "Bilingual Field Playbook",
     tagline: "EN/ES Bilingual · Two-Option De-Escalation",
     color: "#F0B43B", rgb: "245, 158, 11",
@@ -2474,7 +2443,7 @@ var SKILLS_DATA = [
     triggers: ["Draft bilingual status email", "Build field checklist", "Send two-option alignment update"]
   },
   {
-    id: "pstack", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "pstack", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "严谨工程与去 AI 味",
     title: "pstack Engineering", short: "pstack", en: "Rigorous Dev Skill",
     tagline: "Architect · L0–L3 Verify · G6 Blind Audit",
     color: "#F0B43B", rgb: "245, 158, 11",
@@ -2482,7 +2451,7 @@ var SKILLS_DATA = [
     triggers: ["Use pstack mode to fix bug", "Run G6 blind-audit Interrogate", "Unslop draft or technical doc"]
   },
   {
-    id: "agent-reach", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "agent-reach", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "只读读取多平台公开内容",
     title: "Agent Reach", short: "Agent Reach", en: "Multi-Platform Reader",
     tagline: "GitHub · YouTube · Bilibili · V2EX · Web",
     color: "#F0B43B", rgb: "245, 158, 11",
@@ -2490,7 +2459,7 @@ var SKILLS_DATA = [
     triggers: ["Search YouTube/Bilibili subtitles", "Read GitHub/V2EX thread via Reach", "Add optional X or Reddit channel"]
   },
   {
-    id: "systematic-debugging", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "systematic-debugging", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "系统化四阶段根因排障",
     title: "Systematic Debugging", short: "Sys Debug", en: "Root-Cause Protocol",
     tagline: "4-Phase RCA · Backward Tracing · Defense",
     color: "#F0B43B", rgb: "245, 158, 11",
@@ -2498,7 +2467,7 @@ var SKILLS_DATA = [
     triggers: ["Trace bug root cause", "Replace flaky sleep with condition wait", "Run defense-in-depth audit"]
   },
   {
-    id: "writing-for-agents", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "writing-for-agents", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "SKILL 与规则文档编写",
     title: "Writing for Agents", short: "Agent Docs", en: "Skill & AGENTS Craft",
     tagline: "Context Pointers · Load Budgets · Skills",
     color: "#F0B43B", rgb: "245, 158, 11",
@@ -2506,7 +2475,7 @@ var SKILLS_DATA = [
     triggers: ["Refine AGENTS.md context pointers", "Author or prune a new skill", "Audit skill trigger clarity"]
   },
   {
-    id: "codebase-design", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "codebase-design", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "深模块接口与架构设计",
     title: "Codebase Design", short: "Deep Modules", en: "Module Seam Craft",
     tagline: "Deep Modules · Clean Seams · Testability",
     color: "#F0B43B", rgb: "245, 158, 11",
@@ -2514,7 +2483,7 @@ var SKILLS_DATA = [
     triggers: ["Design deep module interface", "Find refactor seam or adapter boundary", "Improve AI-navigability of scripts"]
   },
   {
-    id: "mac-local-ops", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "mac-local-ops", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "本机Excel/分流/星图同步",
     title: "macOS Local Ops", short: "macOS Ops", en: "System Playbook",
     tagline: "AppleScript Excel · Routing · Atlas Sync",
     color: "#F0B43B", rgb: "245, 158, 11",
@@ -2522,28 +2491,20 @@ var SKILLS_DATA = [
     triggers: ["Update macOS Excel natively", "Verify Shadowrocket cf-ray", "Sync skills to Life OS Atlas"]
   },
   {
-    id: "signalstack-video-ops", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "signalstack-video-ops", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "TikTok 原创视频预算与QA",
     title: "SignalStack Video Ops", short: "Video Ops", en: "TikTok Comedy Ops",
     tagline: "TikTok 65-75s · Flow · Neural QA",
     color: "#F0B43B", rgb: "251, 191, 36",
-    desc: "TikTok-only @danxiaogu888 original 65-75s comedy video production: Creator Rewards eligibility gates, Google Flow Omni 1.2 Flash credit budgeting, voice_engine.py neural TTS DSP & loudness rules, and release_qa / audit_all_videos hard gates. Web tools, browser extensions, X, YouTube, and Cinema page pruned on 2027-01-02.",
+    desc: "TikTok-only @danxiaogu888 original 65-75s comedy video production: Creator Rewards eligibility gates, Google Flow Omni 1.2 Flash credit budgeting, voice_engine.py neural TTS DSP & loudness rules, and release_qa / audit_all_videos hard gates.",
     triggers: ["Check Flow Omni 1.2 credit budget", "Run neural TTS & release_qa", "Audit TikTok comedy videos"]
   },
   {
-    id: "enhance-prompt", cat: "craft", tier: 2, parent: "hub-craft",
+    id: "enhance-prompt", cat: "craft", tier: 2, parent: "hub-craft", isSkill: true, zh: "UI 提示词增强",
     title: "Stitch Enhance Prompt", short: "Enhance Prompt", en: "UI Spec Skill",
     tagline: "Vague UI Idea → Studio-Grade Stitch Prompt",
     color: "#F0B43B", rgb: "245, 158, 11",
     desc: "Official Google Labs Stitch utility skill that expands rough one-line UI ideas into structured, studio-grade prompts with UI/UX keywords, layout hierarchy, and DESIGN.md design-system tokens.",
     triggers: ["Enhance my UI prompt for Stitch", "Turn rough app idea into UI spec", "Add DESIGN.md context to prompt"]
-  },
-  {
-    id: "craft-opc", cat: "craft", tier: 2, parent: "hub-craft",
-    title: "One-Person Company", short: "OPC Logic", en: "Solo Founder + AI Agent",
-    tagline: "1 Human + AI · Leverage vs. Payroll",
-    color: "#F0B43B", rgb: "251, 191, 36",
-    desc: "Operating model treating yourself as a one-employee company paired with an AI agent rather than hiring headcount. Paying ~¥692/mo (HK$799 Google AI Ultra) vs. ¥3,000+/mo for a junior graduate yields 24/7 execution across coding, research, media, and ops—so the sole mandate is converting that leverage into measurable profit.",
-    triggers: ["Audit AI agent ROI vs. payroll", "Review One-Person Company priorities", "Turn AI leverage into revenue"]
   },
 
   // ===== 4. COGNITION & LANGUAGE (7 nodes: 1 hub + 6 leaves) =====
@@ -2604,7 +2565,7 @@ var SKILLS_DATA = [
     triggers: ["Recommend next book", "Summarize master anthology", "Extract key mental model"]
   },
 
-  // ===== 5. CLASSICS & HORIZON (7 nodes: 1 hub + 6 leaves) =====
+  // ===== 5. CLASSICS & HORIZON (8 nodes: 1 hub + 7 leaves) =====
   {
     id: "hub-classics", cat: "classics", tier: 1, parent: null,
     title: "Classics & Horizon", short: "Classics Hub", en: "Domain Hub",
@@ -2614,7 +2575,7 @@ var SKILLS_DATA = [
     triggers: ["Read long-horizon compass", "Draw daily hexagram reflection", "Review stepwise goals"]
   },
   {
-    id: "zhouyi", cat: "classics", tier: 2, parent: "hub-classics",
+    id: "zhouyi", cat: "classics", tier: 2, parent: "hub-classics", isSkill: true, zh: "周易六十四卦白话解析",
     title: "I Ching · 64 Hexagrams", short: "I Ching 64", en: "Eastern Philosophy",
     tagline: "Time · Position · Balance · Blameless",
     color: "#F0B43B", rgb: "240, 180, 59",
@@ -2622,7 +2583,7 @@ var SKILLS_DATA = [
     triggers: ["Analyze with I Ching", "Explain a 64-Hexagram reading", "Daily hexagram & cycle insight"]
   },
   {
-    id: "bazi", cat: "classics", tier: 2, parent: "hub-classics",
+    id: "bazi", cat: "classics", tier: 2, parent: "hub-classics", isSkill: true, zh: "四柱八字排盘与流年分析",
     title: "Bazi · Four Pillars", short: "Bazi Pillars", en: "Classical Cycles",
     tagline: "9 Classical Texts · Pacing Lens",
     color: "#F0B43B", rgb: "240, 180, 59",
@@ -2630,7 +2591,7 @@ var SKILLS_DATA = [
     triggers: ["Review Five Elements model", "Explain classical cycle lens", "Compare seasonal balance"]
   },
   {
-    id: "classical", cat: "classics", tier: 2, parent: "hub-classics",
+    id: "classical", cat: "classics", tier: 2, parent: "hub-classics", isSkill: true, zh: "古典决策 · 8部无删减原典",
     title: "classical · Decision Hub", short: "classical", en: "Private Think Tank",
     tagline: "8 Unabridged Classics · Local Search",
     color: "#F0B43B", rgb: "240, 180, 59",
@@ -2721,15 +2682,13 @@ var SKILLS_DATA = [
   }
 ];
 
-// Explicit Obsidian edge graph: 55 Hub-Leaf spokes + 41 intra-cluster links + 45 cross-domain bridges = 141 edges
-// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 147 total visible links)
+// Explicit Obsidian edge graph (pruned & dynamically counted via syncAtlasCounts_)
 var SKILL_LINKS = [
   // Structural Hub -> Leaf spokes (Invest: 13)
   ["hub-invest", "inv-dual-helix", false],
   ["hub-invest", "inv-sentinel", false],
   ["hub-invest", "inv-state-machine", false],
   ["hub-invest", "inv-xueqiu", false],
-  ["hub-invest", "inv-harness", false],
   ["hub-invest", "buffett-invest", false],
   ["hub-invest", "zhinanbunan-invest", false],
   ["hub-invest", "darenzhiming-invest", false],
@@ -2755,9 +2714,6 @@ var SKILL_LINKS = [
   ["hub-craft", "craft-swarm", false],
   ["hub-craft", "craft-cad", false],
   ["hub-craft", "craft-cases", false],
-  ["hub-craft", "craft-security", false],
-  ["hub-craft", "craft-infra", false],
-  ["hub-craft", "craft-ledger", false],
   ["hub-craft", "foundry-mech-rca", false],
   ["hub-craft", "cross-region-comms", false],
   ["hub-craft", "pstack", false],
@@ -2768,7 +2724,6 @@ var SKILL_LINKS = [
   ["hub-craft", "systematic-debugging", false],
   ["hub-craft", "writing-for-agents", false],
   ["hub-craft", "codebase-design", false],
-  ["hub-craft", "craft-opc", false],
   // Structural Hub -> Leaf spokes (Learn: 6)
   ["hub-learn", "lrn-spanish-input", false],
   ["hub-learn", "lrn-dele-b1", false],
@@ -2805,7 +2760,6 @@ var SKILL_LINKS = [
   ["inv-dual-helix", "inv-state-machine", false],
   ["inv-state-machine", "inv-sentinel", false],
   ["inv-sentinel", "inv-xueqiu", false],
-  ["inv-harness", "inv-state-machine", false],
   ["invest-ops-sync", "inv-xueqiu", false],
   ["invest-ops-sync", "inv-sentinel", false],
   ["hlth-supplements", "hlth-fasting", false],
@@ -2819,17 +2773,11 @@ var SKILL_LINKS = [
   ["cross-region-comms", "craft-swarm", false],
   ["pstack", "craft-swarm", false],
   ["enhance-prompt", "pstack", false],
-  ["mac-local-ops", "craft-infra", false],
-  ["mac-local-ops", "craft-security", false],
   ["signalstack-video-ops", "craft-swarm", false],
   ["agent-reach", "signalstack-video-ops", false],
   ["systematic-debugging", "pstack", false],
   ["writing-for-agents", "pstack", false],
   ["codebase-design", "pstack", false],
-  ["craft-opc", "craft-ledger", false],
-  ["craft-opc", "craft-pilot", false],
-  ["craft-opc", "signalstack-video-ops", false],
-  ["craft-security", "craft-infra", false],
   ["lrn-spanish-input", "lrn-dele-b1", false],
   ["lrn-zpd", "lrn-cybernetics", false],
   ["lrn-cybernetics", "lrn-game-bayes", false],
@@ -2862,14 +2810,9 @@ var SKILL_LINKS = [
   ["hlth-body-comp", "lrn-dele-b1", true],
   ["hlth-kettlebell", "prn-baseline", true],
   ["craft-swarm", "inv-sentinel", true],
-  ["craft-security", "inv-harness", true],
-  ["craft-security", "prn-verify", true],
-  ["inv-harness", "prn-verify", true],
   ["craft-pilot", "prn-move-on", true],
   ["craft-pilot", "lrn-dele-b1", true],
   ["craft-pilot", "cls-10y", true],
-  ["craft-ledger", "cls-basecards", true],
-  ["craft-ledger", "cls-ladder", true],
   ["cls-basecards", "inv-dual-helix", true],
   ["lrn-game-bayes", "buffett-invest", true],
   ["lrn-game-bayes", "zhinanbunan-invest", true],
@@ -2878,11 +2821,7 @@ var SKILL_LINKS = [
   ["agent-reach", "lrn-reading", true],
   ["systematic-debugging", "prn-verify", true],
   ["writing-for-agents", "lrn-reading", true],
-  ["codebase-design", "inv-harness", true],
   ["lrn-zpd", "prn-focus", true],
-  ["craft-opc", "prn-sunk-cost", true],
-  ["craft-opc", "inv-dual-helix", true],
-  ["craft-opc", "cls-10y", true]
 ];
 
 var PRINCIPLES_DATA = [
@@ -3298,7 +3237,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102131529");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102132631");
   }
 }
 
@@ -3337,7 +3276,7 @@ function applyAppMode_() {
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
     if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isSS ? "SignalStack · TikTok 原创成长" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
-    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isSS ? "TIKTOK ONLY · @danxiaogu888" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 63 NODES"));
+    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isSS ? "TIKTOK ONLY · @danxiaogu888" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 58 NODES"));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3418,7 +3357,33 @@ function getDomainMeta_(cat) {
 }
 
 function getValidCats_() {
-  return { all: 1, invest: 1, health: 1, craft: 1, learn: 1, classics: 1, principles: 1 };
+  return { all: 1, skills: 1, invest: 1, health: 1, craft: 1, learn: 1, classics: 1, principles: 1 };
+}
+
+function getSkillPriority_(id) {
+  var order = { audit: 0, classical: 1 };
+  return (id in order) ? order[id] : 10;
+}
+
+function syncAtlasCounts_() {
+  var total = SKILLS_DATA.length;
+  var skillCount = SKILLS_DATA.filter(function (s) { return !!s.isSkill; }).length;
+  var map = { all: total, skills: skillCount };
+  LIFE_DOMAINS.forEach(function (d) {
+    map[d.id] = SKILLS_DATA.filter(function (s) { return s.cat === d.id; }).length;
+  });
+  var btns = document.querySelectorAll("#skillCatSwitch .seg-btn");
+  for (var i = 0; i < btns.length; i++) {
+    var c = btns[i].getAttribute("data-cat");
+    if (c in map) {
+      var label = c === "all" ? "All" : (c === "skills" ? "Skills" : getDomainMeta_(c).short);
+      btns[i].textContent = label + " (" + map[c] + ")";
+    }
+  }
+  var meta = document.getElementById("skillNetMeta");
+  if (meta) meta.textContent = "6 Domains · " + total + " Nodes · " + skillCount + " Installed Skills";
+  var gp = document.getElementById("guestPill");
+  if (gp && guestSkillsMode && guestViewType === "skills") gp.textContent = "6 DOMAINS · " + total + " NODES";
 }
 
 function setSkillCat(cat) {
@@ -3440,12 +3405,20 @@ function setSkillCat(cat) {
 
 function getVisibleSkills_() {
   if (currentSkillCat === "all") return SKILLS_DATA;
+  if (currentSkillCat === "skills") {
+    return SKILLS_DATA.filter(function (s) { return !!s.isSkill; }).sort(function (a, b) {
+      var pa = getSkillPriority_(a.id), pb = getSkillPriority_(b.id);
+      if (pa !== pb) return pa - pb;
+      if (a.cat !== b.cat) return a.cat.localeCompare(b.cat);
+      return a.id.localeCompare(b.id);
+    });
+  }
   return SKILLS_DATA.filter(function (s) { return s.cat === currentSkillCat; });
 }
 
 function nodeMatchesSearch_(sk, q) {
   if (!q) return false;
-  var hay = (sk.title + " " + sk.short + " " + sk.en + " " + sk.tagline + " " + sk.desc + " " + sk.id + " " + sk.cat).toLowerCase();
+  var hay = (sk.title + " " + sk.short + " " + sk.en + " " + (sk.zh || "") + " " + sk.tagline + " " + sk.desc + " " + sk.id + " " + sk.cat).toLowerCase();
   return hay.indexOf(q) >= 0;
 }
 
@@ -3458,7 +3431,9 @@ function selectSkill_(id) {
 function jumpToAtlasNode(id) {
   var target = SKILLS_DATA.find(function (s) { return s.id === id; });
   if (!target) return;
-  if (currentSkillCat !== "all" && target.cat !== currentSkillCat) {
+  if (currentSkillCat === "skills" && target.isSkill) {
+    // stay in Skills view
+  } else if (currentSkillCat !== "all" && target.cat !== currentSkillCat) {
     setSkillCat("all");
   }
   selectedSkillId = id;
@@ -3527,7 +3502,7 @@ function getVisibleLinkCount_() {
 function updateCaptureHud_() {
   var el = document.getElementById("captureStat");
   if (!el) return;
-  var nNodes = getVisibleSkills_().length + 1;
+  var nNodes = getVisibleSkills_().length;
   var nLinks = getVisibleLinkCount_();
   el.textContent = "Nodes: " + nNodes + " · Links: " + nLinks + " · Motes: " + capturedCount;
 }
@@ -3622,8 +3597,12 @@ function renderSkillCards_() {
       '<button type="button" class="cards-toggle-btn" onclick="clearAtlasSearch_()">Clear Search</button>';
   } else if (currentSkillCat === "all" && !showAllAtlasCards) {
     list = base.filter(function (s) { return s.tier === 1; });
-    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 63 interconnected nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 63 Nodes</button>';
+    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all ' + SKILLS_DATA.length + ' nodes</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All ' + SKILLS_DATA.length + ' Nodes</button>';
+  } else if (currentSkillCat === "skills") {
+    list = base;
+    barHtml = '<span><strong>Installed Skills (' + list.length + ')</strong> · 全部现役个人技能（~/.agents/skills/）</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (' + SKILLS_DATA.length + ')</button>';
   } else if (currentSkillCat === "all" && showAllAtlasCards) {
     list = base.slice().sort(function (a, b) {
       if (a.tier !== b.tier) return a.tier - b.tier;
@@ -3635,7 +3614,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (63)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (' + SKILLS_DATA.length + ')</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
@@ -3656,7 +3635,7 @@ function renderSkillCards_() {
         '<div class="sk-dot-name"><span class="sk-dot"></span><span class="sk-name">' + esc(sk.title) + '</span></div>' +
         '<span class="sk-cat">' + conns + ' links</span>' +
       '</div>' +
-      '<div class="sk-sub"><span>' + esc(dm.short) + ' · ' + esc(sk.en) + '</span><span>' + esc(sk.id) + '</span></div>' +
+      '<div class="sk-sub"><span>' + esc(sk.zh ? (dm.short + ' · ' + sk.zh) : (dm.short + ' · ' + sk.en)) + '</span><span>' + esc(sk.id) + '</span></div>' +
       '<div class="sk-tag">' + esc(sk.tagline) + '</div>' +
       '<div class="sk-desc">' + esc(sk.desc) + '</div>' +
       '<div class="sk-trigs">' + tHtml + '</div>' +
@@ -3922,14 +3901,28 @@ function initSkillWeb_(reducedMotion) {
     var visMap = {};
     visible.forEach(function (s) { visMap[s.id] = s; });
     var isMobile = W < 640;
-    var isSingle = currentSkillCat !== "all";
-    var rng = seededRng(isSingle ? 9137 : 42019);
+    var isSkills = currentSkillCat === "skills";
+    var isSingle = currentSkillCat !== "all" && !isSkills;
+    var rng = seededRng(isSkills ? 5521 : (isSingle ? 9137 : 42019));
 
-    var limX = Math.max(120, W * 0.5 - (isMobile ? 44 : 68));
-    var limY = Math.max(110, H * 0.5 - (isMobile ? 42 : 52));
+    var limX = Math.max(120, W * 0.5 - (isMobile ? 50 : 82));
+    var limY = Math.max(105, H * 0.5 - (isMobile ? 46 : 52));
     var pos = {};
 
-    if (isSingle) {
+    if (isSkills) {
+      var innerN = Math.min(8, visible.length);
+      var outerN = Math.max(1, visible.length - innerN);
+      visible.forEach(function (lf, idx) {
+        if (idx < innerN) {
+          var a1 = -Math.PI / 2 + (idx / innerN) * Math.PI * 2;
+          pos[lf.id] = { x: Math.cos(a1) * limX * 0.42, y: Math.sin(a1) * limY * 0.44 };
+        } else {
+          var j = idx - innerN;
+          var a2 = -Math.PI / 2 + ((j + 0.5) / outerN) * Math.PI * 2;
+          pos[lf.id] = { x: Math.cos(a2) * limX * 0.88, y: Math.sin(a2) * limY * 0.86 };
+        }
+      });
+    } else if (isSingle) {
       var hub = visible.find(function (s) { return s.tier === 1; }) || visible[0];
       var leaves = visible.filter(function (s) { return s.id !== hub.id; });
       pos[hub.id] = { x: 0, y: -limY * 0.08 };
@@ -3992,7 +3985,7 @@ function initSkillWeb_(reducedMotion) {
       }
 
       // Repulsion from central LIFE OS nucleus (only in All view)
-      if (!isSingle) {
+      if (!isSingle && !isSkills) {
         var coreMin = isMobile ? 52 : 84;
         for (var ci = 0; ci < visible.length; ci++) {
           var cv = visible[ci];
@@ -4029,6 +4022,19 @@ function initSkillWeb_(reducedMotion) {
             disp[b.id].x -= ux * mag;
             disp[b.id].y -= uy * mag;
           }
+          // Anisotropic label-box collision repulsion so node captions never overlap
+          var lblW = isMobile ? 74 : 108;
+          var lblH = isMobile ? 24 : 30;
+          if (Math.abs(dy) < lblH && Math.abs(dx) < lblW) {
+            var pushX = (lblW - Math.abs(dx)) * 0.22;
+            var pushY = (lblH - Math.abs(dy)) * 0.20;
+            var sx = dx === 0 ? ((i % 2 === 0) ? 1 : -1) : (dx > 0 ? 1 : -1);
+            var sy = dy === 0 ? ((j % 2 === 0) ? 1 : -1) : (dy > 0 ? 1 : -1);
+            disp[a.id].x += sx * pushX;
+            disp[b.id].x -= sx * pushX;
+            disp[a.id].y += sy * pushY;
+            disp[b.id].y -= sy * pushY;
+          }
         }
       }
 
@@ -4055,7 +4061,27 @@ function initSkillWeb_(reducedMotion) {
       }
 
       // Gentle radial pull for hubs so clusters stay balanced
-      if (!isSingle) {
+      if (isSkills) {
+        var inK = Math.min(8, visible.length);
+        var outK = Math.max(1, visible.length - inK);
+        visible.forEach(function (lf, idx) {
+          var hp = pos[lf.id];
+          if (!hp) return;
+          var tx, ty;
+          if (idx < inK) {
+            var a1 = -Math.PI / 2 + (idx / inK) * Math.PI * 2;
+            tx = Math.cos(a1) * limX * 0.42;
+            ty = Math.sin(a1) * limY * 0.44;
+          } else {
+            var jj = idx - inK;
+            var a2 = -Math.PI / 2 + ((jj + 0.5) / outK) * Math.PI * 2;
+            tx = Math.cos(a2) * limX * 0.88;
+            ty = Math.sin(a2) * limY * 0.86;
+          }
+          disp[lf.id].x += (tx - hp.x) * 0.14;
+          disp[lf.id].y += (ty - hp.y) * 0.14;
+        });
+      } else if (!isSingle) {
         LIFE_DOMAINS.forEach(function (d) {
           var hid = "hub-" + d.id;
           var hp = pos[hid];
@@ -4141,14 +4167,14 @@ function initSkillWeb_(reducedMotion) {
   }
   skillResizeFn = resize;
   atlasRelayoutFn = function () {
-    panX = 0; panY = 0; zoom = 1.18;
+    panX = 0; panY = 0; zoom = currentSkillCat === "all" ? 1.08 : 0.98;
     computeAtlasLayout_();
   };
   atlasZoomFn = function (factor) {
     zoom = Math.max(0.62, Math.min(2.4, zoom * factor));
   };
   atlasResetFn = function () {
-    zoom = 1.18; panX = 0; panY = 0;
+    zoom = currentSkillCat === "all" ? 1.08 : 0.98; panX = 0; panY = 0;
     SKILLS_DATA.forEach(function (s) {
       if (orbState[s.id]) { orbState[s.id].ox = 0; orbState[s.id].oy = 0; }
     });
@@ -4767,7 +4793,7 @@ var ssSelectedDate_ = "";
 var ssLastData_ = null;
 var SIGNALSTACK_FALLBACK = {
   "schema_version": 2,
-  "updated_at": "2027-01-02 20:25 BJT",
+  "updated_at": "2027-01-02 21:25 BJT",
   "sync_interval": "Cloud Auto-sync 1h (GitHub Actions · TikTok-Only)",
   "strategy": "仅保留 TikTok @danxiaogu888（60s+ 原创搞笑单线）",
   "totals": {
@@ -4794,7 +4820,7 @@ var SIGNALSTACK_FALLBACK = {
       "views_sum": 4059,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 20:25 BJT"
+      "updated_at": "2027-01-02 21:25 BJT"
     }
   },
   "channels": [
@@ -5529,6 +5555,7 @@ function syncAmbientBackdrop_() {
   });
   loadAmbientPrefs_();
   syncAmbientBackdrop_();
+  syncAtlasCounts_();
   renderSkillInspector_();
   renderSkillCards_();
   renderPrincipleSpotlight_();
