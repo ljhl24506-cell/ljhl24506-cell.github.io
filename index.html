@@ -1395,6 +1395,7 @@
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 Bazi Compass →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('sleep')">🌙 Sleep Curve →</button>
     </div>
   </div>
 
@@ -1411,6 +1412,7 @@
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
           <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 Bazi Compass</button>
+          <button class="seg-btn" type="button" data-gmode="sleep" onclick="openGuestView('sleep')">🌙 Sleep</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
       </div>
@@ -1433,6 +1435,7 @@
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 Cinema</button>
           <button class="seg-btn" type="button" data-mode="bazi" onclick="setAppMode('bazi')">🧭 Bazi Compass</button>
+          <button class="seg-btn" type="button" data-mode="sleep" onclick="setAppMode('sleep')">🌙 Sleep</button>
         </div>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
       </div>
@@ -1537,6 +1540,17 @@
         <p>Unlock Sentinel with your access key first to automatically decrypt Bazi Compass, long-term plans, and daily/long-term todos in this browser.</p>
         <button class="cinema-btn primary" type="button" onclick="closeGuestSkills()">Enter Access Key</button>
       </div>
+    </section>
+
+
+    <section id="sleepSection" class="panel hidden" aria-label="Sleep cloud curve">
+      <div class="ss-head">
+        <h2>🌙 Sleep · AutoSleep Cloud Curve <span id="sleepMeta">iCloud SleepSync · Auto-sync 30m</span></h2>
+        <button id="sleepRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSleepMetrics_(true)">↻ Sync</button>
+      </div>
+      <div id="sleepKpis" class="kpi-grid" style="margin-top:12px;"></div>
+      <div id="sleepChartPanel" class="ss-table-wrap" style="margin-top:14px;"></div>
+      <div id="sleepTablePanel" class="ss-table-wrap" style="margin-top:14px;"></div>
     </section>
 
     <div id="sentinelSections">
@@ -2221,6 +2235,7 @@ function manualRefresh() {
   }
   if (!activeKey) {
     if (guestSkillsMode && guestViewType === "signalstack") return;
+    if (guestSkillsMode && guestViewType === "sleep") { if (typeof fetchSleepMetrics_ === "function") fetchSleepMetrics_(true); return; }
     showLock("");
     return;
   }
@@ -3114,6 +3129,8 @@ function setPrinCat(cat) {
   renderSignalStack_(SIGNALSTACK_FALLBACK);
   fetchSignalStackMetrics_(false);
   renderCinema_();
+  renderSleep_(SLEEP_FALLBACK);
+  fetchSleepMetrics_(false);
 }
 
 function selectPrinciple(id) {
@@ -3234,6 +3251,7 @@ function getRequestedPage_() {
     if (h === "#signalstack" || h === "#ss") return "signalstack";
     if (h === "#cinema" || h === "#videos" || h === "#flow") return "cinema";
     if (h === "#bazi" || h === "#compass") return "bazi";
+    if (h === "#sleep" || h === "#autosleep") return "sleep";
     if (h === "#skills" || h === "#atlas" || h === "#graph") return "skills";
     if (h.length > 1) {
       var hp = new URLSearchParams(location.hash.slice(1));
@@ -3242,6 +3260,7 @@ function getRequestedPage_() {
       if (hPage === "signalstack" || hPage === "ss") return "signalstack";
       if (hPage === "cinema" || hPage === "videos" || hPage === "flow") return "cinema";
       if (hPage === "bazi" || hPage === "compass") return "bazi";
+      if (hPage === "sleep" || hPage === "autosleep") return "sleep";
       if (hPage === "skills" || hPage === "atlas" || hPage === "graph") return "skills";
     }
     if (location.search && location.search.length > 1) {
@@ -3251,6 +3270,7 @@ function getRequestedPage_() {
       if (sPage === "signalstack" || sPage === "ss") return "signalstack";
       if (sPage === "cinema" || sPage === "videos" || sPage === "flow") return "cinema";
       if (sPage === "bazi" || sPage === "compass") return "bazi";
+      if (sPage === "sleep" || sPage === "autosleep") return "sleep";
       if (sPage === "skills" || sPage === "atlas" || sPage === "graph") return "skills";
     }
   } catch (e) {}
@@ -3311,7 +3331,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102024937");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102051911");
   }
 }
 
@@ -3332,6 +3352,7 @@ function applyAppMode_() {
   var ssm = document.getElementById("signalStackSection");
   var cm = document.getElementById("cinemaSection");
   var bm = document.getElementById("baziSection");
+  var slm = document.getElementById("sleepSection");
   var ss = document.getElementById("sentinelSections");
   var btns = document.querySelectorAll("#modeSwitch .seg-btn");
   for (var i = 0; i < btns.length; i++) {
@@ -3344,16 +3365,18 @@ function applyAppMode_() {
     var isSS = guestViewType === "signalstack";
     var isCin = guestViewType === "cinema";
     var isBazi = guestViewType === "bazi";
-    if (sm) sm.classList.toggle("hidden", isPrin || isSS || isCin || isBazi);
+    var isSleep = guestViewType === "sleep";
+    if (sm) sm.classList.toggle("hidden", isPrin || isSS || isCin || isBazi || isSleep);
     if (pm) pm.classList.toggle("hidden", !isPrin);
     if (ssm) ssm.classList.toggle("hidden", !isSS);
     if (cm) cm.classList.toggle("hidden", !isCin);
     if (bm) bm.classList.toggle("hidden", !isBazi);
+    if (slm) slm.classList.toggle("hidden", !isSleep);
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isCin ? "🎬 SignalStack Cinema · Dual-Track Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation")));
-    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 61 NODES")));
+    if (gt) gt.textContent = isSleep ? "🌙 Sleep · AutoSleep Cloud Curve" : (isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isCin ? "🎬 SignalStack Cinema · Dual-Track Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"))));
+    if (gp) gp.textContent = isSleep ? "AUTOSLEEP SYNC" : (isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 61 NODES"))));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3367,6 +3390,7 @@ function applyAppMode_() {
     if (ssm) ssm.classList.toggle("hidden", currentAppMode !== "signalstack");
     if (cm) cm.classList.toggle("hidden", currentAppMode !== "cinema");
     if (bm) bm.classList.toggle("hidden", currentAppMode !== "bazi");
+    if (slm) slm.classList.toggle("hidden", currentAppMode !== "sleep");
     if (ss) ss.classList.toggle("hidden", currentAppMode !== "sentinel");
     if (currentAppMode === "bazi") ensureBaziEmbed_(Boolean(activeKey));
   }
@@ -3381,13 +3405,16 @@ function applyAppMode_() {
   if (cm && !cm.classList.contains("hidden") && typeof renderCinema_ === "function") {
     renderCinema_();
   }
+  if (slm && !slm.classList.contains("hidden") && typeof fetchSleepMetrics_ === "function") {
+    if (!sleepLoadedOnce_) fetchSleepMetrics_(false);
+  }
 }
 
 function setAppMode(mode) {
   var norm = mode === "skills" ? "sentinel" : mode;
-  currentAppMode = (norm === "sentinel" || norm === "principles" || norm === "signalstack" || norm === "cinema" || norm === "bazi") ? norm : "sentinel";
+  currentAppMode = (norm === "sentinel" || norm === "principles" || norm === "signalstack" || norm === "cinema" || norm === "bazi" || norm === "sleep") ? norm : "sentinel";
   try {
-    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "cinema" ? "#cinema" : (currentAppMode === "bazi" ? "#bazi" : "")));
+    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "cinema" ? "#cinema" : (currentAppMode === "bazi" ? "#bazi" : (currentAppMode === "sleep" ? "#sleep" : ""))));
     var nextUrl = location.pathname + hashPart;
     if ((location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3398,7 +3425,7 @@ function setAppMode(mode) {
 
 function openGuestView(view) {
   guestSkillsMode = true;
-  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema" || view === "bazi") ? view : "skills";
+  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema" || view === "bazi" || view === "sleep") ? view : "skills";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
@@ -3406,7 +3433,7 @@ function openGuestView(view) {
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
   try {
-    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : (guestViewType === "bazi" ? "#bazi" : "")));
+    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : (guestViewType === "bazi" ? "#bazi" : (guestViewType === "sleep" ? "#sleep" : ""))));
     var nextUrl = location.pathname + hashPart;
     if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3424,7 +3451,7 @@ function closeGuestSkills() {
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("lockView").classList.remove("hidden");
   try {
-    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack" || location.hash === "#cinema" || location.hash === "#bazi") {
+    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack" || location.hash === "#cinema" || location.hash === "#bazi" || location.hash === "#sleep") {
       history.replaceState(null, "", location.pathname);
     }
   } catch (e) {}
@@ -4787,16 +4814,16 @@ var ssSelectedDate_ = "";
 var ssLastData_ = null;
 var SIGNALSTACK_FALLBACK = {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 10:21 BJT",
+  "updated_at": "2027-01-02 12:21 BJT",
   "sync_interval": "Cloud 1h + Local Headless 1h (Zero-Safari)",
   "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(2 CWS LIVE · 3 Firefox AMO已提交待审) + 47页pSEO/60 URLs + X冷却至01-06",
   "totals": {
-    "views_total": 5326,
-    "views_label": "5326+",
-    "views_sub": "TikTok 4044 · YouTube 1237 · X 38+ · Web 7",
-    "likes_total": 121,
-    "likes_label": "121",
-    "likes_sub": "TikTok 92 · YouTube 28 · X 1",
+    "views_total": 5341,
+    "views_label": "5341+",
+    "views_sub": "TikTok 4058 · YouTube 1238 · X 38+ · Web 7",
+    "likes_total": 123,
+    "likes_label": "123",
+    "likes_sub": "TikTok 94 · YouTube 28 · X 1",
     "followers_total": 27,
     "followers_label": "27",
     "followers_sub": "TikTok 14 · YouTube 10 · X 3",
@@ -4813,17 +4840,17 @@ var SIGNALSTACK_FALLBACK = {
     "tiktok": {
       "followers": 14,
       "following": 67,
-      "profile_likes": 92,
-      "views_sum": 4044,
+      "profile_likes": 94,
+      "views_sum": 4058,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 10:21 BJT"
+      "updated_at": "2027-01-02 12:21 BJT"
     },
     "youtube": {
-      "views_sum": 1237,
+      "views_sum": 1238,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 10:21 BJT",
+      "updated_at": "2027-01-02 12:21 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -4851,7 +4878,7 @@ var SIGNALSTACK_FALLBACK = {
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 23公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 4044 播 / 92 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (236播/10赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
+      "desc": "@danxiaogu888 · 4058 播 / 94 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (250播/12赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -4877,7 +4904,7 @@ var SIGNALSTACK_FALLBACK = {
       "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
       "tag": "✅ 15公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1237 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1238 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -5052,7 +5079,7 @@ var SIGNALSTACK_FALLBACK = {
       "title": "轨道 B · 60s 原创搞笑三母题赛马",
       "tag": "🔥 4 LIVE · Ep 03 排期",
       "tag_class": "ok",
-      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (236/10赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
+      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (250/12赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
       "meta": "TikTok @danxiaogu888 · Flow 余 3,861 积分",
       "links": [
         {
@@ -5166,6 +5193,18 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "platform": "TikTok",
+      "id": "7725323830276656415",
+      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 250,
+      "likes": 12,
+      "comments": 0,
+      "date": "01-01 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
+    },
+    {
+      "platform": "TikTok",
       "id": "7725081489112714526",
       "label": "CELLBLOCK MEOW · Ep 02 假释听证会 (60s原创搞笑)",
       "status": "已公开",
@@ -5238,18 +5277,6 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "platform": "TikTok",
-      "id": "7725323830276656415",
-      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 236,
-      "likes": 10,
-      "comments": 0,
-      "date": "01-01 21:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
-    },
-    {
-      "platform": "TikTok",
       "id": "7724866920465337631",
       "label": "HOA FELINE TRIBUNAL · Ep 01 物业猫咪法庭 (60s原创搞笑)",
       "status": "已公开",
@@ -5314,7 +5341,7 @@ var SIGNALSTACK_FALLBACK = {
       "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
       "status": "已公开",
       "status_class": "ok",
-      "views": 83,
+      "views": 84,
       "likes": 6,
       "comments": 0,
       "date": "12-27",
@@ -5544,7 +5571,7 @@ var SIGNALSTACK_FALLBACK = {
       "status": "🔥 4 LIVE · Ep 03 排期",
       "status_class": "ok",
       "window": "01-02 21:30 Ep 03 接力",
-      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 236/10赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
+      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 250/12赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
     },
     {
       "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -5552,7 +5579,7 @@ var SIGNALSTACK_FALLBACK = {
       "status": "✅ 6/6 已收官",
       "status_class": "ok",
       "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1087 播（频道共 15 公开 / 1237 播）"
+      "note": "S1 6 集 Shorts 合计 1087 播（频道共 15 公开 / 1238 播）"
     },
     {
       "group": "轨道 A · S1 全季大电影 (20m 20s)",
@@ -5579,7 +5606,7 @@ var SIGNALSTACK_FALLBACK = {
       "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=92); tt_vids=23/23(total=24); yt=OK(n=15,views=1237,subs=10,likes=28[14/14]); yt_watch=1/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=94); tt_vids=23/23(total=24); yt=OK(n=15,views=1237,subs=10,likes=28[14/14]); yt_watch=1/1",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -5689,16 +5716,16 @@ var SIGNALSTACK_FALLBACK = {
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5326,
-      "cum_likes": 121,
+      "cum_views": 5341,
+      "cum_likes": 123,
       "cum_followers": 27,
-      "tt_views": 4044,
-      "yt_views": 1237,
-      "tt_likes": 92,
+      "tt_views": 4058,
+      "yt_views": 1238,
+      "tt_likes": 94,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 207,
-      "delta_likes": 9,
+      "delta_views": 222,
+      "delta_likes": 11,
       "delta_followers": 1
     }
   ]
@@ -6350,6 +6377,221 @@ function renderCinema_() {
     if (activeKey && document.visibilityState === "visible") fetchData(activeKey, false);
   }, 60000);
 })();
+
+
+var SLEEP_FALLBACK = {
+  "schema_version": 1,
+  "updated_at": "2027-01-02 13:18",
+  "target_h": 7.0,
+  "sources": [],
+  "summary": {
+    "total_days": 0,
+    "latest": null,
+    "avg7_h": null,
+    "avg30_h": null,
+    "avg7_deep_h": null,
+    "target7_rate": null,
+    "streak_target": 0
+  },
+  "records": []
+};
+var sleepData_ = null;
+var sleepLoadedOnce_ = false;
+var sleepWindow_ = "30";
+
+function fmtSleepH_(h) {
+  if (h === null || h === undefined || !Number.isFinite(Number(h))) return "—";
+  var v = Number(h);
+  var hrs = Math.floor(v);
+  var mins = Math.round((v - hrs) * 60);
+  if (mins === 60) { hrs += 1; mins = 0; }
+  return hrs + "h " + (mins < 10 ? "0" : "") + mins + "m";
+}
+
+function setSleepWindow_(w) {
+  sleepWindow_ = String(w || "30");
+  renderSleep_(sleepData_ || SLEEP_FALLBACK);
+}
+
+function renderSleepEmpty_(metaEl, kpiEl, chartEl, tableEl, d) {
+  var upd = (d && d.updated_at) ? d.updated_at : "just now";
+  if (metaEl) metaEl.textContent = "等待首条同步 · iCloud SleepSync 监听已就绪 · " + upd;
+  if (kpiEl) {
+    kpiEl.innerHTML = [
+      { l: "昨晚睡眠", v: "—", f: "等待首次 sync" },
+      { l: "近 7 天均值", v: "—", f: "目标 ≥ 7.0h" },
+      { l: "近 30 天均值", v: "—", f: "自动滚动计算" },
+      { l: "达标率 (≥7h)", v: "—", f: "累计 0 天" }
+    ].map(function (c) {
+      return '<div class="kpi"><div class="kpi-label">' + c.l + '</div><div class="kpi-val">' + c.v + '</div><div class="kpi-foot">' + c.f + '</div></div>';
+    }).join("");
+  }
+  if (chartEl) {
+    chartEl.innerHTML = ''
+      + '<div class="ss-table-head"><span>⏳ 等待首条睡眠数据</span><span>iCloud Drive/SleepSync/</span></div>'
+      + '<div style="padding:18px 8px;line-height:1.7;font-size:13px;color:var(--muted);">'
+      + '云端看板与 Mac 后台监听（每 30 分钟扫描一次）已全部就绪。<br>'
+      + '1. <b>每日自动同步</b>：iPhone 快捷指令向 <code>iCloud 云盘/SleepSync/sleep_raw.csv</code> 追加一行即可；<br>'
+      + '2. <b>补全历史曲线</b>：在 AutoSleep → 设置 → 导出历史记录，将 CSV 存到 <code>iCloud 云盘/SleepSync/</code>，30 分钟内自动合并上云。'
+      + '</div>';
+  }
+  if (tableEl) tableEl.innerHTML = "";
+}
+
+function renderSleep_(data) {
+  sleepData_ = data || SLEEP_FALLBACK;
+  var d = sleepData_;
+  var metaEl = document.getElementById("sleepMeta");
+  var kpiEl = document.getElementById("sleepKpis");
+  var chartEl = document.getElementById("sleepChartPanel");
+  var tableEl = document.getElementById("sleepTablePanel");
+  var recs = (d && Array.isArray(d.records)) ? d.records : [];
+  if (!recs.length) {
+    renderSleepEmpty_(metaEl, kpiEl, chartEl, tableEl, d);
+    return;
+  }
+
+  var sum = d.summary || {};
+  var latest = sum.latest || recs[recs.length - 1];
+  var targetH = Number(d.target_h || 7.0);
+  if (metaEl) {
+    metaEl.textContent = "共 " + recs.length + " 天 · 最近 " + (latest.date || "") + " · 更新 " + (d.updated_at || "");
+  }
+
+  var bw = (latest.bedtime || latest.waketime) ? ((latest.bedtime || "?") + " → " + (latest.waketime || "?")) : "已同步";
+  var deepLatest = latest.deep_h != null ? ("深睡 " + fmtSleepH_(latest.deep_h) + " · ") : "";
+  if (kpiEl) {
+    kpiEl.innerHTML = [
+      { l: "昨晚睡眠", v: fmtSleepH_(latest.total_h), f: deepLatest + bw },
+      { l: "近 7 天均值", v: fmtSleepH_(sum.avg7_h), f: sum.avg7_deep_h != null ? ("7日均深睡 " + fmtSleepH_(sum.avg7_deep_h)) : ("目标 ≥ " + targetH.toFixed(1) + "h") },
+      { l: "近 30 天均值", v: fmtSleepH_(sum.avg30_h), f: "含 7 日滚动均线" },
+      { l: "达标率 (≥" + targetH.toFixed(1) + "h)", v: (sum.target7_rate != null ? sum.target7_rate.toFixed(1) + "%" : "—"), f: "当前连续 " + (sum.streak_target || 0) + " 天" }
+    ].map(function (c) {
+      return '<div class="kpi"><div class="kpi-label">' + c.l + '</div><div class="kpi-val">' + c.v + '</div><div class="kpi-foot">' + c.f + '</div></div>';
+    }).join("");
+  }
+
+  if (chartEl) {
+    var winN = sleepWindow_ === "all" ? recs.length : Math.min(recs.length, parseInt(sleepWindow_, 10) || 30);
+    var slice = recs.slice(recs.length - winN);
+    var W = 680, H = 220, padL = 38, padR = 16, padT = 18, padB = 28;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var maxV = Math.max(targetH + 1.5, 9.5);
+    slice.forEach(function (r) { if (Number(r.total_h) + 0.5 > maxV) maxV = Math.ceil(Number(r.total_h) + 0.5); });
+    var minV = 0;
+
+    function xAt(i) {
+      if (slice.length <= 1) return padL + plotW / 2;
+      return padL + (i / (slice.length - 1)) * plotW;
+    }
+    function yAt(v) {
+      return padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
+    }
+
+    var yTarget = yAt(targetH);
+    var gridHtml = "";
+    [0, 2, 4, 6, 8, 10].forEach(function (gv) {
+      if (gv > maxV) return;
+      var gy = yAt(gv).toFixed(1);
+      gridHtml += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="rgba(148,163,184,0.2)" stroke-width="1"/>';
+      gridHtml += '<text x="' + (padL - 6) + '" y="' + (Number(gy) + 4) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + gv + 'h</text>';
+    });
+    gridHtml += '<line x1="' + padL + '" y1="' + yTarget.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yTarget.toFixed(1) + '" stroke="#10b981" stroke-dasharray="4 4" stroke-width="1.2"/>';
+    gridHtml += '<text x="' + (W - padR - 2) + '" y="' + (yTarget - 4).toFixed(1) + '" text-anchor="end" font-size="9.5" fill="#10b981">目标 ' + targetH.toFixed(1) + 'h</text>';
+
+    var barW = Math.max(3, Math.min(18, plotW / Math.max(slice.length, 1) * 0.55));
+    var barsHtml = "";
+    var totalPts = [];
+    var ma7Pts = [];
+    var dotsHtml = "";
+    slice.forEach(function (r, idx) {
+      var cx = xAt(idx);
+      var ty = yAt(Number(r.total_h));
+      totalPts.push(cx.toFixed(1) + "," + ty.toFixed(1));
+      if (r.ma7 != null) ma7Pts.push(cx.toFixed(1) + "," + yAt(Number(r.ma7)).toFixed(1));
+      if (r.deep_h != null && Number(r.deep_h) > 0) {
+        var dy = yAt(Number(r.deep_h));
+        barsHtml += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + dy.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + (padT + plotH - dy).toFixed(1) + '" rx="2" fill="rgba(167,139,250,0.45)"><title>' + r.date + ' 深睡 ' + fmtSleepH_(r.deep_h) + '</title></rect>';
+      }
+      var tip = r.date + " | 总睡眠 " + fmtSleepH_(r.total_h) + (r.deep_h != null ? " | 深睡 " + fmtSleepH_(r.deep_h) : "") + (r.bedtime ? " | " + r.bedtime + "→" + (r.waketime || "") : "") + " | 7日均 " + fmtSleepH_(r.ma7);
+      dotsHtml += '<circle cx="' + cx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="' + (slice.length > 45 ? 2.2 : 3.4) + '" fill="#38bdf8" stroke="var(--card)" stroke-width="1" style="cursor:pointer" data-tip="' + tip.replace(/"/g, "&quot;") + '" onclick="document.getElementById(\'sleepTip\').textContent=this.getAttribute(\'data-tip\')" onmouseenter="document.getElementById(\'sleepTip\').textContent=this.getAttribute(\'data-tip\')"><title>' + tip + '</title></circle>';
+    });
+
+    var labelsHtml = "";
+    var step = Math.max(1, Math.ceil(slice.length / 7));
+    for (var li = 0; li < slice.length; li += step) {
+      labelsHtml += '<text x="' + xAt(li).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="var(--muted)">' + slice[li].date.slice(5) + '</text>';
+    }
+    if (slice.length > 1) {
+      labelsHtml += '<text x="' + xAt(slice.length - 1).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="var(--muted)">' + slice[slice.length - 1].date.slice(5) + '</text>';
+    }
+
+    var winTabs = [
+      { k: "14", l: "14D" },
+      { k: "30", l: "30D" },
+      { k: "90", l: "90D" },
+      { k: "all", l: "ALL" }
+    ].map(function (t) {
+      return '<button type="button" class="ss-chart-tab' + (sleepWindow_ === t.k ? " active" : "") + '" onclick="setSleepWindow_(\'' + t.k + '\')">' + t.l + '</button>';
+    }).join("");
+
+    chartEl.innerHTML = ''
+      + '<div class="ss-chart-head">'
+      + '<div><span class="ss-chart-title">📈 睡眠趋势曲线</span><span class="ss-chart-sub"> 青蓝=总睡眠 · 橙虚=7日均线 · 紫柱=深睡</span></div>'
+      + '<div class="ss-chart-tabs">' + winTabs + '</div>'
+      + '</div>'
+      + '<div id="sleepTip" style="font-size:12px;color:var(--muted);margin:4px 0 8px;min-height:18px;">点击或悬停数据点查看当日详情（默认最新：' + latest.date + ' ' + fmtSleepH_(latest.total_h) + '）</div>'
+      + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-lg" role="img" aria-label="Sleep trend chart">'
+      + gridHtml + barsHtml
+      + (ma7Pts.length > 1 ? '<polyline fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3" points="' + ma7Pts.join(" ") + '"/>' : '')
+      + (totalPts.length > 1 ? '<polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="' + totalPts.join(" ") + '"/>' : '')
+      + dotsHtml + labelsHtml
+      + '</svg>';
+  }
+
+  if (tableEl) {
+    var recent = recs.slice().reverse().slice(0, 60);
+    var rowsHtml = recent.map(function (r) {
+      var ok = Number(r.total_h) >= targetH;
+      var status = ok ? '<span style="color:#10b981;font-weight:600;">达标</span>' : '<span style="color:#f59e0b;">偏少</span>';
+      return '<tr>'
+        + '<td>' + r.date + '</td>'
+        + '<td class="num">' + fmtSleepH_(r.total_h) + '</td>'
+        + '<td class="num">' + fmtSleepH_(r.deep_h) + '</td>'
+        + '<td class="num">' + (r.bedtime || "—") + ' → ' + (r.waketime || "—") + '</td>'
+        + '<td class="num">' + (r.quality != null ? r.quality + "%" : "—") + '</td>'
+        + '<td class="num">' + fmtSleepH_(r.ma7) + '</td>'
+        + '<td class="num">' + status + '</td>'
+        + '</tr>';
+    }).join("");
+    tableEl.innerHTML = ''
+      + '<div class="ss-table-head"><span>最近睡眠明细（最多 60 条）</span><span>来源：AutoSleep / Shortcuts</span></div>'
+      + '<div class="ss-table-scroll"><table class="ss-table"><thead><tr>'
+      + '<th>日期</th><th class="num">总睡眠</th><th class="num">深睡</th><th class="num">入睡 → 醒来</th><th class="num">质量</th><th class="num">7日均线</th><th class="num">状态</th>'
+      + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+  }
+}
+
+function fetchSleepMetrics_(forceRefresh) {
+  var btn = document.getElementById("sleepRefreshBtn");
+  if (btn && forceRefresh) btn.textContent = "↻ Syncing...";
+  fetch("./sleep_metrics.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (resp) {
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    })
+    .then(function (json) {
+      sleepLoadedOnce_ = true;
+      renderSleep_(json);
+    })
+    .catch(function () {
+      if (!sleepLoadedOnce_) renderSleep_(SLEEP_FALLBACK);
+    })
+    .finally(function () {
+      if (btn) btn.textContent = "↻ Sync";
+    });
+}
+
 </script>
 </body>
 </html>

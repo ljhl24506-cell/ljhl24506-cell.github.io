@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "updated_at": "2027-01-02 13:20",
+  "target_h": 7.0,
+  "sources": [],
+  "summary": {
+    "total_days": 0,
+    "latest": null,
+    "avg7_h": null,
+    "avg30_h": null,
+    "avg7_deep_h": null,
+    "target7_rate": null,
+    "streak_target": 0
+  },
+  "records": []
+}
