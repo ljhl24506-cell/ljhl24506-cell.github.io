@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 09:56 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
-  "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(VaultTabs/TableMint CWS LIVE · 3款Firefox AMO 0/0/0就绪) + 47页pSEO/60 URLs + X冷却至01-06",
+  "updated_at": "2027-01-02 10:09 BJT",
+  "sync_interval": "Cloud 1h + Local Headless 1h (Zero-Safari)",
+  "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(2 CWS LIVE · 3 Firefox AMO已提交待审) + 47页pSEO/60 URLs + X冷却至01-06",
   "totals": {
-    "views_total": 5321,
-    "views_label": "5321+",
-    "views_sub": "TikTok 4039 · YouTube 1237 · X 38+ · Web 7",
+    "views_total": 5324,
+    "views_label": "5324+",
+    "views_sub": "TikTok 4042 · YouTube 1237 · X 38+ · Web 7",
     "likes_total": 121,
     "likes_label": "121",
     "likes_sub": "TikTok 92 · YouTube 28 · X 1",
@@ -15,7 +15,7 @@
     "followers_sub": "TikTok 14 · YouTube 10 · X 3",
     "published_total": 38,
     "published_label": "38 公开",
-    "published_sub": "TikTok 23+1排期 · YouTube 15",
+    "published_sub": "TikTok 23+1排期 · Shorts 15",
     "ga4_views_7d": 7,
     "ga4_active_users_7d": 6,
     "ga4_events_7d": 26,
@@ -27,16 +27,16 @@
       "followers": 14,
       "following": 67,
       "profile_likes": 92,
-      "views_sum": 4039,
+      "views_sum": 4042,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 09:56 BJT"
+      "updated_at": "2027-01-02 10:09 BJT"
     },
     "youtube": {
       "views_sum": 1237,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 09:56 BJT",
+      "updated_at": "2027-01-02 10:09 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -64,7 +64,7 @@
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 23公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 4039 播 / 92 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (231播/10赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
+      "desc": "@danxiaogu888 · 4042 播 / 92 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (234播/10赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -132,9 +132,9 @@
     {
       "id": "web",
       "title": "🌐 3款跨端扩展 & 47页pSEO矩阵",
-      "tag": "✅ 2 CWS · 3 AMO · 60 URLs",
+      "tag": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
       "tag_class": "ok",
-      "desc": "VaultTabs & TableMint CWS LIVE（PH 排期 01-05 / 01-07），ChatMint $15 Gumroad LIVE（CWS 2/2 排队），全部 3 款 Firefox AMO MV3 包均通过 web-ext lint (0/0/0)；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，静态 /api/presets 404 已修复）。GA4 近 7 天 7 Views / 6 活跃。",
+      "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，/api/presets 404 已修复）；GitHub showcase 仓已上线。GA4 近 7 天 7 Views / 6 活跃。",
       "links": [
         {
           "label": "VaultTabs 商店页",
@@ -152,15 +152,19 @@
         {
           "label": "ChatMint 详情页",
           "url": "https://signalstack-studio.netlify.app/chatmint"
+        },
+        {
+          "label": "GitHub Showcase",
+          "url": "https://github.com/ljhl24506-cell/signalstack-extensions"
         }
       ]
     },
     {
       "id": "gumroad",
       "title": "💳 Gumroad · 3插件Pro($15) + $19 Kit + $29 Vault",
-      "tag": "✅ 5款商品在售",
+      "tag": "✅ 5款在售 · PHLAUNCH $3 Off",
       "tag_class": "ok",
-      "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入官网 /pricing 与 47 页 pSEO 结果 CTA。",
+      "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入 /pricing 与 47 页 pSEO CTA；PHLAUNCH 优惠码（$3 off，Jan 4–9 UTC）已排期。",
       "links": [
         {
           "label": "Pricing 总览页",
@@ -190,10 +194,10 @@
     {
       "id": "chrome-extensions",
       "title": "3 款本地优先扩展 (CWS + Firefox AMO)",
-      "tag": "✅ 2 CWS LIVE · 3 AMO 0/0/0",
+      "tag": "✅ 2 CWS LIVE · 3 AMO 待审",
       "tag_class": "ok",
-      "desc": "VaultTabs & TableMint CWS LIVE（PH 排期 01-05 / 01-07）；ChatMint $15 Gumroad LIVE（CWS 2/2 排队）；全部 3 款 Firefox AMO MV3 包均通过 web-ext lint (0/0/0) 与 43/43 单测。",
-      "meta": "CWS 2 LIVE + 3 Firefox AMO MV3 (0/0/0) · ChatMint CWS 2/2 排队",
+      "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next VaultTabs 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）均已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；ChatMint $15 Gumroad LIVE，GitHub showcase 仓已上线。",
+      "meta": "CWS 2 LIVE + AMO 3 Awaiting Review (6968803/6968816/6968841)",
       "links": [
         {
           "label": "VaultTabs CWS",
@@ -207,6 +211,10 @@
         {
           "label": "ChatMint 详情页",
           "url": "https://signalstack-studio.netlify.app/chatmint"
+        },
+        {
+          "label": "GitHub Showcase",
+          "url": "https://github.com/ljhl24506-cell/signalstack-extensions"
         }
       ]
     },
@@ -232,10 +240,10 @@
     {
       "id": "gumroad-suite",
       "title": "Gumroad 5 款数字商品矩阵",
-      "tag": "✅ 5 LIVE on Gumroad",
+      "tag": "✅ 5 LIVE · PHLAUNCH $3 Off",
       "tag_class": "ok",
-      "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA。",
-      "meta": "$15 × 3 + $19 + $29 · 均已 Live",
+      "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA；优惠码 PHLAUNCH（$3 off，Jan 4–9 UTC）已创建排期。",
+      "meta": "$15 × 3 + $19 + $29 · PHLAUNCH Scheduled (Jan 4–9 UTC)",
       "links": [
         {
           "label": "Pricing 总览页",
@@ -257,7 +265,7 @@
       "title": "轨道 B · 60s 原创搞笑三母题赛马",
       "tag": "🔥 4 LIVE · Ep 03 排期",
       "tag_class": "ok",
-      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (231/10赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
+      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (234/10赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
       "meta": "TikTok @danxiaogu888 · Flow 余 3,861 积分",
       "links": [
         {
@@ -447,7 +455,7 @@
       "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 231,
+      "views": 234,
       "likes": 10,
       "comments": 0,
       "date": "01-01 21:30",
@@ -510,7 +518,7 @@
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:46",
+      "date": "12-28 17:45",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
@@ -749,7 +757,7 @@
       "status": "🔥 4 LIVE · Ep 03 排期",
       "status_class": "ok",
       "window": "01-02 21:30 Ep 03 接力",
-      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 231/10赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
+      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 234/10赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
     },
     {
       "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -769,11 +777,11 @@
     },
     {
       "group": "路线 4–6 · 3款扩展(CWS+AMO) + 47页pSEO",
-      "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO就绪 · 47页/60 URLs",
-      "status": "✅ 2 CWS · 3 AMO · 60 URLs",
+      "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO待审 · 47页/60 URLs",
+      "status": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
       "status_class": "ok",
       "window": "PH 01-05 / 01-07",
-      "note": "Netlify Deploy 6b383d8fbc523da77b5c5972 已上线（47页pSEO / 60 Sitemap URLs，静态 /api/presets 404 已修复）；VaultTabs/TableMint CWS LIVE 且 PH 排期就绪；全部 3 款 Firefox AMO MV3 包通过 web-ext lint (0/0/0)；ChatMint $15 Gumroad LIVE（CWS 2/2 排队中）"
+      "note": "3款Firefox AMO v1.0.0 全部提交 Awaiting Review（0 err/0 warn：ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；PH 01-05/01-07 首评已清洗复验，Gumroad PHLAUNCH $3 off (Jan 4–9 UTC) 已排期，Launching Next 已提交(/thanks/)；Netlify Deploy 6b383d8fbc523da77b5c5972（47页pSEO/60 URLs，/api/presets修复）；GitHub showcase 仓已上线"
     },
     {
       "group": "路线 1 · X (@Dkansjxj3hf)",
@@ -894,15 +902,15 @@
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5321,
+      "cum_views": 5324,
       "cum_likes": 121,
       "cum_followers": 27,
-      "tt_views": 4039,
+      "tt_views": 4042,
       "yt_views": 1237,
       "tt_likes": 92,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 202,
+      "delta_views": 205,
       "delta_likes": 9,
       "delta_followers": 1
     }
