@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-02 21:56 BJT",
+  "updated_at": "2027-01-02 22:56 BJT",
   "sync_interval": "Cloud Auto-sync 1h (GitHub Actions · TikTok-Only)",
   "strategy": "仅保留 TikTok @danxiaogu888（60s+ 原创搞笑单线）",
   "totals": {
-    "views_total": 4063,
-    "views_label": "4,063",
+    "views_total": 4101,
+    "views_label": "4,101",
     "views_sub": "公开 24 条 · 累计评论 0",
-    "likes_total": 94,
-    "likes_label": "94",
+    "likes_total": 99,
+    "likes_label": "99",
     "likes_sub": "单条最高 21 赞 · 破百 17 条",
     "followers_total": 14,
     "followers_label": "14",
@@ -17,17 +17,17 @@
     "published_label": "24 公开",
     "published_sub": "排期中 0 条",
     "monetization_label": "14 / 10,000 粉",
-    "monetization_sub": "粉丝 0.14% · 播放 4,063 / 100,000 (4.06%)"
+    "monetization_sub": "粉丝 0.14% · 播放 4,101 / 100,000 (4.1%)"
   },
   "raw": {
     "tiktok": {
       "followers": 14,
       "following": 67,
-      "profile_likes": 94,
-      "views_sum": 4063,
+      "profile_likes": 99,
+      "views_sum": 4101,
       "published_count": 24,
       "scheduled_count": 0,
-      "updated_at": "2027-01-02 21:56 BJT"
+      "updated_at": "2027-01-02 22:56 BJT"
     }
   },
   "channels": [
@@ -36,7 +36,7 @@
       "title": "♪ TikTok · 唯一保留主线（60s+ 原创搞笑）",
       "tag": "✅ 24公开",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 4,063 播 / 94 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。近期原创：CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (251/12赞) · Ep 03 (4播/0赞)。",
+      "desc": "@danxiaogu888 · 4,101 播 / 99 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。近期原创：CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (251/12赞) · Ep 03 (42播/5赞)。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -64,7 +64,7 @@
       "title": "TikTok 60s+ 原创搞笑破池测试",
       "tag": "🔥 5 LIVE",
       "tag_class": "ok",
-      "desc": "CELLBLOCK Ep 01 (238播/21赞/0评) · Ep 02 (248播/10赞/0评) · HOA Ep 01 (221播/11赞/0评) · TIP SCREEN COURT Ep 01 (251播/12赞/0评) · CELLBLOCK Ep 03 (4播/0赞/0评) 已上线。",
+      "desc": "CELLBLOCK Ep 01 (238播/21赞/0评) · Ep 02 (248播/10赞/0评) · HOA Ep 01 (221播/11赞/0评) · TIP SCREEN COURT Ep 01 (251播/12赞/0评) · CELLBLOCK Ep 03 (42播/5赞/0评) 已上线。",
       "meta": "@danxiaogu888 · Flow 余 3,861 积分",
       "links": [
         {
@@ -83,7 +83,7 @@
       "title": "Creator Rewards 官方盈利门槛进度",
       "tag": "未达标",
       "tag_class": "wait",
-      "desc": "门槛：10,000 粉 + 近30天 100,000 播 + 单条 >60s 原创 + 官方支持地区。当前 14 粉（差 9,986），累计 4,063 播（差 95,937）。",
+      "desc": "门槛：10,000 粉 + 近30天 100,000 播 + 单条 >60s 原创 + 官方支持地区。当前 14 粉（差 9,986），累计 4,101 播（差 95,899）。",
       "meta": "2027-01-18 止损闸门 · 无破池起色即停投",
       "links": [
         {
@@ -317,8 +317,8 @@
       "label": "CELLBLOCK MEOW · Ep 03 猫薄荷卧底案 (64s原创搞笑)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 4,
-      "likes": 0,
+      "views": 42,
+      "likes": 5,
       "comments": 0,
       "date": "01-02 21:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7725995771803274509"
@@ -391,7 +391,7 @@
       "status": "✅ 已上线",
       "status_class": "ok",
       "window": "2027-01-02 21:30 BJT",
-      "note": "实测 4 播 / 0 赞 / 0 评"
+      "note": "实测 42 播 / 5 赞 / 0 评"
     },
     {
       "group": "账号优化",
@@ -418,7 +418,7 @@
       "note": "未破池起色即停止投入不再续费"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=94); tt_vids=24/24(total=24)",
+  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=99); tt_vids=24/24(total=24)",
   "daily_history": [
     {
       "date": "2026-12-25",
@@ -503,11 +503,11 @@
     {
       "date": "2027-01-02",
       "tiktok_only": true,
-      "cum_views": 4063,
-      "cum_likes": 94,
+      "cum_views": 4101,
+      "cum_likes": 99,
       "cum_followers": 14,
-      "delta_views": 230,
-      "delta_likes": 11,
+      "delta_views": 268,
+      "delta_likes": 16,
       "delta_followers": 1
     }
   ]
