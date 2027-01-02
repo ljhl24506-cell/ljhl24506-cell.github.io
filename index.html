@@ -3244,7 +3244,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102133223");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102133314");
   }
 }
 
@@ -3921,9 +3921,9 @@ function initSkillWeb_(reducedMotion) {
       var invList = visible.filter(function (s) { return s.cat === "invest"; });
       var clsList = visible.filter(function (s) { return s.cat === "classics"; });
       var cftList = visible.filter(function (s) { return s.cat !== "invest" && s.cat !== "classics"; });
-      var cInv = { x: -limX * 0.42, y: limY * 0.04 };
-      var cCls = { x: limX * 0.14, y: limY * 0.42 };
-      var cCft = { x: limX * 0.36, y: -limY * 0.24 };
+      var cInv = { x: -limX * 0.50, y: limY * 0.05 };
+      var cCls = { x: limX * 0.16, y: limY * 0.50 };
+      var cCft = { x: limX * 0.44, y: -limY * 0.26 };
 
       invList.forEach(function (lf, idx) {
         if (lf.id === "audit") { pos[lf.id] = { x: cInv.x, y: cInv.y }; return; }
@@ -4033,7 +4033,7 @@ function initSkillWeb_(reducedMotion) {
           var dx = pa.x - pb.x;
           var dy = pa.y - pb.y;
           var d = Math.hypot(dx, dy) || 0.1;
-          var minSep = (a.tier === 1 || b.tier === 1) ? (isMobile ? 52 : 82) : ((isSingle || isSkills) ? (isMobile ? 44 : 62) : (isMobile ? 38 : 54));
+          var minSep = (a.tier === 1 || b.tier === 1) ? (isMobile ? 52 : 84) : (isSkills ? (isMobile ? 54 : 88) : (isSingle ? (isMobile ? 46 : 66) : (isMobile ? 38 : 54)));
           var repMax = minSep * 1.9;
           if (d < repMax) {
             var f = ((minSep - d) / minSep);
@@ -4059,8 +4059,9 @@ function initSkillWeb_(reducedMotion) {
         var ed = Math.hypot(ex, ey) || 0.1;
         var isCross = !!e[2];
         var isSpoke = (sa.tier === 1 || sb.tier === 1) && sa.cat === sb.cat;
-        var restLen = isSingle ? (isSpoke ? (isMobile ? 96 : 155) : (isMobile ? 74 : 112))
-          : (isCross ? (isMobile ? 120 : 210) : (isSpoke ? (isMobile ? 64 : 102) : (isMobile ? 54 : 84)));
+        var restLen = isSkills ? (isCross ? (isMobile ? 125 : 225) : (isMobile ? 78 : 126))
+          : (isSingle ? (isSpoke ? (isMobile ? 98 : 158) : (isMobile ? 76 : 116))
+          : (isCross ? (isMobile ? 120 : 210) : (isSpoke ? (isMobile ? 64 : 102) : (isMobile ? 54 : 84))));
         var kSpr = isCross ? 0.012 : (isSpoke ? 0.055 : 0.025);
         var sf = (ed - restLen) * kSpr;
         var sx = (ex / ed) * sf;
@@ -4077,8 +4078,8 @@ function initSkillWeb_(reducedMotion) {
         visible.forEach(function (lf) {
           var hp = pos[lf.id];
           if (!hp) return;
-          disp[lf.id].x += -hp.x * 0.022;
-          disp[lf.id].y += -hp.y * 0.022;
+          disp[lf.id].x += -hp.x * 0.005;
+          disp[lf.id].y += -hp.y * 0.005;
         });
       } else if (!isSingle) {
         LIFE_DOMAINS.forEach(function (d) {
