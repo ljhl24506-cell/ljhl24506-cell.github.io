@@ -16,11 +16,6 @@
   @media (max-width: 720px) { .ss-milestones-grid { grid-template-columns: 1fr; } }
   .ss-milestone-card { background:rgba(18,39,30,.84); border:1px solid rgba(128,206,168,.18); border-radius:12px; padding:12px 13px; display:flex; flex-direction:column; gap:6px; }
   .ss-milestone-meta { font-size:11px; color:#9FC0AE; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .cinema-preprod-box { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:18px 14px; text-align:center; background:linear-gradient(155deg,#12271E 0%,#1A382B 55%,#0C1C15 100%); color:#F4F7F2; gap:8px; box-sizing:border-box; }
-  .cinema-preprod-icon { font-size:28px; opacity:.9; }
-  .cinema-preprod-label { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#E85A42; }
-  .cinema-preprod-stats { font-size:12px; color:#D6C9BC; line-height:1.45; }
-  .cinema-preprod-badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(251,191,36,.16); color:#fbbf24; border:1px solid rgba(251,191,36,.42); }
   .bazi-embed-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
   .bazi-embed-head h2 { margin:0; font-size:15.5px; letter-spacing:-0.01em; }
   .bazi-embed-head h2 span { font-size:12px; font-weight:500; color:#9FC0AE; margin-left:8px; }
@@ -1392,8 +1387,7 @@
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (11) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (61) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack (TikTok) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 Bazi Compass →</button>
     </div>
   </div>
@@ -1409,7 +1403,6 @@
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (11)</button>
           <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (61)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
-          <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
           <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 Bazi Compass</button>
         </div>
         <button class="guest-back" type="button" onclick="closeGuestSkills()">← Back to Unlock</button>
@@ -1431,7 +1424,6 @@
           <button class="seg-btn active" type="button" data-mode="sentinel" onclick="setAppMode('sentinel')">Sentinel</button>
           <button class="seg-btn" type="button" data-mode="principles" onclick="setAppMode('principles')">Daily Principles (11)</button>
           <button class="seg-btn" type="button" data-mode="signalstack" onclick="setAppMode('signalstack')">SignalStack</button>
-          <button class="seg-btn" type="button" data-mode="cinema" onclick="setAppMode('cinema')">🎬 Cinema</button>
           <button class="seg-btn" type="button" data-mode="bazi" onclick="setAppMode('bazi')">🧭 Bazi Compass</button>
         </div>
         <span id="refreshMeta" class="sub">Auto-refresh every 60s</span>
@@ -1486,20 +1478,13 @@
 
     <section id="signalStackSection" class="card hidden">
       <div class="ss-head">
-        <h2>SignalStack · Overseas AI Growth <span id="ssMeta">Dual-Track Video + 41 pSEO Tools + 3 Chrome Extensions · Auto-sync 1h</span></h2>
+        <h2>SignalStack · TikTok 原创成长 <span id="ssMeta">仅保留 TikTok @danxiaogu888 · Auto-sync 1h</span></h2>
         <button id="ssRefreshBtn" class="ss-refresh-btn" type="button" onclick="fetchSignalStackMetrics_(true)">↻ Sync Metrics</button>
       </div>
       <div class="ss-quickbar">
-        <a class="ss-qbtn primary" href="https://signalstack-studio.netlify.app/tools/" target="_blank" rel="noopener noreferrer">🧮 41 /tools/ Matrix ↗</a>
-        <a class="ss-qbtn primary" href="https://5026056601902.gumroad.com/l/vaulttabs-pro" target="_blank" rel="noopener noreferrer">🧩 VaultTabs Pro $15 ↗</a>
-        <a class="ss-qbtn primary" href="https://5026056601902.gumroad.com/l/tablemint-pro" target="_blank" rel="noopener noreferrer">📊 TableMint Pro $15 ↗</a>
-        <a class="ss-qbtn primary" href="https://5026056601902.gumroad.com/l/knbckd" target="_blank" rel="noopener noreferrer">💳 $19 Quick-Fix Kit ↗</a>
-        <a class="ss-qbtn" href="https://5026056601902.gumroad.com/l/ttrlcr" target="_blank" rel="noopener noreferrer">$29 Vault ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/pricing" target="_blank" rel="noopener noreferrer">Pricing ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/" target="_blank" rel="noopener noreferrer">FlowCost Home ↗</a>
-        <a class="ss-qbtn" href="https://signalstack-studio.netlify.app/links" target="_blank" rel="noopener noreferrer">Links Hub ↗</a>
-        <a class="ss-qbtn" href="https://analytics.google.com/analytics/web/#/a421838631p571570453/reports/intelligenthome" target="_blank" rel="noopener noreferrer">GA4 Console ↗</a>
-        <span class="ss-qnote">Dual-track video + 41 pSEO tools + 3 Chrome Extensions + Gumroad LIVE</span>
+        <a class="ss-qbtn primary" href="https://www.tiktok.com/tiktokstudio/content" target="_blank" rel="noopener noreferrer">♪ TikTok Studio ↗</a>
+        <a class="ss-qbtn" href="https://www.tiktok.com/@danxiaogu888" target="_blank" rel="noopener noreferrer">@danxiaogu888 主页 ↗</a>
+        <span class="ss-qnote">单线聚焦 TikTok @danxiaogu888（已砍除工具站 / 插件 / X / YouTube / 影院）</span>
       </div>
       <div id="ssKpiRow" class="ss-kpi-row"></div>
       <div id="ssMilestonesPanel" class="ss-milestones-wrap"></div>
@@ -1507,21 +1492,7 @@
       <div id="ssGrid" class="ss-grid"></div>
       <div id="ssVideoPanel" class="ss-table-wrap"></div>
       <div id="ssPipelinePanel" class="ss-table-wrap"></div>
-      <div class="foot-note" id="ssFoot">Public growth telemetry hub · Cloud auto-synced every 1h via GitHub Actions (24/7) + local Studio sync · No secrets embedded</div>
-    </section>
-
-    <section id="cinemaSection" class="card hidden">
-      <div class="cinema-head">
-        <h2>🎬 SignalStack Cinema · Dual-Track Reels <span id="cinemaMeta">8 Live Reels + 1 Blueprint</span></h2>
-        <div class="seg-ctrl" id="cinemaCatSwitch" role="tablist" aria-label="Cinema category">
-          <button class="seg-btn active" type="button" data-ccat="all" onclick="setCinemaCat_('all')">All (9)</button>
-          <button class="seg-btn" type="button" data-ccat="series" onclick="setCinemaCat_('series')">THE LAST SIGNAL S1 (7)</button>
-          <button class="seg-btn" type="button" data-ccat="comedy" onclick="setCinemaCat_('comedy')">Comedy Track B (2)</button>
-        </div>
-      </div>
-      <div id="cinemaStage" class="cinema-stage"></div>
-      <div id="cinemaGrid" class="cinema-grid"></div>
-      <div class="foot-note">Track A (THE LAST SIGNAL Ep 01–06 + S1 Movie) + Track B (60s+ Original Comedy) · Mark Pass / Fix locally</div>
+      <div class="foot-note" id="ssFoot">TikTok-only telemetry · Cloud auto-synced every 1h via GitHub Actions · No secrets embedded</div>
     </section>
 
     <section id="baziSection" class="card hidden">
@@ -1535,7 +1506,7 @@
       <div id="baziGuestLock" class="bazi-lock-box">
         <strong style="font-size:15px">Protected with AES-256-GCM Zero-Plaintext Encryption</strong>
         <p>Unlock Sentinel with your access key first to automatically decrypt Bazi Compass, long-term plans, and daily/long-term todos in this browser.</p>
-        <button class="cinema-btn primary" type="button" onclick="closeGuestSkills()">Enter Access Key</button>
+        <button class="ss-refresh-btn" type="button" onclick="closeGuestSkills()">Enter Access Key</button>
       </div>
     </section>
 
@@ -1627,18 +1598,6 @@
 
     <div class="foot-note">Zero-noise read-only dashboard · Antigravity Takeover · 5-min cloud patrol &amp; AI signal monitoring during trading hours</div>
     </div>
-  </div>
-</div>
-<div id="cinemaLightbox" class="cinema-lightbox hidden" onclick="if(event.target===this)closeCinemaLightbox_()">
-  <div class="cinema-lightbox-inner">
-    <div class="cinema-lightbox-top">
-      <strong id="cinemaLbTitle" style="font-size:14px;color:#FFF7ED">Flow Reel</strong>
-      <div style="display:flex;gap:8px;align-items:center">
-        <button id="cinemaLbBackdropBtn" type="button" class="cinema-btn hidden" onclick="setBackdropFromLightbox_()">🌌 Set as Backdrop</button>
-        <button type="button" class="cinema-btn" onclick="closeCinemaLightbox_()">✕ Close</button>
-      </div>
-    </div>
-    <video id="cinemaLbVideo" controls playsinline preload="auto"></video>
   </div>
 </div>
 <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
@@ -2548,11 +2507,11 @@ var SKILLS_DATA = [
   },
   {
     id: "signalstack-video-ops", cat: "craft", tier: 2, parent: "hub-craft",
-    title: "SignalStack Video Ops", short: "Video Ops", en: "Dual-Track AI Media",
-    tagline: "Cinema S1 · Comedy 65-75s · X Cooldown",
+    title: "SignalStack Video Ops", short: "Video Ops", en: "TikTok Comedy Ops",
+    tagline: "TikTok 65-75s · Flow · Neural QA",
     color: "#F0B43B", rgb: "251, 191, 36",
-    desc: "Dual-track AI video production and X cooldown guardrails: YouTube SignalStack Cinema (THE LAST SIGNAL S1), TikTok @danxiaogu888 original 65-75s comedy compilations, Google Flow Omni 1.2 Flash credit budgeting, voice_engine.py neural TTS DSP & loudness gates, release_qa audits, and X @Dkansjxj3hf cooldown & anti-spam rules (auto-posting and reply-link loops disabled).",
-    triggers: ["Check Flow Omni 1.2 credit budget", "Run neural TTS & release_qa", "Audit @Dkansjxj3hf X cooldown guardrails"]
+    desc: "TikTok-only @danxiaogu888 original 65-75s comedy video production: Creator Rewards eligibility gates, Google Flow Omni 1.2 Flash credit budgeting, voice_engine.py neural TTS DSP & loudness rules, and release_qa / audit_all_videos hard gates. Web tools, browser extensions, X, YouTube, and Cinema page pruned on 2027-01-02.",
+    triggers: ["Check Flow Omni 1.2 credit budget", "Run neural TTS & release_qa", "Audit TikTok comedy videos"]
   },
   {
     id: "enhance-prompt", cat: "craft", tier: 2, parent: "hub-craft",
@@ -3113,7 +3072,6 @@ function setPrinCat(cat) {
   renderPrincipleCards_();
   renderSignalStack_(SIGNALSTACK_FALLBACK);
   fetchSignalStackMetrics_(false);
-  renderCinema_();
 }
 
 function selectPrinciple(id) {
@@ -3232,7 +3190,6 @@ function getRequestedPage_() {
     var h = (location.hash || "").toLowerCase();
     if (h === "#principles" || h === "#rules") return "principles";
     if (h === "#signalstack" || h === "#ss") return "signalstack";
-    if (h === "#cinema" || h === "#videos" || h === "#flow") return "cinema";
     if (h === "#bazi" || h === "#compass") return "bazi";
     if (h === "#skills" || h === "#atlas" || h === "#graph") return "skills";
     if (h.length > 1) {
@@ -3240,7 +3197,6 @@ function getRequestedPage_() {
       var hPage = (hp.get("page") || "").toLowerCase();
       if (hPage === "principles") return "principles";
       if (hPage === "signalstack" || hPage === "ss") return "signalstack";
-      if (hPage === "cinema" || hPage === "videos" || hPage === "flow") return "cinema";
       if (hPage === "bazi" || hPage === "compass") return "bazi";
       if (hPage === "skills" || hPage === "atlas" || hPage === "graph") return "skills";
     }
@@ -3249,7 +3205,6 @@ function getRequestedPage_() {
       var sPage = (sp.get("page") || "").toLowerCase();
       if (sPage === "principles") return "principles";
       if (sPage === "signalstack" || sPage === "ss") return "signalstack";
-      if (sPage === "cinema" || sPage === "videos" || sPage === "flow") return "cinema";
       if (sPage === "bazi" || sPage === "compass") return "bazi";
       if (sPage === "skills" || sPage === "atlas" || sPage === "graph") return "skills";
     }
@@ -3311,7 +3266,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102064319");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102111907");
   }
 }
 
@@ -3330,7 +3285,6 @@ function applyAppMode_() {
   var sm = document.getElementById("skillMatrixSection");
   var pm = document.getElementById("principlesSection");
   var ssm = document.getElementById("signalStackSection");
-  var cm = document.getElementById("cinemaSection");
   var bm = document.getElementById("baziSection");
   var ss = document.getElementById("sentinelSections");
   var btns = document.querySelectorAll("#modeSwitch .seg-btn");
@@ -3342,18 +3296,16 @@ function applyAppMode_() {
   if (guestSkillsMode) {
     var isPrin = guestViewType === "principles";
     var isSS = guestViewType === "signalstack";
-    var isCin = guestViewType === "cinema";
     var isBazi = guestViewType === "bazi";
-    if (sm) sm.classList.toggle("hidden", isPrin || isSS || isCin || isBazi);
+    if (sm) sm.classList.toggle("hidden", isPrin || isSS || isBazi);
     if (pm) pm.classList.toggle("hidden", !isPrin);
     if (ssm) ssm.classList.toggle("hidden", !isSS);
-    if (cm) cm.classList.toggle("hidden", !isCin);
     if (bm) bm.classList.toggle("hidden", !isBazi);
     if (ss) ss.classList.add("hidden");
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
-    if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isCin ? "🎬 SignalStack Cinema · Dual-Track Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation")));
-    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 61 NODES")));
+    if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isSS ? "SignalStack · TikTok 原创成长" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
+    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isSS ? "TIKTOK ONLY · @danxiaogu888" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 61 NODES"));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3365,7 +3317,6 @@ function applyAppMode_() {
     if (sm) sm.classList.toggle("hidden", currentAppMode !== "sentinel");
     if (pm) pm.classList.toggle("hidden", currentAppMode !== "principles");
     if (ssm) ssm.classList.toggle("hidden", currentAppMode !== "signalstack");
-    if (cm) cm.classList.toggle("hidden", currentAppMode !== "cinema");
     if (bm) bm.classList.toggle("hidden", currentAppMode !== "bazi");
     if (ss) ss.classList.toggle("hidden", currentAppMode !== "sentinel");
     if (currentAppMode === "bazi") ensureBaziEmbed_(Boolean(activeKey));
@@ -3378,16 +3329,13 @@ function applyAppMode_() {
   if (ssm && !ssm.classList.contains("hidden") && typeof fetchSignalStackMetrics_ === "function") {
     if (!signalStackLoadedOnce_) fetchSignalStackMetrics_(false);
   }
-  if (cm && !cm.classList.contains("hidden") && typeof renderCinema_ === "function") {
-    renderCinema_();
-  }
 }
 
 function setAppMode(mode) {
   var norm = mode === "skills" ? "sentinel" : mode;
-  currentAppMode = (norm === "sentinel" || norm === "principles" || norm === "signalstack" || norm === "cinema" || norm === "bazi") ? norm : "sentinel";
+  currentAppMode = (norm === "sentinel" || norm === "principles" || norm === "signalstack" || norm === "bazi") ? norm : "sentinel";
   try {
-    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "cinema" ? "#cinema" : (currentAppMode === "bazi" ? "#bazi" : "")));
+    var hashPart = currentAppMode === "principles" ? "#principles" : (currentAppMode === "signalstack" ? "#signalstack" : (currentAppMode === "bazi" ? "#bazi" : ""));
     var nextUrl = location.pathname + hashPart;
     if ((location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3398,7 +3346,7 @@ function setAppMode(mode) {
 
 function openGuestView(view) {
   guestSkillsMode = true;
-  guestViewType = (view === "principles" || view === "signalstack" || view === "cinema" || view === "bazi") ? view : "skills";
+  guestViewType = (view === "principles" || view === "signalstack" || view === "bazi") ? view : "skills";
   document.getElementById("lockView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   var gb = document.getElementById("guestBar");
@@ -3406,7 +3354,7 @@ function openGuestView(view) {
   if (gb) gb.classList.remove("hidden");
   if (sb) sb.classList.add("hidden");
   try {
-    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "cinema" ? "#cinema" : (guestViewType === "bazi" ? "#bazi" : "")));
+    var hashPart = guestViewType === "principles" ? "#principles" : (guestViewType === "signalstack" ? "#signalstack" : (guestViewType === "bazi" ? "#bazi" : ""));
     var nextUrl = location.pathname + hashPart;
     if (location.hash.indexOf("k=") < 0 && (location.pathname + location.hash) !== nextUrl) {
       history.replaceState(null, "", nextUrl);
@@ -3424,7 +3372,7 @@ function closeGuestSkills() {
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("lockView").classList.remove("hidden");
   try {
-    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack" || location.hash === "#cinema" || location.hash === "#bazi") {
+    if (location.hash === "#principles" || location.hash === "#skills" || location.hash === "#signalstack" || location.hash === "#bazi") {
       history.replaceState(null, "", location.pathname);
     }
   } catch (e) {}
@@ -4786,72 +4734,44 @@ var ssChartMetric_ = "likes";
 var ssSelectedDate_ = "";
 var ssLastData_ = null;
 var SIGNALSTACK_FALLBACK = {
-  "schema_version": "1.0",
-  "updated_at": "2027-01-02 14:22 BJT",
-  "sync_interval": "Cloud 1h + Local Headless 1h (Zero-Safari)",
-  "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(2 CWS LIVE · 3 Firefox AMO已提交待审) + 47页pSEO/60 URLs + X冷却至01-06",
+  "schema_version": 2,
+  "updated_at": "2027-01-02 19:18 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions · TikTok-Only)",
+  "strategy": "仅保留 TikTok @danxiaogu888（60s+ 原创搞笑单线）",
   "totals": {
-    "views_total": 5341,
-    "views_label": "5341+",
-    "views_sub": "TikTok 4058 · YouTube 1238 · X 38+ · Web 7",
-    "likes_total": 123,
-    "likes_label": "123",
-    "likes_sub": "TikTok 94 · YouTube 28 · X 1",
-    "followers_total": 27,
-    "followers_label": "27",
-    "followers_sub": "TikTok 14 · YouTube 10 · X 3",
-    "published_total": 38,
-    "published_label": "38 公开",
-    "published_sub": "TikTok 23+1排期 · Shorts 15",
-    "ga4_views_7d": 7,
-    "ga4_active_users_7d": 6,
-    "ga4_events_7d": 26,
-    "ga4_key_events_7d": 0,
-    "ga4_organic_sessions": 0
+    "views_total": 4059,
+    "views_label": "4,059",
+    "views_sub": "公开 23 条 · 累计评论 0",
+    "likes_total": 94,
+    "likes_label": "94",
+    "likes_sub": "单条最高 21 赞 · 破百 17 条",
+    "followers_total": 14,
+    "followers_label": "14",
+    "followers_sub": "@danxiaogu888 · 关注 67",
+    "published_total": 23,
+    "published_label": "23 公开",
+    "published_sub": "排期中 1 条",
+    "monetization_label": "14 / 10,000 粉",
+    "monetization_sub": "粉丝 0.14% · 播放 4,059 / 100,000 (4.06%)"
   },
   "raw": {
     "tiktok": {
       "followers": 14,
       "following": 67,
       "profile_likes": 94,
-      "views_sum": 4058,
+      "views_sum": 4059,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 14:22 BJT"
-    },
-    "youtube": {
-      "views_sum": 1238,
-      "published_count": 15,
-      "comments_sum": 14,
-      "updated_at": "2027-01-02 14:22 BJT",
-      "subscribers": 10,
-      "likes_sum": 28
-    },
-    "x": {
-      "posts": 90,
-      "following": 76,
-      "followers": 3,
-      "known_views": 38,
-      "known_likes": 1,
-      "updated_at": "2027-01-01 13:39 BJT"
-    },
-    "ga4": {
-      "active_users_7d": 6,
-      "views_7d": 7,
-      "events_7d": 26,
-      "key_events_7d": 0,
-      "verify_sessions": 1,
-      "organic_sessions": 0,
-      "updated_at": "2027-01-02 06:07 BJT"
+      "updated_at": "2027-01-02 19:18 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
-      "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
+      "title": "♪ TikTok · 唯一保留主线（60s+ 原创搞笑）",
       "tag": "✅ 23公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 4058 播 / 94 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (250播/12赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
+      "desc": "@danxiaogu888 · 4,059 播 / 94 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。近期原创：CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (251/12赞) · Ep 03 排期 01-02 21:30。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -4863,7 +4783,7 @@ var SIGNALSTACK_FALLBACK = {
           "url": "https://www.tiktok.com/@danxiaogu888"
         },
         {
-          "label": "CELLBLOCK MEOW · 238播/21赞",
+          "label": "CELLBLOCK Ep 01 · 238播/21赞",
           "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974"
         },
         {
@@ -4871,215 +4791,45 @@ var SIGNALSTACK_FALLBACK = {
           "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
         }
       ]
-    },
-    {
-      "id": "youtube",
-      "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
-      "tag": "✅ 15公开 · 10粉",
-      "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1238 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
-      "links": [
-        {
-          "label": "YouTube Studio 后台",
-          "url": "https://studio.youtube.com/channel/UCVrGHkP_RNYTNLCTyFy29Dw/videos/short",
-          "primary": true
-        },
-        {
-          "label": "@ljhljh-i4n 频道",
-          "url": "https://www.youtube.com/@ljhljh-i4n"
-        },
-        {
-          "label": "S1 20m全季大电影 (HD)",
-          "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
-        },
-        {
-          "label": "Top 1 · 646播",
-          "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
-        }
-      ]
-    },
-    {
-      "id": "x",
-      "title": "𝕏 X（Twitter）· 静默冷却中",
-      "tag": "⏸️ 冷却至 01-06",
-      "tag_class": "pause",
-      "desc": "@Dkansjxj3hf · 90 帖 / 76 关注 / 3 粉；2026-12-30 触发临时限流标签，已清空排期并静默冷却至 2027-01-06（0 自动化触碰）。",
-      "links": [
-        {
-          "label": "@Dkansjxj3hf 主页",
-          "url": "https://x.com/Dkansjxj3hf",
-          "primary": true
-        },
-        {
-          "label": "Day 1 置顶帖",
-          "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"
-        }
-      ]
-    },
-    {
-      "id": "web",
-      "title": "🌐 3款跨端扩展 & 47页pSEO矩阵",
-      "tag": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
-      "tag_class": "ok",
-      "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，/api/presets 404 已修复）；GitHub showcase 仓已上线。GA4 近 7 天 7 Views / 6 活跃。",
-      "links": [
-        {
-          "label": "VaultTabs 商店页",
-          "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi",
-          "primary": true
-        },
-        {
-          "label": "TableMint 商店页",
-          "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"
-        },
-        {
-          "label": "47页计算器目录",
-          "url": "https://signalstack-studio.netlify.app/tools/"
-        },
-        {
-          "label": "ChatMint 详情页",
-          "url": "https://signalstack-studio.netlify.app/chatmint"
-        },
-        {
-          "label": "GitHub Showcase",
-          "url": "https://github.com/ljhl24506-cell/signalstack-extensions"
-        }
-      ]
-    },
-    {
-      "id": "gumroad",
-      "title": "💳 Gumroad · 3插件Pro($15) + $19 Kit + $29 Vault",
-      "tag": "✅ 5款在售 · PHLAUNCH $3 Off",
-      "tag_class": "ok",
-      "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入 /pricing 与 47 页 pSEO CTA；PHLAUNCH 优惠码（$3 off，Jan 4–9 UTC）已排期。",
-      "links": [
-        {
-          "label": "Pricing 总览页",
-          "url": "https://signalstack-studio.netlify.app/pricing",
-          "primary": true
-        },
-        {
-          "label": "VaultTabs $15",
-          "url": "https://5026056601902.gumroad.com/l/vaulttabs-pro"
-        },
-        {
-          "label": "TableMint $15",
-          "url": "https://5026056601902.gumroad.com/l/tablemint-pro"
-        },
-        {
-          "label": "ChatMint $15",
-          "url": "https://5026056601902.gumroad.com/l/chatmint-pro"
-        },
-        {
-          "label": "Quick-Fix $19",
-          "url": "https://5026056601902.gumroad.com/l/knbckd"
-        }
-      ]
     }
   ],
   "milestones": [
     {
-      "id": "chrome-extensions",
-      "title": "3 款本地优先扩展 (CWS + Firefox AMO)",
-      "tag": "✅ 2 CWS LIVE · 3 AMO 待审",
-      "tag_class": "ok",
-      "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next VaultTabs 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）均已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；ChatMint $15 Gumroad LIVE，GitHub showcase 仓已上线。",
-      "meta": "CWS 2 LIVE + AMO 3 Awaiting Review (6968803/6968816/6968841)",
-      "links": [
-        {
-          "label": "VaultTabs CWS",
-          "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi",
-          "primary": true
-        },
-        {
-          "label": "TableMint CWS",
-          "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"
-        },
-        {
-          "label": "ChatMint 详情页",
-          "url": "https://signalstack-studio.netlify.app/chatmint"
-        },
-        {
-          "label": "GitHub Showcase",
-          "url": "https://github.com/ljhl24506-cell/signalstack-extensions"
-        }
-      ]
-    },
-    {
-      "id": "pseo-47",
-      "title": "47 页 pSEO 计算器矩阵 (60 Sitemap URLs)",
-      "tag": "✅ LIVE · 60 Sitemap URLs",
-      "tag_class": "ok",
-      "desc": "47 页交互式成本计算器（含新增 6 页 ChatMint / AI 对话导出工具）与 60 Sitemap URLs 已部署 Netlify（Deploy 6b383d8fbc523da77b5c5972），静态 /api/presets 404 已修复并补齐 JSON-LD 与 OG 预览。",
-      "meta": "signalstack-studio.netlify.app/tools/ · 60 sitemap URLs",
-      "links": [
-        {
-          "label": "打开 /tools/ 矩阵",
-          "url": "https://signalstack-studio.netlify.app/tools/",
-          "primary": true
-        },
-        {
-          "label": "FlowCost 主站",
-          "url": "https://signalstack-studio.netlify.app/"
-        }
-      ]
-    },
-    {
-      "id": "gumroad-suite",
-      "title": "Gumroad 5 款数字商品矩阵",
-      "tag": "✅ 5 LIVE · PHLAUNCH $3 Off",
-      "tag_class": "ok",
-      "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA；优惠码 PHLAUNCH（$3 off，Jan 4–9 UTC）已创建排期。",
-      "meta": "$15 × 3 + $19 + $29 · PHLAUNCH Scheduled (Jan 4–9 UTC)",
-      "links": [
-        {
-          "label": "Pricing 总览页",
-          "url": "https://signalstack-studio.netlify.app/pricing",
-          "primary": true
-        },
-        {
-          "label": "ChatMint $15",
-          "url": "https://5026056601902.gumroad.com/l/chatmint-pro"
-        },
-        {
-          "label": "Quick-Fix $19",
-          "url": "https://5026056601902.gumroad.com/l/knbckd"
-        }
-      ]
-    },
-    {
-      "id": "track-b-comedy",
-      "title": "轨道 B · 60s 原创搞笑三母题赛马",
+      "id": "tiktok-original-comedy",
+      "title": "TikTok 60s+ 原创搞笑破池测试",
       "tag": "🔥 4 LIVE · Ep 03 排期",
       "tag_class": "ok",
-      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (250/12赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
-      "meta": "TikTok @danxiaogu888 · Flow 余 3,861 积分",
+      "desc": "CELLBLOCK Ep 01 (238播/21赞/0评) · Ep 02 (248播/10赞/0评) · HOA Ep 01 (221播/11赞/0评) · TIP SCREEN COURT Ep 01 (251播/12赞/0评) · CELLBLOCK Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT。",
+      "meta": "@danxiaogu888 · Flow 余 3,861 积分",
       "links": [
         {
-          "label": "CELLBLOCK Ep 01",
-          "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974",
+          "label": "TikTok Studio 后台",
+          "url": "https://www.tiktok.com/tiktokstudio/content",
           "primary": true
         },
         {
-          "label": "去 Cinema 预览",
-          "url": "#cinema"
+          "label": "CELLBLOCK Ep 01",
+          "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974"
+        }
+      ]
+    },
+    {
+      "id": "creator-rewards-gate",
+      "title": "Creator Rewards 官方盈利门槛进度",
+      "tag": "未达标",
+      "tag_class": "wait",
+      "desc": "门槛：10,000 粉 + 近30天 100,000 播 + 单条 >60s 原创 + 官方支持地区。当前 14 粉（差 9,986），累计 4,059 播（差 95,941）。",
+      "meta": "2027-01-18 止损闸门 · 无破池起色即停投",
+      "links": [
+        {
+          "label": "@danxiaogu888 主页",
+          "url": "https://www.tiktok.com/@danxiaogu888",
+          "primary": true
         }
       ]
     }
   ],
   "videos": [
-    {
-      "platform": "Shorts",
-      "id": "sAwWAU5bDso",
-      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 646,
-      "likes": 11,
-      "comments": 1,
-      "date": "12-28",
-      "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
-    },
     {
       "platform": "TikTok",
       "id": "7723372052668763423",
@@ -5091,18 +4841,6 @@ var SIGNALSTACK_FALLBACK = {
       "comments": 0,
       "date": "12-27 00:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
-    },
-    {
-      "platform": "Shorts",
-      "id": "_yEp_68DmzQ",
-      "label": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 282,
-      "likes": 7,
-      "comments": 2,
-      "date": "12-29",
-      "url": "https://www.youtube.com/shorts/_yEp_68DmzQ"
     },
     {
       "platform": "TikTok",
@@ -5170,7 +4908,7 @@ var SIGNALSTACK_FALLBACK = {
       "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 250,
+      "views": 251,
       "likes": 12,
       "comments": 0,
       "date": "01-01 21:30",
@@ -5275,7 +5013,7 @@ var SIGNALSTACK_FALLBACK = {
     {
       "platform": "TikTok",
       "id": "7723964249541840159",
-      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+      "label": "历史存档 · Dust Horizon (2m34s)",
       "status": "已公开",
       "status_class": "ok",
       "views": 132,
@@ -5299,110 +5037,14 @@ var SIGNALSTACK_FALLBACK = {
     {
       "platform": "TikTok",
       "id": "7724288586673130782",
-      "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)",
+      "label": "历史存档 · Above The Clouds (3m33s)",
       "status": "已公开",
       "status_class": "ok",
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:45",
+      "date": "12-28 17:46",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
-    },
-    {
-      "platform": "Shorts",
-      "id": "yqKq_ZfS7_E",
-      "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 84,
-      "likes": 6,
-      "comments": 0,
-      "date": "12-27",
-      "url": "https://www.youtube.com/shorts/yqKq_ZfS7_E"
-    },
-    {
-      "platform": "Shorts",
-      "id": "Sj1WtneE0Qg",
-      "label": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 81,
-      "likes": 1,
-      "comments": 2,
-      "date": "12-29",
-      "url": "https://www.youtube.com/shorts/Sj1WtneE0Qg"
-    },
-    {
-      "platform": "Shorts",
-      "id": "C4LKWwMhSeM",
-      "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 46,
-      "likes": 2,
-      "comments": 1,
-      "date": "12-28",
-      "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
-    },
-    {
-      "platform": "Shorts",
-      "id": "gWd1HO_ZeAU",
-      "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 36,
-      "likes": 0,
-      "comments": 1,
-      "date": "12-25",
-      "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
-    },
-    {
-      "platform": "Shorts",
-      "id": "Z2wKAACQgRA",
-      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 19,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26",
-      "url": "https://www.youtube.com/shorts/Z2wKAACQgRA"
-    },
-    {
-      "platform": "Shorts",
-      "id": "GsfC1lBs2iI",
-      "label": "THE LAST SIGNAL · Ep 05 The Last Greenhouse (2m47s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 17,
-      "likes": 0,
-      "comments": 2,
-      "date": "12-29",
-      "url": "https://www.youtube.com/shorts/GsfC1lBs2iI"
-    },
-    {
-      "platform": "Shorts",
-      "id": "uGPKra1ylGU",
-      "label": "THE LAST SIGNAL · Ep 03 The Silent Relay (2m51s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 15,
-      "likes": 1,
-      "comments": 2,
-      "date": "12-29",
-      "url": "https://www.youtube.com/shorts/uGPKra1ylGU"
-    },
-    {
-      "platform": "Shorts",
-      "id": "AyyRuXEh4Ms",
-      "label": "Track C · 30秒内容复用 ROI 算账",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 6,
-      "likes": 0,
-      "comments": 1,
-      "date": "12-25",
-      "url": "https://www.youtube.com/shorts/AyyRuXEh4Ms"
     },
     {
       "platform": "TikTok",
@@ -5415,30 +5057,6 @@ var SIGNALSTACK_FALLBACK = {
       "comments": 0,
       "date": "12-26 02:31",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078"
-    },
-    {
-      "platform": "Shorts",
-      "id": "JWNHxOxEcMg",
-      "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-27",
-      "url": "https://www.youtube.com/shorts/JWNHxOxEcMg"
-    },
-    {
-      "platform": "Shorts",
-      "id": "RlfIJ8czboI",
-      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图 (重传)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26",
-      "url": "https://www.youtube.com/shorts/RlfIJ8czboI"
     },
     {
       "platform": "TikTok",
@@ -5465,30 +5083,6 @@ var SIGNALSTACK_FALLBACK = {
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723311030104755487"
     },
     {
-      "platform": "Shorts",
-      "id": "XbIFM6_ylAE",
-      "label": "Batch 2 BP2 · $15/M Cron vs Mini 路由",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "date": "12-26",
-      "url": "https://www.youtube.com/shorts/XbIFM6_ylAE"
-    },
-    {
-      "platform": "Shorts",
-      "id": "_VzpdXV_0As",
-      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 1,
-      "likes": 0,
-      "comments": 1,
-      "date": "12-25",
-      "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
-    },
-    {
       "platform": "TikTok",
       "id": "7723579246014172447",
       "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
@@ -5513,18 +5107,6 @@ var SIGNALSTACK_FALLBACK = {
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
     },
     {
-      "platform": "YouTube",
-      "id": "vwL6skuHIRc",
-      "label": "THE LAST SIGNAL · S1 Full Movie (20m20s HD)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": 0,
-      "comments": 1,
-      "date": "12-30",
-      "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
-    },
-    {
       "platform": "TikTok",
       "id": "7725995771803274509",
       "label": "CELLBLOCK MEOW · Ep 03 猫薄荷卧底案 (64s原创搞笑)",
@@ -5539,165 +5121,127 @@ var SIGNALSTACK_FALLBACK = {
   ],
   "pipeline": [
     {
-      "group": "轨道 B · 60s 原创搞笑 (TikTok)",
-      "label": "CELLBLOCK Ep 01/02/03 · HOA Ep 01 · TIP SCREEN COURT Ep 01",
-      "status": "🔥 4 LIVE · Ep 03 排期",
-      "status_class": "ok",
-      "window": "01-02 21:30 Ep 03 接力",
-      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 250/12赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
+      "group": "TikTok 排期",
+      "label": "CELLBLOCK MEOW · Ep 03 猫薄荷卧底案",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "window": "2027-01-02 21:30 BJT",
+      "note": "64.93s 紧剪版，验证能否打破 ~250 播 / 0 评基础池"
     },
     {
-      "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
-      "label": "Ep 01–06 全季 6 集 Shorts 已全部公开发布（#cinema 均已可播）",
-      "status": "✅ 6/6 已收官",
-      "status_class": "ok",
-      "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1087 播（频道共 15 公开 / 1238 播）"
+      "group": "账号优化",
+      "label": "@danxiaogu888 解锁修改纯搞笑显示名",
+      "status": "待执行",
+      "status_class": "wait",
+      "window": "2027-01-03+",
+      "note": "原显示名锁定至 2027-01-02"
     },
     {
-      "group": "轨道 A · S1 全季大电影 (20m 20s)",
-      "label": "THE LAST SIGNAL S1 Full Movie (HD · vwL6skuHIRc)",
-      "status": "✅ HD 已公开",
-      "status_class": "ok",
-      "window": "12-30 05:07 BJT 上线",
-      "note": "已通过验证并公开 HD 长片（0 播 / 0 赞）；Ep 01–06 全部 6 集引流评论已挂载"
-    },
-    {
-      "group": "路线 4–6 · 3款扩展(CWS+AMO) + 47页pSEO",
-      "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO待审 · 47页/60 URLs",
-      "status": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
-      "status_class": "ok",
-      "window": "PH 01-05 / 01-07",
-      "note": "3款Firefox AMO v1.0.0 全部提交 Awaiting Review（0 err/0 warn：ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；PH 01-05/01-07 首评已清洗复验，Gumroad PHLAUNCH $3 off (Jan 4–9 UTC) 已排期，Launching Next 已提交(/thanks/)；Netlify Deploy 6b383d8fbc523da77b5c5972（47页pSEO/60 URLs，/api/presets修复）；GitHub showcase 仓已上线"
-    },
-    {
-      "group": "路线 1 · X (@Dkansjxj3hf)",
-      "label": "临时限流标签静默冷却中（禁一切自动化操作）",
-      "status": "⏸️ 冷却至 01-06",
+      "group": "破评备选",
+      "label": "WHO WAS WRONG? · Ep 01 二元站队试点",
+      "status": "已备脚本",
       "status_class": "pause",
-      "window": "2026-12-30 ~ 2027-01-06",
-      "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问"
+      "window": "视 Ep 03 表现决定",
+      "note": "65.09s 预审完成（0 积分消耗），中段投票专攻破零评论"
+    },
+    {
+      "group": "止损闸门",
+      "label": "Google AI Ultra 续费截止复盘",
+      "status": "观察中",
+      "status_class": "wait",
+      "window": "2027-01-18",
+      "note": "未破池起色即停止投入不再续费"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=94); tt_vids=23/23(total=24); yt=OK(n=15,views=1238,subs=10,likes=28[14/14]); yt_watch=1/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=94); tt_vids=21/23(total=24)",
   "daily_history": [
     {
       "date": "2026-12-25",
-      "cum_views": 387,
-      "cum_likes": 6,
-      "cum_followers": 13,
-      "tt_views": 324,
-      "yt_views": 22,
-      "tt_likes": 5,
-      "delta_views": 387,
-      "delta_likes": 6,
-      "delta_followers": 13
+      "tiktok_only": true,
+      "cum_views": 324,
+      "cum_likes": 5,
+      "cum_followers": 10,
+      "delta_views": 324,
+      "delta_likes": 5,
+      "delta_followers": 10
     },
     {
       "date": "2026-12-26",
-      "cum_views": 1332,
-      "cum_likes": 19,
-      "cum_followers": 14,
-      "tt_views": 1225,
-      "yt_views": 61,
-      "tt_likes": 18,
-      "delta_views": 945,
+      "tiktok_only": true,
+      "cum_views": 1225,
+      "cum_likes": 18,
+      "cum_followers": 11,
+      "delta_views": 901,
       "delta_likes": 13,
       "delta_followers": 1
     },
     {
       "date": "2026-12-27",
-      "cum_views": 2416,
-      "cum_likes": 25,
-      "cum_followers": 15,
-      "tt_views": 2270,
-      "yt_views": 100,
-      "tt_likes": 24,
-      "delta_views": 1084,
+      "tiktok_only": true,
+      "cum_views": 2270,
+      "cum_likes": 24,
+      "cum_followers": 12,
+      "delta_views": 1045,
       "delta_likes": 6,
       "delta_followers": 1
     },
     {
       "date": "2026-12-28",
-      "cum_views": 3700,
-      "cum_likes": 54,
-      "cum_followers": 23,
-      "tt_views": 2951,
-      "yt_views": 703,
-      "tt_likes": 36,
-      "yt_subs": 8,
-      "yt_likes": 17,
-      "delta_views": 1284,
-      "delta_likes": 29,
-      "delta_followers": 8
+      "tiktok_only": true,
+      "cum_views": 2951,
+      "cum_likes": 36,
+      "cum_followers": 12,
+      "delta_views": 681,
+      "delta_likes": 12,
+      "delta_followers": 0
     },
     {
       "date": "2026-12-29",
-      "cum_views": 4240,
-      "cum_likes": 79,
-      "cum_followers": 24,
-      "tt_views": 3208,
-      "yt_views": 986,
-      "tt_likes": 55,
-      "yt_subs": 9,
-      "yt_likes": 23,
-      "delta_views": 540,
-      "delta_likes": 25,
-      "delta_followers": 1
+      "tiktok_only": true,
+      "cum_views": 3208,
+      "cum_likes": 55,
+      "cum_followers": 12,
+      "delta_views": 257,
+      "delta_likes": 19,
+      "delta_followers": 0
     },
     {
       "date": "2026-12-30",
-      "cum_views": 4541,
-      "cum_likes": 90,
-      "cum_followers": 25,
-      "tt_views": 3338,
-      "yt_views": 1157,
-      "tt_likes": 61,
-      "yt_subs": 10,
-      "yt_likes": 28,
-      "delta_views": 301,
-      "delta_likes": 11,
-      "delta_followers": 1
+      "tiktok_only": true,
+      "cum_views": 3338,
+      "cum_likes": 61,
+      "cum_followers": 12,
+      "delta_views": 130,
+      "delta_likes": 6,
+      "delta_followers": 0
     },
     {
       "date": "2026-12-31",
-      "cum_views": 4820,
-      "cum_likes": 100,
-      "cum_followers": 26,
-      "tt_views": 3550,
-      "yt_views": 1223,
-      "tt_likes": 71,
-      "yt_subs": 10,
-      "yt_likes": 28,
-      "delta_views": 279,
+      "tiktok_only": true,
+      "cum_views": 3550,
+      "cum_likes": 71,
+      "cum_followers": 13,
+      "delta_views": 212,
       "delta_likes": 10,
       "delta_followers": 1
     },
     {
       "date": "2027-01-01",
-      "cum_views": 5119,
-      "cum_likes": 112,
-      "cum_followers": 26,
-      "tt_views": 3833,
-      "yt_views": 1233,
-      "tt_likes": 83,
-      "yt_subs": 10,
-      "yt_likes": 28,
-      "delta_views": 299,
+      "tiktok_only": true,
+      "cum_views": 3833,
+      "cum_likes": 83,
+      "cum_followers": 13,
+      "delta_views": 283,
       "delta_likes": 12,
       "delta_followers": 0
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5341,
-      "cum_likes": 123,
-      "cum_followers": 27,
-      "tt_views": 4058,
-      "yt_views": 1238,
-      "tt_likes": 94,
-      "yt_subs": 10,
-      "yt_likes": 28,
-      "delta_views": 222,
+      "tiktok_only": true,
+      "cum_views": 4059,
+      "cum_likes": 94,
+      "cum_followers": 14,
+      "delta_views": 226,
       "delta_likes": 11,
       "delta_followers": 1
     }
@@ -5733,11 +5277,6 @@ function renderSsMilestones_(data) {
     var tagCls = m.tag_class === "wait" ? "wait" : (m.tag_class === "pause" ? "pause" : "ok");
     var linksHtml = (m.links || []).map(function (lk) {
       var cls = lk.primary ? "ss-link primary" : "ss-link";
-      var isHash = String(lk.url || "").indexOf("#") === 0;
-      if (isHash) {
-        var targetMode = String(lk.url).slice(1);
-        return '<button type="button" class="' + cls + '" onclick="' + (guestSkillsMode ? "openGuestView('" + escapeSsHtml_(targetMode) + "')" : "setAppMode('" + escapeSsHtml_(targetMode) + "')") + '"><span>' + escapeSsHtml_(lk.label) + '</span><span>→</span></button>';
-      }
       return '<a class="' + cls + '" href="' + escapeSsHtml_(lk.url) + '" target="_blank" rel="noopener noreferrer"><span>' + escapeSsHtml_(lk.label) + '</span><span>↗</span></a>';
     }).join("");
     return '<div class="ss-milestone-card">' +
@@ -5747,7 +5286,7 @@ function renderSsMilestones_(data) {
       (linksHtml ? '<div class="ss-links">' + linksHtml + '</div>' : '') +
       '</div>';
   }).join("");
-  el.innerHTML = '<div class="ss-milestones-head"><span>🚀 Core Assets & Milestones</span><span>' + list.length + ' items</span></div><div class="ss-milestones-grid">' + cards + '</div>';
+  el.innerHTML = '<div class="ss-milestones-head"><span>TikTok 进度与盈利门槛</span><span>' + list.length + ' 项</span></div><div class="ss-milestones-grid">' + cards + '</div>';
 }
 
 function renderSsDailyChart_(data) {
@@ -5756,7 +5295,7 @@ function renderSsDailyChart_(data) {
   var d = data || SIGNALSTACK_FALLBACK;
   var hist = Array.isArray(d.daily_history) ? d.daily_history.slice(-14) : [];
   if (!hist.length) {
-    el.innerHTML = '<div class="ss-chart-head"><span class="ss-chart-title">每日增长变化（近 14 天）</span></div><div class="ss-chart-summary">暂无历史日记录，等待云端首次自动同步生成。</div>';
+    el.innerHTML = '<div class="ss-chart-head"><span class="ss-chart-title">TikTok 每日增长变化</span></div><div class="ss-chart-summary">暂无历史日记录。</div>';
     return;
   }
   var metricCfg = {
@@ -5784,7 +5323,7 @@ function renderSsDailyChart_(data) {
     var zeroCls = dv === 0 ? " zero" : "";
     var selCls = row.date === selected.date ? " selected" : "";
     var shortDate = String(row.date || "").slice(5);
-    var tip = row.date + "：新增点赞 +" + (row.delta_likes || 0) + "（累计 " + (row.cum_likes || 0) + "）· 新增播放 +" + (row.delta_views || 0) + "（累计 " + (row.cum_views || 0) + "）· 新增粉丝 " + ((row.delta_followers || 0) >= 0 ? "+" : "") + (row.delta_followers || 0) + "（累计 " + (row.cum_followers || 0) + "）";
+    var tip = row.date + " (TikTok)：新增点赞 +" + (row.delta_likes || 0) + "（累计 " + (row.cum_likes || 0) + "）· 新增播放 +" + (row.delta_views || 0) + "（累计 " + (row.cum_views || 0) + "）· 新增粉丝 " + ((row.delta_followers || 0) >= 0 ? "+" : "") + (row.delta_followers || 0) + "（累计 " + (row.cum_followers || 0) + "）";
     return '<div class="ss-bar-col' + selCls + '" data-date="' + escapeSsHtml_(row.date) + '" title="' + escapeSsHtml_(tip) + '" onclick="selectSsChartDay_(this.getAttribute(\'data-date\'))">' +
       '<div class="ss-bar-val' + zeroCls + '">' + escapeSsHtml_(valTxt) + '</div>' +
       '<div class="ss-bar-track"><div class="ss-bar-fill ' + cfg.cls + zeroCls + '" style="height:' + hPx + 'px"></div></div>' +
@@ -5800,7 +5339,7 @@ function renderSsDailyChart_(data) {
   }).join("");
   var sumLeft = "<strong>" + escapeSsHtml_(selected.date) + "</strong>：" + cfg.label + " <strong>" + ((Number(selected[cfg.deltaKey] || 0) > 0 ? "+" : "") + Number(selected[cfg.deltaKey] || 0)) + " " + cfg.unit + "</strong>（累计 " + Number(selected[cfg.cumKey] || 0) + " " + cfg.unit + "）";
   var sumRight = "点赞 +" + Number(selected.delta_likes || 0) + " · 播放 +" + Number(selected.delta_views || 0) + " · 粉丝 " + (Number(selected.delta_followers || 0) >= 0 ? "+" : "") + Number(selected.delta_followers || 0);
-  el.innerHTML = '<div class="ss-chart-head"><div><span class="ss-chart-title">📊 每日增长柱状图</span><span class="ss-chart-sub">滚动近 ' + hist.length + ' 天 · 点击柱子看当天详情</span></div><div class="ss-chart-tabs">' + tabHtml + '</div></div><div class="ss-bars">' + barsHtml + '</div><div class="ss-chart-summary"><span>' + sumLeft + '</span><span>' + sumRight + '</span></div>';
+  el.innerHTML = '<div class="ss-chart-head"><div><span class="ss-chart-title">📊 TikTok 每日增长柱状图</span><span class="ss-chart-sub">滚动近 ' + hist.length + ' 天 · 点击柱子看当天详情</span></div><div class="ss-chart-tabs">' + tabHtml + '</div></div><div class="ss-bars">' + barsHtml + '</div><div class="ss-chart-summary"><span>' + sumLeft + '</span><span>' + sumRight + '</span></div>';
 }
 
 function renderSignalStack_(data) {
@@ -5808,17 +5347,17 @@ function renderSignalStack_(data) {
   ssLastData_ = d;
   var metaEl = document.getElementById("ssMeta");
   if (metaEl) {
-    metaEl.textContent = (d.strategy || "双轨视频 + 35页pSEO联盟矩阵 + $19引流数字产品") + " · Updated " + (d.updated_at || "--") + " · " + (d.sync_interval || "Cloud Auto-sync 1h");
+    metaEl.textContent = (d.strategy || "仅保留 TikTok @danxiaogu888") + " · Updated " + (d.updated_at || "--") + " · " + (d.sync_interval || "Cloud Auto-sync 1h");
   }
   var t = d.totals || {};
   var kpiEl = document.getElementById("ssKpiRow");
   if (kpiEl) {
     var kpis = [
-      { lbl: "跨平台总播放 / 浏览", val: t.views_label || "--", sub: t.views_sub || "" },
-      { lbl: "累计点赞", val: t.likes_label != null ? String(t.likes_label) : "--", sub: t.likes_sub || "" },
-      { lbl: "跨平台粉丝", val: t.followers_label != null ? String(t.followers_label) : "--", sub: t.followers_sub || "" },
-      { lbl: "已发布内容", val: t.published_label || "--", sub: t.published_sub || "" },
-      { lbl: "微工具站 7日自然会话", val: t.ga4_organic_sessions != null ? String(t.ga4_organic_sessions) : "0", sub: "35页 pSEO · GA4 7日浏览 " + (t.ga4_views_7d != null ? t.ga4_views_7d : 0) }
+      { lbl: "TikTok 总播放", val: t.views_label || "--", sub: t.views_sub || "" },
+      { lbl: "TikTok 累计点赞", val: t.likes_label != null ? String(t.likes_label) : "--", sub: t.likes_sub || "" },
+      { lbl: "TikTok 粉丝", val: t.followers_label != null ? String(t.followers_label) : "--", sub: t.followers_sub || "" },
+      { lbl: "已公开 / 排期", val: t.published_label || "--", sub: t.published_sub || "" },
+      { lbl: "Creator Rewards 门槛", val: t.monetization_label || "--", sub: t.monetization_sub || "" }
     ];
     kpiEl.innerHTML = kpis.map(function (k) {
       return '<div class="ss-kpi"><div class="ss-kpi-lbl">' + escapeSsHtml_(k.lbl) + '</div><div class="ss-kpi-val">' + escapeSsHtml_(k.val) + '</div><div class="ss-kpi-sub">' + escapeSsHtml_(k.sub) + '</div></div>';
@@ -5843,20 +5382,20 @@ function renderSignalStack_(data) {
   }
   var ppEl = document.getElementById("ssPipelinePanel");
   var pipeList = Array.isArray(d.pipeline) ? d.pipeline : (SIGNALSTACK_FALLBACK.pipeline || []);
-  if (ppEl && pipeList.length) {
+  if (ppEl) {
+    if (!pipeList.length) { ppEl.innerHTML = ""; return; }
     var pRows = pipeList.map(function (p) {
       var tCls = p.status_class === "wait" ? "ss-tag wait" : (p.status_class === "pause" ? "ss-tag pause" : "ss-tag ok");
-      var gCls = (String(p.group || "").indexOf("THE LAST SIGNAL") >= 0 || String(p.group || "").indexOf("轨道 A") >= 0) ? "ss-plat yt" : "ss-plat tt";
-      return '<tr><td><span class="' + gCls + '">' + escapeSsHtml_(p.group) + '</span></td><td class="title-cell">' + escapeSsHtml_(p.label) + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(p.status) + '</span></td><td>' + escapeSsHtml_(p.window || "") + '</td><td>' + escapeSsHtml_(p.note || "") + '</td></tr>';
+      return '<tr><td><span class="ss-plat tt">' + escapeSsHtml_(p.group) + '</span></td><td class="title-cell">' + escapeSsHtml_(p.label) + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(p.status) + '</span></td><td>' + escapeSsHtml_(p.window || "") + '</td><td>' + escapeSsHtml_(p.note || "") + '</td></tr>';
     }).join("");
-    ppEl.innerHTML = '<div class="ss-table-head"><span>排期队列与备货（精简滚动视图）</span><span>共 ' + pipeList.length + ' 项</span></div><div class="ss-table-scroll" style="max-height:240px"><table class="ss-table"><thead><tr><th>批次 / 频道</th><th>内容与资产</th><th>状态</th><th>目标窗口 (BJT)</th><th>备注</th></tr></thead><tbody>' + pRows + '</tbody></table></div>';
+    ppEl.innerHTML = '<div class="ss-table-head"><span>TikTok 节点与排期</span><span>共 ' + pipeList.length + ' 项</span></div><div class="ss-table-scroll" style="max-height:240px"><table class="ss-table"><thead><tr><th>分组</th><th>事项</th><th>状态</th><th>目标窗口 (BJT)</th><th>备注</th></tr></thead><tbody>' + pRows + '</tbody></table></div>';
   }
 }
 
 var ssVideoFilter_ = "top8";
 
 function setSsVideoFilter_(mode) {
-  if (mode !== "top8" && mode !== "tiktok" && mode !== "shorts" && mode !== "all") return;
+  if (mode !== "top8" && mode !== "all") return;
   ssVideoFilter_ = mode;
   renderSsVideoPanel_(ssLastData_ || SIGNALSTACK_FALLBACK);
 }
@@ -5864,36 +5403,28 @@ function setSsVideoFilter_(mode) {
 function renderSsVideoPanel_(d) {
   var vpEl = document.getElementById("ssVideoPanel");
   if (!vpEl || !d || !Array.isArray(d.videos)) return;
-  var sorted = d.videos.slice().sort(function (a, b) {
+  var ttOnly = d.videos.filter(function (v) { return v.platform === "TikTok"; });
+  var sorted = ttOnly.slice().sort(function (a, b) {
     var as = a.status_class === "wait" ? 1 : 0;
     var bs = b.status_class === "wait" ? 1 : 0;
     if (as !== bs) return as - bs;
     return (Number(b.views) || 0) - (Number(a.views) || 0);
   });
-  var filtered = sorted;
-  if (ssVideoFilter_ === "top8") {
-    filtered = sorted.slice(0, 8);
-  } else if (ssVideoFilter_ === "tiktok") {
-    filtered = sorted.filter(function (v) { return v.platform === "TikTok"; });
-  } else if (ssVideoFilter_ === "shorts") {
-    filtered = sorted.filter(function (v) { return v.platform === "Shorts" || v.platform === "YouTube"; });
-  }
+  var filtered = ssVideoFilter_ === "top8" ? sorted.slice(0, 8) : sorted;
   var rows = filtered.map(function (v) {
-    var pCls = v.platform === "TikTok" ? "ss-plat tt" : "ss-plat yt";
     var tCls = v.status_class === "wait" ? "ss-tag wait" : "ss-tag ok";
     var likesTxt = v.likes === null || v.likes === undefined ? "—" : String(v.likes);
+    var cmTxt = v.comments === null || v.comments === undefined ? "0" : String(v.comments);
     var titleInner = v.url ? ('<a class="ss-vlink" href="' + escapeSsHtml_(v.url) + '" target="_blank" rel="noopener noreferrer">' + escapeSsHtml_(v.label) + ' ↗</a>') : escapeSsHtml_(v.label);
-    return '<tr><td><span class="' + pCls + '">' + escapeSsHtml_(v.platform) + '</span></td><td class="title-cell">' + titleInner + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(v.status) + '</span></td><td class="num">' + escapeSsHtml_(String(v.views == null ? 0 : v.views)) + '</td><td class="num">' + escapeSsHtml_(likesTxt) + '</td><td>' + escapeSsHtml_(v.date || "") + '</td></tr>';
+    return '<tr><td class="title-cell">' + titleInner + '</td><td><span class="' + tCls + '">' + escapeSsHtml_(v.status) + '</span></td><td class="num">' + escapeSsHtml_(String(v.views == null ? 0 : v.views)) + '</td><td class="num">' + escapeSsHtml_(likesTxt) + '</td><td class="num">' + escapeSsHtml_(cmTxt) + '</td><td>' + escapeSsHtml_(v.date || "") + '</td></tr>';
   }).join("");
   var tabs = [
     { k: "top8", t: "Top 8" },
-    { k: "tiktok", t: "TikTok" },
-    { k: "shorts", t: "YouTube" },
     { k: "all", t: "全部 (" + sorted.length + ")" }
   ].map(function (tb) {
     return '<button type="button" class="ss-chart-tab' + (ssVideoFilter_ === tb.k ? " active" : "") + '" onclick="setSsVideoFilter_(\'' + tb.k + '\')">' + tb.t + '</button>';
   }).join("");
-  vpEl.innerHTML = '<div class="ss-table-head"><div>单条视频实时表现明细 <span>显示 ' + filtered.length + '/' + sorted.length + ' 条 · 框内可滚动</span></div><div class="ss-chart-tabs">' + tabs + '</div></div><div class="ss-table-scroll"><table class="ss-table"><thead><tr><th>平台</th><th>内容</th><th>状态</th><th class="num">播放</th><th class="num">点赞</th><th>时间 (BJT)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  vpEl.innerHTML = '<div class="ss-table-head"><div>TikTok 单条视频明细 <span>显示 ' + filtered.length + '/' + sorted.length + ' 条 · 框内可滚动</span></div><div class="ss-chart-tabs">' + tabs + '</div></div><div class="ss-table-scroll"><table class="ss-table"><thead><tr><th>内容</th><th>状态</th><th class="num">播放</th><th class="num">点赞</th><th class="num">评论</th><th>时间 (BJT)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 
 function fetchSignalStackMetrics_(isManual) {
@@ -5922,186 +5453,13 @@ function fetchSignalStackMetrics_(isManual) {
 
 var VIDEO_BASE = (location.hostname && location.hostname.indexOf("github.io") >= 0) ? "./videos/" : "https://ljhl24506-cell.github.io/videos/";
 var AMBIENT_BG_FILE = "ambient_constellation_horizon.mp4";
-var CINEMA_ITEMS = [
-  {
-    id: "cellblock_meow_ep01",
-    cat: "comedy",
-    aspect: "9:16",
-    dur: "1m 12s",
-    badge: "🔥 v2 声效重制版 · -15.1 dB (TikTok 旧版在线)",
-    warn: false,
-    slot: "Track B 60s+ 原创搞笑三连反转合集 (v2 7情绪+22音效+原生Foley)",
-    title: "CELLBLOCK MEOW · Ep 01 (v2 Expressive)",
-    desc: "71.7s 9:16 original comedy anthology (re-rendered v2: comedy_host + JennyNeural + 7 emotions + 22 SFX + 12 native foley clips, -15.1 dB). Ready to replace live TikTok v1.",
-    file: "cellblock_meow_ep01_web.mp4",
-    poster: "cellblock_meow_ep01_web.jpg",
-    extUrl: "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974",
-    canBackdrop: false
-  },
-  {
-    id: "hoa_feline_tribunal_ep01",
-    cat: "comedy",
-    aspect: "9:16",
-    dur: "70s (est.)",
-    badge: "⏸ PRE-PROD · 0 Credits Spent",
-    warn: true,
-    preprod: true,
-    preprodIcon: "⚖️",
-    preprodStats: "11 shots · 70s runtime\n7 emotions · 0 banned presets\nHeld until 2026-12-31 07:16 BJT",
-    preprodTag: "48h Review Gate",
-    slot: "Hold until 2026-12-31 07:16 BJT (48h review)",
-    title: "HOA FELINE TRIBUNAL · Ep 01",
-    desc: "Pre-production blueprint ready & QA-compliant: 11 shots, 7 emotions, 264 Flow credits est., 0 spent. Held until 2026-12-31 07:16 BJT.",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_s1_movie",
-    cat: "series",
-    aspect: "9:16",
-    dur: "20m 20s",
-    badge: "✅ HD 已公开 · YouTube vwL6skuHIRc",
-    warn: false,
-    externalOnly: true,
-    slot: "S1 全季大电影 · 含 6 集章节 · HD",
-    title: "THE LAST SIGNAL · S1 Full Movie",
-    desc: "20m 20s stitched Season 1 full movie (all 6 episodes in HD, 0 extra Flow credits, -15.7 dB, 1080x1920). Live on YouTube (vwL6skuHIRc); Ep 01–06 funnel comments posted.",
-    poster: "the_last_signal_s1_movie_web.jpg",
-    extUrl: "https://www.youtube.com/watch?v=vwL6skuHIRc",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_ep06",
-    cat: "series",
-    aspect: "9:16",
-    dur: "2m 47s",
-    badge: "✅ 已上线 · Shorts _yEp_68DmzQ",
-    warn: false,
-    slot: "S1 大结局 · Shorts 2m47s",
-    title: "THE LAST SIGNAL · Ep 06 Signal Reborn",
-    desc: "32-shot Season 1 finale with 6-emotion dynamic neural VO (-14.5 dB Shorts / -14.2 dB Full). Live on YouTube Shorts.",
-    file: "the_last_signal_ep06_web.mp4",
-    poster: "the_last_signal_ep06_web.jpg",
-    extUrl: "https://www.youtube.com/shorts/_yEp_68DmzQ",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_ep05",
-    cat: "series",
-    aspect: "9:16",
-    dur: "2m 47s",
-    badge: "✅ 已上线 · Shorts GsfC1lBs2iI",
-    warn: false,
-    slot: "Shorts 2m47s · 省 48 积分",
-    title: "THE LAST SIGNAL · Ep 05 The Last Greenhouse",
-    desc: "30 new + 2 reused shots with 6-emotion dynamic neural VO (-14.4 dB Shorts / -14.6 dB Full). Live on YouTube Shorts.",
-    file: "the_last_signal_ep05_web.mp4",
-    poster: "the_last_signal_ep05_web.jpg",
-    extUrl: "https://www.youtube.com/shorts/GsfC1lBs2iI",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_ep04",
-    cat: "series",
-    aspect: "9:16",
-    dur: "2m 48s",
-    badge: "✅ 已上线 · Shorts Sj1WtneE0Qg",
-    warn: false,
-    slot: "Track A · Ep 04 Ice Corridor",
-    title: "THE LAST SIGNAL · Ep 04 Ice Corridor",
-    desc: "32-shot combat-heavy episode with 6-emotion dynamic neural VO (-14.5 dB Shorts / -14.5 dB Full). Live on YouTube Shorts.",
-    file: "the_last_signal_ep04_web.mp4",
-    poster: "the_last_signal_ep04_web.jpg",
-    extUrl: "https://www.youtube.com/shorts/Sj1WtneE0Qg",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_ep03",
-    cat: "series",
-    aspect: "9:16",
-    dur: "3m 34s",
-    badge: "✅ 已上线 · Shorts uGPKra1ylGU",
-    warn: false,
-    slot: "12-29 日更 · Shorts 2m51s + TikTok 3m34s",
-    title: "THE LAST SIGNAL · Ep 03 The Silent Relay",
-    desc: "32-shot strong-plot sci-fi thriller: 180s depressurization lock, AEGIS-0 hunter drones, K-7 sacrifice & dual plot twists.",
-    file: "the_last_signal_ep03_web.mp4",
-    poster: "the_last_signal_ep03_web.jpg",
-    extUrl: "https://www.youtube.com/shorts/uGPKra1ylGU",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_ep02",
-    cat: "series",
-    aspect: "9:16",
-    dur: "3m 33s",
-    badge: "🔥 已上线 · Shorts + TikTok 双平台",
-    warn: false,
-    slot: "Shorts C4LKWwMhSeM + TikTok 7724288586673130782",
-    title: "THE LAST SIGNAL · Ep 02 Above The Clouds",
-    desc: "32-shot upgraded sci-fi cinema (dual neural voices Aris+AI, 5-track mix, Teal & Amber grade). Shorts 2m49s & TikTok 3m33s live.",
-    file: "the_last_signal_ep02_web.mp4",
-    poster: "the_last_signal_ep02_web.jpg",
-    extUrl: "https://www.youtube.com/shorts/C4LKWwMhSeM",
-    canBackdrop: false
-  },
-  {
-    id: "the_last_signal_ep01",
-    cat: "series",
-    aspect: "9:16",
-    dur: "2m 34s",
-    badge: "🔥 已上线 · Shorts + TikTok 双平台",
-    warn: false,
-    slot: "双平台已公开",
-    title: "THE LAST SIGNAL · Ep 01 Dust Horizon",
-    desc: "22-shot serialized sci-fi drama (9:16, fits YouTube Shorts ≤3m limit): Aris & K-7 wake the orbital ring.",
-    file: "the_last_signal_ep01_web.mp4",
-    poster: "the_last_signal_ep01_web.jpg",
-    extUrl: "https://www.youtube.com/shorts/sAwWAU5bDso",
-    canBackdrop: false
-  }
-];
-var cinemaCat_ = "all";
-var cinemaFeaturedId_ = "cellblock_meow_ep01";
-var cinemaLightboxId_ = "";
 var ambientMotionOn_ = true;
-var cinemaReviews_ = {};
-var CINEMA_REV_KEY = "sentinel_cinema_reviews_v1";
-
-function loadCinemaReviews_() {
-  try {
-    var raw = localStorage.getItem(CINEMA_REV_KEY);
-    if (raw) {
-      var parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") cinemaReviews_ = parsed;
-    }
-  } catch (e) {}
-}
-
-function setCinemaReview_(id, state) {
-  if (!id) return;
-  if (cinemaReviews_[id] === state) {
-    delete cinemaReviews_[id];
-  } else {
-    cinemaReviews_[id] = state;
-  }
-  try { localStorage.setItem(CINEMA_REV_KEY, JSON.stringify(cinemaReviews_)); } catch (e) {}
-  renderCinema_();
-  showCopyToast_(cinemaReviews_[id] === "ok" ? "已标记：通过" : (cinemaReviews_[id] === "fix" ? "已标记：需改" : "已清除审核标记"));
-}
-
-function findCinemaItem_(id) {
-  for (var i = 0; i < CINEMA_ITEMS.length; i++) {
-    if (CINEMA_ITEMS[i].id === id) return CINEMA_ITEMS[i];
-  }
-  return CINEMA_ITEMS[0];
-}
 
 function loadAmbientPrefs_() {
   try {
     var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     ambientMotionOn_ = !rm;
   } catch (e) {}
-  loadCinemaReviews_();
 }
 
 function syncAmbientBackdrop_() {
@@ -6123,160 +5481,6 @@ function syncAmbientBackdrop_() {
   }
 }
 
-function setCinemaCat_(cat) {
-  cinemaCat_ = (cat === "series" || cat === "comedy") ? cat : "all";
-  var btns = document.querySelectorAll("#cinemaCatSwitch .seg-btn");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.toggle("active", btns[i].getAttribute("data-ccat") === cinemaCat_);
-  }
-  renderCinema_();
-}
-
-function selectCinemaFeatured_(id) {
-  var item = findCinemaItem_(id);
-  if (item.preprod) { showCopyToast_("预生产卡片暂无成片，不可置顶播放"); return; }
-  if (!item.file && item.extUrl) { showCopyToast_("站外高清长片请点击 YouTube 观看"); return; }
-  cinemaFeaturedId_ = id;
-  renderCinema_();
-}
-
-function openCinemaLightbox_(id) {
-  var item = findCinemaItem_(id);
-  if (item.preprod) {
-    showCopyToast_("该条为预生产状态卡（0 积分消耗），暂无视频文件");
-    return;
-  }
-  if (!item.file && item.extUrl) {
-    window.open(item.extUrl, "_blank", "noopener,noreferrer");
-    return;
-  }
-  if (!item.file) {
-    showCopyToast_("暂无本地视频文件");
-    return;
-  }
-  cinemaLightboxId_ = item.id;
-  var lb = document.getElementById("cinemaLightbox");
-  var t = document.getElementById("cinemaLbTitle");
-  var v = document.getElementById("cinemaLbVideo");
-  var bgBtn = document.getElementById("cinemaLbBackdropBtn");
-  if (!lb || !v) return;
-  if (t) t.textContent = item.title + " · " + item.aspect + " · " + item.dur;
-  if (bgBtn) {
-    bgBtn.classList.toggle("hidden", !item.canBackdrop);
-  }
-  var av = document.getElementById("ambientVideo");
-  if (av) { try { av.pause(); } catch (e) {} }
-  v.src = VIDEO_BASE + item.file;
-  v.poster = VIDEO_BASE + item.poster;
-  v.muted = false;
-  v.currentTime = 0;
-  lb.classList.remove("hidden");
-  var pr = v.play();
-  if (pr && typeof pr.catch === "function") pr.catch(function () {});
-}
-
-function closeCinemaLightbox_() {
-  var lb = document.getElementById("cinemaLightbox");
-  var v = document.getElementById("cinemaLbVideo");
-  if (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} }
-  if (lb) lb.classList.add("hidden");
-  cinemaLightboxId_ = "";
-  if (ambientMotionOn_) syncAmbientBackdrop_();
-}
-
-function setBackdropFromLightbox_() { return; }
-
-function renderCinema_() {
-  var stage = document.getElementById("cinemaStage");
-  var grid = document.getElementById("cinemaGrid");
-  var meta = document.getElementById("cinemaMeta");
-  if (!stage || !grid) return;
-
-  var okCnt = 0, fixCnt = 0, liveCnt = 0, preCnt = 0;
-  for (var i = 0; i < CINEMA_ITEMS.length; i++) {
-    if (CINEMA_ITEMS[i].preprod) preCnt++; else liveCnt++;
-    var st = cinemaReviews_[CINEMA_ITEMS[i].id];
-    if (st === "ok") okCnt++;
-    else if (st === "fix") fixCnt++;
-  }
-  if (meta) {
-    meta.textContent = liveCnt + " 支可播放正片 · " + preCnt + " 张预生产蓝图 · 已通过 " + okCnt + " · 需改 " + fixCnt;
-  }
-
-  var feat = findCinemaItem_(cinemaFeaturedId_);
-  if (feat.preprod || !feat.file) feat = findCinemaItem_("cellblock_meow_ep01");
-  var featRev = cinemaReviews_[feat.id] || "";
-  stage.innerHTML =
-    '<video autoplay muted loop playsinline preload="metadata" poster="' + escapeSsHtml_(VIDEO_BASE + feat.poster) + '" src="' + escapeSsHtml_(VIDEO_BASE + feat.file) + '"></video>' +
-    '<div class="cinema-stage-overlay">' +
-      '<div>' +
-        '<div class="cinema-stage-title">' + escapeSsHtml_(feat.title) + '</div>' +
-        '<div class="cinema-stage-sub">' + escapeSsHtml_(feat.badge + " · " + feat.desc) + '</div>' +
-      '</div>' +
-      '<div class="cinema-stage-actions">' +
-        '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(feat.id) + '\')">▶ 带声音播放</button>' +
-        (feat.extUrl ? '<a class="cinema-btn" href="' + escapeSsHtml_(feat.extUrl) + '" target="_blank" rel="noopener noreferrer">原链接 ↗</a>' : '') +
-        '<button type="button" class="cinema-btn' + (featRev === "ok" ? ' rev-ok-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(feat.id) + '\',\'ok\')">✓ 通过</button>' +
-        '<button type="button" class="cinema-btn' + (featRev === "fix" ? ' rev-fix-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(feat.id) + '\',\'fix\')">⚠ 需改</button>' +
-      '</div>' +
-    '</div>';
-
-  var list = CINEMA_ITEMS.filter(function (x) { return cinemaCat_ === "all" || x.cat === cinemaCat_; });
-  grid.innerHTML = list.map(function (item) {
-    var rev = cinemaReviews_[item.id] || "";
-    var revCls = rev === "ok" ? " rev-ok" : (rev === "fix" ? " rev-fix" : "");
-    var vertCls = item.aspect === "9:16" ? " is-vert" : "";
-    var pillCls = "cinema-pill-top" + (item.warn ? " cinema-pill-warn" : "");
-    var isExtOnly = Boolean(item.externalOnly || (!item.preprod && !item.file && item.extUrl));
-    var thumbInner;
-    if (item.preprod) {
-      thumbInner = '<div class="cinema-preprod-box">' +
-        '<div class="cinema-preprod-icon">' + escapeSsHtml_(item.preprodIcon || "📝") + '</div>' +
-        '<div class="cinema-preprod-label">Pre-Production</div>' +
-        '<div class="cinema-preprod-stats">' + escapeSsHtml_(item.preprodStats || "").replace(/\n/g, "<br>") + '</div>' +
-        '<span class="cinema-preprod-badge">' + escapeSsHtml_(item.preprodTag || "0 Credits Spent") + '</span>' +
-      '</div>';
-    } else if (isExtOnly) {
-      thumbInner = '<img loading="lazy" alt="' + escapeSsHtml_(item.title) + '" src="' + escapeSsHtml_(VIDEO_BASE + item.poster) + '">';
-    } else {
-      thumbInner = '<img loading="lazy" alt="' + escapeSsHtml_(item.title) + '" src="' + escapeSsHtml_(VIDEO_BASE + item.poster) + '">' +
-        '<video muted loop playsinline preload="none" data-src="' + escapeSsHtml_(VIDEO_BASE + item.file) + '"></video>';
-    }
-    var actionsInner;
-    if (item.preprod) {
-      actionsInner = '<button type="button" class="cinema-btn' + (rev === "ok" ? ' rev-ok-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'ok\')">✓ 批准蓝图</button>' +
-        '<button type="button" class="cinema-btn' + (rev === "fix" ? ' rev-fix-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'fix\')">⚠ 需改</button>';
-    } else if (isExtOnly) {
-      actionsInner = '<a class="cinema-btn primary" href="' + escapeSsHtml_(item.extUrl) + '" target="_blank" rel="noopener noreferrer">▶ YouTube 观看 ↗</a>' +
-        '<button type="button" class="cinema-btn' + (rev === "ok" ? ' rev-ok-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'ok\')">✓ 通过</button>' +
-        '<button type="button" class="cinema-btn' + (rev === "fix" ? ' rev-fix-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'fix\')">⚠ 需改</button>';
-    } else {
-      actionsInner = '<button type="button" class="cinema-btn primary" onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')">▶ 播放</button>' +
-        '<button type="button" class="cinema-btn" onclick="selectCinemaFeatured_(\'' + escapeSsHtml_(item.id) + '\')">置顶</button>' +
-        (item.extUrl ? '<a class="cinema-btn" href="' + escapeSsHtml_(item.extUrl) + '" target="_blank" rel="noopener noreferrer">原链接 ↗</a>' : '') +
-        '<button type="button" class="cinema-btn' + (rev === "ok" ? ' rev-ok-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'ok\')">✓ 通过</button>' +
-        '<button type="button" class="cinema-btn' + (rev === "fix" ? ' rev-fix-active' : '') + '" onclick="setCinemaReview_(\'' + escapeSsHtml_(item.id) + '\',\'fix\')">⚠ 需改</button>';
-    }
-    var thumbAttrs = item.preprod
-      ? ''
-      : (isExtOnly
-          ? ' onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')"'
-          : ' onclick="openCinemaLightbox_(\'' + escapeSsHtml_(item.id) + '\')" onmouseenter="var v=this.querySelector(\'video\');if(v&&!v.src){v.src=v.getAttribute(\'data-src\');v.oncanplay=function(){v.classList.add(\'ready\');};}if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}" onmouseleave="var v=this.querySelector(\'video\');if(v){try{v.pause();}catch(e){}}"');
-    return '<article class="cinema-card' + revCls + '">' +
-      '<div class="cinema-thumb' + vertCls + '"' + thumbAttrs + '>' +
-        thumbInner +
-        '<span class="' + pillCls + '">' + escapeSsHtml_(item.badge) + '</span>' +
-        '<span class="cinema-pill-dur">' + escapeSsHtml_(item.dur) + '</span>' +
-      '</div>' +
-      '<div class="cinema-body">' +
-        '<div class="cinema-title">' + escapeSsHtml_(item.title) + '</div>' +
-        '<div class="cinema-desc">' + escapeSsHtml_(item.desc) + '</div>' +
-        '<div class="cinema-actions">' + actionsInner + '</div>' +
-      '</div>' +
-    '</article>';
-  }).join("");
-}
-
 (function initSkillMatrix() {
   var reduced = false;
   try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
@@ -6288,7 +5492,6 @@ function renderCinema_() {
     });
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && cinemaLightboxId_) { closeCinemaLightbox_(); return; }
     if (e.key === "Escape" && atlasExpanded) toggleAtlasExpand(false);
   });
   loadAmbientPrefs_();
@@ -6314,7 +5517,7 @@ function renderCinema_() {
 
 (function init() {
   var reqPage = getRequestedPage_();
-  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema" || reqPage === "bazi") currentAppMode = reqPage;
+  if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "bazi") currentAppMode = reqPage;
   let urlKey = "";
   try {
     if (location.hash && location.hash.length > 1) {
@@ -6327,7 +5530,7 @@ function renderCinema_() {
     }
     if (urlKey) {
       try { localStorage.setItem("sentinel_view_key", urlKey); } catch (e) {}
-      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : (reqPage === "cinema" ? "#cinema" : (reqPage === "bazi" ? "#bazi" : ""))))); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + (reqPage === "principles" ? "#principles" : (reqPage === "signalstack" ? "#signalstack" : (reqPage === "bazi" ? "#bazi" : "")))); } catch (e) {}
     }
   } catch (e) {}
 
@@ -6339,9 +5542,9 @@ function renderCinema_() {
   if (saved) {
     activeKey = saved;
     if (reqPage === "skills") currentAppMode = "sentinel";
-    if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "cinema" || reqPage === "bazi") openGuestView(reqPage);
+    if (reqPage === "principles" || reqPage === "signalstack" || reqPage === "bazi") openGuestView(reqPage);
     fetchData(saved, false);
-  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "cinema" || reqPage === "bazi") {
+  } else if (reqPage === "principles" || reqPage === "skills" || reqPage === "signalstack" || reqPage === "bazi") {
     openGuestView(reqPage);
   } else {
     showLock("");

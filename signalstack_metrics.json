@@ -1,26 +1,23 @@
 {
-  "schema_version": "1.0",
-  "updated_at": "2027-01-02 18:56 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
-  "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(2 CWS LIVE · 3 Firefox AMO已提交待审) + 47页pSEO/60 URLs + X冷却至01-06",
+  "schema_version": 2,
+  "updated_at": "2027-01-02 19:18 BJT",
+  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions · TikTok-Only)",
+  "strategy": "仅保留 TikTok @danxiaogu888（60s+ 原创搞笑单线）",
   "totals": {
-    "views_total": 5344,
-    "views_label": "5344+",
-    "views_sub": "TikTok 4059 · YouTube 1240 · X 38+ · Web 7",
-    "likes_total": 123,
-    "likes_label": "123",
-    "likes_sub": "TikTok 94 · YouTube 28 · X 1",
-    "followers_total": 27,
-    "followers_label": "27",
-    "followers_sub": "TikTok 14 · YouTube 10 · X 3",
-    "published_total": 38,
-    "published_label": "38 公开",
-    "published_sub": "TikTok 23+1排期 · YouTube 15",
-    "ga4_views_7d": 7,
-    "ga4_active_users_7d": 6,
-    "ga4_events_7d": 26,
-    "ga4_key_events_7d": 0,
-    "ga4_organic_sessions": 0
+    "views_total": 4059,
+    "views_label": "4,059",
+    "views_sub": "公开 23 条 · 累计评论 0",
+    "likes_total": 94,
+    "likes_label": "94",
+    "likes_sub": "单条最高 21 赞 · 破百 17 条",
+    "followers_total": 14,
+    "followers_label": "14",
+    "followers_sub": "@danxiaogu888 · 关注 67",
+    "published_total": 23,
+    "published_label": "23 公开",
+    "published_sub": "排期中 1 条",
+    "monetization_label": "14 / 10,000 粉",
+    "monetization_sub": "粉丝 0.14% · 播放 4,059 / 100,000 (4.06%)"
   },
   "raw": {
     "tiktok": {
@@ -30,41 +27,16 @@
       "views_sum": 4059,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 18:56 BJT"
-    },
-    "youtube": {
-      "views_sum": 1240,
-      "published_count": 15,
-      "comments_sum": 14,
-      "updated_at": "2027-01-02 18:56 BJT",
-      "subscribers": 10,
-      "likes_sum": 28
-    },
-    "x": {
-      "posts": 90,
-      "following": 76,
-      "followers": 3,
-      "known_views": 38,
-      "known_likes": 1,
-      "updated_at": "2027-01-01 13:39 BJT"
-    },
-    "ga4": {
-      "active_users_7d": 6,
-      "views_7d": 7,
-      "events_7d": 26,
-      "key_events_7d": 0,
-      "verify_sessions": 1,
-      "organic_sessions": 0,
-      "updated_at": "2027-01-02 06:07 BJT"
+      "updated_at": "2027-01-02 19:18 BJT"
     }
   },
   "channels": [
     {
       "id": "tiktok",
-      "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
+      "title": "♪ TikTok · 唯一保留主线（60s+ 原创搞笑）",
       "tag": "✅ 23公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 4059 播 / 94 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (251播/12赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
+      "desc": "@danxiaogu888 · 4,059 播 / 94 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。近期原创：CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (251/12赞) · Ep 03 排期 01-02 21:30。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -76,7 +48,7 @@
           "url": "https://www.tiktok.com/@danxiaogu888"
         },
         {
-          "label": "CELLBLOCK MEOW · 238播/21赞",
+          "label": "CELLBLOCK Ep 01 · 238播/21赞",
           "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974"
         },
         {
@@ -84,227 +56,45 @@
           "url": "https://www.tiktok.com/@danxiaogu888/video/7723372052668763423"
         }
       ]
-    },
-    {
-      "id": "youtube",
-      "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
-      "tag": "✅ 15公开 · 10粉",
-      "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1240 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
-      "links": [
-        {
-          "label": "YouTube Studio 后台",
-          "url": "https://studio.youtube.com/channel/UCVrGHkP_RNYTNLCTyFy29Dw/videos/short",
-          "primary": true
-        },
-        {
-          "label": "@ljhljh-i4n 频道",
-          "url": "https://www.youtube.com/@ljhljh-i4n"
-        },
-        {
-          "label": "S1 20m全季大电影 (HD)",
-          "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
-        },
-        {
-          "label": "Top 1 · 647播",
-          "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
-        }
-      ]
-    },
-    {
-      "id": "x",
-      "title": "𝕏 X（Twitter）· 静默冷却中",
-      "tag": "⏸️ 冷却至 01-06",
-      "tag_class": "pause",
-      "desc": "@Dkansjxj3hf · 90 帖 / 76 关注 / 3 粉；2026-12-30 触发临时限流标签，已清空排期并静默冷却至 2027-01-06（0 自动化触碰）。",
-      "links": [
-        {
-          "label": "@Dkansjxj3hf 主页",
-          "url": "https://x.com/Dkansjxj3hf",
-          "primary": true
-        },
-        {
-          "label": "Day 1 置顶帖",
-          "url": "https://x.com/Dkansjxj3hf/status/2136424540129685563"
-        }
-      ]
-    },
-    {
-      "id": "web",
-      "title": "🌐 3款跨端扩展 & 47页pSEO矩阵",
-      "tag": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
-      "tag_class": "ok",
-      "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，/api/presets 404 已修复）；GitHub showcase 仓已上线。GA4 近 7 天 7 Views / 6 活跃。",
-      "links": [
-        {
-          "label": "VaultTabs 商店页",
-          "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi",
-          "primary": true
-        },
-        {
-          "label": "TableMint 商店页",
-          "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"
-        },
-        {
-          "label": "47页计算器目录",
-          "url": "https://signalstack-studio.netlify.app/tools/"
-        },
-        {
-          "label": "ChatMint 详情页",
-          "url": "https://signalstack-studio.netlify.app/chatmint"
-        },
-        {
-          "label": "GitHub Showcase",
-          "url": "https://github.com/ljhl24506-cell/signalstack-extensions"
-        }
-      ]
-    },
-    {
-      "id": "gumroad",
-      "title": "💳 Gumroad · 3插件Pro($15) + $19 Kit + $29 Vault",
-      "tag": "✅ 5款在售 · PHLAUNCH $3 Off",
-      "tag_class": "ok",
-      "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入 /pricing 与 47 页 pSEO CTA；PHLAUNCH 优惠码（$3 off，Jan 4–9 UTC）已排期。",
-      "links": [
-        {
-          "label": "Pricing 总览页",
-          "url": "https://signalstack-studio.netlify.app/pricing",
-          "primary": true
-        },
-        {
-          "label": "VaultTabs $15",
-          "url": "https://5026056601902.gumroad.com/l/vaulttabs-pro"
-        },
-        {
-          "label": "TableMint $15",
-          "url": "https://5026056601902.gumroad.com/l/tablemint-pro"
-        },
-        {
-          "label": "ChatMint $15",
-          "url": "https://5026056601902.gumroad.com/l/chatmint-pro"
-        },
-        {
-          "label": "Quick-Fix $19",
-          "url": "https://5026056601902.gumroad.com/l/knbckd"
-        }
-      ]
     }
   ],
   "milestones": [
     {
-      "id": "chrome-extensions",
-      "title": "3 款本地优先扩展 (CWS + Firefox AMO)",
-      "tag": "✅ 2 CWS LIVE · 3 AMO 待审",
-      "tag_class": "ok",
-      "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next VaultTabs 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）均已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；ChatMint $15 Gumroad LIVE，GitHub showcase 仓已上线。",
-      "meta": "CWS 2 LIVE + AMO 3 Awaiting Review (6968803/6968816/6968841)",
-      "links": [
-        {
-          "label": "VaultTabs CWS",
-          "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi",
-          "primary": true
-        },
-        {
-          "label": "TableMint CWS",
-          "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"
-        },
-        {
-          "label": "ChatMint 详情页",
-          "url": "https://signalstack-studio.netlify.app/chatmint"
-        },
-        {
-          "label": "GitHub Showcase",
-          "url": "https://github.com/ljhl24506-cell/signalstack-extensions"
-        }
-      ]
-    },
-    {
-      "id": "pseo-47",
-      "title": "47 页 pSEO 计算器矩阵 (60 Sitemap URLs)",
-      "tag": "✅ LIVE · 60 Sitemap URLs",
-      "tag_class": "ok",
-      "desc": "47 页交互式成本计算器（含新增 6 页 ChatMint / AI 对话导出工具）与 60 Sitemap URLs 已部署 Netlify（Deploy 6b383d8fbc523da77b5c5972），静态 /api/presets 404 已修复并补齐 JSON-LD 与 OG 预览。",
-      "meta": "signalstack-studio.netlify.app/tools/ · 60 sitemap URLs",
-      "links": [
-        {
-          "label": "打开 /tools/ 矩阵",
-          "url": "https://signalstack-studio.netlify.app/tools/",
-          "primary": true
-        },
-        {
-          "label": "FlowCost 主站",
-          "url": "https://signalstack-studio.netlify.app/"
-        }
-      ]
-    },
-    {
-      "id": "gumroad-suite",
-      "title": "Gumroad 5 款数字商品矩阵",
-      "tag": "✅ 5 LIVE · PHLAUNCH $3 Off",
-      "tag_class": "ok",
-      "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA；优惠码 PHLAUNCH（$3 off，Jan 4–9 UTC）已创建排期。",
-      "meta": "$15 × 3 + $19 + $29 · PHLAUNCH Scheduled (Jan 4–9 UTC)",
-      "links": [
-        {
-          "label": "Pricing 总览页",
-          "url": "https://signalstack-studio.netlify.app/pricing",
-          "primary": true
-        },
-        {
-          "label": "ChatMint $15",
-          "url": "https://5026056601902.gumroad.com/l/chatmint-pro"
-        },
-        {
-          "label": "Quick-Fix $19",
-          "url": "https://5026056601902.gumroad.com/l/knbckd"
-        }
-      ]
-    },
-    {
-      "id": "track-b-comedy",
-      "title": "轨道 B · 60s 原创搞笑三母题赛马",
+      "id": "tiktok-original-comedy",
+      "title": "TikTok 60s+ 原创搞笑破池测试",
       "tag": "🔥 4 LIVE · Ep 03 排期",
       "tag_class": "ok",
-      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (251/12赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
-      "meta": "TikTok @danxiaogu888 · Flow 余 3,861 积分",
+      "desc": "CELLBLOCK Ep 01 (238播/21赞/0评) · Ep 02 (248播/10赞/0评) · HOA Ep 01 (221播/11赞/0评) · TIP SCREEN COURT Ep 01 (251播/12赞/0评) · CELLBLOCK Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT。",
+      "meta": "@danxiaogu888 · Flow 余 3,861 积分",
       "links": [
         {
-          "label": "CELLBLOCK Ep 01",
-          "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974",
+          "label": "TikTok Studio 后台",
+          "url": "https://www.tiktok.com/tiktokstudio/content",
           "primary": true
         },
         {
-          "label": "去 Cinema 预览",
-          "url": "#cinema"
+          "label": "CELLBLOCK Ep 01",
+          "url": "https://www.tiktok.com/@danxiaogu888/video/7724497648308210974"
+        }
+      ]
+    },
+    {
+      "id": "creator-rewards-gate",
+      "title": "Creator Rewards 官方盈利门槛进度",
+      "tag": "未达标",
+      "tag_class": "wait",
+      "desc": "门槛：10,000 粉 + 近30天 100,000 播 + 单条 >60s 原创 + 官方支持地区。当前 14 粉（差 9,986），累计 4,059 播（差 95,941）。",
+      "meta": "2027-01-18 止损闸门 · 无破池起色即停投",
+      "links": [
+        {
+          "label": "@danxiaogu888 主页",
+          "url": "https://www.tiktok.com/@danxiaogu888",
+          "primary": true
         }
       ]
     }
   ],
   "videos": [
-    {
-      "platform": "Shorts",
-      "id": "sAwWAU5bDso",
-      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 647,
-      "likes": 11,
-      "comments": 1,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/sAwWAU5bDso"
-    },
-    {
-      "platform": "Shorts",
-      "id": "_yEp_68DmzQ",
-      "label": "THE LAST SIGNAL · Ep 06 Signal Reborn S1大结局 (2m47s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 283,
-      "likes": 7,
-      "comments": 2,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/_yEp_68DmzQ"
-    },
     {
       "platform": "TikTok",
       "id": "7723372052668763423",
@@ -488,7 +278,7 @@
     {
       "platform": "TikTok",
       "id": "7723964249541840159",
-      "label": "THE LAST SIGNAL · Ep 01 Dust Horizon (2m34s)",
+      "label": "历史存档 · Dust Horizon (2m34s)",
       "status": "已公开",
       "status_class": "ok",
       "views": 132,
@@ -512,7 +302,7 @@
     {
       "platform": "TikTok",
       "id": "7724288586673130782",
-      "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (3m33s)",
+      "label": "历史存档 · Above The Clouds (3m33s)",
       "status": "已公开",
       "status_class": "ok",
       "views": 95,
@@ -520,102 +310,6 @@
       "comments": 0,
       "date": "12-28 17:46",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
-    },
-    {
-      "platform": "Shorts",
-      "id": "yqKq_ZfS7_E",
-      "label": "Track B Ep 2 · 猫咪打断 Zoom 会议",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 84,
-      "likes": 6,
-      "comments": 0,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/yqKq_ZfS7_E"
-    },
-    {
-      "platform": "Shorts",
-      "id": "Sj1WtneE0Qg",
-      "label": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 81,
-      "likes": 1,
-      "comments": 2,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/Sj1WtneE0Qg"
-    },
-    {
-      "platform": "Shorts",
-      "id": "C4LKWwMhSeM",
-      "label": "THE LAST SIGNAL · Ep 02 Above The Clouds (2m49s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 46,
-      "likes": 2,
-      "comments": 1,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/C4LKWwMhSeM"
-    },
-    {
-      "platform": "Shorts",
-      "id": "gWd1HO_ZeAU",
-      "label": "Track B Ep 1 · 猫咪发现 AI 订阅账单",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 36,
-      "likes": 0,
-      "comments": 1,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/gWd1HO_ZeAU"
-    },
-    {
-      "platform": "Shorts",
-      "id": "Z2wKAACQgRA",
-      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 19,
-      "likes": 0,
-      "comments": 0,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/Z2wKAACQgRA"
-    },
-    {
-      "platform": "Shorts",
-      "id": "GsfC1lBs2iI",
-      "label": "THE LAST SIGNAL · Ep 05 The Last Greenhouse (2m47s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 17,
-      "likes": 0,
-      "comments": 2,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/GsfC1lBs2iI"
-    },
-    {
-      "platform": "Shorts",
-      "id": "uGPKra1ylGU",
-      "label": "THE LAST SIGNAL · Ep 03 The Silent Relay (2m51s)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 15,
-      "likes": 1,
-      "comments": 2,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/uGPKra1ylGU"
-    },
-    {
-      "platform": "Shorts",
-      "id": "AyyRuXEh4Ms",
-      "label": "Track C · 30秒内容复用 ROI 算账",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 6,
-      "likes": 0,
-      "comments": 1,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/AyyRuXEh4Ms"
     },
     {
       "platform": "TikTok",
@@ -628,30 +322,6 @@
       "comments": 0,
       "date": "12-26 02:31",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723310948689186078"
-    },
-    {
-      "platform": "Shorts",
-      "id": "JWNHxOxEcMg",
-      "label": "Track A Ep 2 · 5分钟小改动变凌晨2点重构",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/JWNHxOxEcMg"
-    },
-    {
-      "platform": "Shorts",
-      "id": "RlfIJ8czboI",
-      "label": "Batch 1 BP1 · 1人 AI 团队 $24/月架构图 (重传)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/RlfIJ8czboI"
     },
     {
       "platform": "TikTok",
@@ -678,30 +348,6 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723311030104755487"
     },
     {
-      "platform": "Shorts",
-      "id": "XbIFM6_ylAE",
-      "label": "Batch 2 BP2 · $15/M Cron vs Mini 路由",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/XbIFM6_ylAE"
-    },
-    {
-      "platform": "Shorts",
-      "id": "_VzpdXV_0As",
-      "label": "Track A Ep 1 · 周五 4:59 PM 改错别字",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 1,
-      "likes": 0,
-      "comments": 1,
-      "date": "01-02",
-      "url": "https://www.youtube.com/shorts/_VzpdXV_0As"
-    },
-    {
       "platform": "TikTok",
       "id": "7723579246014172447",
       "label": "Batch 3 BP1 · 7个免费 AI 工作流清单",
@@ -726,18 +372,6 @@
       "url": "https://www.tiktok.com/@danxiaogu888/video/7723296142829571359"
     },
     {
-      "platform": "YouTube",
-      "id": "vwL6skuHIRc",
-      "label": "THE LAST SIGNAL · S1 Full Movie (20m20s HD)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 0,
-      "likes": 0,
-      "comments": 1,
-      "date": "12-30",
-      "url": "https://www.youtube.com/watch?v=vwL6skuHIRc"
-    },
-    {
       "platform": "TikTok",
       "id": "7725995771803274509",
       "label": "CELLBLOCK MEOW · Ep 03 猫薄荷卧底案 (64s原创搞笑)",
@@ -752,165 +386,127 @@
   ],
   "pipeline": [
     {
-      "group": "轨道 B · 60s 原创搞笑 (TikTok)",
-      "label": "CELLBLOCK Ep 01/02/03 · HOA Ep 01 · TIP SCREEN COURT Ep 01",
-      "status": "🔥 4 LIVE · Ep 03 排期",
-      "status_class": "ok",
-      "window": "01-02 21:30 Ep 03 接力",
-      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 251/12赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
+      "group": "TikTok 排期",
+      "label": "CELLBLOCK MEOW · Ep 03 猫薄荷卧底案",
+      "status": "⏰ 已排期",
+      "status_class": "wait",
+      "window": "2027-01-02 21:30 BJT",
+      "note": "64.93s 紧剪版，验证能否打破 ~250 播 / 0 评基础池"
     },
     {
-      "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
-      "label": "Ep 01–06 全季 6 集 Shorts 已全部公开发布（#cinema 均已可播）",
-      "status": "✅ 6/6 已收官",
-      "status_class": "ok",
-      "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1089 播（频道共 15 公开 / 1240 播）"
+      "group": "账号优化",
+      "label": "@danxiaogu888 解锁修改纯搞笑显示名",
+      "status": "待执行",
+      "status_class": "wait",
+      "window": "2027-01-03+",
+      "note": "原显示名锁定至 2027-01-02"
     },
     {
-      "group": "轨道 A · S1 全季大电影 (20m 20s)",
-      "label": "THE LAST SIGNAL S1 Full Movie (HD · vwL6skuHIRc)",
-      "status": "✅ HD 已公开",
-      "status_class": "ok",
-      "window": "12-30 05:07 BJT 上线",
-      "note": "已通过验证并公开 HD 长片（0 播 / 0 赞）；Ep 01–06 全部 6 集引流评论已挂载"
-    },
-    {
-      "group": "路线 4–6 · 3款扩展(CWS+AMO) + 47页pSEO",
-      "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO待审 · 47页/60 URLs",
-      "status": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
-      "status_class": "ok",
-      "window": "PH 01-05 / 01-07",
-      "note": "3款Firefox AMO v1.0.0 全部提交 Awaiting Review（0 err/0 warn：ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；PH 01-05/01-07 首评已清洗复验，Gumroad PHLAUNCH $3 off (Jan 4–9 UTC) 已排期，Launching Next 已提交(/thanks/)；Netlify Deploy 6b383d8fbc523da77b5c5972（47页pSEO/60 URLs，/api/presets修复）；GitHub showcase 仓已上线"
-    },
-    {
-      "group": "路线 1 · X (@Dkansjxj3hf)",
-      "label": "临时限流标签静默冷却中（禁一切自动化操作）",
-      "status": "⏸️ 冷却至 01-06",
+      "group": "破评备选",
+      "label": "WHO WAS WRONG? · Ep 01 二元站队试点",
+      "status": "已备脚本",
       "status_class": "pause",
-      "window": "2026-12-30 ~ 2027-01-06",
-      "note": "已清空定时帖，永久废除批量自回复挂 .netlify.app 外链，本机同步亦已移除 X 访问"
+      "window": "视 Ep 03 表现决定",
+      "note": "65.09s 预审完成（0 积分消耗），中段投票专攻破零评论"
+    },
+    {
+      "group": "止损闸门",
+      "label": "Google AI Ultra 续费截止复盘",
+      "status": "观察中",
+      "status_class": "wait",
+      "window": "2027-01-18",
+      "note": "未破池起色即停止投入不再续费"
     }
   ],
-  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=94); tt_vids=23/23(total=24); yt=OK(n=15,views=1240,subs=10,likes=28[14/14]); yt_watch=0/1",
+  "cloud_sync_notes": "tt_prof=OK(fl=14,lk=94); tt_vids=21/23(total=24)",
   "daily_history": [
     {
       "date": "2026-12-25",
-      "cum_views": 387,
-      "cum_likes": 6,
-      "cum_followers": 13,
-      "tt_views": 324,
-      "yt_views": 22,
-      "tt_likes": 5,
-      "delta_views": 387,
-      "delta_likes": 6,
-      "delta_followers": 13
+      "tiktok_only": true,
+      "cum_views": 324,
+      "cum_likes": 5,
+      "cum_followers": 10,
+      "delta_views": 324,
+      "delta_likes": 5,
+      "delta_followers": 10
     },
     {
       "date": "2026-12-26",
-      "cum_views": 1332,
-      "cum_likes": 19,
-      "cum_followers": 14,
-      "tt_views": 1225,
-      "yt_views": 61,
-      "tt_likes": 18,
-      "delta_views": 945,
+      "tiktok_only": true,
+      "cum_views": 1225,
+      "cum_likes": 18,
+      "cum_followers": 11,
+      "delta_views": 901,
       "delta_likes": 13,
       "delta_followers": 1
     },
     {
       "date": "2026-12-27",
-      "cum_views": 2416,
-      "cum_likes": 25,
-      "cum_followers": 15,
-      "tt_views": 2270,
-      "yt_views": 100,
-      "tt_likes": 24,
-      "delta_views": 1084,
+      "tiktok_only": true,
+      "cum_views": 2270,
+      "cum_likes": 24,
+      "cum_followers": 12,
+      "delta_views": 1045,
       "delta_likes": 6,
       "delta_followers": 1
     },
     {
       "date": "2026-12-28",
-      "cum_views": 3700,
-      "cum_likes": 54,
-      "cum_followers": 23,
-      "tt_views": 2951,
-      "yt_views": 703,
-      "tt_likes": 36,
-      "yt_subs": 8,
-      "yt_likes": 17,
-      "delta_views": 1284,
-      "delta_likes": 29,
-      "delta_followers": 8
+      "tiktok_only": true,
+      "cum_views": 2951,
+      "cum_likes": 36,
+      "cum_followers": 12,
+      "delta_views": 681,
+      "delta_likes": 12,
+      "delta_followers": 0
     },
     {
       "date": "2026-12-29",
-      "cum_views": 4240,
-      "cum_likes": 79,
-      "cum_followers": 24,
-      "tt_views": 3208,
-      "yt_views": 986,
-      "tt_likes": 55,
-      "yt_subs": 9,
-      "yt_likes": 23,
-      "delta_views": 540,
-      "delta_likes": 25,
-      "delta_followers": 1
+      "tiktok_only": true,
+      "cum_views": 3208,
+      "cum_likes": 55,
+      "cum_followers": 12,
+      "delta_views": 257,
+      "delta_likes": 19,
+      "delta_followers": 0
     },
     {
       "date": "2026-12-30",
-      "cum_views": 4541,
-      "cum_likes": 90,
-      "cum_followers": 25,
-      "tt_views": 3338,
-      "yt_views": 1157,
-      "tt_likes": 61,
-      "yt_subs": 10,
-      "yt_likes": 28,
-      "delta_views": 301,
-      "delta_likes": 11,
-      "delta_followers": 1
+      "tiktok_only": true,
+      "cum_views": 3338,
+      "cum_likes": 61,
+      "cum_followers": 12,
+      "delta_views": 130,
+      "delta_likes": 6,
+      "delta_followers": 0
     },
     {
       "date": "2026-12-31",
-      "cum_views": 4820,
-      "cum_likes": 100,
-      "cum_followers": 26,
-      "tt_views": 3550,
-      "yt_views": 1223,
-      "tt_likes": 71,
-      "yt_subs": 10,
-      "yt_likes": 28,
-      "delta_views": 279,
+      "tiktok_only": true,
+      "cum_views": 3550,
+      "cum_likes": 71,
+      "cum_followers": 13,
+      "delta_views": 212,
       "delta_likes": 10,
       "delta_followers": 1
     },
     {
       "date": "2027-01-01",
-      "cum_views": 5119,
-      "cum_likes": 112,
-      "cum_followers": 26,
-      "tt_views": 3833,
-      "yt_views": 1233,
-      "tt_likes": 83,
-      "yt_subs": 10,
-      "yt_likes": 28,
-      "delta_views": 299,
+      "tiktok_only": true,
+      "cum_views": 3833,
+      "cum_likes": 83,
+      "cum_followers": 13,
+      "delta_views": 283,
       "delta_likes": 12,
       "delta_followers": 0
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5344,
-      "cum_likes": 123,
-      "cum_followers": 27,
-      "tt_views": 4059,
-      "yt_views": 1240,
-      "tt_likes": 94,
-      "yt_subs": 10,
-      "yt_likes": 28,
-      "delta_views": 225,
+      "tiktok_only": true,
+      "cum_views": 4059,
+      "cum_likes": 94,
+      "cum_followers": 14,
+      "delta_views": 226,
       "delta_likes": 11,
       "delta_followers": 1
     }
