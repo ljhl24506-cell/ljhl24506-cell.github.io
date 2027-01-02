@@ -548,11 +548,11 @@ def build_pipeline(
         },
         {
             "group": "路线 4–6 · 3款扩展(CWS+AMO) + 47页pSEO",
-            "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO就绪 · 47页/60 URLs",
-            "status": "✅ 2 CWS · 3 AMO · 60 URLs",
+            "label": "VaultTabs & TableMint CWS LIVE · 3款Firefox AMO待审 · 47页/60 URLs",
+            "status": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
             "status_class": "ok",
             "window": "PH 01-05 / 01-07",
-            "note": "Netlify Deploy 6b383d8fbc523da77b5c5972 已上线（47页pSEO / 60 Sitemap URLs，静态 /api/presets 404 已修复）；VaultTabs/TableMint CWS LIVE 且 PH 排期就绪；全部 3 款 Firefox AMO MV3 包通过 web-ext lint (0/0/0)；ChatMint $15 Gumroad LIVE（CWS 2/2 排队中）",
+            "note": "3款Firefox AMO v1.0.0 全部提交 Awaiting Review（0 err/0 warn：ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；PH 01-05/01-07 首评已清洗复验，Gumroad PHLAUNCH $3 off (Jan 4–9 UTC) 已排期，Launching Next 已提交(/thanks/)；Netlify Deploy 6b383d8fbc523da77b5c5972（47页pSEO/60 URLs，/api/presets修复）；GitHub showcase 仓已上线",
         },
         {
             "group": "路线 1 · X (@Dkansjxj3hf)",
@@ -586,10 +586,10 @@ def build_milestones(new_tt_videos: list[dict[str, Any]]) -> list[dict[str, Any]
         {
             "id": "chrome-extensions",
             "title": "3 款本地优先扩展 (CWS + Firefox AMO)",
-            "tag": "✅ 2 CWS LIVE · 3 AMO 0/0/0",
+            "tag": "✅ 2 CWS LIVE · 3 AMO 待审",
             "tag_class": "ok",
-            "desc": "VaultTabs & TableMint CWS LIVE（PH 排期 01-05 / 01-07）；ChatMint $15 Gumroad LIVE（CWS 2/2 排队）；全部 3 款 Firefox AMO MV3 包均通过 web-ext lint (0/0/0) 与 43/43 单测。",
-            "meta": "CWS 2 LIVE + 3 Firefox AMO MV3 (0/0/0) · ChatMint CWS 2/2 排队",
+            "desc": "VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next VaultTabs 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）均已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；ChatMint $15 Gumroad LIVE，GitHub showcase 仓已上线。",
+            "meta": "CWS 2 LIVE + AMO 3 Awaiting Review (6968803/6968816/6968841)",
             "links": [
                 {
                     "label": "VaultTabs CWS",
@@ -603,6 +603,10 @@ def build_milestones(new_tt_videos: list[dict[str, Any]]) -> list[dict[str, Any]
                 {
                     "label": "ChatMint 详情页",
                     "url": "https://signalstack-studio.netlify.app/chatmint",
+                },
+                {
+                    "label": "GitHub Showcase",
+                    "url": "https://github.com/ljhl24506-cell/signalstack-extensions",
                 },
             ],
         },
@@ -628,10 +632,10 @@ def build_milestones(new_tt_videos: list[dict[str, Any]]) -> list[dict[str, Any]
         {
             "id": "gumroad-suite",
             "title": "Gumroad 5 款数字商品矩阵",
-            "tag": "✅ 5 LIVE on Gumroad",
+            "tag": "✅ 5 LIVE · PHLAUNCH $3 Off",
             "tag_class": "ok",
-            "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA。",
-            "meta": "$15 × 3 + $19 + $29 · 均已 Live",
+            "desc": "三款扩展 Pro 终身授权（各 $15）+ AI Cost & Routing Quick-Fix Kit（$19）+ Solo Operator Vault（$29），统一接入 /pricing 与 47 页 pSEO 结果 CTA；优惠码 PHLAUNCH（$3 off，Jan 4–9 UTC）已创建排期。",
+            "meta": "$15 × 3 + $19 + $29 · PHLAUNCH Scheduled (Jan 4–9 UTC)",
             "links": [
                 {
                     "label": "Pricing 总览页",
@@ -952,7 +956,7 @@ def main() -> int:
 
     base["updated_at"] = now_str
     base["sync_interval"] = "Cloud Auto-sync 1h (GitHub Actions)"
-    base["strategy"] = "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(VaultTabs/TableMint CWS LIVE · 3款Firefox AMO 0/0/0就绪) + 47页pSEO/60 URLs + X冷却至01-06"
+    base["strategy"] = "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(2 CWS LIVE · 3 Firefox AMO已提交待审) + 47页pSEO/60 URLs + X冷却至01-06"
     base["cloud_sync_notes"] = "; ".join(notes)
     base["totals"] = {
         "views_total": views_total,
@@ -1004,22 +1008,23 @@ def main() -> int:
         {
             "id": "web",
             "title": "🌐 3款跨端扩展 & 47页pSEO矩阵",
-            "tag": "✅ 2 CWS · 3 AMO · 60 URLs",
+            "tag": "✅ 2 CWS · 3 AMO 待审 · 60 URLs",
             "tag_class": "ok",
-            "desc": f"VaultTabs & TableMint CWS LIVE（PH 排期 01-05 / 01-07），ChatMint $15 Gumroad LIVE（CWS 2/2 排队），全部 3 款 Firefox AMO MV3 包均通过 web-ext lint (0/0/0)；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，静态 /api/presets 404 已修复）。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
+            "desc": f"VaultTabs & TableMint CWS LIVE（PH 01-05/01-07 首评已清洗复验，Launching Next 已达 /thanks/）；全部 3 款 Firefox AMO MV3 v1.0.0（0 err/0 warn）已提交 Awaiting Review（ChatMint 6968803 / TableMint 6968816 / VaultTabs 6968841）；47 页 pSEO / 60 Sitemap URLs 已上线 Netlify（Deploy 6b383d8fbc523da77b5c5972，/api/presets 404 已修复）；GitHub showcase 仓已上线。GA4 近 7 天 {ga_views} Views / {ga_raw.get('active_users_7d', 0)} 活跃。",
             "links": [
                 {"label": "VaultTabs 商店页", "url": "https://chromewebstore.google.com/detail/knflbgjllbaldeaejjiagdmeghpamlmi", "primary": True},
                 {"label": "TableMint 商店页", "url": "https://chromewebstore.google.com/detail/iepommekondkoegjmfnampmlnmbdmidc"},
                 {"label": "47页计算器目录", "url": "https://signalstack-studio.netlify.app/tools/"},
                 {"label": "ChatMint 详情页", "url": "https://signalstack-studio.netlify.app/chatmint"},
+                {"label": "GitHub Showcase", "url": "https://github.com/ljhl24506-cell/signalstack-extensions"},
             ],
         },
         {
             "id": "gumroad",
             "title": "💳 Gumroad · 3插件Pro($15) + $19 Kit + $29 Vault",
-            "tag": "✅ 5款商品在售",
+            "tag": "✅ 5款在售 · PHLAUNCH $3 Off",
             "tag_class": "ok",
-            "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入官网 /pricing 与 47 页 pSEO 结果 CTA。",
+            "desc": "全线 5 款数字商品已上线 Gumroad：VaultTabs Pro ($15) / TableMint Pro ($15) / ChatMint Pro ($15) / AI Cost Quick-Fix Kit ($19) / Solo Operator Vault ($29)，均已接入 /pricing 与 47 页 pSEO CTA；PHLAUNCH 优惠码（$3 off，Jan 4–9 UTC）已排期。",
             "links": [
                 {"label": "Pricing 总览页", "url": "https://signalstack-studio.netlify.app/pricing", "primary": True},
                 {"label": "VaultTabs $15", "url": "https://5026056601902.gumroad.com/l/vaulttabs-pro"},
