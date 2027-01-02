@@ -1465,7 +1465,7 @@
         </div>
         <div class="stage-hud">
           <span>Drag nodes · Hover to spotlight links · Click space for slow motes</span>
-          <span class="stage-stat" id="captureStat">Nodes: 58 · Links: 134 · Motes: 0</span>
+          <span class="stage-stat" id="captureStat">Nodes: 58 · Links: 151 · Motes: 0</span>
         </div>
       </div>
     </section>
@@ -2684,7 +2684,6 @@ var SKILLS_DATA = [
 
 // Explicit Obsidian edge graph (pruned & dynamically counted via syncAtlasCounts_)
 var SKILL_LINKS = [
-  // Structural Hub -> Leaf spokes (Invest: 13)
   ["hub-invest", "inv-dual-helix", false],
   ["hub-invest", "inv-sentinel", false],
   ["hub-invest", "inv-state-machine", false],
@@ -2701,7 +2700,6 @@ var SKILL_LINKS = [
   ["audit", "inv-dual-helix", false],
   ["audit", "inv-state-machine", false],
   ["audit", "prn-verify", true],
-  // Structural Hub -> Leaf spokes (Health: 7)
   ["hub-health", "hlth-supplements", false],
   ["hub-health", "hlth-fasting", false],
   ["hub-health", "hlth-kettlebell", false],
@@ -2709,7 +2707,6 @@ var SKILL_LINKS = [
   ["hub-health", "hlth-squats", false],
   ["hub-health", "hlth-sunlight", false],
   ["hub-health", "hlth-body-comp", false],
-  // Structural Hub -> Leaf spokes (Work & AI: 18)
   ["hub-craft", "craft-pilot", false],
   ["hub-craft", "craft-swarm", false],
   ["hub-craft", "craft-cad", false],
@@ -2724,14 +2721,12 @@ var SKILL_LINKS = [
   ["hub-craft", "systematic-debugging", false],
   ["hub-craft", "writing-for-agents", false],
   ["hub-craft", "codebase-design", false],
-  // Structural Hub -> Leaf spokes (Learn: 6)
   ["hub-learn", "lrn-spanish-input", false],
   ["hub-learn", "lrn-dele-b1", false],
   ["hub-learn", "lrn-zpd", false],
   ["hub-learn", "lrn-cybernetics", false],
   ["hub-learn", "lrn-game-bayes", false],
   ["hub-learn", "lrn-reading", false],
-  // Structural Hub -> Leaf spokes (Classics: 6)
   ["hub-classics", "zhouyi", false],
   ["hub-classics", "bazi", false],
   ["hub-classics", "classical", false],
@@ -2742,14 +2737,11 @@ var SKILL_LINKS = [
   ["hub-classics", "cls-2027", false],
   ["hub-classics", "cls-ladder", false],
   ["hub-classics", "cls-basecards", false],
-  // Structural Hub -> Leaf spokes (Principles: 5)
   ["hub-principles", "prn-move-on", false],
   ["hub-principles", "prn-baseline", false],
   ["hub-principles", "prn-focus", false],
   ["hub-principles", "prn-sunk-cost", false],
   ["hub-principles", "prn-verify", false],
-
-  // Intra-cluster sibling & ring links (41)
   ["buffett-invest", "zhinanbunan-invest", false],
   ["zhinanbunan-invest", "darenzhiming-invest", false],
   ["darenzhiming-invest", "his1963-invest", false],
@@ -2773,8 +2765,6 @@ var SKILL_LINKS = [
   ["cross-region-comms", "craft-swarm", false],
   ["pstack", "craft-swarm", false],
   ["enhance-prompt", "pstack", false],
-  ["signalstack-video-ops", "craft-swarm", false],
-  ["agent-reach", "signalstack-video-ops", false],
   ["systematic-debugging", "pstack", false],
   ["writing-for-agents", "pstack", false],
   ["codebase-design", "pstack", false],
@@ -2784,8 +2774,6 @@ var SKILL_LINKS = [
   ["zhouyi", "bazi", false],
   ["cls-10y", "cls-2027", false],
   ["cls-2027", "cls-ladder", false],
-
-  // Cross-domain Obsidian wikilink bridges (45)
   ["inv-dual-helix", "lrn-cybernetics", true],
   ["inv-state-machine", "prn-sunk-cost", true],
   ["shanpiaoyan-invest", "prn-sunk-cost", true],
@@ -2822,6 +2810,25 @@ var SKILL_LINKS = [
   ["systematic-debugging", "prn-verify", true],
   ["writing-for-agents", "lrn-reading", true],
   ["lrn-zpd", "prn-focus", true],
+  ["audit", "buffett-invest", false],
+  ["audit", "zhinanbunan-invest", false],
+  ["audit", "darenzhiming-invest", false],
+  ["audit", "his1963-invest", false],
+  ["audit", "ludinggong-invest", false],
+  ["audit", "shanpiaoyan-invest", false],
+  ["audit", "modest-invest", false],
+  ["audit", "invest-ops-sync", false],
+  ["audit", "classical", true],
+  ["audit", "prn-sunk-cost", true],
+  ["classical", "cls-10y", false],
+  ["classical", "cls-2027", false],
+  ["classical", "prn-sunk-cost", true],
+  ["signalstack-video-ops", "mac-local-ops", false],
+  ["agent-reach", "audit", true],
+  ["foundry-mech-rca", "cross-region-comms", false],
+  ["mac-local-ops", "writing-for-agents", false],
+  ["mac-local-ops", "pstack", false],
+  ["signalstack-video-ops", "pstack", false],
 ];
 
 var PRINCIPLES_DATA = [
@@ -3237,7 +3244,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102132631");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102133223");
   }
 }
 
@@ -3905,22 +3912,38 @@ function initSkillWeb_(reducedMotion) {
     var isSingle = currentSkillCat !== "all" && !isSkills;
     var rng = seededRng(isSkills ? 5521 : (isSingle ? 9137 : 42019));
 
-    var limX = Math.max(120, W * 0.5 - (isMobile ? 50 : 82));
-    var limY = Math.max(105, H * 0.5 - (isMobile ? 46 : 52));
+    var limX = Math.max(120, W * 0.5 - (isMobile ? 46 : 64));
+    var limY = Math.max(105, H * 0.5 - (isMobile ? 42 : 46));
     var pos = {};
 
     if (isSkills) {
-      var innerN = Math.min(8, visible.length);
-      var outerN = Math.max(1, visible.length - innerN);
-      visible.forEach(function (lf, idx) {
-        if (idx < innerN) {
-          var a1 = -Math.PI / 2 + (idx / innerN) * Math.PI * 2;
-          pos[lf.id] = { x: Math.cos(a1) * limX * 0.42, y: Math.sin(a1) * limY * 0.44 };
-        } else {
-          var j = idx - innerN;
-          var a2 = -Math.PI / 2 + ((j + 0.5) / outerN) * Math.PI * 2;
-          pos[lf.id] = { x: Math.cos(a2) * limX * 0.88, y: Math.sin(a2) * limY * 0.86 };
-        }
+      // Natural 3-constellation initial seeds (Invest/audit, Classics/classical, Craft/Ops)
+      var invList = visible.filter(function (s) { return s.cat === "invest"; });
+      var clsList = visible.filter(function (s) { return s.cat === "classics"; });
+      var cftList = visible.filter(function (s) { return s.cat !== "invest" && s.cat !== "classics"; });
+      var cInv = { x: -limX * 0.42, y: limY * 0.04 };
+      var cCls = { x: limX * 0.14, y: limY * 0.42 };
+      var cCft = { x: limX * 0.36, y: -limY * 0.24 };
+
+      invList.forEach(function (lf, idx) {
+        if (lf.id === "audit") { pos[lf.id] = { x: cInv.x, y: cInv.y }; return; }
+        var k = invList.indexOf(lf);
+        var a = -Math.PI * 0.85 + (k / Math.max(1, invList.length - 1)) * Math.PI * 1.9 + (rng() - 0.5) * 0.18;
+        var rad = (isMobile ? 54 : 88) + (idx % 2) * (isMobile ? 16 : 28);
+        pos[lf.id] = { x: cInv.x + Math.cos(a) * rad, y: cInv.y + Math.sin(a) * rad * 0.86 };
+      });
+      clsList.forEach(function (lf, idx) {
+        if (lf.id === "classical") { pos[lf.id] = { x: cCls.x, y: cCls.y }; return; }
+        var a = (idx === 1 ? -0.6 : 0.7) + (rng() - 0.5) * 0.2;
+        var rad = isMobile ? 52 : 76;
+        pos[lf.id] = { x: cCls.x + Math.cos(a) * rad, y: cCls.y + Math.sin(a) * rad * 0.82 };
+      });
+      cftList.forEach(function (lf, idx) {
+        if (lf.id === "pstack") { pos[lf.id] = { x: cCft.x, y: cCft.y }; return; }
+        if (lf.id === "mac-local-ops") { pos[lf.id] = { x: cCft.x - (isMobile ? 38 : 66), y: cCft.y + (isMobile ? 28 : 42) }; return; }
+        var a = -Math.PI + (idx / Math.max(1, cftList.length)) * Math.PI * 2 + (rng() - 0.5) * 0.25;
+        var rad = (isMobile ? 56 : 94) + (idx % 2) * (isMobile ? 18 : 30);
+        pos[lf.id] = { x: cCft.x + Math.cos(a) * rad, y: cCft.y + Math.sin(a) * rad * 0.84 };
       });
     } else if (isSingle) {
       var hub = visible.find(function (s) { return s.tier === 1; }) || visible[0];
@@ -4010,7 +4033,7 @@ function initSkillWeb_(reducedMotion) {
           var dx = pa.x - pb.x;
           var dy = pa.y - pb.y;
           var d = Math.hypot(dx, dy) || 0.1;
-          var minSep = (a.tier === 1 || b.tier === 1) ? (isMobile ? 48 : 74) : (isMobile ? 38 : 54);
+          var minSep = (a.tier === 1 || b.tier === 1) ? (isMobile ? 52 : 82) : ((isSingle || isSkills) ? (isMobile ? 44 : 62) : (isMobile ? 38 : 54));
           var repMax = minSep * 1.9;
           if (d < repMax) {
             var f = ((minSep - d) / minSep);
@@ -4022,19 +4045,7 @@ function initSkillWeb_(reducedMotion) {
             disp[b.id].x -= ux * mag;
             disp[b.id].y -= uy * mag;
           }
-          // Anisotropic label-box collision repulsion so node captions never overlap
-          var lblW = isMobile ? 74 : 108;
-          var lblH = isMobile ? 24 : 30;
-          if (Math.abs(dy) < lblH && Math.abs(dx) < lblW) {
-            var pushX = (lblW - Math.abs(dx)) * 0.22;
-            var pushY = (lblH - Math.abs(dy)) * 0.20;
-            var sx = dx === 0 ? ((i % 2 === 0) ? 1 : -1) : (dx > 0 ? 1 : -1);
-            var sy = dy === 0 ? ((j % 2 === 0) ? 1 : -1) : (dy > 0 ? 1 : -1);
-            disp[a.id].x += sx * pushX;
-            disp[b.id].x -= sx * pushX;
-            disp[a.id].y += sy * pushY;
-            disp[b.id].y -= sy * pushY;
-          }
+
         }
       }
 
@@ -4062,24 +4073,12 @@ function initSkillWeb_(reducedMotion) {
 
       // Gentle radial pull for hubs so clusters stay balanced
       if (isSkills) {
-        var inK = Math.min(8, visible.length);
-        var outK = Math.max(1, visible.length - inK);
-        visible.forEach(function (lf, idx) {
+        // Gentle centering gravity keeps the 3-cluster constellation balanced without flattening into rings
+        visible.forEach(function (lf) {
           var hp = pos[lf.id];
           if (!hp) return;
-          var tx, ty;
-          if (idx < inK) {
-            var a1 = -Math.PI / 2 + (idx / inK) * Math.PI * 2;
-            tx = Math.cos(a1) * limX * 0.42;
-            ty = Math.sin(a1) * limY * 0.44;
-          } else {
-            var jj = idx - inK;
-            var a2 = -Math.PI / 2 + ((jj + 0.5) / outK) * Math.PI * 2;
-            tx = Math.cos(a2) * limX * 0.88;
-            ty = Math.sin(a2) * limY * 0.86;
-          }
-          disp[lf.id].x += (tx - hp.x) * 0.14;
-          disp[lf.id].y += (ty - hp.y) * 0.14;
+          disp[lf.id].x += -hp.x * 0.022;
+          disp[lf.id].y += -hp.y * 0.022;
         });
       } else if (!isSingle) {
         LIFE_DOMAINS.forEach(function (d) {
@@ -4122,15 +4121,40 @@ function initSkillWeb_(reducedMotion) {
       }
     }
 
-    // Write back world coordinates
+    // Minimal post-layout caption nudge (only touches truly colliding labels, preserves organic curves)
+    var minLblX = isMobile ? 58 : 78;
+    var minLblY = isMobile ? 18 : 22;
+    for (var pp = 0; pp < 10; pp++) {
+      var moved = false;
+      for (var i = 0; i < visible.length; i++) {
+        for (var j = i + 1; j < visible.length; j++) {
+          var pa = pos[visible[i].id], pb = pos[visible[j].id];
+          var dx = pa.x - pb.x, dy = pa.y - pb.y;
+          if (Math.abs(dx) < minLblX && Math.abs(dy) < minLblY) {
+            var signY = dy === 0 ? ((i + j) % 2 === 0 ? 1 : -1) : (dy > 0 ? 1 : -1);
+            var nudgeY = (minLblY - Math.abs(dy)) * 0.28;
+            var signX = dx === 0 ? (i % 2 === 0 ? 1 : -1) : (dx > 0 ? 1 : -1);
+            var nudgeX = (minLblX - Math.abs(dx)) * 0.08;
+            pa.y += signY * nudgeY; pb.y -= signY * nudgeY;
+            pa.x += signX * nudgeX; pb.x -= signX * nudgeX;
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+
+    // Write back world coordinates with dimensional primary-vs-satellite star radii
     visible.forEach(function (s) {
       var st = orbState[s.id];
-      st.wx = pos[s.id].x;
-      st.wy = pos[s.id].y;
+      st.wx = Math.max(-limX, Math.min(limX, pos[s.id].x));
+      st.wy = Math.max(-limY, Math.min(limY, pos[s.id].y));
       st.ox = 0;
       st.oy = 0;
       var deg = degMap[s.id] || 1;
-      st.r = s.tier === 1 ? (isMobile ? 11.5 : 14.5) : (isMobile ? 5.0 + Math.min(2.4, deg * 0.4) : 5.8 + Math.min(3.4, deg * 0.52));
+      st.r = s.tier === 1
+        ? (isMobile ? 12.0 : 15.5)
+        : (isMobile ? 4.8 + Math.min(3.8, deg * 0.45) : 5.6 + Math.min(5.8, deg * 0.58));
     });
   }
 
@@ -4167,14 +4191,14 @@ function initSkillWeb_(reducedMotion) {
   }
   skillResizeFn = resize;
   atlasRelayoutFn = function () {
-    panX = 0; panY = 0; zoom = currentSkillCat === "all" ? 1.08 : 0.98;
+    panX = 0; panY = 0; zoom = currentSkillCat === "all" ? 1.14 : 1.06;
     computeAtlasLayout_();
   };
   atlasZoomFn = function (factor) {
     zoom = Math.max(0.62, Math.min(2.4, zoom * factor));
   };
   atlasResetFn = function () {
-    zoom = currentSkillCat === "all" ? 1.08 : 0.98; panX = 0; panY = 0;
+    zoom = currentSkillCat === "all" ? 1.14 : 1.06; panX = 0; panY = 0;
     SKILLS_DATA.forEach(function (s) {
       if (orbState[s.id]) { orbState[s.id].ox = 0; orbState[s.id].oy = 0; }
     });
