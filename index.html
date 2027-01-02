@@ -1394,7 +1394,7 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (11) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (62) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (63) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack (TikTok) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 Bazi Compass →</button>
     </div>
@@ -1404,12 +1404,12 @@
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
         <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
-        <span id="guestPill" class="brand-pill">6 DOMAINS · 62 NODES</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 63 NODES</span>
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (11)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (62)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (63)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 Bazi Compass</button>
         </div>
@@ -1442,12 +1442,12 @@
 
     <section id="skillMatrixSection" class="card hidden">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 62 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 63 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (62)</button>
-            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (14)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (63)</button>
+            <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (15)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
             <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (19)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
@@ -1464,7 +1464,7 @@
         </div>
         <div class="stage-hud">
           <span>Drag nodes · Hover to spotlight links · Click space for slow motes</span>
-          <span class="stage-stat" id="captureStat">Nodes: 62 · Links: 151 · Motes: 0</span>
+          <span class="stage-stat" id="captureStat">Nodes: 63 · Links: 155 · Motes: 0</span>
         </div>
       </div>
     </section>
@@ -2317,6 +2317,14 @@ var SKILLS_DATA = [
     desc: "Operational runbook for investment Excel native updates, Safari background Xueqiu 15-cube Calmar weighting and 8 A-share pie charts, intraday/close quote sync with Cailianpress true-L2 small-order flows (±5%, 5-trading-day rolling, 15:05+ gate, Safari JSONP backfill), BJ newfqkline, US benchmarks, dynamic MV & unified Rule 9 A/H valuations, broker screenshot-to-ledger sync, featured 3-market sheet & LIVE_PORTFOLIOS_JSON sync & headless Chrome QA, cloud sentinel deployment, and launchd health diagnostics.",
     triggers: ["Sync Xueqiu 15 cubes & pies", "Update holdings from screenshot", "Audit launchd & cloud sentinel"]
   },
+  {
+    id: "audit", cat: "invest", tier: 2, parent: "hub-invest",
+    title: "audit · Stock Auditor", short: "audit", en: "Private Auditor",
+    tagline: "Blacklist Gate · 7 Masters · Dynamic Δ",
+    color: "#E85A42", rgb: "232, 90, 66",
+    desc: "One-click read-only stock auditor skill (audit) enforcing blacklist veto gates, 5/3/2 valuations, seven-master checklists, four-element governance verification, and live Dual-Helix Δ-dot rebalancing rules bridged via 510300.",
+    triggers: ["audit 000651", "Check blacklist & valuation gate", "Compute Dual-Helix Δ rebalancing"]
+  },
 
   // ===== 2. HEALTH & VITALITY (8 nodes: 1 hub + 7 leaves) =====
   {
@@ -2622,11 +2630,11 @@ var SKILLS_DATA = [
     triggers: ["Review Five Elements model", "Explain classical cycle lens", "Compare seasonal balance"]
   },
   {
-    id: "classical-decision", cat: "classics", tier: 2, parent: "hub-classics",
-    title: "Classical Decision Hub", short: "Decision Hub", en: "Private Think Tank",
+    id: "classical", cat: "classics", tier: 2, parent: "hub-classics",
+    title: "classical · Decision Hub", short: "classical", en: "Private Think Tank",
     tagline: "8 Unabridged Classics · Local Search",
     color: "#F0B43B", rgb: "240, 180, 59",
-    desc: "Private classical decision engine backed by 8 locally archived unabridged classics (1.07M chars across I Ching & BaZi canons), zero-dependency S/T search CLI, elemental taxonomy, and calibration ledger.",
+    desc: "Private classical decision skill (classical) backed by 8 locally archived unabridged classics (1.07M chars across I Ching & BaZi canons), zero-dependency S/T search CLI, elemental taxonomy, and calibration ledger.",
     triggers: ["Search unabridged classics", "Classify affair by Five Elements", "Log decision calibration"]
   },
   {
@@ -2730,6 +2738,10 @@ var SKILL_LINKS = [
   ["hub-invest", "shanpiaoyan-invest", false],
   ["hub-invest", "modest-invest", false],
   ["hub-invest", "invest-ops-sync", false],
+  ["hub-invest", "audit", false],
+  ["audit", "inv-dual-helix", false],
+  ["audit", "inv-state-machine", false],
+  ["audit", "prn-verify", true],
   // Structural Hub -> Leaf spokes (Health: 7)
   ["hub-health", "hlth-supplements", false],
   ["hub-health", "hlth-fasting", false],
@@ -2767,10 +2779,10 @@ var SKILL_LINKS = [
   // Structural Hub -> Leaf spokes (Classics: 6)
   ["hub-classics", "zhouyi", false],
   ["hub-classics", "bazi", false],
-  ["hub-classics", "classical-decision", false],
-  ["zhouyi", "classical-decision", false],
-  ["bazi", "classical-decision", false],
-  ["classical-decision", "prn-verify", true],
+  ["hub-classics", "classical", false],
+  ["zhouyi", "classical", false],
+  ["bazi", "classical", false],
+  ["classical", "prn-verify", true],
   ["hub-classics", "cls-10y", false],
   ["hub-classics", "cls-2027", false],
   ["hub-classics", "cls-ladder", false],
@@ -3286,7 +3298,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102130919");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102131429");
   }
 }
 
@@ -3325,7 +3337,7 @@ function applyAppMode_() {
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
     if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isSS ? "SignalStack · TikTok 原创成长" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation"));
-    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isSS ? "TIKTOK ONLY · @danxiaogu888" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 62 NODES"));
+    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isSS ? "TIKTOK ONLY · @danxiaogu888" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 63 NODES"));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3610,8 +3622,8 @@ function renderSkillCards_() {
       '<button type="button" class="cards-toggle-btn" onclick="clearAtlasSearch_()">Clear Search</button>';
   } else if (currentSkillCat === "all" && !showAllAtlasCards) {
     list = base.filter(function (s) { return s.tier === 1; });
-    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 62 interconnected nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 61 Nodes</button>';
+    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 63 interconnected nodes</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 63 Nodes</button>';
   } else if (currentSkillCat === "all" && showAllAtlasCards) {
     list = base.slice().sort(function (a, b) {
       if (a.tier !== b.tier) return a.tier - b.tier;
@@ -3623,7 +3635,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (62)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (63)</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
