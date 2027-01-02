@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 15:56 BJT",
+  "updated_at": "2027-01-02 16:17 BJT",
   "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
   "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(2 CWS LIVE · 3 Firefox AMO已提交待审) + 47页pSEO/60 URLs + X冷却至01-06",
   "totals": {
@@ -30,13 +30,13 @@
       "views_sum": 4058,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 15:56 BJT"
+      "updated_at": "2027-01-02 16:17 BJT"
     },
     "youtube": {
       "views_sum": 1239,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 15:56 BJT",
+      "updated_at": "2027-01-02 16:17 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
