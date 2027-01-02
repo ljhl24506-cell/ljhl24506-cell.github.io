@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2027-01-02 08:56 BJT",
-  "sync_interval": "Cloud Auto-sync 1h (GitHub Actions)",
+  "updated_at": "2027-01-02 09:20 BJT",
+  "sync_interval": "Cloud 1h + Local Headless 1h (Zero-Safari)",
   "strategy": "双轨视频（科幻S1收官 + TikTok 60s原创搞笑）+ 3款扩展(VaultTabs/TableMint CWS LIVE · 3款Firefox AMO 0/0/0就绪) + 47页pSEO/60 URLs + X冷却至01-06",
   "totals": {
-    "views_total": 5306,
-    "views_label": "5306+",
-    "views_sub": "TikTok 4025 · YouTube 1236 · X 38+ · Web 7",
-    "likes_total": 120,
-    "likes_label": "120",
-    "likes_sub": "TikTok 91 · YouTube 28 · X 1",
-    "followers_total": 26,
-    "followers_label": "26",
-    "followers_sub": "TikTok 13 · YouTube 10 · X 3",
+    "views_total": 5312,
+    "views_label": "5312+",
+    "views_sub": "TikTok 4030 · YouTube 1237 · X 38+ · Web 7",
+    "likes_total": 121,
+    "likes_label": "121",
+    "likes_sub": "TikTok 92 · YouTube 28 · X 1",
+    "followers_total": 27,
+    "followers_label": "27",
+    "followers_sub": "TikTok 14 · YouTube 10 · X 3",
     "published_total": 38,
     "published_label": "38 公开",
-    "published_sub": "TikTok 23+1排期 · YouTube 15",
+    "published_sub": "TikTok 23+1排期 · Shorts 15",
     "ga4_views_7d": 7,
     "ga4_active_users_7d": 6,
     "ga4_events_7d": 26,
@@ -24,19 +24,19 @@
   },
   "raw": {
     "tiktok": {
-      "followers": 13,
+      "followers": 14,
       "following": 67,
-      "profile_likes": 91,
-      "views_sum": 4025,
+      "profile_likes": 92,
+      "views_sum": 4030,
       "published_count": 23,
       "scheduled_count": 1,
-      "updated_at": "2027-01-02 08:56 BJT"
+      "updated_at": "2027-01-02 09:20 BJT"
     },
     "youtube": {
-      "views_sum": 1236,
+      "views_sum": 1237,
       "published_count": 15,
       "comments_sum": 14,
-      "updated_at": "2027-01-02 08:56 BJT",
+      "updated_at": "2027-01-02 09:20 BJT",
       "subscribers": 10,
       "likes_sum": 28
     },
@@ -64,7 +64,7 @@
       "title": "♪ TikTok · 轨道B 60s原创搞笑主阵地",
       "tag": "✅ 23公开 + 1排期",
       "tag_class": "ok",
-      "desc": "@danxiaogu888 · 4025 播 / 91 赞 / 13 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (217播/9赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
+      "desc": "@danxiaogu888 · 4030 播 / 92 赞 / 14 粉 / 67 关注；17 条破百（最高 282 播、单条最高 21 赞）。轨道 B 三母题赛马：CELLBLOCK Ep 01 (238播/21赞) · Ep 02 (248播/10赞) · HOA Ep 01 (221播/11赞) · TIP SCREEN COURT Ep 01 (222播/10赞) · Ep 03 排期 01-02 21:30（Flow 余 3,861）。",
       "links": [
         {
           "label": "TikTok Studio 后台",
@@ -90,7 +90,7 @@
       "title": "▶ YouTube · 轨道A SignalStack Cinema (S1 6/6收官)",
       "tag": "✅ 15公开 · 10粉",
       "tag_class": "ok",
-      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1236 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
+      "desc": "SignalStack Cinema (@ljhljh-i4n) · 累计 1237 播 / 28 赞 / 10 粉 / 14 条评论。S1 6 集 Shorts + 20m20s HD 全季大电影 (vwL6skuHIRc) 已全部上线（7天验收点 2027-01-05）。",
       "links": [
         {
           "label": "YouTube Studio 后台",
@@ -257,7 +257,7 @@
       "title": "轨道 B · 60s 原创搞笑三母题赛马",
       "tag": "🔥 4 LIVE · Ep 03 排期",
       "tag_class": "ok",
-      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (217/9赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
+      "desc": "CELLBLOCK Ep 01 (238/21赞) · Ep 02 (248/10赞) · HOA Ep 01 (221/11赞) · TIP SCREEN COURT Ep 01 (222/10赞) 均已公开；CELLBLOCK Ep 03 (7725995771803274509) 已排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）。",
       "meta": "TikTok @danxiaogu888 · Flow 余 3,861 积分",
       "links": [
         {
@@ -443,6 +443,18 @@
     },
     {
       "platform": "TikTok",
+      "id": "7725323830276656415",
+      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
+      "status": "已公开",
+      "status_class": "ok",
+      "views": 222,
+      "likes": 10,
+      "comments": 0,
+      "date": "01-01 21:30",
+      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
+    },
+    {
+      "platform": "TikTok",
       "id": "7724866920465337631",
       "label": "HOA FELINE TRIBUNAL · Ep 01 物业猫咪法庭 (60s原创搞笑)",
       "status": "已公开",
@@ -452,18 +464,6 @@
       "comments": 0,
       "date": "12-30 21:30",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724866920465337631"
-    },
-    {
-      "platform": "TikTok",
-      "id": "7725323830276656415",
-      "label": "TIP SCREEN COURT · Ep 01 小费法庭 (60s原创搞笑)",
-      "status": "已公开",
-      "status_class": "ok",
-      "views": 217,
-      "likes": 9,
-      "comments": 0,
-      "date": "01-01 21:30",
-      "url": "https://www.tiktok.com/@danxiaogu888/video/7725323830276656415"
     },
     {
       "platform": "TikTok",
@@ -510,7 +510,7 @@
       "views": 95,
       "likes": 2,
       "comments": 0,
-      "date": "12-28 17:46",
+      "date": "12-28 17:45",
       "url": "https://www.tiktok.com/@danxiaogu888/video/7724288586673130782"
     },
     {
@@ -531,7 +531,7 @@
       "label": "THE LAST SIGNAL · Ep 04 Ice Corridor (2m48s)",
       "status": "已公开",
       "status_class": "ok",
-      "views": 80,
+      "views": 81,
       "likes": 1,
       "comments": 2,
       "date": "12-29",
@@ -749,7 +749,7 @@
       "status": "🔥 4 LIVE · Ep 03 排期",
       "status_class": "ok",
       "window": "01-02 21:30 Ep 03 接力",
-      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 217/9赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
+      "note": "CELLBLOCK Ep 01: 238/21赞 · Ep 02: 248/10赞 · HOA Ep 01: 221/11赞 · TIP SCREEN COURT Ep 01: 222/10赞 · Ep 03 (7725995771803274509) 排期 2027-01-02 21:30 BJT（Flow 余 3,861 积分）"
     },
     {
       "group": "轨道 A ·《THE LAST SIGNAL》S1 Shorts (6/6)",
@@ -757,7 +757,7 @@
       "status": "✅ 6/6 已收官",
       "status_class": "ok",
       "window": "2027-01-05 7天验收",
-      "note": "S1 6 集 Shorts 合计 1086 播（频道共 15 公开 / 1236 播）"
+      "note": "S1 6 集 Shorts 合计 1087 播（频道共 15 公开 / 1237 播）"
     },
     {
       "group": "轨道 A · S1 全季大电影 (20m 20s)",
@@ -894,17 +894,17 @@
     },
     {
       "date": "2027-01-02",
-      "cum_views": 5306,
-      "cum_likes": 120,
-      "cum_followers": 26,
-      "tt_views": 4025,
-      "yt_views": 1236,
-      "tt_likes": 91,
+      "cum_views": 5312,
+      "cum_likes": 121,
+      "cum_followers": 27,
+      "tt_views": 4030,
+      "yt_views": 1237,
+      "tt_likes": 92,
       "yt_subs": 10,
       "yt_likes": 28,
-      "delta_views": 187,
-      "delta_likes": 8,
-      "delta_followers": 0
+      "delta_views": 193,
+      "delta_likes": 9,
+      "delta_followers": 1
     }
   ]
 }
