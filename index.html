@@ -1391,7 +1391,7 @@
     <div id="lockErr" class="err hidden"></div>
     <div class="lock-alts">
       <button class="lock-alt" type="button" onclick="openGuestView('principles')">Daily Principles (11) →</button>
-      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (58) →</button>
+      <button class="lock-alt" type="button" onclick="openGuestView('skills')">Life OS Atlas (61) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('signalstack')">SignalStack Hub →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('cinema')">🎬 Cinema (6) →</button>
       <button class="lock-alt" type="button" onclick="openGuestView('bazi')">🧭 Bazi Compass →</button>
@@ -1402,12 +1402,12 @@
     <div id="guestBar" class="card guest-bar hidden">
       <div class="status-line">
         <span id="guestTitle" class="title" style="font-size:16px">Life OS · Knowledge Constellation</span>
-        <span id="guestPill" class="brand-pill">6 DOMAINS · 58 NODES</span>
+        <span id="guestPill" class="brand-pill">6 DOMAINS · 61 NODES</span>
       </div>
       <div class="guest-right">
         <div class="seg-ctrl" id="guestModeSwitch" role="tablist" aria-label="Public views">
           <button class="seg-btn" type="button" data-gmode="principles" onclick="openGuestView('principles')">Daily Principles (11)</button>
-          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (58)</button>
+          <button class="seg-btn active" type="button" data-gmode="skills" onclick="openGuestView('skills')">Life Atlas (61)</button>
           <button class="seg-btn" type="button" data-gmode="signalstack" onclick="openGuestView('signalstack')">SignalStack</button>
           <button class="seg-btn" type="button" data-gmode="cinema" onclick="openGuestView('cinema')">🎬 Cinema</button>
           <button class="seg-btn" type="button" data-gmode="bazi" onclick="openGuestView('bazi')">🧭 Bazi Compass</button>
@@ -1442,14 +1442,14 @@
 
     <section id="skillMatrixSection" class="card hidden">
       <div class="skill-head">
-        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 58 Interconnected Nodes · Living Breathing Atlas</span></h2>
+        <h2>Life OS · Knowledge Constellation <span id="skillNetMeta">6 Domains · 61 Interconnected Nodes · Living Breathing Atlas</span></h2>
         <div class="skill-head-controls">
           <input id="atlasSearch" class="atlas-search" type="search" placeholder="Search nodes..." aria-label="Search knowledge nodes">
           <div class="seg-ctrl" id="skillCatSwitch" role="tablist" aria-label="Life domain filter">
-            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (58)</button>
+            <button class="seg-btn active" type="button" data-cat="all" onclick="setSkillCat('all')">All (61)</button>
             <button class="seg-btn" type="button" data-cat="invest" onclick="setSkillCat('invest')">Invest (14)</button>
             <button class="seg-btn" type="button" data-cat="health" onclick="setSkillCat('health')">Health (8)</button>
-            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (16)</button>
+            <button class="seg-btn" type="button" data-cat="craft" onclick="setSkillCat('craft')">Work &amp; AI (19)</button>
             <button class="seg-btn" type="button" data-cat="learn" onclick="setSkillCat('learn')">Learn (7)</button>
             <button class="seg-btn" type="button" data-cat="classics" onclick="setSkillCat('classics')">Classics (7)</button>
             <button class="seg-btn" type="button" data-cat="principles" onclick="setSkillCat('principles')">Principles (6)</button>
@@ -1464,7 +1464,7 @@
         </div>
         <div class="stage-hud">
           <span>Drag nodes · Hover to spotlight links · Click space for slow motes</span>
-          <span class="stage-stat" id="captureStat">Nodes: 58 · Links: 138 · Motes: 0</span>
+          <span class="stage-stat" id="captureStat">Nodes: 61 · Links: 147 · Motes: 0</span>
         </div>
       </div>
     </section>
@@ -2515,6 +2515,30 @@ var SKILLS_DATA = [
     triggers: ["Search YouTube/Bilibili subtitles", "Read GitHub/V2EX thread via Reach", "Add optional X or Reddit channel"]
   },
   {
+    id: "systematic-debugging", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Systematic Debugging", short: "Sys Debug", en: "Root-Cause Protocol",
+    tagline: "4-Phase RCA · Backward Tracing · Defense",
+    color: "#F0B43B", rgb: "245, 158, 11",
+    desc: "Original obra/superpowers skill: 4-phase root-cause debugging before any fix, backward call-stack tracing, multi-layer defense-in-depth, and condition-based waiting.",
+    triggers: ["Trace bug root cause", "Replace flaky sleep with condition wait", "Run defense-in-depth audit"]
+  },
+  {
+    id: "writing-for-agents", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Writing for Agents", short: "Agent Docs", en: "Skill & AGENTS Craft",
+    tagline: "Context Pointers · Load Budgets · Skills",
+    color: "#F0B43B", rgb: "245, 158, 11",
+    desc: "Original mattpocock/skills guide for authoring AGENTS.md and SKILL.md: sharp context pointers, context-load vs invocation-load budgets, and clean skill mechanics.",
+    triggers: ["Refine AGENTS.md context pointers", "Author or prune a new skill", "Audit skill trigger clarity"]
+  },
+  {
+    id: "codebase-design", cat: "craft", tier: 2, parent: "hub-craft",
+    title: "Codebase Design", short: "Deep Modules", en: "Module Seam Craft",
+    tagline: "Deep Modules · Clean Seams · Testability",
+    color: "#F0B43B", rgb: "245, 158, 11",
+    desc: "Original mattpocock/skills vocabulary for designing deep modules with small interfaces, clean seams/adapters, low reader load, and AI-navigable code structure.",
+    triggers: ["Design deep module interface", "Find refactor seam or adapter boundary", "Improve AI-navigability of scripts"]
+  },
+  {
     id: "mac-local-ops", cat: "craft", tier: 2, parent: "hub-craft",
     title: "macOS Local Ops", short: "macOS Ops", en: "System Playbook",
     tagline: "AppleScript Excel · Routing · Atlas Sync",
@@ -2714,8 +2738,8 @@ var SKILLS_DATA = [
   }
 ];
 
-// Explicit Obsidian edge graph: 52 Hub-Leaf spokes + 38 intra-cluster links + 42 cross-domain bridges = 132 edges
-// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 138 total visible links)
+// Explicit Obsidian edge graph: 55 Hub-Leaf spokes + 41 intra-cluster links + 45 cross-domain bridges = 141 edges
+// (+ 6 dynamic LIFE OS Core -> Domain Hub arteries in canvas = 147 total visible links)
 var SKILL_LINKS = [
   // Structural Hub -> Leaf spokes (Invest: 13)
   ["hub-invest", "inv-dual-helix", false],
@@ -2739,7 +2763,7 @@ var SKILL_LINKS = [
   ["hub-health", "hlth-squats", false],
   ["hub-health", "hlth-sunlight", false],
   ["hub-health", "hlth-body-comp", false],
-  // Structural Hub -> Leaf spokes (Work & AI: 15)
+  // Structural Hub -> Leaf spokes (Work & AI: 18)
   ["hub-craft", "craft-pilot", false],
   ["hub-craft", "craft-swarm", false],
   ["hub-craft", "craft-cad", false],
@@ -2754,6 +2778,9 @@ var SKILL_LINKS = [
   ["hub-craft", "signalstack-video-ops", false],
   ["hub-craft", "enhance-prompt", false],
   ["hub-craft", "agent-reach", false],
+  ["hub-craft", "systematic-debugging", false],
+  ["hub-craft", "writing-for-agents", false],
+  ["hub-craft", "codebase-design", false],
   ["hub-craft", "craft-opc", false],
   // Structural Hub -> Leaf spokes (Learn: 6)
   ["hub-learn", "lrn-spanish-input", false],
@@ -2776,7 +2803,7 @@ var SKILL_LINKS = [
   ["hub-principles", "prn-sunk-cost", false],
   ["hub-principles", "prn-verify", false],
 
-  // Intra-cluster sibling & ring links (38)
+  // Intra-cluster sibling & ring links (41)
   ["buffett-invest", "zhinanbunan-invest", false],
   ["zhinanbunan-invest", "darenzhiming-invest", false],
   ["darenzhiming-invest", "his1963-invest", false],
@@ -2805,6 +2832,9 @@ var SKILL_LINKS = [
   ["mac-local-ops", "craft-security", false],
   ["signalstack-video-ops", "craft-swarm", false],
   ["agent-reach", "signalstack-video-ops", false],
+  ["systematic-debugging", "pstack", false],
+  ["writing-for-agents", "pstack", false],
+  ["codebase-design", "pstack", false],
   ["craft-opc", "craft-ledger", false],
   ["craft-opc", "craft-pilot", false],
   ["craft-opc", "signalstack-video-ops", false],
@@ -2816,7 +2846,7 @@ var SKILL_LINKS = [
   ["cls-10y", "cls-2027", false],
   ["cls-2027", "cls-ladder", false],
 
-  // Cross-domain Obsidian wikilink bridges (42)
+  // Cross-domain Obsidian wikilink bridges (45)
   ["inv-dual-helix", "lrn-cybernetics", true],
   ["inv-state-machine", "prn-sunk-cost", true],
   ["shanpiaoyan-invest", "prn-sunk-cost", true],
@@ -2855,6 +2885,9 @@ var SKILL_LINKS = [
   ["lrn-reading", "buffett-invest", true],
   ["lrn-reading", "zhouyi", true],
   ["agent-reach", "lrn-reading", true],
+  ["systematic-debugging", "prn-verify", true],
+  ["writing-for-agents", "lrn-reading", true],
+  ["codebase-design", "inv-harness", true],
   ["lrn-zpd", "prn-focus", true],
   ["craft-opc", "prn-sunk-cost", true],
   ["craft-opc", "inv-dual-helix", true],
@@ -3278,7 +3311,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102024234");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102024937");
   }
 }
 
@@ -3320,7 +3353,7 @@ function applyAppMode_() {
     var gt = document.getElementById("guestTitle");
     var gp = document.getElementById("guestPill");
     if (gt) gt.textContent = isBazi ? "🧭 Bazi Compass · Plans & Todos" : (isCin ? "🎬 SignalStack Cinema · Dual-Track Reels" : (isSS ? "SignalStack · Overseas AI Growth" : (isPrin ? "Daily Operating Principles" : "Life OS · Knowledge Constellation")));
-    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 58 NODES")));
+    if (gp) gp.textContent = isBazi ? "AES-256 ENCRYPTED" : (isCin ? "4 LIVE · 2 PRE-PROD" : (isSS ? "35 pSEO · $19 KIT LIVE" : (isPrin ? "11 CORE PRINCIPLES" : "6 DOMAINS · 61 NODES")));
     var gBtns = document.querySelectorAll("#guestModeSwitch .seg-btn");
     for (var j = 0; j < gBtns.length; j++) {
       var gm = gBtns[j].getAttribute("data-gmode");
@@ -3609,8 +3642,8 @@ function renderSkillCards_() {
       '<button type="button" class="cards-toggle-btn" onclick="clearAtlasSearch_()">Clear Search</button>';
   } else if (currentSkillCat === "all" && !showAllAtlasCards) {
     list = base.filter(function (s) { return s.tier === 1; });
-    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 58 interconnected nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 58 Nodes</button>';
+    barHtml = '<span><strong>6 Domain Hubs Overview</strong> · Click any hub to spotlight, or expand all 61 interconnected nodes</span>' +
+      '<button type="button" class="cards-toggle-btn" onclick="toggleAllAtlasCards()">Show All 61 Nodes</button>';
   } else if (currentSkillCat === "all" && showAllAtlasCards) {
     list = base.slice().sort(function (a, b) {
       if (a.tier !== b.tier) return a.tier - b.tier;
@@ -3622,7 +3655,7 @@ function renderSkillCards_() {
     var dm = getDomainMeta_(currentSkillCat);
     list = base.slice().sort(function (a, b) { return a.tier - b.tier; });
     barHtml = '<span><strong>' + esc(dm.label) + '</strong> · ' + list.length + ' Nodes</span>' +
-      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (58)</button>';
+      '<button type="button" class="cards-toggle-btn" onclick="setSkillCat(\'all\')">Back to All (61)</button>';
   }
 
   if (bar) bar.innerHTML = barHtml;
