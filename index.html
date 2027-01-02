@@ -2624,10 +2624,10 @@ var SKILLS_DATA = [
   {
     id: "classical-decision", cat: "classics", tier: 2, parent: "hub-classics",
     title: "Classical Decision Hub", short: "Decision Hub", en: "Private Think Tank",
-    tagline: "5 Elements · 5 BaZi Classics · 64 Hexagrams",
+    tagline: "8 Unabridged Classics · Local Search",
     color: "#F0B43B", rgb: "240, 180, 59",
-    desc: "Private classical decision engine combining modern affair elemental taxonomy, 5 BaZi classics, 64 Hexagrams / Plum Blossom / Liu Yao rules, and real-world calibration ledgers.",
-    triggers: ["Classify affair by Five Elements", "Check classical decision matrix", "Log decision calibration"]
+    desc: "Private classical decision engine backed by 8 locally archived unabridged classics (1.07M chars across I Ching & BaZi canons), zero-dependency S/T search CLI, elemental taxonomy, and calibration ledger.",
+    triggers: ["Search unabridged classics", "Classify affair by Five Elements", "Log decision calibration"]
   },
   {
     id: "cls-10y", cat: "classics", tier: 2, parent: "hub-classics",
@@ -3286,7 +3286,7 @@ function ensureBaziEmbed_(unlocked) {
   if (wrap) wrap.classList.toggle("hidden", !unlocked);
   if (lockBox) lockBox.classList.toggle("hidden", unlocked);
   if (unlocked && frame && !frame.getAttribute("src")) {
-    frame.setAttribute("src", "./bazi/?embed=1&v=20270102125446");
+    frame.setAttribute("src", "./bazi/?embed=1&v=20270102130919");
   }
 }
 
