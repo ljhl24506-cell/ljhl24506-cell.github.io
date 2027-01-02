@@ -71,6 +71,7 @@
 - [ ] 核对远程分支 `HEAD` 与本地提交一致，且本次 diff 不含任何私有文件或明文数据。
 - [ ] `curl` 校验 `https://ljhl24506-cell.github.io/CLOUD_RULES.md` 返回 HTTP `200`。
 - [ ] `curl` 校验 `https://ljhl24506-cell.github.io/` 及 `/bazi/` 对应 4 个文件均返回 HTTP `200`（且确认 `/bazi/engine/`、`/bazi/data/`、`/bazi/calibration/` 返回 `404`）。
+- [ ] 涉及路径或页面入口变更时，同步核验主站导航按钮可见且已无头渲染通过（`verify_delivery.py web` 确认 `pageerror: 0`、`console4xx: 0`、目标容器宽高 `> 0`）。
 - [ ] 对线上公开响应体再跑一次零明文敏感词抽检。
 - [ ] 确认本规则文件本身仍保持 100% 脱敏、无失效链接与无多余草稿。
 
